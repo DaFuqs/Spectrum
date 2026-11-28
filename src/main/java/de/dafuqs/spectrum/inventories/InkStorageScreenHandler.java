@@ -24,7 +24,7 @@ public class InkStorageScreenHandler extends BaseInkScreenHandler {
 	
 	@Override
 	public void addBlockEntitySlots() {
-		this.addSlot(new InkStorageSlot(blockEntity, 0, 109 + 7, 33));
+		this.addSlot(new InkSlot(blockEntity, 0, 109 + 7, 33));
 	}
 	
 }

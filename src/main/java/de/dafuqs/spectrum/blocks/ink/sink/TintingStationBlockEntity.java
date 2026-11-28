@@ -34,14 +34,16 @@ import java.util.*;
 
 public class TintingStationBlockEntity extends InkSinkBlockEntity implements MenuProvider {
 	
+	public static final int INVENTORY_SIZE = 3;
 	public static final int INPUT_SLOT_ID = 0;
 	public static final int OUTPUT_SLOT_ID = 1;
+	public static final int INK_SLOT_ID = 2;
 	
 	public static final long TICKS_PER_CONVERSION = 5;
 	public static final long ITEM_COLORING_COST = 10;
 	
 	public TintingStationBlockEntity(BlockPos blockPos, BlockState blockState) {
-		super(SpectrumBlockEntities.TINTING_STATION.get(), blockPos, blockState, 4, 2, OUTPUT_SLOT_ID);
+		super(SpectrumBlockEntities.TINTING_STATION.get(), blockPos, blockState, 4, INVENTORY_SIZE, INK_SLOT_ID);
 	}
 	
 	public boolean shouldTickLogic(Level world) {

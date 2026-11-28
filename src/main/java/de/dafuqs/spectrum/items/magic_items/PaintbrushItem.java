@@ -10,6 +10,10 @@ import de.dafuqs.spectrum.entity.entity.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.items.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
+import de.dafuqs.spectrum.particle.*;
+import de.dafuqs.spectrum.particle.client.*;
+import de.dafuqs.spectrum.particle.effect.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
@@ -25,11 +29,13 @@ import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.fml.loading.*;
 import org.jspecify.annotations.*;
 
 import java.util.*;
+import java.util.function.*;
 
 public class PaintbrushItem extends Item implements SignApplicator {
 	
@@ -138,6 +144,9 @@ public class PaintbrushItem extends Item implements SignApplicator {
 		}
 		
 		if(colored) {
+			if(level instanceof ServerLevel serverLevel) {
+				PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(serverLevel, 8, context.getClickedPos(), new Vec3(0, -0.05, 0), ColoredFluidRisingParticleEffect.of(inkColor.get().getTextColorInt()), player -> true, context.getClickedFace());
+			}
 			context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.PAINTBRUSH_PAINT, SoundSource.BLOCKS, 1.0F, 1.0F);
 		} else {
 			context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.USE_FAIL, SoundSource.BLOCKS, 1.0F, 1.0F);

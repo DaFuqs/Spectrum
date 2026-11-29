@@ -4311,8 +4311,8 @@
 
   "book.spectrum.guidebook.twill.about.text": "사랑이 공중에 가득하다. [색깔 나무](entry://general/colored_trees)에서 나온 완전히 순수한 꽃가루도 마찬가지다. 아니면 기운에 더 가까운 건가? 솔직히 말해, 이 주제 전체는 여전히 내게 꽤 부담스럽다. 더 많은 연구가 필요해...\\\n무엇이든간에, 직조기는 소량을 흡수하여, 미량의 잉크를 수동적으로 수집할 수 있도록 해준다. 직조기는 금방 한계에 도달할 것이며, 하나든, 수집 개든, 장기적인 문제 해결법이 되진 못할 것이다.",
   "book.spectrum.guidebook.twill.recipe.text": "범위는 수평으로 16블록이며 수직으로 6블록.",
-  "book.spectrum.guidebook.tinting_station.about.text": "이 평범해 보이는 물건은 내 장비들 중에서도 진정한 최강이다.\\\n'염색대'라는 이름이 모든 걸 설명한다:\n- 아이템의 충전을 위해 대량의 잉크를 저장한다\n- 염색할 수 있는 모든 것을 염색할 수 있으며, 블록, 가죽 갑옷, 심지어 물약까지 가능하다.",
-  "book.spectrum.guidebook.tinting_station.recipe.text": "*컬렉션은 100%% 준비가 끝났지만 내 마음의 준비는 0%%다.*\\\n\\\n웅크려 설치하면 더욱 압축되어, 책상 위에 올려둘 수 있을 정도가 된다.",
+  "book.spectrum.guidebook.tinting_station.about.text": "이 평범해 보이는 물건은 내 장비들 중에서도 진정한 최강이다.\\\n'염색대'라는 이름이 모든 걸 설명한다:\n- 아이템의 충전을 위해 대량의 잉크를 저장한다\n- 염색할 수 있는 모든 것을 염색할 수 있으며, 블록, 가죽 갑옷, 심지어 물약까지 가능하다\\\n\\\n웅크려 설치하면 더욱 압축되어, 책상 위에 올려둘 수 있을 정도가 된다.",
+  "book.spectrum.guidebook.tinting_station.recipe.text": "*컬렉션은 100%% 준비가 끝났지만 내 마음의 준비는 0%%다.*",
   "book.spectrum.guidebook.vantaclast.about.text": "이 강화된 직조기는 훨씬 더 많은 잉크를 생산한다. 쓸모가 거의 없었던 첫번째 설계보다 훨씬 더 유용할 것이다. 점점 더 많은 자원을 요구하는 나의 창작물들을 만족시키는 데 점점 더 많은 노동력을 필요로 하게 되었기에, 이는 필요한 강화였다.\\\n사소한 부작용: 이 과정에서 색깔 나무들의 잎이 변형된다.\\\n나무의 입장에선 안됐구만. 약간의 자연 파괴는 발전을 위해 치러야 할 대가지.",
   "book.spectrum.guidebook.vantaclast.recipe.text": "*수프는 안된다.*",
   "book.spectrum.guidebook.daydreamer.about.text": "긴 여정을 걸어왔고 이제 그 결실이 드러난다. 아직 완전한 *이해*와는, 거리가 먼 것 같지만, 그래도 어느 정도 자부심을 느낀다.\\\n\\\n단순한 장식물로 시작했던 것이 이제는 최고의 작품 중 하나가 되었다. 바로 햇빛과 구름, 흘러가는 시간에서 직접 잉크를 쥐어짤 수 있는 색채 해시계다.",
@@ -5259,6 +5259,7 @@
   "item.spectrum.whispy_circlet.tooltip2": "§7해로운 효과의 지속 시간을 줄입니다",
   "item.spectrum.whispy_circlet.tooltip3": "§7잠을 자면 체력을 완전히 회복합니다",
   "item.spectrum.whispy_tart": "속삭임의 타르트",
+  "item.spectrum.whispy_tart.tooltip": "악몽의 생물들을 쫓아낸다",
   "item.spectrum.white_pigment": "하얀색 안료",
   "item.spectrum.workstaff": "작업 지팡이",
   "item.spectrum.workstaff.gui.1x1": "1x1 채굴 모드 선택",
@@ -5337,7 +5338,7 @@
   "jukebox_song.spectrum.discovery": "DaveJF – The Mist",
   "jukebox_song.spectrum.le_fishe_au_chocolat": "A Culinary Identity Crisis",
 
-  "message.spectrum.needs_item_to_harvest": "수확에는 다음 도구가 필요합니다: ",
+  "message.spectrum.needs_item_to_harvest": "수확에는 %s 또는 %s 아이템이 필요합니다",
 
   "multiblock.spectrum.abyssal_vines": "심연의 덩굴",
   "multiblock.spectrum.cinderhearth": "잿불화로",

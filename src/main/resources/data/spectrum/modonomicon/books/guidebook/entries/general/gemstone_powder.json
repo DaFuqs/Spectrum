@@ -10,6 +10,7 @@
   },
   "category": "spectrum:general",
   "hide_while_locked": true,
+  "show_when_any_parent_unlocked": true,
   "parents": [
     {
       "entry": "spectrum:general/item_crushing",

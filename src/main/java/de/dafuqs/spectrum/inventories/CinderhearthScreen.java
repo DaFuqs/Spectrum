@@ -65,7 +65,7 @@ public class CinderhearthScreen extends AbstractContainerScreen<CinderhearthScre
 			guiGraphics.blit(BACKGROUND, this.leftPos + 15 + 15, this.topPos + 48, 176, 0, 14, 14);
 			
 			// the arrow
-			guiGraphics.blit(BACKGROUND, this.leftPos + 35 + 15, this.topPos + 32, 176, 16, (craftingTime * 22) / craftingTimeTotal, 16);
+			guiGraphics.blit(BACKGROUND, this.leftPos + 35 + 15, this.topPos + 31, 176, 16, (craftingTime * 22) / craftingTimeTotal, 16);
 		}
 		
 	}

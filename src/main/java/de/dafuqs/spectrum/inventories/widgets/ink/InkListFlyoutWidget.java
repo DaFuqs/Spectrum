@@ -73,7 +73,7 @@ public class InkListFlyoutWidget extends InkListWidget {
 		if(tomfoolery) {
 			guiGraphics.blitSprite(INK_SPRITE, this.getX() - PADDING + 4, this.getY() - PADDING - 12, 40, 14);
 		} else {
-			guiGraphics.drawString(this.font, Component.literal("Ink"), backgroundStartX + 7, this.getY() - PADDING - 8, RenderHelper.SPECTRUM_CONTAINER_TEXT_COLOR, false);
+			guiGraphics.drawString(this.font, Component.translatable("ink.spectrum"), backgroundStartX + 7, this.getY() - PADDING - 7, RenderHelper.SPECTRUM_CONTAINER_TEXT_COLOR, false);
 		}
 		
 		if(inkSlotPos != null) {
@@ -83,6 +83,11 @@ public class InkListFlyoutWidget extends InkListWidget {
 		// foreground bars
 		int x = getX();
 		int y = getY();
+		
+		int inkListWidth = inkColorAmountsOverZero.size() * (6 + (condensed ? 1 : 0));
+		int xOffset = Math.max(0, (this.getWidth() - inkListWidth) / 2);
+		x += xOffset;
+		
 		drawLines(guiGraphics, inkStorage, inkColorAmountsOverZero, x, y);
 	}
 	

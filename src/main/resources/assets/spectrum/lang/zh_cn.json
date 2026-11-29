@@ -2955,7 +2955,7 @@
   "commands.spectrum.advancement_sync.added_to_spectrum_party": "你已加入一支拥有 %d 名玩家的进度同步队伍（仅Spectrum）。",
   "commands.spectrum.advancement_sync.cleared": "你退出了 %d 个进度同步队伍。",
 
-  "ink.suffix": "%s墨水",
+  "ink.spectrum.suffix": "%s墨水",
   "ink.group.spectrum.blacks": "黑色",
   "ink.group.spectrum.magentas": "品红色",
   "ink.group.spectrum.cyans": "青色",

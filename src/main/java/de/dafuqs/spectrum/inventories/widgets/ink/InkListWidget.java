@@ -28,6 +28,8 @@ public class InkListWidget extends AbstractWidget {
 	protected final Collection<InkColor> colors;
 	protected final Supplier<InkCapability> inkCapability;
 	
+	protected boolean condensed = false;
+	
 	public InkListWidget(int x, int y, Supplier<InkCapability> inkCapability) {
 		this(x, y, inkCapability, 4, 2);
 	}
@@ -46,6 +48,10 @@ public class InkListWidget extends AbstractWidget {
 		this.spaceBetweenColors = spaceBetweenColors;
 		this.inkCapability = inkCapability;
 		this.colors = colors;
+	}
+	
+	public void setCondensed() {
+		this.condensed = true;
 	}
 	
 	@Override
@@ -74,7 +80,8 @@ public class InkListWidget extends AbstractWidget {
 				int h = Math.max(1, (int) Math.floor(((float) amount / ((float) maxPerColor / CHART_HEIGHT))));
 				RenderHelper.fillQuad(guiGraphics.pose(), currentX, y + CHART_HEIGHT - h, h, widthPerColor, color.getColorVec());
 			}
-			currentX = currentX + widthPerColor + spaceBetweenColors;
+			
+			currentX = currentX + widthPerColor + spaceBetweenColors + (condensed ? 0 : 1);
 		}
 	}
 	

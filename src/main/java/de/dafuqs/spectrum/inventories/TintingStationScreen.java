@@ -30,6 +30,7 @@ public class TintingStationScreen extends BaseInkScreen<TintingStationScreenHand
 		this.inkListWidget = new InkListFlyoutWidget(getGuiLeft() + 138, getGuiTop() + 40, font, () -> menu.getBlockEntity().getInkCapability());
 		inkListWidget.setInkSlotPos(new Vector2i(getGuiLeft() + TintingStationScreenHandler.INK_SLOT_X, getGuiTop() + TintingStationScreenHandler.INK_SLOT_Y));
 		inkListWidget.setPosition(getGuiLeft() - this.inkListWidget.getWidth(), getGuiTop() + 40);
+		inkListWidget.setCondensed();
 		addRenderableWidget(inkListWidget);
 	}
 	

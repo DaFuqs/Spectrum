@@ -5457,7 +5457,8 @@
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.lacking_resource": "You do not have this in your inventory",
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.pay": "Pay a small fee to reveal an idea",
 
-  "ink.suffix": "%s Ink",
+  "ink.spectrum": "Ink",
+  "ink.spectrum.suffix": "%s Ink",
   "ink.group.spectrum.blacks": "Blacks",
   "ink.group.spectrum.cyans": "Cyans",
   "ink.group.spectrum.magentas": "Magentas",

@@ -5446,7 +5446,7 @@
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.lacking_resource": "인벤토리에 이 아이템이 없습니다",
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.pay": "약간의 대가를 지불하고 아이디어 밝히기",
 
-  "ink.suffix": "%s 잉크",
+  "ink.spectrum.suffix": "%s 잉크",
   "ink.group.spectrum.blacks": "검은색",
   "ink.group.spectrum.cyans": "청록색",
   "ink.group.spectrum.magentas": "자홍색",

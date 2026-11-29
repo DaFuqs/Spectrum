@@ -30,12 +30,12 @@
     {
       "type": "modonomicon:crafting_recipe",
       "recipe_id_1": "spectrum:crafting_table/compacting/vegetal_block",
-      "title": "Compression",
+      "title1": "Compression",
       "text": ""
     },
     {
       "type": "modonomicon:crafting_recipe",
-      "title": "Decompression",
+      "title1": "Decompression",
       "recipe_id_1": "spectrum:crafting_table/compacting/vegetal_from_vegetal_block",
       "text": ""
     }

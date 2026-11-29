@@ -39,9 +39,8 @@ public class SpectrumVersions {
 			}
 		}
 		
-		SpectrumAdvancementCriteria.MOD_UPDATED.trigger(player, previousVersion, CURRENT_VERSION);
-		
-		if(previousVersion != CURRENT_VERSION) {
+		if(CURRENT_VERSION != previousVersion) {
+			SpectrumAdvancementCriteria.MOD_UPDATED.trigger(player, previousVersion, CURRENT_VERSION);
 			MiscPlayerDataAttachmentType.get(player).setLastPlayedSpectrumVersion(CURRENT_VERSION);
 		}
 		

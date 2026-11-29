@@ -18,7 +18,7 @@ import java.util.function.*;
 public class StackedInkBarWidget extends AbstractWidget {
 	
 	protected static final ResourceLocation BACKGROUND_SPRITE = SpectrumCommon.locate("widget/stacked_ink_bar");
-	protected static final ResourceLocation BACKGROUND_SPRITE_THICK = SpectrumCommon.locate("widget/stacked_ink_bar_thick");
+	protected static final ResourceLocation BACKGROUND_SPRITE_WITH_OUTLINE = SpectrumCommon.locate("widget/stacked_ink_bar_with_outline");
 	
 	protected final Supplier<InkCapability> inkCapability;
 	protected boolean thickOutline;
@@ -36,7 +36,7 @@ public class StackedInkBarWidget extends AbstractWidget {
 	@Override
 	protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
 		if(thickOutline) {
-			guiGraphics.blitSprite(BACKGROUND_SPRITE_THICK, this.getX() - 1, this.getY() - 1, 8, 44);
+			guiGraphics.blitSprite(BACKGROUND_SPRITE_WITH_OUTLINE, this.getX() - 1, this.getY() - 1, 8, 44);
 		} else {
 			guiGraphics.blitSprite(BACKGROUND_SPRITE, this.getX(), this.getY(), 6, 42);
 		}

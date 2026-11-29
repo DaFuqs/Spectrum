@@ -101,7 +101,7 @@ public class TotalCappedInkStorage extends InkStorage {
 		
 		int inkColorCount = SpectrumRegistries.INK_COLOR.size();
 		long energyPerColor = this.maxEnergyTotal / inkColorCount;
-		for (InkColor color : InkColors.all()) {
+		for (InkColor color : InkColors.ordered()) {
 			this.storedEnergy.put(color, energyPerColor);
 		}
 		this.currentTotal = energyPerColor * inkColorCount; // in case rounding is weird

@@ -50,7 +50,7 @@ public class StackedInkBarWidget extends AbstractWidget {
 		
 		// drawn from bottom to top
 		int currentHeight = getY() + getHeight() - 1;
-		for (InkColor color : InkColors.all()) {
+		for (InkColor color : InkColors.ordered()) {
 			long amount = inkStorage.getEnergy(color);
 			if (amount > 0) {
 				int height = Math.round(((float) amount / (float) maxTotal * getHeight()));

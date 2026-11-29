@@ -8,7 +8,7 @@ import java.util.*;
 public class CreativeInkStorage extends InkStorage {
 	
 	private static final Map<InkColor, Long> STORAGE = new HashMap<>() {{
-		for (InkColor inkColor : InkColors.all()) {
+		for (InkColor inkColor : InkColors.ordered()) {
 			put(inkColor, Long.MAX_VALUE);
 		}
 	}};

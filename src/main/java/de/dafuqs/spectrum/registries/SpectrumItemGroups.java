@@ -1700,7 +1700,7 @@ public class SpectrumItemGroups {
 				.styled(ItemGroupIDs.STYLE)
 				.entries((displayContext, entries) -> {
 					entries.accept(SpectrumItems.INK_FLASK);
-					for (InkColor color : InkColors.all()) {
+					for (InkColor color : InkColors.ordered()) {
 						entries.accept(SpectrumItems.INK_FLASK.get().getFullStack(color));
 					}
 					entries.accept(SpectrumItems.INK_ASSORTMENT);

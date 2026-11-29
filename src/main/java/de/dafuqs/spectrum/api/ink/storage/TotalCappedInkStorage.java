@@ -133,7 +133,7 @@ public class TotalCappedInkStorage extends InkStorage {
 			return;
 		}
 		
-		for (InkColor color : SpectrumRegistries.INK_COLOR) { // we are iterating them this way to preserve the ordering
+		for (InkColor color : InkColors.ordered()) { // we are iterating them this way to preserve the ordering
 			long amount = this.storedEnergy.getOrDefault(color, -1L);
 			if (amount > 0) {
 				tooltip.add(InkStorage.getInkStoreBulletTooltip(color, amount));

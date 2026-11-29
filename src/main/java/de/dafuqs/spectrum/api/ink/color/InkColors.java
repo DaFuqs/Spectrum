@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.api.ink.color;
 
+import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
@@ -7,6 +8,8 @@ import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 
 import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
 
 public class InkColors {
 	
@@ -64,6 +67,14 @@ public class InkColors {
 	public static Iterable<InkColor> ordered() {
 		return SpectrumRegistries.INK_COLOR.getOrCreateTag(InkColorTags.TOOLTIP_ORDER)
 				.stream()
+				.map(Holder::value)
+				.toList();
+	}
+	
+	public static List<InkColor> ordered(Predicate<? super Holder<InkColor>> predicate) {
+		return SpectrumRegistries.INK_COLOR.getOrCreateTag(InkColorTags.TOOLTIP_ORDER)
+				.stream()
+				.filter(predicate)
 				.map(Holder::value)
 				.toList();
 	}

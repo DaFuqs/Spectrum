@@ -17,7 +17,7 @@ public class IndividualCappedInkStorage extends InkStorage {
 	
 	// support all ink colors
 	public IndividualCappedInkStorage(long maxEnergyPerColor) {
-		this(maxEnergyPerColor, SpectrumRegistries.INK_COLOR);
+		this(maxEnergyPerColor, InkColors.ordered());
 	}
 	
 	// support selected ink colors

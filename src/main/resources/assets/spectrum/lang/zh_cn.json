@@ -392,7 +392,7 @@
   "block.spectrum.vantaclast.tooltip": "转化彩色树叶来产生墨水",
   "block.spectrum.vantaclast.tooltip2": "需放置在彩色树木附近",
   "block.spectrum.daydreamer": "昼梦日晷",
-  "block.spectrum.daydreamer.tooltip": "根据天气和当日时刻生成墨水",
+  "block.spectrum.daydreamer.tooltip": "根据天气和当日时刻产出墨水",
   "block.spectrum.crystal_apothecary": "水晶收集器",
   "block.spectrum.crystal_apothecary.owner": "%s 的水晶收集器",
   "block.spectrum.crystal_apothecary.tooltip": "将其放置于晶洞中来收集宝石晶碎片",
@@ -3822,7 +3822,7 @@
   "book.spectrum.guidebook.modrinth.name": "Modrinth",
   
   "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.name": "Spectrum 1.13",
-  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.description": "缤纷世界更新",
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.description": "七彩世界更新",
   "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.page1.text": "本次更新为你带来：\n- 大量全新装饰方块\n- 多种全新产墨途径\n- 调色台\n- 手持画笔指向方块时可查看上下文信息，比如附魔基座的相关详情\n- 彩色植被\n- 完整的彩色、夜木与乳脂木系列\n- 海量问题修复\n- 新增的bug",
   "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.page2.text": "我发现你是从 Spectrum 1.13 之前的版本升级来的。有部分方块ID做了调整，你可能得重建部分建筑，抱歉啦！\\\n\\\n++[#](0000ff)[给你准备了点小礼物赔罪](command://give_moonstone_blocks)++.",
   "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.command.success": "该动手重建咯！",

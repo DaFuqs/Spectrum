@@ -103,7 +103,7 @@ public class InkColor {
 	}
 	
 	public MutableComponent getColoredInkName() {
-		return Component.translatable("ink.suffix", getName()).setStyle(Style.EMPTY.withColor(textColor));
+		return Component.translatable("ink.spectrum.suffix", getName()).setStyle(Style.EMPTY.withColor(textColor));
 	}
 	
 	public Vector3f getColorVec() {

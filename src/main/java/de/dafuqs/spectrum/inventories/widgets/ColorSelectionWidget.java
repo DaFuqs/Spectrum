@@ -17,6 +17,7 @@ import org.jspecify.annotations.*;
 
 import java.util.*;
 import java.util.function.*;
+import java.util.stream.*;
 
 import static de.dafuqs.spectrum.helpers.RenderHelper.*;
 
@@ -31,7 +32,7 @@ public class ColorSelectionWidget extends AbstractWidget {
 	@Nullable
 	private Consumer<Optional<Holder<InkColor>>> changedListener;
 	
-	final List<Tuple<InkColor, Boolean>> usableColors = new ArrayList<>(); // stores if a certain color should be displayed
+	final List<InkColor> usableColors; // stores if a certain color should be displayed
 	
 	final int selectedIndexX;
 	final int selectedIndexY;
@@ -46,9 +47,8 @@ public class ColorSelectionWidget extends AbstractWidget {
 		this.selectedIndexX = selectedIndexX;
 		this.selectedIndexY = selectedIndexY;
 		
-		for (InkColor inkColor : availableColors) {
-			usableColors.add(new Tuple<>(inkColor, AdvancementHelper.hasAdvancementClient(inkColor.getRequiredAdvancement())));
-		}
+		List<InkColor> available = StreamSupport.stream(availableColors.spliterator(), false).toList();
+		this.usableColors = InkColors.ordered(inkColorHolder -> available.contains(inkColorHolder.value()) && AdvancementHelper.hasAdvancementClient(inkColorHolder.value().getRequiredAdvancement()));
 	}
 	
 	public void setChangedListener(@Nullable Consumer<Optional<Holder<InkColor>>> changedListener) {
@@ -76,9 +76,7 @@ public class ColorSelectionWidget extends AbstractWidget {
 		int currentX = this.getX() + 1;
 		int currentY = this.getY() + 1;
 		for (var color : usableColors) {
-			if (color.getB()) {
-				fillQuad(context.pose(), currentX, currentY, 5, 5, color.getA().getColorVec());
-			}
+            fillQuad(context.pose(), currentX, currentY, 5, 5, color.getColorVec());
 			i = i + 1;
 			currentX = currentX + 7;
 			if (i == 7) {
@@ -110,13 +108,8 @@ public class ColorSelectionWidget extends AbstractWidget {
 			int newColorIndex = horizontalColorOffset + verticalColorOffset * 8;
 			
 			var clickedColor = usableColors.get(newColorIndex);
-			if (clickedColor.getB()) {
-				client.player.playSound(SpectrumSoundEvents.BUTTON_CLICK, 1.0F, 1.0F);
-				onChanged(Optional.of(SpectrumRegistries.INK_COLOR.wrapAsHolder(clickedColor.getA())));
-			} else {
-				client.player.playSound(SpectrumSoundEvents.USE_FAIL, 1.0F, 1.0F);
-				onChanged(Optional.empty());
-			}
+			client.player.playSound(SpectrumSoundEvents.BUTTON_CLICK, 1.0F, 1.0F);
+			onChanged(Optional.of(SpectrumRegistries.INK_COLOR.wrapAsHolder(clickedColor)));
 			
 			return true;
 		} else {
@@ -148,11 +141,7 @@ public class ColorSelectionWidget extends AbstractWidget {
 			}
 			
 			var hoveredColor = usableColors.get(newColorIndex);
-			if (hoveredColor.getB()) {
-				drawContext.renderTooltip(client.font, List.of(hoveredColor.getA().getName()), Optional.empty(), getX(), getY());
-			} else {
-				drawContext.renderTooltip(client.font, List.of(Component.translatable("spectrum.tooltip.ink_powered.unselect_color")), Optional.empty(), getX(), getY());
-			}
+			drawContext.renderTooltip(client.font, List.of(hoveredColor.getName()), Optional.empty(), getX(), getY());
 		}
 	}
 	

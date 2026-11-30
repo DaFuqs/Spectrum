@@ -3148,9 +3148,9 @@
   "book.spectrum.guidebook.ink.page0.text": "Now that I'm familiar with [Pigment](entry://general/pigment), I see no reason to lug it around like in the Middle Ages. I have found a way to convert [Pigment](entry://general/pigment) into a higher form of energy!\\\n\\\nI called it **[#](5bffed)I[#](aa32a0)n[#](eded00)k[#]()**.\\\n\\\n[Pigment and its block form](entry://general/pigment) can be converted to Ink using the [Color Picker](entry://ink/color_picker).",
   "book.spectrum.guidebook.ink.pigment_converting.text": "\\\nWhile dye works, too, it is a *lot* less efficient. But if everything else fails me, that's an option.\\\n\\\nAfter conversion I can extract the Ink into specialized containers, like [Ink Flasks](entry://ink/ink_flask).",
   "book.spectrum.guidebook.ink.pigment_converting.title": "Producing & Storing",
-  "book.spectrum.guidebook.ink.page2.text": "Ink behaves a bit like gas. It flows from where it is abundant to where there is little.",
+  "book.spectrum.guidebook.ink.page2.text": "Ink flows from where it is abundant to where there is little.",
   "book.spectrum.guidebook.ink.page2.title": "Ink Transfer",
-  "book.spectrum.guidebook.ink.page3.text": "\\\nWhen two objects that store Ink are connected – like when putting in an [Ink Flask](entry://ink/ink_flask) into a [Color Picker](entry://ink/color_picker) – the Ink between the two will slowly equalize.\\\nThe larger the difference, the faster the Flask is filled.",
+  "book.spectrum.guidebook.ink.page3.text": "When I connect two Ink-storing objects, such as an [Ink Flask](entry://ink/ink_flask) and a [Color Picker](entry://ink/color_picker), the ink between them will slowly equalise.\\\nThe larger the difference, the faster the process until approaching equilibrium.\\\n\\\nI haven’t found a way to manipulate that flow. As little as I understand it, as intangible it is.",
   "book.spectrum.guidebook.ink_assortment.page0.text": "This collection of small vials allows me to store all kinds of [Ink](entry://ink/ink), albeit only small amounts of each.",
   "book.spectrum.guidebook.ink_flask.page0.text": "The Ink Flask holds a considerable amount of [Ink](entry://ink/ink) of a single color.",
   "book.spectrum.guidebook.ink_flask.page1.text": "I can fill it in the [Color Picker](entry://ink/color_picker) and if I need to empty it I can use a [#](449900)Crafting Grid[#]().",
@@ -3163,7 +3163,7 @@
   "book.spectrum.guidebook.github.name": "Spectrum on Github",
   "book.spectrum.guidebook.github.description": "Report bugs or contribute. Here you will also find the technical wiki",
   "book.spectrum.guidebook.kofi_dafuqs.name": "DaFuqs on Ko-fi",
-  "book.spectrum.guidebook.kofi_dafuqs.description": "Technical & creative lead, programming",
+  "book.spectrum.guidebook.kofi_dafuqs.description": "Technical and creative lead, programming",
   "book.spectrum.guidebook.modrinth.name": "Spectrum on Modrinth",
 
   "book.spectrum.guidebook.intro.description": "About the mod and how to get started",
@@ -3351,6 +3351,10 @@
   "book.spectrum.guidebook.mod_integration.colorfulazaleas.page0.text": "Colored Trees!\\\nWell, different ones. But still.\\\n\\\nSimilar, but not identical to the [colored trees I created myself](entry://general/colored_trees). There has to be something there...",
   "book.spectrum.guidebook.mod_integration.colorfulazaleas.page1.text": "Colored Azalea leaves, including their blooming variant, contain quite a bit of magical energy, able to be converted into Ink.",
   "book.spectrum.guidebook.mod_integration.colorfulazaleas.page2.text": "While not highly efficient, flowering and drooping leaves will do, too.",
+
+  "book.spectrum.guidebook.mod_integration.aeronautics.name": "Create Aeronautics",
+  "book.spectrum.guidebook.mod_integration.aeronautics.about.text": "Many blocks have their weight set for Create Aeronautics to pick them up as heavy / light.\\\n...including a few surprises!\\\n\\\n*fly with me~*",
+  "book.spectrum.guidebook.mod_integration.aeronautics.resonance.text": "Resonance is able to harvest Levitite with ease.",
 
   "book.spectrum.guidebook.mod_integration.ae2.name": "Applied Energistics",
   "book.spectrum.guidebook.mod_integration.ae2.page0.text": "\"Any technology advanced enough is indistinguishable from magic\", I once heard.\\\n\\\nI'm still not entirely sure how this system manages to store so many blocks in such a small space, but since I regularly walk around with hundreds of square metres of dirt, I've never bothered to question it.",
@@ -3898,7 +3902,7 @@
   "book.spectrum.guidebook.primordial_fire.primordial_campfire.text": "The best use for such fierce flames?\\\n\\\n*A barbecue*",
 
   "book.spectrum.guidebook.primordial_brazier.about.text": "I thought it would be a brilliant idea trying to encapsulate furious hellfire in a really confined space. And it was. This Brazier is insanely pretty and absolutely safe… unless you stand on it.\\\n…I think I made it angry.\\\n\\\nCan be toggled using the [Paintbrush](entry://general/paintbrush) and Redstone.",
-  "book.spectrum.guidebook.primordial_brazier.recipe.text": "When I need something to be either *really* pretty, or *really* fried.",
+  "book.spectrum.guidebook.primordial_brazier.recipe.text": "When I want to turn something either *really* pretty, or *really* fried.",
 
   "book.spectrum.guidebook.projectile_rebound.page0.text": "Each level gave me a small chance of [#](449900)bouncing off incoming projectiles[#]().",
   "book.spectrum.guidebook.provider_node.name": "Provider Nodes",
@@ -4307,12 +4311,18 @@
 
   "book.spectrum.guidebook.twill.about.text": "Love is in the air. And so is the absolutely pure pollen from [colored trees](entry://general/colored_trees). Or is it more of an aura? To be honest, this whole subject still rather overwhelms me. Further research is needed...\\\nWhatever it is, the Twill absorbs small amounts, enabling me to gather tiny amounts of Ink passively. Twills reach their limit quickly – they won't solve my long-term problems, neither one, nor dozens of them.",
   "book.spectrum.guidebook.twill.recipe.text": "Radius of 16 blocks horizontally and 6 blocks vertically.",
-  "book.spectrum.guidebook.tinting_station.about.text": "This unassuming item is a real powerhouse in my arsenal.\\\nThe name 'Tinting Station' says it all:\n- stores large quantities of ink to charge my items\n- allows me to dye anything and everything that can be dyed, such as blocks, leather armor or even potions",
-  "book.spectrum.guidebook.tinting_station.recipe.text": "*The collection is 100%% primed and I am 0%% emotionally ready.*\\\n\\\nSneaking while placing makes it more compact, so I can fit it on my desks.",
+  "book.spectrum.guidebook.tinting_station.about.text": "This unassuming item is a real powerhouse in my arsenal.\\\nThe name 'Tinting Station' says it all:\n- stores large quantities of ink to charge my items\n- allows me to dye anything and everything that can be dyed, such as blocks, leather armor or even potions\\\n\\\nSneaking while placing makes it more compact, so I can fit it on my desks.",
+  "book.spectrum.guidebook.tinting_station.recipe.text": "*The collection is 100%% primed and I am 0%% emotionally ready.*",
   "book.spectrum.guidebook.vantaclast.about.text": "This upgraded Twill produces a much greater amount of Ink. It will serve me much better than my first, near-useless design. This is a necessary upgrade, as fuelling my ever-hungrier creations is becoming increasingly labour-intensive.\\\nMinor side effect: the leaves of the colour trees are transformed in the process.\\\nSucks to be them. A little damage to nature is a price we have to pay for progress.",
   "book.spectrum.guidebook.vantaclast.recipe.text": "*Do not the soup.*",
   "book.spectrum.guidebook.daydreamer.about.text": "I have come a long way and it shows. I am far from *getting* it, I feel, but I must still admit a certain pride.\\\n\\\nWhat began as a simple decorative piece has become one of my finest creations: a chromatic sundial, capable of weaving Ink directly from sunlight, cloud cover, and the passing hours.",
   "book.spectrum.guidebook.daydreamer.recipe.text": "*The colors possess character, shifting with the mood of the sky itself, each in its own way.*\\\n*I offer a place to rest and they give freely.*",
+
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.name": "Spectrum 1.13",
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.description": "The Colorful World Update",
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.page1.text": "This update brings you:\n- many new decorational blocks\n- many options for Ink generation\n- the Tinting Station\n- contextual information when hovering over blocks using the Paintbrush, like the Enchanter\n- colored vegetation\n- the full colored, noxwood and gala sets\n- lots and lots of bug fixes\n- new bugs",
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.page2.text": "I noticed that you come from a version from before Spectrum 1.13. That means a few block ids were switched around and you will have to rebuild some of your structures, sorry!\\\n\\\n++[#](0000ff)[Some treats for you as an apology](command://give_moonstone_blocks)++.",
+  "book.spectrum.guidebook.general.mod_updates.from_unknown_to_1_13_0.command.success": "Time to rebuild!",
 
   "commands.spectrum.primordial_fire.put_on.success": "Set %d entities on primordial fire",
   "commands.spectrum.primordial_fire.put_out.success": "Extinguished %d entities",
@@ -5249,6 +5259,7 @@
   "item.spectrum.whispy_circlet.tooltip2": "§7Reduces the duration of Negative Effects",
   "item.spectrum.whispy_circlet.tooltip3": "§7Sleeping fully heals",
   "item.spectrum.whispy_tart": "Whispy Tart",
+  "item.spectrum.whispy_tart.tooltip": "Chases away the creatures of nightmares",
   "item.spectrum.white_pigment": "White Pigment",
   "item.spectrum.workstaff": "Workstaff",
   "item.spectrum.workstaff.gui.1x1": "Select 1x1 mining mode",
@@ -5327,7 +5338,7 @@
   "jukebox_song.spectrum.discovery": "DaveJF – The Mist",
   "jukebox_song.spectrum.le_fishe_au_chocolat": "A Culinary Identity Crisis",
 
-  "message.spectrum.needs_item_to_harvest": "Harvesting requires a ",
+  "message.spectrum.needs_item_to_harvest": "Harvesting requires a %s or %s",
 
   "multiblock.spectrum.abyssal_vines": "Abyssal Vines",
   "multiblock.spectrum.cinderhearth": "Cinderhearth",
@@ -5446,7 +5457,8 @@
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.lacking_resource": "You do not have this in your inventory",
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.pay": "Pay a small fee to reveal an idea",
 
-  "ink.suffix": "%s Ink",
+  "ink.spectrum": "Ink",
+  "ink.spectrum.suffix": "%s Ink",
   "ink.group.spectrum.blacks": "Blacks",
   "ink.group.spectrum.cyans": "Cyans",
   "ink.group.spectrum.magentas": "Magentas",

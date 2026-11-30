@@ -75,7 +75,7 @@ public class PigmentPaletteItem extends SpectrumCurioItem implements InkStorageI
 		
 		var time = player.level().getGameTime() % 864000;
 		
-		for (InkColor inkColor : SpectrumRegistries.INK_COLOR) {
+		for (InkColor inkColor : InkColors.ordered()) {
 			if (storage.getEnergy(inkColor) > 0)
 				colors.add(inkColor);
 		}

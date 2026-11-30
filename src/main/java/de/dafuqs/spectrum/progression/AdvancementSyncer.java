@@ -14,6 +14,7 @@ import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.level.saveddata.*;
 
 import java.util.*;
+import java.util.stream.*;
 
 public class AdvancementSyncer extends SavedData {
 	
@@ -95,7 +96,7 @@ public class AdvancementSyncer extends SavedData {
 		syncAdvancements(players, option.spectrumOnly);
 		
 		if(option.persistent) {
-			this.parties.add(new Party(players.stream().map(Entity::getUUID).toList(), option));
+			this.parties.add(new Party(players.stream().map(Entity::getUUID).collect(Collectors.toCollection(ArrayList::new)), option));
 			this.setDirty();
 		}
 	}

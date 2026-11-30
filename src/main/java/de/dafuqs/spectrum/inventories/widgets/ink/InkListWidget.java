@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.inventories.widgets.ink;
 
+import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.capability.*;
 import de.dafuqs.spectrum.api.ink.color.*;
@@ -16,6 +17,7 @@ import org.jspecify.annotations.*;
 import java.lang.Math;
 import java.util.*;
 import java.util.function.*;
+import java.util.stream.*;
 
 public class InkListWidget extends AbstractWidget {
 	
@@ -27,6 +29,8 @@ public class InkListWidget extends AbstractWidget {
 	protected final int spaceBetweenColors;
 	protected final Collection<InkColor> colors;
 	protected final Supplier<InkCapability> inkCapability;
+	
+	protected boolean condensed = false;
 	
 	public InkListWidget(int x, int y, Supplier<InkCapability> inkCapability) {
 		this(x, y, inkCapability, 4, 2);
@@ -48,6 +52,10 @@ public class InkListWidget extends AbstractWidget {
 		this.colors = colors;
 	}
 	
+	public void setCondensed() {
+		this.condensed = true;
+	}
+	
 	@Override
 	protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
 
@@ -62,7 +70,16 @@ public class InkListWidget extends AbstractWidget {
 	protected void drawLines(GuiGraphics guiGraphics, InkStorage inkStorage, Collection<InkColor> colors, int x, int y) {
 		long maxPerColor = inkStorage.getMaxPerColor();
 		int currentX = x;
-		for (InkColor color : colors) {
+		
+		List<InkColor> usableColors = new ArrayList<>();
+		List<InkColor> available = colors.stream().toList();
+		for (InkColor color : InkColors.ordered()) {
+			if (available.contains(color)) {
+				usableColors.add(color);
+			}
+		}
+		
+		for (InkColor color : usableColors) {
 			Vector3f colorVecTint = color.getColorVec(BACKGROUND_TINT_STRENGTH);
 			guiGraphics.blitSprite(BACKGROUND_SPRITE, currentX - 1, y - 1, 6, 42);
 			guiGraphics.setColor(colorVecTint.x, colorVecTint.y, colorVecTint.z, 1.0F);
@@ -74,7 +91,8 @@ public class InkListWidget extends AbstractWidget {
 				int h = Math.max(1, (int) Math.floor(((float) amount / ((float) maxPerColor / CHART_HEIGHT))));
 				RenderHelper.fillQuad(guiGraphics.pose(), currentX, y + CHART_HEIGHT - h, h, widthPerColor, color.getColorVec());
 			}
-			currentX = currentX + widthPerColor + spaceBetweenColors;
+			
+			currentX = currentX + widthPerColor + spaceBetweenColors + (condensed ? 0 : 1);
 		}
 	}
 	

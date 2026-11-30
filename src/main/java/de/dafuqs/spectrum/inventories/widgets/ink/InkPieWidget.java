@@ -43,50 +43,50 @@ public class InkPieWidget extends AbstractWidget {
 		
 		InkStorage inkStorage = inkCapability.get().getStorage();
 		long currentTotal = inkStorage.getCurrentTotal();
-		if (currentTotal <= 0) return;
-		
-		int centerX = getX() + width / 2;
-		int centerY = getY() + width / 2;
-		int radius = 20;
-		
-		// --- Smooth, double-precision rotation source ---
-		double time = Minecraft.getInstance().level.getGameTime() + partialTick;
-		double base = (time % TICKS_PER_ROTATION) / TICKS_PER_ROTATION;
-		double startRad = -base * 2.0 * Math.PI;
-		
-		for (InkColor color : InkColors.all()) {
-			long currentInk = inkStorage.getEnergy(color);
-			if (currentInk <= 0) continue;
+		if (currentTotal > 0) {
+			int centerX = getX() + width / 2;
+			int centerY = getY() + width / 2;
+			int radius = 20;
 			
-			double remaining = (double) currentInk / (double) currentTotal;
+			// --- Smooth, double-precision rotation source ---
+			double time = Minecraft.getInstance().level.getGameTime() + partialTick;
+			double base = (time % TICKS_PER_ROTATION) / TICKS_PER_ROTATION;
+			double startRad = -base * 2.0 * Math.PI;
 			
-			while (remaining > 0.0) {
-				double curr = Math.min(0.20, remaining);
-				remaining -= curr;
+			for (InkColor color : InkColors.ordered()) {
+				long currentInk = inkStorage.getEnergy(color);
+				if (currentInk <= 0) continue;
 				
-				double endRad = startRad + curr * 2.0 * Math.PI;
-				float p2x = (float) (radius * Math.cos(startRad));
-				float p2y = (float) (radius * Math.sin(startRad));
-				float p3x = (float) (radius * Math.cos(endRad));
-				float p3y = (float) (radius * Math.sin(endRad));
+				double remaining = (double) currentInk / (double) currentTotal;
 				
-				RenderHelper.fillTriangle(guiGraphics.pose(),
-						centerX, centerY,
-						centerX + p3x, centerY + p3y,
-						centerX + p2x, centerY + p2y,
-						color.getColorVec());
-				
-				double middleRad = startRad + curr * Math.PI;
-				float pmx = (float) (radius * Math.cos(middleRad));
-				float pmy = (float) (radius * Math.sin(middleRad));
-				
-				RenderHelper.fillTriangle(guiGraphics.pose(),
-						centerX + p3x, centerY + p3y,
-						centerX + pmx, centerY + pmy,
-						centerX + p2x, centerY + p2y,
-						color.getColorVec());
-				
-				startRad = endRad;
+				while (remaining > 0.0) {
+					double curr = Math.min(0.20, remaining);
+					remaining -= curr;
+					
+					double endRad = startRad + curr * 2.0 * Math.PI;
+					float p2x = (float) (radius * Math.cos(startRad));
+					float p2y = (float) (radius * Math.sin(startRad));
+					float p3x = (float) (radius * Math.cos(endRad));
+					float p3y = (float) (radius * Math.sin(endRad));
+					
+					RenderHelper.fillTriangle(guiGraphics.pose(),
+							centerX, centerY,
+							centerX + p3x, centerY + p3y,
+							centerX + p2x, centerY + p2y,
+							color.getColorVec());
+					
+					double middleRad = startRad + curr * Math.PI;
+					float pmx = (float) (radius * Math.cos(middleRad));
+					float pmy = (float) (radius * Math.sin(middleRad));
+					
+					RenderHelper.fillTriangle(guiGraphics.pose(),
+							centerX + p3x, centerY + p3y,
+							centerX + pmx, centerY + pmy,
+							centerX + p2x, centerY + p2y,
+							color.getColorVec());
+					
+					startRad = endRad;
+				}
 			}
 		}
 		

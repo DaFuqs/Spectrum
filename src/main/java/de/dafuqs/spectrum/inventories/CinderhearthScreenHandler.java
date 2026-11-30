@@ -41,15 +41,13 @@ public class CinderhearthScreenHandler extends AbstractContainerMenu {
 		checkContainerSize(blockEntity, CinderhearthBlockEntity.INVENTORY_SIZE);
 		blockEntity.startOpen(playerInventory.player);
 		
-		this.addSlot(new InkInputSlot(blockEntity, CinderhearthBlockEntity.INK_PROVIDER_SLOT_ID, 146, 13));
-		this.addSlot(new ExperienceStorageItemSlot(blockEntity, CinderhearthBlockEntity.EXPERIENCE_STORAGE_ITEM_SLOT_ID, 38, 52));
-		this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.INPUT_SLOT_ID, 14, 28));
+		this.addSlot(new InkSlot(blockEntity, CinderhearthBlockEntity.INK_PROVIDER_SLOT_ID, BaseInkScreenHandler.INK_SLOT_X, BaseInkScreenHandler.INK_SLOT_Y));
+		this.addSlot(new ExperienceStorageItemSlot(blockEntity, CinderhearthBlockEntity.EXPERIENCE_STORAGE_ITEM_SLOT_ID, 53, 52));
+		this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.INPUT_SLOT_ID, 29, 28));
 		
 		for (int i = 0; i < 4; i++) {
-			this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.FIRST_OUTPUT_SLOT_ID + i, 62 + i * 18, 28));
-		}
-		for (int i = 0; i < 4; i++) {
-			this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.FIRST_OUTPUT_SLOT_ID + 4 + i, 62 + i * 18, 28 + 18));
+			this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.FIRST_OUTPUT_SLOT_ID + i, 77 + i * 18, 28));
+			this.addSlot(new Slot(blockEntity, CinderhearthBlockEntity.FIRST_OUTPUT_SLOT_ID + 4 + i, 77 + i * 18, 28 + 18));
 		}
 		
 		// player inventory

@@ -20,7 +20,7 @@ public abstract class InkStorage implements Clearable {
 	
 	public Collection<InkColor> acceptedColors() {
 		List<InkColor> colors = new ArrayList<>();
-		for(InkColor color : InkColors.all()) {
+		for(InkColor color : InkColors.ordered()) {
 			if(accepts(color)) colors.add(color);
 		}
 		return colors;

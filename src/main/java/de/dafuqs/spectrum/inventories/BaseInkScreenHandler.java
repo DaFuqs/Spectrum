@@ -28,6 +28,9 @@ public abstract class BaseInkScreenHandler extends AbstractContainerMenu impleme
 		);
 	}
 	
+	public static final int INK_SLOT_X = -19;
+	public static final int INK_SLOT_Y = 21;
+	
 	public static final int PLAYER_INVENTORY_START_X = 8;
 	public static final int PLAYER_INVENTORY_START_Y = 84;
 	

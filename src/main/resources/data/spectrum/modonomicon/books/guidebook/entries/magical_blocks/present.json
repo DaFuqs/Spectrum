@@ -22,7 +22,7 @@
     },
     {
       "type": "spectrum:pedestal_crafting",
-      "text": "book.spectrum.guidebook.present.page1.text",
+      "text": "book.spectrum.guidebook.peresent.page1.text",
       "title": "container.spectrum.rei.pedestal_recipe",
       "recipe_id": "spectrum:pedestal/tier1/present"
     },

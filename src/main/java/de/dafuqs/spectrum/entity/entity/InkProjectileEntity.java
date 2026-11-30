@@ -4,6 +4,7 @@ import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.compat.claims.*;
 import de.dafuqs.spectrum.helpers.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.particle.effect.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.registries.*;
@@ -274,11 +275,10 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 		InkColor inkColor = getInkColor();
 		Level world = level();
 		Vec3 targetPos = position();
-		Vec3 velocity = getDeltaMovement();
 		
 		world.addParticle(ColoredExplosionParticleEffect.of(inkColor.getColorARGB()), targetPos.x, targetPos.y, targetPos.z, 0, 0, 0);
-		for (int i = 0; i < 10; i++) {
-			world.addParticle(ColoredCraftingParticleEffect.of(inkColor.getColorARGB()), targetPos.x, targetPos.y, targetPos.z, -velocity.x * 3, -velocity.y * 3, -velocity.z * 3);
+		for (int i = 0; i < 20; i++) {
+			world.addParticle(ColoredFluidRisingParticleEffect.of(inkColor.getColorARGB()), targetPos.x, targetPos.y, targetPos.z, random.triangle(0, 0.2), 0.05 + random.nextFloat() * 0.2, random.triangle(0, 0.2));
 		}
 	}
 	

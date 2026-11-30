@@ -14,18 +14,19 @@ public class TintingStationScreenHandler extends BaseInkScreenHandler {
 	
 	// clientside
 	public TintingStationScreenHandler(int syncId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-		super(SpectrumMenuTypes.TINTING_STATION, syncId, playerInventory, ScreenOpeningData.STREAM_CODEC.decode(buf), 2);
+		super(SpectrumMenuTypes.TINTING_STATION, syncId, playerInventory, ScreenOpeningData.STREAM_CODEC.decode(buf), TintingStationBlockEntity.INVENTORY_SIZE);
 	}
 	
 	// serverside
 	public TintingStationScreenHandler(int syncId, Inventory playerInventory, TintingStationBlockEntity blockEntity, Optional<Holder<InkColor>> selectedColor) {
-		super(SpectrumMenuTypes.TINTING_STATION, syncId, playerInventory, blockEntity, selectedColor, 2);
+		super(SpectrumMenuTypes.TINTING_STATION, syncId, playerInventory, blockEntity, selectedColor, TintingStationBlockEntity.INVENTORY_SIZE);
 	}
 	
 	@Override
 	public void addBlockEntitySlots() {
 		this.addSlot(new Slot(blockEntity, TintingStationBlockEntity.INPUT_SLOT_ID, 40, 33));
-		this.addSlot(new InkStorageSlot(blockEntity, TintingStationBlockEntity.OUTPUT_SLOT_ID, 102, 33));
+		this.addSlot(new Slot(blockEntity, TintingStationBlockEntity.OUTPUT_SLOT_ID, 102, 33));
+		this.addSlot(new InkSlot(blockEntity, TintingStationBlockEntity.INK_SLOT_ID, INK_SLOT_X, INK_SLOT_Y));
 	}
 	
 }

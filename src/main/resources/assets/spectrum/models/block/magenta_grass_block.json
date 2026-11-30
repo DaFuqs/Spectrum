@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/grass_block",
+  "parent": "spectrum:templates/overgrown_with_overlay",
   "textures": {
+    "bottom": "minecraft:block/dirt",
+    "side": "minecraft:block/dirt",
+    "fronds": "spectrum:block/magenta_grass_block_fronds",
     "top": "spectrum:block/magenta_grass_block_top",
     "overlay": "spectrum:block/magenta_grass_block_side_overlay"
   }

@@ -1,5 +1,5 @@
 {
-  "budding_block": "geore:budding_emerald",
+  "budding_block": "geore:budding_diamond",
   "valid_neighbor_blocks": [
     "geore:small_diamond_bud",
     "geore:medium_diamond_bud",

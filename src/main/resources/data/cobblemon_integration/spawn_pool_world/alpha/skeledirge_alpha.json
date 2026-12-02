@@ -1,0 +1,60 @@
+{
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "skeledirge-alpha-DD",
+      "presets": [
+        "natural"
+      ],
+      "type": "pokemon-herd",
+      "bucket": "boss",
+      "spawnablePositionType": "grounded",
+      "maxHerdSize": 7,
+      "levelRange": "41-100",
+      "weight": 30.0,
+      "condition": {
+                "biomes": [
+                    "spectrum:dragonrot_swamp"
+                ]
+            },
+      "herdablePokemon": [
+        {
+          "pokemon": "skeledirge held_item=cobblemon:fire_gem alpha=true",
+          "weight": 30.0,
+          "levelRange": "60-100",
+          "maxTimes": 1,
+          "isLeader": true,
+          "isFollower": false
+        },
+        {
+          "pokemon": "fuecoco",
+          "weight": 60.0,
+          "levelRange": "5-17",
+          "levelRangeOffset": "-3-3",
+          "maxTimes": 6,
+          "isLeader": false,
+          "isFollower": true
+        },
+        {
+          "pokemon": "crocalor",
+          "weight": 50.0,
+          "levelRange": "20-35",
+          "levelRangeOffset": "-2-4",
+          "maxTimes": 3,
+          "isLeader": false,
+          "isFollower": true
+        },
+        {
+          "pokemon": "skeledirge",
+          "weight": 40.0,
+          "levelRange": "41-56",
+          "levelRangeOffset": "-1-5",
+          "maxTimes": 2,
+          "isLeader": false,
+          "isFollower": true
+        }
+      ]
+    }
+  ]
+}

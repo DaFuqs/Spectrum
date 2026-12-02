@@ -1,0 +1,40 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "time": 150,
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate",
+      "count": 1
+    },
+    {
+      "tag": "cobblemon:type_gems",
+      "count": 8
+    },
+    {
+      "item": "spectrum:topaz_shard",
+      "count": 3
+    },
+    {
+      "item": "spectrum:citrine_shard",
+      "count": 3
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "cobblemon:deepslate_crystal_core"
+  },
+  "required_advancement": "spectrum:create_onyx_shard",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemon"
+    }
+  ]
+}

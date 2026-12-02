@@ -23,8 +23,6 @@ public abstract class EndermanEntityMixin {
 		EnderMan endermanEntity = ((EnderMan) (Object) this);
 		Level world = endermanEntity.getCommandSenderWorld();
 		if (world instanceof ServerLevel) {
-			RandomSource random = world.getRandom();
-			
 			float chance;
 			if (world.dimension().equals(Level.END)) {
 				chance = SpectrumConfig.CONFIG.EndermanHoldingTreasureInEndChance.get().floatValue();
@@ -32,7 +30,7 @@ public abstract class EndermanEntityMixin {
 				chance = SpectrumConfig.CONFIG.EndermanHoldingTreasureChance.get().floatValue();
 			}
 			
-			if (random.nextFloat() < chance) {
+			if (endermanEntity.getRandom().nextFloat() < chance) {
 				if (endermanEntity.getCarriedBlock() == null) {
 					endermanEntity.setCarriedBlock(SpectrumBlocks.RADIATING_ENDER.get().defaultBlockState());
 				}

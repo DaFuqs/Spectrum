@@ -12,16 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "spectrum:black_trapdoor",
-          "conditions": [
-            {
-              "block": "spectrum:black_trapdoor",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "half": "lower"
-              }
-            }
-          ]
+          "name": "spectrum:black_trapdoor"
         }
       ]
     }

@@ -7,7 +7,7 @@
             "id": "venomoth-1S",
             "pokemon": "venomoth",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

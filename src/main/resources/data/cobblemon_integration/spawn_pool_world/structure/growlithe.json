@@ -7,7 +7,7 @@
             "id": "growlithe-1S",
             "pokemon": "growlithe",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

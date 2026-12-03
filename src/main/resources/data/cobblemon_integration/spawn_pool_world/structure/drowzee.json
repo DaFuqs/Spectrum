@@ -7,7 +7,7 @@
             "id": "drowzee-1S",
             "pokemon": "drowzee",
             "presets": [
-                "natural"
+               
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

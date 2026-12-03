@@ -7,7 +7,7 @@
             "id": "chimecho-1S",
             "pokemon": "chimecho",
             "presets": [
-                "natural"
+            
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

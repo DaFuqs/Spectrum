@@ -7,7 +7,7 @@
             "id": "alcremie-1S",
             "pokemon": "alcremie",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

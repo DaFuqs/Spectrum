@@ -7,7 +7,7 @@
             "id": "chandelure-1S",
             "pokemon": "chandelure",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

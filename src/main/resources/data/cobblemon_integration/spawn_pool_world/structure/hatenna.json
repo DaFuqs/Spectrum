@@ -7,7 +7,7 @@
             "id": "hatenna-1S",
             "pokemon": "hatenna",
             "presets": [
-                "natural"
+            
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

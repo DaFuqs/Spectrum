@@ -7,7 +7,7 @@
             "id": "skitty-1S",
             "pokemon": "skitty",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

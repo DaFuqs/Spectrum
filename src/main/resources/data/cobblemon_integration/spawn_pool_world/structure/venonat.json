@@ -7,7 +7,7 @@
             "id": "venonat-1S",
             "pokemon": "venonat",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

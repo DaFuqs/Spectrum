@@ -7,7 +7,7 @@
             "id": "umbreon-1S",
             "pokemon": "umbreon",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

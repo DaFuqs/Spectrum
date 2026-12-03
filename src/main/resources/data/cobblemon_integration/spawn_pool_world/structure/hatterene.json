@@ -7,7 +7,7 @@
             "id": "hatterene-1S",
             "pokemon": "hatterene",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

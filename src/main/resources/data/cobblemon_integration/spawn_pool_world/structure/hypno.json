@@ -7,7 +7,7 @@
             "id": "hypno-1S",
             "pokemon": "hypno",
             "presets": [
-                "natural"
+               
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

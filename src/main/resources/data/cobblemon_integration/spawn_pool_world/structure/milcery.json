@@ -7,7 +7,7 @@
             "id": "milcery-1S",
             "pokemon": "milcery",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

@@ -7,7 +7,7 @@
             "id": "delcatty-1S",
             "pokemon": "delcatty",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

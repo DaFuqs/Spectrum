@@ -7,7 +7,7 @@
             "id": "arcanine-1S",
             "pokemon": "arcanine",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

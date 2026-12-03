@@ -7,7 +7,7 @@
             "id": "chingling-1S",
             "pokemon": "chingling",
             "presets": [
-                "natural"
+              
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

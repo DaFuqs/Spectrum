@@ -7,7 +7,7 @@
             "id": "hattrem-1S",
             "pokemon": "hattrem",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

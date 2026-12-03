@@ -7,7 +7,7 @@
             "id": "spinda-1S",
             "pokemon": "spinda",
             "presets": [
-                "natural"
+               
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

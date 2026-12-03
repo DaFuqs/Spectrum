@@ -7,7 +7,7 @@
             "id": "lampent-1S",
             "pokemon": "lampent",
             "presets": [
-                "natural"
+              
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

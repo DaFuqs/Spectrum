@@ -7,7 +7,7 @@
             "id": "audino-1S",
             "pokemon": "audino",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

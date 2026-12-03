@@ -7,7 +7,7 @@
             "id": "litwick-1S",
             "pokemon": "litwick",
             "presets": [
-                "natural"
+                
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",

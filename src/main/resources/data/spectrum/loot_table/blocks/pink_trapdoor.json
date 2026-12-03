@@ -12,16 +12,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "spectrum:pink_trapdoor",
-          "conditions": [
-            {
-              "block": "spectrum:pink_trapdoor",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "half": "lower"
-              }
-            }
-          ]
+          "name": "spectrum:pink_trapdoor"
         }
       ]
     }

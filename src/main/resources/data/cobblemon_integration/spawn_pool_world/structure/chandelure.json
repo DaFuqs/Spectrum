@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "chandelure-1S",
+            "pokemon": "chandelure",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "50-61",
+            "weight": 20.9,
+            "condition": {
+                "structures": [
+                    "spectrum:undergrowth_manor"
+                ]
+            }
+        }
+    ]
+}

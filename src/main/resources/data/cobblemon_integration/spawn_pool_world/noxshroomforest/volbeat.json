@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "volbeat-1S",
+            "pokemon": "volbeat",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "23-50",
+            "weight": 30.5,
+            "condition": {
+                "biomes": [
+                    "spectrum:noxshroom_forest"
+                ]
+            }
+        }
+    ]
+}

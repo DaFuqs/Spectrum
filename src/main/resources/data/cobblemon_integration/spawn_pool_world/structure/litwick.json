@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "litwick-1S",
+            "pokemon": "litwick",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "10-32",
+            "weight": 50.0,
+            "condition": {
+                "structures": [
+                    "spectrum:undergrowth_manor"
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "audino-1S",
+            "pokemon": "audino",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "29-59",
+            "weight": 45.0,
+            "condition": {
+                "structures": [
+                    "spectrum:city_below"
+                ]
+            }
+        }
+    ]
+}

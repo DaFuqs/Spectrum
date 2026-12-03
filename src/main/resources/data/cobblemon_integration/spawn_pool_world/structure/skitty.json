@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "skitty-1S",
+            "pokemon": "skitty",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "10-32",
+            "weight": 70.0,
+            "condition": {
+                "structures": [
+                    "spectrum:city_below"
+                ]
+            }
+        }
+    ]
+}

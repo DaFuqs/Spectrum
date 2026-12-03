@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "shuckle-1S",
+            "pokemon": "shuckle",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "10-31",
+            "weight": 40.5,
+            "condition": {
+                "biomes": [
+                    "spectrum:razor_edge"
+                ]
+            }
+        }
+    ]
+}

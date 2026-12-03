@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "growlithe-1S",
+            "pokemon": "growlithe",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "12-27",
+            "weight": 60.0,
+            "condition": {
+                "structures": [
+                    "spectrum:city_below"
+                ]
+            }
+        }
+    ]
+}

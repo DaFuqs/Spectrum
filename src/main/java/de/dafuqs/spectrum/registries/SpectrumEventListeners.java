@@ -289,6 +289,13 @@ public class SpectrumEventListeners {
 	public static void tickPastelNetwork(ServerTickEvent.Post event) {
 		MinecraftServer server = event.getServer();
 		
+		try {
+			Pastel.getServerInstance().flushSyncs();
+		} catch (Exception e) {
+			SpectrumCommon.logError("Error syncing Pastel Networks.");
+			e.printStackTrace();
+		}
+		
 		if (!server.tickRateManager().runsNormally()) {
 			return;
 		}

@@ -3,11 +3,14 @@ package de.dafuqs.spectrum.networking.s2c_payloads;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.pastel_network.network.*;
 import de.dafuqs.spectrum.networking.*;
+import it.unimi.dsi.fastutil.longs.*;
+import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.client.multiplayer.*;
 import net.minecraft.core.*;
 import net.minecraft.network.*;
 import net.minecraft.network.codec.*;
 import net.minecraft.network.protocol.common.custom.*;
+import net.minecraft.server.level.*;
 import net.minecraft.world.level.*;
 import net.neoforged.neoforge.network.*;
 import net.neoforged.neoforge.network.handling.*;
@@ -22,11 +25,12 @@ public record PastelNetworkEdgeSyncPayload(UUID networkUUID, int color, Graph<Bl
 		
 		@Override
 		public void encode(RegistryFriendlyByteBuf buf, Graph<BlockPos, DefaultEdge> graph) {
-			ArrayList<BlockPos> vertices = new ArrayList<>(graph.vertexSet());
+			Object2IntMap<BlockPos> indexes = new Object2IntOpenHashMap<>(graph.vertexSet().size());
 			
 			// Vertices
-			buf.writeInt(vertices.size());
-			for (BlockPos vertex : vertices) {
+			buf.writeInt(graph.vertexSet().size());
+			for (BlockPos vertex : graph.vertexSet()) {
+				indexes.put(vertex, indexes.size());
 				buf.writeBlockPos(vertex);
 			}
 			
@@ -34,8 +38,8 @@ public record PastelNetworkEdgeSyncPayload(UUID networkUUID, int color, Graph<Bl
 			Set<DefaultEdge> edges = graph.edgeSet();
 			buf.writeInt(edges.size());
 			for (DefaultEdge edge : edges) {
-				buf.writeInt(vertices.indexOf(graph.getEdgeSource(edge)));
-				buf.writeInt(vertices.indexOf(graph.getEdgeTarget(edge)));
+				buf.writeInt(indexes.getInt(graph.getEdgeSource(edge)));
+				buf.writeInt(indexes.getInt(graph.getEdgeTarget(edge)));
 			}
 		}
 		
@@ -70,14 +74,23 @@ public record PastelNetworkEdgeSyncPayload(UUID networkUUID, int color, Graph<Bl
 			PastelNetworkEdgeSyncPayload::new
 	);
 	
-	public static void send(ServerPastelNetwork network, BlockPos pos) {
-		PacketDistributor.sendToPlayersTrackingChunk(
-				network.getLevel(), new ChunkPos(pos), new PastelNetworkEdgeSyncPayload(
-						network.getUUID(),
-						network.getColor(),
-						network.getGraph()
-				)
-		);
+	public static void send(ServerPastelNetwork network, LongSet chunks) {
+		Set<ServerPlayer> players = new ObjectOpenHashSet<>();
+		ChunkMap chunkMap = network.getLevel().getChunkSource().chunkMap;
+		LongIterator iterator = chunks.iterator();
+		while (iterator.hasNext()) {
+			players.addAll(chunkMap.getPlayers(new ChunkPos(iterator.nextLong()), false));
+		}
+		if (players.isEmpty()) {
+			return;
+		}
+		
+		Graph<BlockPos, DefaultEdge> snapshot = new SimpleGraph<>(DefaultEdge.class);
+		Graphs.addGraph(snapshot, network.getGraph());
+		PastelNetworkEdgeSyncPayload payload = new PastelNetworkEdgeSyncPayload(network.getUUID(), network.getColor(), snapshot);
+		for (ServerPlayer player : players) {
+			PacketDistributor.sendToPlayer(player, payload);
+		}
 	}
 	
 	public static void execute(PastelNetworkEdgeSyncPayload payload, IPayloadContext context) {

@@ -1,18 +1,22 @@
 {
   "structures": [
     {
-      "structure": "spectrum:conservatory_entrance",
+      "structure": "spectrum:conservatory_entrance/shrine",
       "weight": 1
     },
     {
-      "structure": "spectrum:conservatory_entrance_test",
+      "structure": "spectrum:conservatory_entrance/sewer",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/fountain",
       "weight": 1
     }
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 6,
-    "separation": 4,
+    "spacing": 3,
+    "separation": 2,
     "salt": 1646207470
   }
 }

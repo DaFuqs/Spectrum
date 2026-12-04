@@ -1,0 +1,23 @@
+{
+  "type": "spectrum:conservatory_entrance",
+  "entries": [
+    {
+      "bottom": "spectrum:conservatory_entrance/shrine/bottom",
+      "middle": "spectrum:conservatory_entrance/shrine/middle",
+      "top": "spectrum:conservatory_entrance/shrine/top"
+    }
+  ],
+  "biomes": "#spectrum:has_structure/preservation_ruins",
+  "step": "strongholds",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "above_bottom": 0
+    },
+    "max_inclusive": {
+      "above_bottom": 64
+    }
+  },
+  "spawn_overrides": {}
+}

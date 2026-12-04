@@ -171,7 +171,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 				blockEntity.ifPresent(pastelNodeBlockEntity -> pastelNodeBlockEntity.setNetworkUUID(null));
 			}
 			
-			PastelNetworkRemovedPayload.send(this);
+			Pastel.getServerInstance().removeNetwork(this.getUUID());
 			return;
 		}
 		

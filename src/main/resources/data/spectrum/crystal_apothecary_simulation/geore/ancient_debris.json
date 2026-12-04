@@ -1,5 +1,5 @@
 {
-  "budding_block": "geore:budding_emerald",
+  "budding_block": "geore:budding_ancient_debris",
   "valid_neighbor_blocks": [
     "geore:small_ancient_debris_bud",
     "geore:medium_ancient_debris_bud",

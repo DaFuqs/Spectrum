@@ -199,7 +199,7 @@ public class NaturesStaffItem extends Item implements InkPowered {
 					sourceState.randomTick((ServerLevel) world, clickedPos, world.getRandom());
 				}
 				success = true;
-			} else if (BoneMealItem.growCrop(Items.BONE_MEAL.getDefaultInstance(), world, clickedPos)) {
+			} else if (BoneMealItem.applyBonemeal(Items.BONE_MEAL.getDefaultInstance(), world, clickedPos, user)) {
 				// fertilizable => grow!
 				success = true;
 			} else {

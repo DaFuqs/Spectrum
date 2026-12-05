@@ -233,7 +233,7 @@ public class BedrockAnvilScreenHandler extends ItemCombinerMenu {
 					int newColor = pigment.getInkColor().getColorRGB();
 					newName = newName.setStyle(newName.getStyle().withColor(newColor));
 					outputStack.set(DataComponents.CUSTOM_NAME, newName);
-				} else if(this.newItemName.equals(inputStack.getHoverName().getString())) {
+				} else if(this.newItemName.equals(inputStack.getItem().getName(inputStack).getString()) && repairSlotStack.isEmpty()) {
 					outputStack.remove(DataComponents.CUSTOM_NAME);
 				} else {
 					outputStack.set(DataComponents.CUSTOM_NAME, newName);

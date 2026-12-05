@@ -61,7 +61,7 @@
   "ingredient": {
     "item": "minecraft:raw_gold"
   },
-  "ink_color": "spectrum:brown",
+  "ink_color": "spectrum:light_blue",
   "ink_cost_tier": 2,
   "seconds_per_growth_stage": 60
 }

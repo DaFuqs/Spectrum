@@ -30,9 +30,11 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			TickLooper.CODEC.fieldOf("looper").forGetter(b -> b.transferLooper)
 	).apply(i, ServerPastelNetwork::new));
 	
+	public static final int TRANSFER_INTERVAL_TICKS = 10;
+	
 	protected final Map<PastelNodeType, Set<PastelNodeBlockEntity>> loadedNodes = new ConcurrentHashMap<>();
 	
-	// new transfers are checked for every 10 ticks
+	// new transfers are checked every TRANSFER_INTERVAL_TICKS ticks
 	private final TickLooper transferLooper;
 	protected final SchedulerMap<PastelTransmission> transmissions;
 	protected final PastelTransmissionLogic transmissionLogic;
@@ -40,11 +42,11 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 	private final LongSet pendingSyncChunks = new LongOpenHashSet();
 	
 	public ServerPastelNetwork(ServerLevel world, UUID uuid, int color) {
-		this(world, uuid, color, new TickLooper(10));
+		this(world, uuid, color, new TickLooper(TRANSFER_INTERVAL_TICKS));
 	}
 	
 	public ServerPastelNetwork(ServerLevel world, PastelNodeBlockEntity initialNode) {
-		this(world, UUID.randomUUID(), initialNode.getPastelNetworkColor(), new TickLooper(10));
+		this(world, UUID.randomUUID(), initialNode.getPastelNetworkColor(), new TickLooper(TRANSFER_INTERVAL_TICKS));
 		addNode(initialNode);
 	}
 	

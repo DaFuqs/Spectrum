@@ -19,7 +19,7 @@ import java.util.*;
 public class DaydreamerBlockEntity extends InkGeneratorBlockEntity {
 	
 	public DaydreamerBlockEntity(BlockPos blockPos, BlockState blockState) {
-		super(SpectrumBlockEntities.DAYDREAMER.get(), blockPos, blockState, 3, 1);
+		super(SpectrumBlockEntities.DAYDREAMER.get(), blockPos, blockState, 2, 1);
 	}
 	
 	@Override

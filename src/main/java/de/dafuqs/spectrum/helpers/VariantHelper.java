@@ -106,24 +106,30 @@ public class VariantHelper {
 			// Option 1: try replacing an existing color
 			// "red_concrete" -> "light_blue_concrete"
 			// "light_blue_planks" -> "orange_planks"
-			for (InkColor existingColor : SpectrumRegistries.INK_COLOR) {
-				String existing = existingColor.getID().getPath();
-				
-				// Match the color as a complete "_" delimited component
-				String regex = "(^|_)" + Pattern.quote(existing) + "(_|$)";
-				if (path.matches(".*" + regex + ".*")) {
-					String newPath = path.replaceFirst(regex, "$1" + Matcher.quoteReplacement(color.getID().getPath()) + "$2");
-					ResourceLocation newId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), newPath);
-					T newObj = lookup.apply(newId);
-					if (newObj != defaultToIgnore && !newObj.equals(original)) {
-						return newObj;
+			T newObj = SpectrumRegistries.INK_COLOR.stream()
+				.sorted(Comparator.comparing(o -> -o.getID().getPath().length()))
+				.map(inkColor -> {
+					String existing = inkColor.getID().getPath();
+					
+					// Match the color as a complete "_" delimited component
+					String regex = "(^|_)" + Pattern.quote(existing) + "(_|$)";
+					if (path.matches(".*" + regex + ".*")) {
+						String newPath = path.replaceFirst(regex, "$1" + Matcher.quoteReplacement(color.getID().getPath()) + "$2");
+						ResourceLocation newId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), newPath);
+						T newObj1 = lookup.apply(newId);
+						if (newObj1 != defaultToIgnore && !newObj1.equals(original)) {
+							return newObj1;
+						}
 					}
-					break;
-				}
+					return null;
+				}).filter(Objects::nonNull).findFirst().orElse(null);
+			
+			if(newObj != null) {
+				return newObj;
 			}
 			
 			// Option 2: prefix the color ("concrete" => "light_blue_concrete")
-			T newObj = lookup.apply(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), color.getID().getPath() + "_" + path));
+			newObj = lookup.apply(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), color.getID().getPath() + "_" + path));
 			if(newObj != defaultToIgnore && !newObj.equals(original)) {
 				return newObj;
 			}

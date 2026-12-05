@@ -4,6 +4,7 @@ import com.mojang.serialization.*;
 import net.minecraft.core.*;
 import net.minecraft.core.cauldron.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
@@ -34,6 +35,11 @@ public class SpectrumCauldronBlock extends AbstractCauldronBlock {
 		if (this.isEntityInsideContent(state, pos, entity)) {
 			this.getFluidType().onEntityCollision(state, level, pos, entity);
 		}
+	}
+	
+	@Override
+	public Item asItem() {
+		return Items.CAULDRON;
 	}
 	
 	protected SpectrumFluid getFluidType() {

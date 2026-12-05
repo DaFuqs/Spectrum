@@ -13,8 +13,9 @@ public class SpectrumVersions {
 	public static final int UNKNOWN = 0;
 	public static final int PRE_COLORFUL_UPDATE = 1; // pre 1.13.0
 	public static final int COLORFUL_UPDATE = 2; // 1.13.0
+	public static final int COLORFUL_UPDATE_PATCH_1 = 3; // 1.13.1
 	
-	public static final int CURRENT_VERSION = COLORFUL_UPDATE;
+	public static final int CURRENT_VERSION = COLORFUL_UPDATE_PATCH_1;
 	
 	/**
 	 * `MiscPlayerDataAttachmentType`saves the last version the player used their guidebook in

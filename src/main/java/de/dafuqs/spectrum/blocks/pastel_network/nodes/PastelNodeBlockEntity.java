@@ -422,7 +422,7 @@ public class PastelNodeBlockEntity extends BlockEntity implements FilterConfigur
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
 		Optional<ServerPastelNetwork> network = getServerNetwork();
-		network.ifPresent(serverPastelNetwork -> PastelNetworkEdgeSyncPayload.send(serverPastelNetwork, worldPosition));
+		network.ifPresent(serverPastelNetwork -> serverPastelNetwork.requestSync(worldPosition));
 		
 		CompoundTag nbtCompound = new CompoundTag();
 		this.saveAdditional(nbtCompound, registryLookup);

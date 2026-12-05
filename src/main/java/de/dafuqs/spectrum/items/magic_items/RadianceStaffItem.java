@@ -22,6 +22,7 @@ import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 
@@ -52,7 +53,7 @@ public class RadianceStaffItem extends Item implements InkPowered {
 		BlockState targetBlockState = world.getBlockState(targetPos);
 		if (targetBlockState.isAir()) {
 			if (payForUse(playerEntity, radianceStaff, INK_COST, COST)) {
-				world.setBlockAndUpdate(targetPos, SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState());
+				world.setBlockAndUpdate(targetPos, SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState().setValue(LEVEL, BlockStateProperties.MAX_LEVEL_15));
 				return true;
 			}
 		}

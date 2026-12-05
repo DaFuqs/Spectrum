@@ -66,7 +66,7 @@ public class RadiancePinItem extends SpectrumCurioItem {
 
 				if (currentState.isAir() || currentState.is(SpectrumBlocks.TRANSIENT_LIGHT)) {
 					BlockState placementState = persistent ? SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState() : SpectrumBlocks.TRANSIENT_LIGHT.get().defaultBlockState();
-					placementState = placementState.setValue(PersistentLightBlock.LEVEL, 15);
+					placementState = placementState.setValue(PersistentLightBlock.LEVEL, BlockStateProperties.MAX_LEVEL_15);
 					world.setBlockAndUpdate(pos, placementState);
 					sendSmallLightCreatedParticle((ServerLevel) world, pos);
 					world.playSound(null, entity.getX() + 0.5, entity.getY() + 0.5, entity.getZ() + 0.5, SpectrumSoundEvents.RADIANCE_STAFF_PLACE, SoundSource.PLAYERS, 0.08F, 0.9F + world.getRandom().nextFloat() * 0.2F);

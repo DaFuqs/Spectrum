@@ -36,6 +36,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 	private final TickLooper transferLooper;
 	protected final SchedulerMap<PastelTransmission> transmissions;
 	protected final PastelTransmissionLogic transmissionLogic;
+	protected int loadedNodesVersion = 0;
 	private final LongSet pendingSyncChunks = new LongOpenHashSet();
 	
 	public ServerPastelNetwork(ServerLevel world, UUID uuid, int color) {
@@ -62,6 +63,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 	}
 	
 	public boolean addLoadedNode(PastelNodeBlockEntity node) {
+		this.loadedNodesVersion++;
 		return !this.loadedNodes.get(node.getNodeType()).add(node);
 	}
 	
@@ -109,6 +111,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 		//If this node already has a vertex, then all we are doing it is loading it
 		if (graph.containsVertex(node.getBlockPos())) {
 			loadedNodes.get(node.getNodeType()).add(node);
+			this.loadedNodesVersion++;
 			
 		} else {
 			if (addLoadedNode(node)) {
@@ -260,6 +263,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			graph.removeVertex(node.getBlockPos());
 		
 		this.loadedNodes.get(node.getNodeType()).remove(node);
+		this.loadedNodesVersion++;
 		
 		if (reason.checksForNetworkSplit) {
 			checkForNetworkSplit(node.getBlockPos());

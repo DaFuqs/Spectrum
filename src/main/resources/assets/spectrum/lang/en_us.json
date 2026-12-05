@@ -6359,6 +6359,11 @@
   "spectrum.hover.missing_something": "⏸ Missing %s",
   "spectrum.hover.progress_percent": "▶ Progress: %s%%",
 
+  "gamerule.spectrum:dragonrotSourceConversion": "Dragonrot converts to source",
+  "gamerule.spectrum:liquidCrystalSourceConversion": "Liquid Crystal converts to source",
+  "gamerule.spectrum:midnightSolutionSourceConversion": "Midnight Solution converts to source",
+  "gamerule.spectrum:extinguishPrimordialFire": "Primordial Fire fizzles out",
+
   "______done_until_here": "TODO:",
   "advancements.spectrum.craft_energy_collector.title": "Roger That",
   "advancements.spectrum.craft_energy_collector.description": "Construct a collector powerful enough to harvest energy from a geodes",

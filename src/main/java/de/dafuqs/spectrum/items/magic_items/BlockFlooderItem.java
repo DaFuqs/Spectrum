@@ -66,17 +66,16 @@ public class BlockFlooderItem extends Item {
 	 */
 	@Override
 	public boolean overrideStackedOnOther(ItemStack flooderStack, Slot slot, ClickAction clickType, Player player) {
-		if (clickType != ClickAction.SECONDARY) {
-			return false;
+		if (clickType == ClickAction.SECONDARY) {
+			ItemStack slotStack = slot.getItem();
+			if (!slotStack.isEmpty() && slotStack.getItem() instanceof BlockItem blockItem) {
+				flooderStack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(blockItem.getBlock()));
+				player.playSound(SpectrumSoundEvents.PAINTBRUSH_TRIGGER);
+				return true;
+			}
 		}
 		
-		ItemStack slotStack = slot.getItem();
-		if (!slotStack.isEmpty() && slotStack.getItem() instanceof BlockItem blockItem) {
-			flooderStack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(blockItem.getBlock()));
-			player.playSound(SpectrumSoundEvents.PAINTBRUSH_TRIGGER);
-		}
-		
-		return true;
+		return super.overrideStackedOnOther(flooderStack, slot, clickType, player);
 	}
 	
 }

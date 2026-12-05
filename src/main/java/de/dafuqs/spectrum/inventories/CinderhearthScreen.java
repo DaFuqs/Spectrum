@@ -81,7 +81,7 @@ public class CinderhearthScreen extends AbstractContainerScreen<CinderhearthScre
 	protected void renderTooltip(GuiGraphics drawContext, int x, int y) {
 		super.renderTooltip(drawContext, x, y);
 		
-		if (this.inkListWidget.isHoveredOrFocused()) {
+		if (this.inkListWidget.isHovered()) {
 			drawContext.renderTooltip(this.font, this.inkListWidget.getTooltip().toCharSequence(this.minecraft), x, y);
 		}
 	}

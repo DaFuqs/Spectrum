@@ -38,10 +38,10 @@ public class ColorPickerScreen extends BaseInkScreen<ColorPickerScreenHandler> {
 	protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
 		super.renderTooltip(guiGraphics, x, y);
 		
-		if (this.inkPieWidget.isHoveredOrFocused()) {
+		if (this.inkPieWidget.isHovered()) {
 			guiGraphics.renderTooltip(this.font, this.inkPieWidget.getTooltip().toCharSequence(this.minecraft), x, y);
 		}
-		if (this.stackedInkBarWidget.isHoveredOrFocused()) {
+		if (this.stackedInkBarWidget.isHovered()) {
 			guiGraphics.renderTooltip(this.font, this.stackedInkBarWidget.getTooltip().toCharSequence(this.minecraft), x, y);
 		}
 	}

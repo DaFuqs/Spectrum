@@ -44,7 +44,7 @@ public class TintingStationScreen extends BaseInkScreen<TintingStationScreenHand
 	protected void renderTooltip(GuiGraphics guiGraphics, int x, int y) {
 		super.renderTooltip(guiGraphics, x, y);
 		
-		if (this.inkListWidget.isHoveredOrFocused()) {
+		if (this.inkListWidget.isHovered()) {
 			guiGraphics.renderTooltip(this.font, this.inkListWidget.getTooltip().toCharSequence(this.minecraft), x, y);
 		}
 	}

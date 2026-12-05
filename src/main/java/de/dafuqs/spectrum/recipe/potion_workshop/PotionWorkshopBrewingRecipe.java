@@ -26,7 +26,7 @@ import java.util.*;
 
 public class PotionWorkshopBrewingRecipe extends PotionWorkshopRecipe {
 	
-	public static final int BASE_POTION_COUNT_ON_BREWING = 3;
+	public static final int BASE_YIELD = 3;
 	public static final int ARROW_COUNT_MULTIPLIER = 8;
 	
 	/**
@@ -139,7 +139,7 @@ public class PotionWorkshopBrewingRecipe extends PotionWorkshopRecipe {
 	
 	@Override
 	public int getMinOutputCount(ItemStack baseItemStack) {
-		return baseItemStack.is(Items.GLASS_BOTTLE) ? BASE_POTION_COUNT_ON_BREWING : 1;
+		return baseItemStack.is(Items.GLASS_BOTTLE) ? BASE_YIELD : 1;
 	}
 	
 	@Override
@@ -228,11 +228,12 @@ public class PotionWorkshopBrewingRecipe extends PotionWorkshopRecipe {
 		return itemStack;
 	}
 	
-	public void fillPotionFillable(ItemStack stack, PotionMod potionMod, @Nullable RecipeHolder<PotionWorkshopBrewingRecipe> lastRecipe, RandomSource random) {
+	public ItemStack fillPotionFillable(ItemStack stack, PotionMod potionMod, @Nullable RecipeHolder<PotionWorkshopBrewingRecipe> lastRecipe, RandomSource random) {
 		if (stack.getItem() instanceof InkPoweredPotionFillable inkPoweredPotionFillable) {
 			List<InkPoweredMobEffectInstance> effects = generateEffects(stack, potionMod, lastRecipe, random);
 			inkPoweredPotionFillable.addOrUpgradeEffects(stack, effects, potionMod.getColor(random), potionMod.flags().unidentifiable());
 		}
+		return stack;
 	}
 	
 	private static void setCustomPotionEffects(ItemStack stack, PotionMod potionMod, List<InkPoweredMobEffectInstance> effects) {

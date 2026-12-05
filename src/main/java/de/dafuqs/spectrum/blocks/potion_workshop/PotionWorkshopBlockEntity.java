@@ -21,6 +21,7 @@ import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.util.*;
+import net.minecraft.util.datafix.fixes.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
@@ -314,14 +315,16 @@ public class PotionWorkshopBlockEntity extends BlockEntity implements MenuProvid
 					SpectrumAdvancementCriteria.POTION_WORKSHOP_BREWING.trigger(serverPlayerEntity, potionFillableStack, 0, potionWorkshopBlockEntity, potionMod.flags());
 				}
 			} else {
-				brewingRecipe.value().fillPotionFillable(potionFillableStack, potionMod, potionWorkshopBlockEntity.lastBrewedRecipe, level.getRandom());
-				potionWorkshopBlockEntity.inventory.set(BASE_INPUT_SLOT_ID, ItemStack.EMPTY);
-				InventoryHelper.addToInventory(potionWorkshopBlockEntity, potionFillableStack, FIRST_INVENTORY_SLOT, FIRST_INVENTORY_SLOT + INVENTORY_SLOT_COUNT);
+				int maxFilledAmount = Support.getIntFromDecimalWithChance(brewingRecipe.value().getModifiedYield(potionMod), level.getRandom());
+				int filledAmount = Math.min(potionWorkshopBlockEntity.inventory.get(BASE_INPUT_SLOT_ID).getCount(), maxFilledAmount);
+				ItemStack result = brewingRecipe.value().fillPotionFillable(potionFillableStack.copyWithCount(filledAmount), potionMod, potionWorkshopBlockEntity.lastBrewedRecipe, level.getRandom());
+				potionFillableStack.shrink(filledAmount);
+				InventoryHelper.addToInventory(potionWorkshopBlockEntity, result, FIRST_INVENTORY_SLOT, FIRST_INVENTORY_SLOT + INVENTORY_SLOT_COUNT);
 				
 				// trigger advancements
 				ServerPlayer serverPlayerEntity = (ServerPlayer) potionWorkshopBlockEntity.getOwnerIfOnline(level);
 				if (serverPlayerEntity != null) {
-					SpectrumAdvancementCriteria.POTION_WORKSHOP_BREWING.trigger(serverPlayerEntity, potionFillableStack, 1, potionWorkshopBlockEntity, potionMod.flags());
+					SpectrumAdvancementCriteria.POTION_WORKSHOP_BREWING.trigger(serverPlayerEntity, result, filledAmount, potionWorkshopBlockEntity, potionMod.flags());
 				}
 			}
 			

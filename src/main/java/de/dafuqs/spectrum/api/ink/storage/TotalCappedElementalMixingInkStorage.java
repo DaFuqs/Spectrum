@@ -62,7 +62,7 @@ public class TotalCappedElementalMixingInkStorage extends TotalCappedInkStorage 
 	public long getEnergy(InkColor color) {
 		if (color.isIn(InkColorTags.ELEMENTAL_COLORS)) {
 			// can be output directly
-			return this.storedEnergy.get(color);
+			return this.storedEnergy.getOrDefault(color, 0L);
 		}
 		
 		// mix!
@@ -73,7 +73,7 @@ public class TotalCappedElementalMixingInkStorage extends TotalCappedInkStorage 
 		}
 		
 		for (Map.Entry<InkColor, Float> entry : requiredElementals.get().entrySet()) {
-			long mixedAmount = (long) Math.floor(entry.getValue() * this.storedEnergy.get(entry.getKey()));
+			long mixedAmount = (long) Math.floor(entry.getValue() * this.storedEnergy.getOrDefault(entry.getKey(), 0L));
 			maxAmount = Math.min(maxAmount, mixedAmount);
 		}
 		return maxAmount;

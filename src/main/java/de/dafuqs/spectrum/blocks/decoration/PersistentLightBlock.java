@@ -35,6 +35,7 @@ public class PersistentLightBlock extends Block {
 	
 	public PersistentLightBlock(Properties settings) {
 		super(settings);
+		this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, BlockStateProperties.MAX_LEVEL_15));
 	}
 	
 	@Override

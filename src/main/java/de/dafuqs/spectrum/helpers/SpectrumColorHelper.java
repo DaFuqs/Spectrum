@@ -1,27 +1,18 @@
 package de.dafuqs.spectrum.helpers;
 
 import com.mojang.serialization.*;
-import de.dafuqs.spectrum.api.ink.color.*;
-import de.dafuqs.spectrum.items.*;
 import net.minecraft.util.*;
-import net.minecraft.world.item.*;
 import org.joml.*;
 
 import java.awt.*;
 import java.lang.Math;
 import java.util.*;
-import java.util.List;
 import java.util.regex.*;
 
 public class SpectrumColorHelper {
 	
-	public static final Codec<Integer> CODEC = Codec.withAlternative(Codec.INT, Codec.STRING.comapFlatMap(CodecHelper.throwable(SpectrumColorHelper::fromString), SpectrumColorHelper::toString));
+	public static final Codec<Integer> COLOR_CODEC = Codec.withAlternative(Codec.INT, Codec.STRING.comapFlatMap(CodecHelper.throwable(SpectrumColorHelper::fromString), SpectrumColorHelper::toString));
 	
-	/**
-	 * A list of the first 16 dye colors
-	 * In case a mod extends the DyeColor enum
-	 */
-	public static List<DyeColor> VANILLA_DYE_COLORS = Arrays.stream(DyeColor.values()).filter(dyeColor -> dyeColor.getId() < 16).toList();
 	public static final Vector3f WASH = new Vector3f(1F, 1F, 1F);
 	private static final Pattern PARSE_PATTERN = Pattern.compile("#([0-9a-fA-F]{2})(?:([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})?)?");
 	

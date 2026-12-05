@@ -18,7 +18,7 @@ public record InfusedBeverageComponent(String variant, int color) implements Too
 	
 	public static final Codec<InfusedBeverageComponent> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.STRING.optionalFieldOf("variant", "unknown").forGetter(InfusedBeverageComponent::variant),
-			SpectrumColorHelper.CODEC.optionalFieldOf("color", 0xfff4c6cb).forGetter(InfusedBeverageComponent::color)
+			SpectrumColorHelper.COLOR_CODEC.optionalFieldOf("color", 0xfff4c6cb).forGetter(InfusedBeverageComponent::color)
 	).apply(i, InfusedBeverageComponent::new));
 	
 	public static final StreamCodec<ByteBuf, InfusedBeverageComponent> PACKET_CODEC = StreamCodec.composite(

@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "rhyhorn-1S",
+            "pokemon": "rhyhorn",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "32-44",
+            "weight": 60.5,
+            "condition": {
+                "biomes": [
+                    "spectrum:razor_edge"
+                ]
+            }
+        }
+    ]
+}

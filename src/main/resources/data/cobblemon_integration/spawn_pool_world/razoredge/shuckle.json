@@ -4,19 +4,19 @@
     "neededUninstalledMods": [],
     "spawns": [
         {
-            "id": "fuecoco-DD",
-            "pokemon": "fuecoco",
+            "id": "shuckle-1S",
+            "pokemon": "shuckle",
             "presets": [
                 "natural"
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
-            "bucket": "ultra-rare",
-            "level": "14-32",
-            "weight": 20.0,
+            "bucket": "uncommon",
+            "level": "10-31",
+            "weight": 40.5,
             "condition": {
                 "biomes": [
-                    "spectrum:dragonrot_swamp"
+                    "spectrum:razor_edge"
                 ]
             }
         }

@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "delcatty-1S",
+            "pokemon": "delcatty",
+            "presets": [
+                
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "31-43",
+            "weight": 40.0,
+            "condition": {
+                "structures": [
+                    "spectrum:city_below"
+                ]
+            }
+        }
+    ]
+}

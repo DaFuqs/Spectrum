@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "venonat-1S",
+            "pokemon": "venonat",
+            "presets": [
+                
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "12-31",
+            "weight": 30.5,
+            "condition": {
+                "structures": [
+                    "spectrum:undergrowth_manor"
+                ]
+            }
+        }
+    ]
+}

@@ -5457,6 +5457,7 @@
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.lacking_resource": "인벤토리에 이 아이템이 없습니다",
   "spectrum.gui.guidebook.reveal_hint_button.tooltip.pay": "약간의 대가를 지불하고 아이디어 밝히기",
 
+  "ink.spectrum": "잉크",
   "ink.spectrum.suffix": "%s 잉크",
   "ink.group.spectrum.blacks": "검은색",
   "ink.group.spectrum.cyans": "청록색",
@@ -6016,6 +6017,7 @@
   "curios.modifiers.palette": "팔레트에 있을 때:",
   "curios.modifiers.pin": "핀에 있을 때:",
 
+  "config.spectrum.pastel_network_ink_sync_ticks": "파스텔 네트워크 잉크 동기화 틱",
   "config.spectrum.block_flooder_fallback_block": "블록 범람기 대체 블록",
   "config.spectrum.add_item_tooltips": "생성기, 표지판, 스컬크 비명체 등 여러 아이템에 대한 고급 툴팁 추가",
   "config.spectrum.bedrock_anvil_can_exceed_max_vanilla_enchantment_level": "기반암 모루가 바닐라 최대 마법 부여 레벨을 초과할 수 있음",
@@ -6357,6 +6359,11 @@
   "spectrum.hover.missing_additive": "❌ 첨가물 없음",
   "spectrum.hover.missing_something": "⏸ %s 누락",
   "spectrum.hover.progress_percent": "▶ 진행도: %s%%",
+
+  "gamerule.spectrum:dragonrotSourceConversion": "용부액이 원천으로 바뀜",
+  "gamerule.spectrum:liquidCrystalSourceConversion": "액체 수정이 원천으로 바뀜",
+  "gamerule.spectrum:midnightSolutionSourceConversion": "자정의 용액이 원천으로 바뀜",
+  "gamerule.spectrum:extinguishPrimordialFire": "태고의 불이 사그라듬",
 
   "______done_until_here": "TODO:",
   "advancements.spectrum.craft_energy_collector.title": "수신 양호",

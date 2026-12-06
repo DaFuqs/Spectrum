@@ -2996,6 +2996,11 @@
   "death.attack.spectrum_remembrance": "%1$s 将被铭记",
   "death.attack.spectrum_remembrance.player": "%1$s 将被 %2$s 永远铭记",
 
+  "gamerule.spectrum:dragonrotSourceConversion": "允许流动龙腐脓浆转化为无限源",
+  "gamerule.spectrum:liquidCrystalSourceConversion": "允许流动液体水晶转化为无限源",
+  "gamerule.spectrum:midnightSolutionSourceConversion": "允许流动午夜溶液转化为无限源",
+  "gamerule.spectrum:extinguishPrimordialFire": "原初火焰可自然熄灭",
+
   "entity.spectrum.block_flooder_projectile": "方块填充物",
   "entity.spectrum.float_block": "浮空方块",
   "entity.spectrum.shooting_star": "流星",

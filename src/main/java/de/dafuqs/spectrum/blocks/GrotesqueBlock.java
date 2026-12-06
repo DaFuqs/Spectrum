@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.blocks.statues;
+package de.dafuqs.spectrum.blocks;
 
 import com.mojang.serialization.*;
 import net.minecraft.*;

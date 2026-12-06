@@ -109,7 +109,7 @@ public class JadeVinePlantBlock extends Block implements JadeVine, NaturesStaffT
 			boolean harvested = false;
 			
 			boolean isBottle = handStack.is(Items.GLASS_BOTTLE);
-			boolean isShears = handStack.is(Tags.Items.TOOLS_SHEAR);
+			boolean isShears = handStack.canPerformAction(ItemAbilities.SHEARS_HARVEST);
 			if (isBottle || isShears) {
                 if (world.isClientSide()) {
                     return ItemInteractionResult.SUCCESS;
@@ -117,8 +117,9 @@ public class JadeVinePlantBlock extends Block implements JadeVine, NaturesStaffT
                     if (player instanceof ServerPlayer serverPlayerEntity) {
                         CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayerEntity, pos, handStack);
                     }
-
-                    handStack.shrink(1);
+					if(!player.isCreative()) {
+						handStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+					}
                     setHarvested(state, (ServerLevel) world, pos);
 
 					ResourceKey<LootTable> lootTable = SpectrumLootTableKeys.JADE_VINE_HARVESTING_NECTAR;

@@ -1458,11 +1458,11 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> CHISELED_ONYX = register(simple(blockWithItem("chiseled_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)))));
 	public static final DeferredBlock<Block> CHISELED_MOONSTONE = register(simple(blockWithItem("chiseled_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)))));
 	
-	public static final DeferredBlock<Block> TOPAZ_PILLAR = register(singleton(blockWithItem("topaz_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> AMETHYST_PILLAR = register(singleton(blockWithItem("amethyst_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> CITRINE_PILLAR = register(singleton(blockWithItem("citrine_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> ONYX_PILLAR = register(singleton(blockWithItem("onyx_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> MOONSTONE_PILLAR = register(singleton(blockWithItem("moonstone_pillar", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> TOPAZ_PILLAR = register(singleton(blockWithItem("topaz_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> AMETHYST_PILLAR = register(singleton(blockWithItem("amethyst_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> CITRINE_PILLAR = register(singleton(blockWithItem("citrine_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> ONYX_PILLAR = register(singleton(blockWithItem("onyx_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> MOONSTONE_PILLAR = register(singleton(blockWithItem("moonstone_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
 	
 	private static BlockBehaviour.Properties copyWithMapColor(Block baseBlock, MapColor color) {
 		return BlockBehaviour.Properties.ofFullCopy(baseBlock).mapColor(color);

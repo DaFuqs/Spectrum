@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.pastel_network.nodes.*;
+import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.registries.*;
@@ -30,7 +31,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			TickLooper.CODEC.fieldOf("looper").forGetter(b -> b.transferLooper)
 	).apply(i, ServerPastelNetwork::new));
 	
-	public static final int TRANSFER_INTERVAL_TICKS = 10;
+	public static final int TRANSFER_INTERVAL_TICKS = SpectrumConfig.CONFIG.PastelNetworkInkSyncTicks.get();
 	
 	protected final Map<PastelNodeType, Set<PastelNodeBlockEntity>> loadedNodes = new ConcurrentHashMap<>();
 	

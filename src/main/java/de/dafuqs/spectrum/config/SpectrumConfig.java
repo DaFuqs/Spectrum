@@ -9,7 +9,6 @@ import net.neoforged.neoforge.common.*;
 import org.apache.commons.lang3.tuple.*;
 
 import java.util.*;
-import java.util.function.*;
 
 // TODO: split into server/client config
 public class SpectrumConfig {
@@ -162,6 +161,7 @@ public class SpectrumConfig {
 	public final ModConfigSpec.ConfigValue<Integer> ExchangingStaffInkCostPerBlock;
 	
 	public final ModConfigSpec.ConfigValue<String> BlockFlooderFallbackBlock;
+	public final ModConfigSpec.ConfigValue<Integer> PastelNetworkInkSyncTicks;
 	
 	public enum DimensionPortalSetting {
 		CREATE_PORTALS,
@@ -699,6 +699,11 @@ public class SpectrumConfig {
 				.translation("config.spectrum.block_flooder_fallback_block")
 				.comment("Which block Block Flooders place when no matching blocks are in the players inventory")
 				.define("block_flooder_fallback_block", "minecraft:cobblestone");
+		
+		PastelNetworkInkSyncTicks = builder
+				.translation("config.spectrum.pastel_network_ink_sync_ticks")
+				.comment("The frequency in ticks when Pastel Networks should sync Ink across containers. Lower makes them feel smoother, while higher values will increase performance")
+				.define("pastel_network_ink_sync_ticks", 4);
 	}
 	
 	public final boolean canPedestalCraftVanillaRecipes() {

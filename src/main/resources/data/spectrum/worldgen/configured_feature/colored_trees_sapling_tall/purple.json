@@ -9,10 +9,10 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:fancy_foliage_placer",
-      "height": 4,
-      "offset": 4,
-      "radius": 2
+      "type": "minecraft:jungle_foliage_placer",
+      "height": 2,
+      "radius": 2,
+      "offset": 1
     },
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
@@ -37,9 +37,9 @@
     },
     "trunk_placer": {
       "type": "minecraft:fancy_trunk_placer",
-      "base_height": 3,
-      "height_rand_a": 11,
-      "height_rand_b": 0
+      "base_height": 8,
+      "height_rand_a": 2,
+      "height_rand_b": 1
     },
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",

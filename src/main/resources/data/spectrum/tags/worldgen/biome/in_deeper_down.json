@@ -2,9 +2,11 @@
   "values": [
     "spectrum:crystal_gardens",
     "spectrum:deep_barrens",
+    "spectrum:deep_dripstone_caves",
     "spectrum:dragonrot_swamp",
     "spectrum:black_langast",
     "spectrum:razor_edge",
-    "spectrum:howling_spires"
+    "spectrum:howling_spires",
+    "spectrum:noxshroom_forest"
   ]
 }

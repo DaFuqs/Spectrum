@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.blocks.structure;
+package de.dafuqs.spectrum.blocks.structure.puzzle;
 
 import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.blocks.chests.*;
@@ -13,38 +13,20 @@ import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
-import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
 import net.minecraft.world.phys.*;
 import org.jspecify.annotations.*;
 
-public class PreservationChestBlockEntity extends SpectrumChestBlockEntity {
+public class PreservationChestBlockEntity extends SpectrumChestBlockEntity implements StructureTriggerSender {
 	
 	private UUIDMemory uuidMemory = new UUIDMemory();
 	private @Nullable ResourceLocation requiredAdvancementIdentifierToOpen;
-	private @Nullable Vec3i controllerOffset;
+	private @Nullable Vec3i triggerOffset;
 	
 	public PreservationChestBlockEntity(BlockPos pos, BlockState state) {
 		super(SpectrumBlockEntities.PRESERVATION_CHEST.get(), pos, state);
-	}
-	
-	@Override
-	public void saveAdditional(CompoundTag tag, HolderLookup.Provider registryLookup) {
-		super.saveAdditional(tag, registryLookup);
-		
-		if (this.requiredAdvancementIdentifierToOpen != null) {
-			tag.putString("RequiredAdvancement", this.requiredAdvancementIdentifierToOpen.toString());
-		}
-		
-		if (this.controllerOffset != null) {
-			tag.putInt("ControllerOffsetX", this.controllerOffset.getX());
-			tag.putInt("ControllerOffsetY", this.controllerOffset.getY());
-			tag.putInt("ControllerOffsetZ", this.controllerOffset.getZ());
-		}
-		
-		tag.put("player_memory", this.uuidMemory.toNbt());
 	}
 	
 	@Override
@@ -58,14 +40,23 @@ public class PreservationChestBlockEntity extends SpectrumChestBlockEntity {
 	}
 	
 	@Override
+	public void saveAdditional(CompoundTag tag, HolderLookup.Provider registryLookup) {
+		super.saveAdditional(tag, registryLookup);
+		
+		writeTriggerOffsetToNbt(tag);
+		tag.put("player_memory", this.uuidMemory.toNbt());
+		if (this.requiredAdvancementIdentifierToOpen != null) {
+			tag.putString("RequiredAdvancement", this.requiredAdvancementIdentifierToOpen.toString());
+		}
+	}
+	
+	@Override
 	public void loadAdditional(CompoundTag tag, HolderLookup.Provider registryLookup) {
 		super.loadAdditional(tag, registryLookup);
 		
+		readTriggerOffsetFromNbt(tag);
 		if (tag.contains("RequiredAdvancement", Tag.TAG_STRING)) {
 			this.requiredAdvancementIdentifierToOpen = ResourceLocation.tryParse(tag.getString("RequiredAdvancement"));
-		}
-		if (tag.contains("ControllerOffsetX")) {
-			this.controllerOffset = new Vec3i(tag.getInt("ControllerOffsetX"), tag.getInt("ControllerOffsetY"), tag.getInt("ControllerOffsetZ"));
 		}
 		if(tag.contains("player_memory")) {
 			this.uuidMemory = UUIDMemory.fromNbt(tag.getCompound("player_memory"));
@@ -74,11 +65,8 @@ public class PreservationChestBlockEntity extends SpectrumChestBlockEntity {
 	
 	@Override
 	public void onCloseSpectrum() {
-		if (level instanceof ServerLevel serverWorld && controllerOffset != null) {
-			BlockEntity blockEntity = serverWorld.getBlockEntity(Support.directionalOffset(this.worldPosition, this.controllerOffset, serverWorld.getBlockState(this.worldPosition).getValue(PreservationControllerBlock.FACING)));
-			if (blockEntity instanceof PreservationControllerBlockEntity controller) {
-				controller.openExit();
-			}
+		if (level instanceof ServerLevel) {
+			sendTrigger(15);
 		}
 	}
 	
@@ -115,6 +103,22 @@ public class PreservationChestBlockEntity extends SpectrumChestBlockEntity {
 	@Override
 	public int getContainerSize() {
 		return 27;
+	}
+	
+	@Override
+	public @Nullable Vec3i getTriggerOffset() {
+		return triggerOffset;
+	}
+	
+	@Override
+	public void setTriggerOffset(@Nullable Vec3i offset) {
+		triggerOffset = offset;
+		setChanged();
+	}
+	
+	@Override
+	public boolean onlyOpCanSetNbt() {
+		return true;
 	}
 	
 }

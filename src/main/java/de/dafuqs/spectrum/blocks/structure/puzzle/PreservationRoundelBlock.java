@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.blocks.structure;
+package de.dafuqs.spectrum.blocks.structure.puzzle;
 
 import com.mojang.serialization.*;
 import de.dafuqs.spectrum.blocks.item_roundel.*;

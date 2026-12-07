@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.blocks.structure;
+package de.dafuqs.spectrum.blocks.structure.puzzle;
 
 import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.helpers.*;
@@ -135,11 +135,6 @@ public class PreservationControllerBlockEntity extends BlockEntity {
 		if (nbt.contains("CheckName", Tag.TAG_STRING)) {
 			this.checkName = nbt.getString("CheckName");
 		}
-		// backwards compatibility with old preservation controller nbt
-		if (nbt.contains("UnlockedAdvancement", Tag.TAG_STRING)) {
-			ResourceLocation unlockedAdvancement = ResourceLocation.parse(nbt.getString("UnlockedAdvancement"));
-			this.checkName = unlockedAdvancement.getPath(); // enter_color_mixing_puzzle_structure, enter_dike_gate_puzzle_structure, enter_wireless_redstone_puzzle_structure
-		}
 	}
 	
 	public void spawnParticles() {
@@ -171,7 +166,7 @@ public class PreservationControllerBlockEntity extends BlockEntity {
 		this.spawnParticles = true;
 	}
 	
-	public void openExit() {
+	public void acceptStructureTrigger(int power) {
 		boolean didSomething = false;
 		BlockState state = level.getBlockState(worldPosition);
 		if (!state.is(SpectrumBlocks.PRESERVATION_CONTROLLER)) {
@@ -179,7 +174,7 @@ public class PreservationControllerBlockEntity extends BlockEntity {
 		}
 		
 		Direction facing = state.getValue(PreservationControllerBlock.FACING);
-		if (facing == Direction.NORTH || facing == Direction.SOUTH) {
+		if (facing.getAxis() == Direction.Axis.Z) {
 			for (int x = -1; x < 2; x++) {
 				for (int y = -3; y < 0; y++) {
 					BlockPos offsetPos = worldPosition.offset(x, y, 0);

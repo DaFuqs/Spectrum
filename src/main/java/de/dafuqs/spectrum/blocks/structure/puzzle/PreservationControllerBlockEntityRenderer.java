@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.blocks.structure;
+package de.dafuqs.spectrum.blocks.structure.puzzle;
 
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.*;

@@ -281,7 +281,7 @@ public class SpectrumClientEventListeners {
 				Pastel.getClientInstance().renderLines(minecraft.level, event.getPoseStack(), bufferSource, event.getCamera(), livingEntity, paintbrushInHand);
 			}
 
-			if (minecraft.level != null && focusedEntity instanceof Player player && player.isCreative() && player.getItemInHand(InteractionHand.MAIN_HAND).is(SpectrumItems.PAINTBRUSH)) {
+			if (minecraft.level != null && focusedEntity instanceof Player player && (player.isCreative() | player.isSpectator()) && player.getItemInHand(InteractionHand.MAIN_HAND).is(SpectrumItems.PAINTBRUSH)) {
 				StructureDebugRenderer.render(minecraft.level, event.getPoseStack(), bufferSource, event.getCamera());
 			}
 		}

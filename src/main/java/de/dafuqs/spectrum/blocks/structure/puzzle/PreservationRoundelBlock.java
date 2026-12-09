@@ -3,6 +3,7 @@ package de.dafuqs.spectrum.blocks.structure.puzzle;
 import com.mojang.serialization.*;
 import de.dafuqs.spectrum.blocks.item_roundel.*;
 import de.dafuqs.spectrum.helpers.*;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
@@ -38,6 +39,13 @@ public class PreservationRoundelBlock extends ItemRoundelBlock {
 	
 	@Override
 	public ItemInteractionResult useItemOn(ItemStack handStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (world.getGameRules().getBoolean(SpectrumGameRules.RULE_STRUCTURE_BUILDING) && !player.isShiftKeyDown() && !handStack.isEmpty()) {
+			if (!world.isClientSide() && world.getBlockEntity(pos) instanceof PreservationRoundelBlockEntity preservationRoundelBlockEntity) {
+				preservationRoundelBlockEntity.addRequiredItem(handStack.getItem());
+			}
+			return ItemInteractionResult.sidedSuccess(world.isClientSide());
+		}
+		
 		if (world.isClientSide()) {
 			return ItemInteractionResult.SUCCESS;
 		} else {

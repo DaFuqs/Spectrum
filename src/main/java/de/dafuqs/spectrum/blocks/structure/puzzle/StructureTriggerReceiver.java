@@ -6,6 +6,6 @@ import net.minecraft.world.level.block.state.*;
 
 public interface StructureTriggerReceiver {
 	
-	void acceptStructureTrigger(Level level, BlockPos pos, BlockState state, int power);
+	void acceptStructureTrigger(Level level, BlockPos pos, BlockState state, boolean active);
 	
 }

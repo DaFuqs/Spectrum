@@ -1526,12 +1526,18 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.PRESERVATION_ITEM_BOWL);
 					entries.accept(SpectrumBlocks.PRESERVATION_GLASS);
 					entries.accept(SpectrumBlocks.TINTED_PRESERVATION_GLASS);
-					entries.accept(SpectrumBlocks.PRESERVATION_ROUNDEL);
+					
 					entries.accept(SpectrumBlocks.PRESERVATION_BLOCK_DETECTOR);
+					entries.accept(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR);
+					entries.accept(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER);
+					entries.accept(SpectrumBlocks.PRESERVATION_CHEST);
+					entries.accept(SpectrumBlocks.PRESERVATION_CONTROLLER);
+					entries.accept(SpectrumBlocks.PRESERVATION_ROUNDEL);
+					
 					entries.accept(SpectrumBlocks.DIKE_GATE_FOUNTAIN);
 					entries.accept(SpectrumBlocks.DIKE_GATE);
 					entries.accept(SpectrumBlocks.DREAM_GATE);
-					entries.accept(SpectrumBlocks.PRESERVATION_CONTROLLER);
+					entries.accept(SpectrumBlocks.INVISIBLE_WALL);
 					
 					entries.accept(SpectrumBlocks.BLACK_CHISELED_PRESERVATION_STONE);
 					entries.accept(SpectrumBlocks.BLUE_CHISELED_PRESERVATION_STONE);
@@ -1550,8 +1556,6 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.WHITE_CHISELED_PRESERVATION_STONE);
 					entries.accept(SpectrumBlocks.YELLOW_CHISELED_PRESERVATION_STONE);
 					
-					entries.accept(SpectrumBlocks.INVISIBLE_WALL);
-					entries.accept(SpectrumBlocks.PRESERVATION_CHEST);
 					
 					entries.accept(SpectrumItems.DIVINATION_HEART);
 					

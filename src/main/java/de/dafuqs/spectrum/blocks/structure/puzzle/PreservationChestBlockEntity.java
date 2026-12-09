@@ -66,7 +66,7 @@ public class PreservationChestBlockEntity extends SpectrumChestBlockEntity imple
 	@Override
 	public void onCloseSpectrum() {
 		if (level instanceof ServerLevel) {
-			sendTrigger(15);
+			sendTrigger(true);
 		}
 	}
 	

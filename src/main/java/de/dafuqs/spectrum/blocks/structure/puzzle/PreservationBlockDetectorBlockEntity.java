@@ -42,10 +42,15 @@ public class PreservationBlockDetectorBlockEntity extends PreservationDetectorBl
 	
 	public void triggerForNeighbor(BlockState state) {
 		if ((this.detectedState == null || state.equals(this.detectedState)) && this.getLevel() instanceof ServerLevel) {
-			this.sendTrigger(15);
+			this.sendTrigger(true);
 			return;
 		}
-		this.sendTrigger(0);
+		this.sendTrigger(false);
 	}
 	
+	public void setDetectedState(BlockState detectedState) {
+		this.detectedState = detectedState;
+		setChanged();
+	}
+
 }

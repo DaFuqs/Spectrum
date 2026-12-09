@@ -10,7 +10,6 @@ import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
 import de.dafuqs.spectrum.blocks.idols.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
-import de.dafuqs.spectrum.blocks.portal.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.dimensions.*;
@@ -64,7 +63,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.level.levelgen.structure.*;
-import net.minecraft.world.level.portal.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.bus.api.*;
@@ -90,7 +88,6 @@ import top.theillusivec4.curios.api.type.capability.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.*;
-import java.util.function.*;
 
 @EventBusSubscriber(modid = SpectrumCommon.MOD_ID)
 public class SpectrumEventListeners {
@@ -341,6 +338,13 @@ public class SpectrumEventListeners {
 					}
 				}
 			}
+		}
+	}
+	
+	@SubscribeEvent
+	public static void preventConservatoryTeleports(EntityTeleportEvent event) {
+		if(event.getEntity().level().dimension().equals(SpectrumDimensionKeys.CONSERVATORY_KEY)) {
+			event.setCanceled(true);
 		}
 	}
 	

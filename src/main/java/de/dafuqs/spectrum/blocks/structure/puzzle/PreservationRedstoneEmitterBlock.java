@@ -26,12 +26,9 @@ public class PreservationRedstoneEmitterBlock extends Block implements Structure
 	}
 	
 	@Override
-	public void acceptStructureTrigger(Level level, BlockPos pos, BlockState state, int power) {
-		boolean isLit = state.getValue(LIT);
-		boolean shouldBeLit = power > 0;
-		
-		if(isLit != shouldBeLit) {
-		    level.setBlockAndUpdate(pos, state.setValue(LIT, shouldBeLit));
+	public void acceptStructureTrigger(Level level, BlockPos pos, BlockState state, boolean active) {
+		if(state.getValue(LIT) != active) {
+		    level.setBlockAndUpdate(pos, state.setValue(LIT, active));
 		}
 	}
 	

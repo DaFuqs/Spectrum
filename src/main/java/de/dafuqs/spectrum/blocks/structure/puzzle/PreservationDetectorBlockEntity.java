@@ -3,6 +3,8 @@ package de.dafuqs.spectrum.blocks.structure.puzzle;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import org.jspecify.annotations.*;
@@ -33,6 +35,18 @@ public class PreservationDetectorBlockEntity extends BlockEntity implements Stru
 		readTriggerOffsetFromNbt(tag);
 	}
 	
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+		CompoundTag tag = new CompoundTag();
+		saveAdditional(tag, registryLookup);
+		return tag;
+	}
+
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
 	@Override
 	public @Nullable Vec3i getTriggerOffset() {
 		return triggerOffset;

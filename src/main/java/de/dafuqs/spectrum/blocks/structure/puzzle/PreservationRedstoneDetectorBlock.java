@@ -42,12 +42,11 @@ public class PreservationRedstoneDetectorBlock extends BasePreservationPuzzleBlo
 			boolean isLit = state.getValue(LIT);
 			boolean shouldBeLit = level.hasNeighborSignal(pos);
 			if (isLit != shouldBeLit) {
-				level.setBlock(pos, state.cycle(LIT), 2);
+				level.setBlock(pos, state.cycle(LIT), Block.UPDATE_CLIENTS);
 				Optional<PreservationDetectorBlockEntity> blockEntity = level.getBlockEntity(pos, SpectrumBlockEntities.PRESERVATION_DETECTOR.get());
-				blockEntity.ifPresent(preservationRedstoneDetectorBlockEntity -> preservationRedstoneDetectorBlockEntity.sendTrigger(shouldBeLit ? 15 : 0));
+				blockEntity.ifPresent(preservationRedstoneDetectorBlockEntity -> preservationRedstoneDetectorBlockEntity.sendTrigger(shouldBeLit));
 			}
 		}
-		
 	}
 	
 }

@@ -1200,6 +1200,8 @@
     "spectrum:tinted_preservation_glass",
     "spectrum:preservation_roundel",
     "spectrum:preservation_block_detector",
+    "spectrum:preservation_redstone_detector",
+    "spectrum:preservation_redstone_emitter",
     "spectrum:blue_pigment",
     "spectrum:tender_pickaxe",
     "spectrum:azurite_glass_ampoule",

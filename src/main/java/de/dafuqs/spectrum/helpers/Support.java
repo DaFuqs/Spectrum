@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.*;
 import org.jetbrains.annotations.*;
-import org.jspecify.annotations.*;
 import org.jspecify.annotations.Nullable;
 
 import java.math.*;
@@ -154,6 +153,34 @@ public class Support {
 			default -> {
 				SpectrumCommon.logWarning("Called directionalOffset with facing" + horizontalFacing + " this is not supported.");
 				return origin;
+			}
+		}
+	}
+
+	/**
+	 * Returns the forward-up-right offset from origin to target for a given facing direction.
+	 * This is the inverse of {@link #directionalOffset(BlockPos, Vec3i, Direction)}.
+	 */
+	public static Vec3i getDirectionalOffset(BlockPos origin, BlockPos target, Direction horizontalFacing) {
+		int xOffset = target.getX() - origin.getX();
+		int yOffset = target.getY() - origin.getY();
+		int zOffset = target.getZ() - origin.getZ();
+		switch (horizontalFacing) {
+			case NORTH -> {
+				return new Vec3i(-zOffset, yOffset, xOffset);
+			}
+			case EAST -> {
+				return new Vec3i(xOffset, yOffset, zOffset);
+			}
+			case SOUTH -> {
+				return new Vec3i(zOffset, yOffset, -xOffset);
+			}
+			case WEST -> {
+				return new Vec3i(-xOffset, yOffset, -zOffset);
+			}
+			default -> {
+				SpectrumCommon.logWarning("Called getDirectionalOffset with facing" + horizontalFacing + " this is not supported.");
+				return new Vec3i(0, 0, 0);
 			}
 		}
 	}

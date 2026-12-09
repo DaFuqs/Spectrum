@@ -1,8 +1,6 @@
 package de.dafuqs.spectrum.blocks.structure.puzzle;
 
-import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.blocks.item_roundel.*;
-import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
@@ -12,9 +10,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.*;
 import org.jspecify.annotations.*;
@@ -75,6 +71,11 @@ public class PreservationRoundelBlockEntity extends ItemRoundelBlockEntity imple
 		setChanged();
 	}
 	
+	public void addRequiredItem(Item item) {
+		this.requiredItems.add(item);
+		setChanged();
+	}
+
 	@Override
 	public boolean onlyOpCanSetNbt() {
 		return true;
@@ -84,7 +85,7 @@ public class PreservationRoundelBlockEntity extends ItemRoundelBlockEntity imple
 	public void inventoryChanged() {
 		super.inventoryChanged();
 		if (level instanceof ServerLevel) {
-			sendTrigger(inventoryMatchesRequirement() ? 15 : 0);
+			sendTrigger(inventoryMatchesRequirement());
 		}
 	}
 	

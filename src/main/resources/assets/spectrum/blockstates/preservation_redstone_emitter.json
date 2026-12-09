@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "spectrum:block/preservation_redstone_emitter"
+    },
+    "lit=true": {
+      "model": "spectrum:block/preservation_redstone_emitter_lit"
+    }
+  }
+}

@@ -166,7 +166,7 @@ public class PreservationControllerBlockEntity extends BlockEntity {
 		this.spawnParticles = true;
 	}
 	
-	public void acceptStructureTrigger(int power) {
+	public void acceptStructureTrigger(boolean active) {
 		boolean didSomething = false;
 		BlockState state = level.getBlockState(worldPosition);
 		if (!state.is(SpectrumBlocks.PRESERVATION_CONTROLLER)) {

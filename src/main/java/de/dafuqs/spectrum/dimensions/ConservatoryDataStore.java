@@ -10,7 +10,6 @@ import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.*;
 import net.minecraft.server.level.*;
-import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.*;
@@ -78,7 +77,7 @@ public class ConservatoryDataStore extends SavedData {
 	public static void teleportToConservatory(BlockPos origin, ServerLevel currentLevel, ServerPlayer player, ResourceLocation structure) {
 		ServerLevel targetLevel = currentLevel.getServer().getLevel(SpectrumDimensionKeys.CONSERVATORY_KEY);
 		if (targetLevel != null) {
-			BlockPos targetPos = ConservatoryDataStore.getInstance(currentLevel.getServer()).getOrCreateConservatoryDestinationForExternalPlayer(currentLevel, origin, player, structure);
+			BlockPos targetPos = ConservatoryDataStore.getInstance(currentLevel.getServer()).getOrCreateAndSaveConservatoryDestinationForExternalPlayer(currentLevel, origin, player, structure);
 			if(targetPos != null) {
 				player.changeDimension(new DimensionTransition(targetLevel, Vec3.atCenterOf(targetPos), Vec3.ZERO, player.getYRot(), player.getXRot(), DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)));
 				BedrockPortalBlock.teleportToSafePosition(targetLevel, player, targetPos, 5);
@@ -91,28 +90,26 @@ public class ConservatoryDataStore extends SavedData {
 		Pair<ServerLevel, BlockPos> returnPos = ConservatoryDataStore.getInstance(currentLevel.getServer()).getReturnDestinationForPlayer(currentLevel, player);
 		if(returnPos == null) {
 			// if we can't find where to exit the player, we make them respawn
-			currentLevel.getServer().getPlayerList().respawn(player, true, Entity.RemovalReason.CHANGED_DIMENSION);
+			player.changeDimension(player.findRespawnPositionAndUseSpawnBlock(false, DimensionTransition.PLAY_PORTAL_SOUND));
 		} else {
-			player.changeDimension(new DimensionTransition(returnPos.getFirst(), Vec3.atCenterOf(returnPos.getSecond()), Vec3.ZERO, player.getYRot(), player.getXRot(), DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)));
+			player.changeDimension(new DimensionTransition(returnPos.getFirst(), Vec3.atCenterOf(returnPos.getSecond()), Vec3.ZERO, player.getYRot(), player.getXRot(), DimensionTransition.PLAY_PORTAL_SOUND));
 			BedrockPortalBlock.teleportToSafePosition(returnPos.getFirst(), player, returnPos.getSecond(), 3);
-			CriteriaTriggers.CHANGED_DIMENSION.trigger(player, currentLevel.dimension(), returnPos.getFirst().dimension());
 		}
+		
+		CriteriaTriggers.CHANGED_DIMENSION.trigger(player, currentLevel.dimension(), returnPos.getFirst().dimension());
 	}
 	
-	private @Nullable BlockPos getOrCreateConservatoryDestinationForExternalPlayer(ServerLevel externalLevel, BlockPos externalPos, Player player, ResourceLocation structureToGenerate) {
+	private @Nullable BlockPos getOrCreateAndSaveConservatoryDestinationForExternalPlayer(ServerLevel externalLevel, BlockPos externalPos, Player player, ResourceLocation structureToGenerate) {
 		UUID uuid = player.getUUID();
+		int i = 0;
 		for(Entry entry : this.entries) {
 			if(entry.returnPos.equals(externalPos) && entry.player.equals(uuid)) {
 				return entry.conservatoryPos;
 			}
+			i++;
 		}
 		
-		BlockPos.MutableBlockPos conservatoryPos = new BlockPos.MutableBlockPos(0, STRUCTURE_HEIGHT, 0);
-		for(Entry entry : this.entries) {
-			if(entry.returnPos.equals(conservatoryPos)) {
-				conservatoryPos.setY(entry.conservatoryPos.getY() + STRUCTURE_OFFSET);
-			}
-		}
+		BlockPos.MutableBlockPos conservatoryPos = new BlockPos.MutableBlockPos(i * STRUCTURE_OFFSET, STRUCTURE_HEIGHT, 0);
 		
 		ServerLevel conservatory = externalLevel.getServer().getLevel(SpectrumDimensionKeys.CONSERVATORY_KEY);
 		Structure structure = externalLevel.registryAccess().registry(Registries.STRUCTURE).get().get(structureToGenerate);
@@ -141,12 +138,10 @@ public class ConservatoryDataStore extends SavedData {
 	
 	private @Nullable Pair<ServerLevel, BlockPos> getReturnDestinationForPlayer(ServerLevel conservatory, Player player) {
 		UUID uuid = player.getUUID();
+		BlockPos playerPos = player.blockPosition();
 		for(Entry entry : this.entries) {
-			if(entry.player.equals(uuid) && entry.conservatoryPos.distManhattan(player.blockPosition()) > MAX_ALLOWED_PLAYER_DISTANCE_FROM_ORIGIN) {
-				Optional<Holder.Reference<Level>> returnLevel = entry.getReturnLevel(conservatory.registryAccess());
-				return returnLevel
-						.map(levelReference -> new Pair<>((ServerLevel) levelReference.value(), entry.returnPos))
-						.orElse(null);
+			if(entry.player.equals(uuid) && entry.conservatoryPos.distManhattan(playerPos) < MAX_ALLOWED_PLAYER_DISTANCE_FROM_ORIGIN) {
+				return new Pair<>(conservatory.getServer().getLevel(entry.getReturnLevel(conservatory.registryAccess()).get().getKey()), entry.returnPos);
 			}
 		}
 		return null;

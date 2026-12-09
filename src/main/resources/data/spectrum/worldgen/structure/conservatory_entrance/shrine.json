@@ -7,7 +7,7 @@
       "top": "spectrum:conservatory_entrance/shrine/top"
     }
   ],
-  "biomes": "#spectrum:has_structure/preservation_ruins",
+  "biomes": "#spectrum:has_structure/conservatory_entrance",
   "step": "strongholds",
   "terrain_adaptation": "none",
   "start_height": {

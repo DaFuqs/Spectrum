@@ -17,8 +17,44 @@ public class SpectrumItemProviders {
 		ItemProviderRegistry.register(Items.SHULKER_BOX, iterableProvider((player, stack) ->
 				stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyItems()));
 
-		ItemProviderRegistry.register(Items.BUNDLE, iterableProvider((player, stack) ->
-				stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).items()));
+		ItemProviderRegistry.register(Items.BUNDLE, new ItemProvider() {
+			@Override
+			public int provideItems(Player player, ItemStack stack, Item requestedItem, int amount) {
+				// Work on copies and rebuild the contents without emptied stacks,
+				// like OmniAcceleratorItem.decrementFirstItem does: shrinking a live
+				// bundled stack to 0 would leave an invalid 0-count/Air stack in the
+				// component, which then fails when the player is saved to NBT.
+				var contents = stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+				var builder = new BundleContents.Mutable(BundleContents.EMPTY);
+				int removedCount = 0;
+				for (ItemStack s : contents.itemsCopy()) {
+					if (s.is(requestedItem) && removedCount < amount) {
+						int amountToRemove = Math.min(s.getCount(), amount - removedCount);
+						s.shrink(amountToRemove);
+						removedCount += amountToRemove;
+					}
+					if (!s.isEmpty()) {
+						builder.tryInsert(s);
+					}
+				}
+				if (removedCount == 0) {
+					return 0;
+				}
+				stack.set(DataComponents.BUNDLE_CONTENTS, builder.toImmutable());
+				return removedCount;
+			}
+			
+			@Override
+			public int getItemCount(Player player, ItemStack stack, Item requestedItem) {
+				int count = 0;
+				for (ItemStack s : stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).items()) {
+					if (s.is(requestedItem)) {
+						count += s.getCount();
+					}
+				}
+				return count;
+			}
+		});
 		
 		ItemProviderRegistry.register(SpectrumBlocks.BOTTOMLESS_BUNDLE.asItem(), new ItemProvider() {
 			@Override

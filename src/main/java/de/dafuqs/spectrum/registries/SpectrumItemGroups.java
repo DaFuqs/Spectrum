@@ -618,6 +618,7 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.BISMUTH_CLUSTER);
 					entries.accept(SpectrumItems.BISMUTH_CRYSTAL);
 					entries.accept(SpectrumBlocks.BISMUTH_BLOCK);
+					entries.accept(SpectrumBlocks.BISMUTH_BRICKS);
 					
 					entries.accept(SpectrumItems.FROSTBITE_ESSENCE);
 					entries.accept(SpectrumBlocks.FROSTBITE_CRYSTAL);

@@ -69,9 +69,11 @@ public class FusionShrineBlockEntity extends InWorldInteractionBlockEntity imple
 					
 					int particleAmount = (int) StrictMath.ceil(randomStack.getCount() / 8.0F);
 					for (int i = 0; i < particleAmount; i++) {
-						float randomX = 3.0F - world.getRandom().nextFloat() * 7;
-						float randomZ = 3.0F - world.getRandom().nextFloat() * 7;
-						world.addParticle(particleEffect, blockPos.getX() + randomX, blockPos.getY(), blockPos.getZ() + randomZ, 0.0D, 0.0D, 0.0D);
+						double randomX = world.getRandom().triangle(blockPos.getX(), 4);
+						double randomZ = world.getRandom().triangle(blockPos.getZ(), 4);
+						double randomXSpeed = world.getRandom().triangle(0.0, 0.05);
+						double randomZSpeed = world.getRandom().triangle(0.0, 0.05);
+						world.addParticle(particleEffect, randomX, blockPos.getY(), randomZ, randomXSpeed, 0.1D, randomZSpeed);
 					}
 				}
 			}

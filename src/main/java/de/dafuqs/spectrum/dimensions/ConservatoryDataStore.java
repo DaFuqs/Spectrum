@@ -74,7 +74,7 @@ public class ConservatoryDataStore extends SavedData {
 	protected static final int MAX_ALLOWED_PLAYER_DISTANCE_FROM_ORIGIN = 512;
 	
 	
-	public static void teleportToConservatory(BlockPos origin, ServerLevel currentLevel, ServerPlayer player, ResourceLocation structure) {
+	public static void teleportToConservatory(BlockPos origin, ServerLevel currentLevel, ServerPlayer player, ConservatoryDestination structure) {
 		ServerLevel targetLevel = currentLevel.getServer().getLevel(SpectrumDimensionKeys.CONSERVATORY_KEY);
 		if (targetLevel != null) {
 			BlockPos targetPos = ConservatoryDataStore.getInstance(currentLevel.getServer()).getOrCreateAndSaveConservatoryDestinationForExternalPlayer(currentLevel, origin, player, structure);
@@ -99,7 +99,7 @@ public class ConservatoryDataStore extends SavedData {
 		CriteriaTriggers.CHANGED_DIMENSION.trigger(player, currentLevel.dimension(), returnPos.getFirst().dimension());
 	}
 	
-	private @Nullable BlockPos getOrCreateAndSaveConservatoryDestinationForExternalPlayer(ServerLevel externalLevel, BlockPos externalPos, Player player, ResourceLocation structureToGenerate) {
+	private @Nullable BlockPos getOrCreateAndSaveConservatoryDestinationForExternalPlayer(ServerLevel externalLevel, BlockPos externalPos, Player player, ConservatoryDestination structureToGenerate) {
 		UUID uuid = player.getUUID();
 		int i = 0;
 		for(Entry entry : this.entries) {
@@ -109,21 +109,22 @@ public class ConservatoryDataStore extends SavedData {
 			i++;
 		}
 		
-		BlockPos.MutableBlockPos conservatoryPos = new BlockPos.MutableBlockPos(i * STRUCTURE_OFFSET, STRUCTURE_HEIGHT, 0);
+		BlockPos structurePos = new BlockPos(i * STRUCTURE_OFFSET, STRUCTURE_HEIGHT, 0);
 		
 		ServerLevel conservatory = externalLevel.getServer().getLevel(SpectrumDimensionKeys.CONSERVATORY_KEY);
-		Structure structure = externalLevel.registryAccess().registry(Registries.STRUCTURE).get().get(structureToGenerate);
+		Structure structure = externalLevel.registryAccess().registry(Registries.STRUCTURE).get().get(structureToGenerate.structure());
 		if(conservatory == null || structure == null) {
 			return null;
 		}
-		placeStructure(conservatory, structure, conservatoryPos);
+		placeStructure(conservatory, structure, structurePos);
+		BlockPos conservatoryPos = new ChunkPos(structurePos).getMiddleBlockPosition(STRUCTURE_HEIGHT).offset(structureToGenerate.spawnOffset());
 		
 		Entry newEntry = new Entry(uuid, externalLevel.dimension().location(), externalPos, conservatoryPos);
 		this.entries.add(newEntry);
 		this.setDirty();
 		return newEntry.conservatoryPos;
 	}
-	
+
 	public boolean isPlayerOutsideConservatoryBounds(Level conservatory, Player player) {
 		UUID uuid = player.getUUID();
 		for(Entry entry : this.entries) {
@@ -147,20 +148,19 @@ public class ConservatoryDataStore extends SavedData {
 		return null;
 	}
 	
-	private static boolean placeStructure(ServerLevel conservatory, Structure structure, BlockPos pos) {
+	private static void placeStructure(ServerLevel conservatory, Structure structure, BlockPos pos) {
 		ChunkGenerator chunkgenerator = conservatory.getChunkSource().getGenerator();
 		StructureStart structurestart = structure.generate(conservatory.registryAccess(), chunkgenerator, chunkgenerator.getBiomeSource(), conservatory.getChunkSource().randomState(),
 				conservatory.getStructureManager(), conservatory.getSeed(), new ChunkPos(pos), 0, conservatory, (b) -> true);
 		
 		if (!structurestart.isValid()) {
-			return false;
+			return;
 		}
 		
 		BoundingBox boundingbox = structurestart.getBoundingBox();
 		ChunkPos chunkpos = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.minX()), SectionPos.blockToSectionCoord(boundingbox.minZ()));
 		ChunkPos chunkpos1 = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.maxX()), SectionPos.blockToSectionCoord(boundingbox.maxZ()));
 		ChunkPos.rangeClosed(chunkpos, chunkpos1).forEach((cp) -> structurestart.placeInChunk(conservatory, conservatory.structureManager(), chunkgenerator, conservatory.getRandom(), new BoundingBox(cp.getMinBlockX(), conservatory.getMinBuildHeight(), cp.getMinBlockZ(), cp.getMaxBlockX(), conservatory.getMaxBuildHeight(), cp.getMaxBlockZ()), cp));
-		return true;
 	}
 	
 }

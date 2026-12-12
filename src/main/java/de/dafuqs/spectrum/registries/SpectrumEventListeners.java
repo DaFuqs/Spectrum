@@ -10,6 +10,7 @@ import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
 import de.dafuqs.spectrum.blocks.idols.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
+import de.dafuqs.spectrum.blocks.portal.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.dimensions.*;
@@ -368,7 +369,7 @@ public class SpectrumEventListeners {
 		}
 		
 		// we are at the bottom of an end city, whee!
-		ConservatoryDataStore.teleportToConservatory(boundingBox.getCenter(), currentLevel, player, SpectrumStructureIDs.END_TEST);
+		ConservatoryDataStore.teleportToConservatory(boundingBox.getCenter(), currentLevel, player, ConservatoryDestination.END);
 	}
 	
 	@SubscribeEvent

@@ -85,6 +85,11 @@ public class FloatBlockEntity extends Entity {
 	 */
 	@Override
 	protected AABB makeBoundingBox() {
+		// Entity's constructor calls setPosition()/makeBoundingBox() before this
+		// subclass's field initializers have run, so blockState can still be null here.
+		if (this.blockState == null) {
+			return super.makeBoundingBox();
+		}
 		BlockPos origin = this.entityData.get(ORIGIN);
 		VoxelShape shape = this.blockState.getCollisionShape(level(), origin);
 		if (shape.isEmpty()) {

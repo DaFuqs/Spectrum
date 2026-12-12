@@ -19,7 +19,7 @@ public class TwillBlockEntity extends InkGeneratorBlockEntity {
 	
 	public static final int MAX_BLOCK_CHECK_DISTANCE_HORIZONTAL = 16;
 	public static final int MAX_BLOCK_CHECK_DISTANCE_UP = 6;
-	public static final long GENERATED_INK_PER_VALID_BLOCK = (long) Math.pow(2, 2);
+	public static final long GENERATED_INK_PER_VALID_BLOCK = (long) Math.pow(2, 3);
 	
 	public TwillBlockEntity(BlockPos blockPos, BlockState blockState) {
 		super(SpectrumBlockEntities.TWILL.get(), blockPos, blockState, 1, 1);

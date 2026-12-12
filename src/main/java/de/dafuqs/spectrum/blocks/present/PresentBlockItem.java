@@ -65,6 +65,10 @@ public class PresentBlockItem extends BlockItem {
 			return false;
 		}
 		
+		if (stack.getCount() != 1) {
+			return false;
+		}
+		
 		if (action != ClickAction.SECONDARY) {
 			return false;
 		}
@@ -97,6 +101,9 @@ public class PresentBlockItem extends BlockItem {
 	@Override
 	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
 		if (isWrapped(stack)) {
+			return false;
+		}
+		if (stack.getCount() != 1) {
 			return false;
 		}
 		if (isCraftingInventory(slot)) {

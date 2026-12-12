@@ -39,7 +39,7 @@ public class PreservationRoundelBlock extends ItemRoundelBlock {
 	
 	@Override
 	public ItemInteractionResult useItemOn(ItemStack handStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (world.getGameRules().getBoolean(SpectrumGameRules.RULE_STRUCTURE_BUILDING) && !player.isShiftKeyDown() && !handStack.isEmpty()) {
+		if (world.getGameRules().getBoolean(SpectrumGameRules.RULE_DEVELOPER_UTILITIES) && !player.isShiftKeyDown() && !handStack.isEmpty()) {
 			if (!world.isClientSide() && world.getBlockEntity(pos) instanceof PreservationRoundelBlockEntity preservationRoundelBlockEntity) {
 				preservationRoundelBlockEntity.addRequiredItem(handStack.getItem());
 			}

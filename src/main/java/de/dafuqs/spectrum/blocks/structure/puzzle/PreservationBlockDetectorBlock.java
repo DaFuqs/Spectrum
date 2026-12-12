@@ -19,7 +19,7 @@ public class PreservationBlockDetectorBlock extends BasePreservationPuzzleBlock 
 	
 	@Override
 	public ItemInteractionResult useItemOn(ItemStack handStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (world.getGameRules().getBoolean(SpectrumGameRules.RULE_STRUCTURE_BUILDING) && handStack.getItem() instanceof BlockItem blockItem) {
+		if (world.getGameRules().getBoolean(SpectrumGameRules.RULE_DEVELOPER_UTILITIES) && handStack.getItem() instanceof BlockItem blockItem) {
 			if (!world.isClientSide() && world.getBlockEntity(pos) instanceof PreservationBlockDetectorBlockEntity blockEntity) {
 				blockEntity.setDetectedState(blockItem.getBlock().defaultBlockState());
 			}

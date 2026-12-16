@@ -94,6 +94,9 @@ public class ConservatoryEntranceStructure extends Structure {
 		Optional<BlockPos> firstMiddleOffset = bottomJunction.map(junction -> getDestinationOrigin(junction, bottomConnectors, middleConnectors));
 		Optional<BlockPos> repeatedMiddleOffset = middleJunction.map(junction -> getDestinationOrigin(junction, middleConnectors, middleConnectors));
 		Optional<BlockPos> topOffset = topJunction.map(junction -> getDestinationOrigin(junction, middleConnectors, topConnectors));
+		if (topOffset.isEmpty()) {
+			throw new IllegalStateException("ConservatoryEntrance: no matching connection between middle and top structures found: " + entry);
+		}
 		BlockPos centeredTopOffset = getCenteredOffset(bottomElement, topElement, templateManager, rotation);
 		int topX = x + centeredTopOffset.getX();
 		int topZ = z + centeredTopOffset.getZ();

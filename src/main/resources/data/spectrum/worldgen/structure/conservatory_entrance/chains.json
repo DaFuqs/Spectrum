@@ -1,0 +1,23 @@
+{
+  "type": "spectrum:conservatory_entrance",
+  "entries": [
+    {
+      "bottom": "spectrum:conservatory_entrance/chains/bottom",
+      "middle": "spectrum:conservatory_entrance/chains/middle",
+      "top": "spectrum:conservatory_entrance/chains/top"
+    }
+  ],
+  "biomes": "#spectrum:has_structure/conservatory_entrance",
+  "step": "strongholds",
+  "terrain_adaptation": "none",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "above_bottom": 0
+    },
+    "max_inclusive": {
+      "above_bottom": 92
+    }
+  },
+  "spawn_overrides": {}
+}

@@ -1,7 +1,15 @@
 {
   "structures": [
     {
-      "structure": "spectrum:conservatory_entrance/shrine",
+      "structure": "spectrum:conservatory_entrance/chains",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/fountain",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/library",
       "weight": 1
     },
     {
@@ -9,7 +17,11 @@
       "weight": 1
     },
     {
-      "structure": "spectrum:conservatory_entrance/fountain",
+      "structure": "spectrum:conservatory_entrance/shaft",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/shrine",
       "weight": 1
     }
   ],

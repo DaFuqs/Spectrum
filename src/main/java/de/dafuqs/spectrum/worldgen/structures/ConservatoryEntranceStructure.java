@@ -5,9 +5,13 @@ import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
+import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
+import net.minecraft.util.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.heightproviders.*;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -146,9 +150,8 @@ public class ConservatoryEntranceStructure extends Structure {
 				
 				int touchingAirCount = 0;
 				for (NoiseColumn column : cornerColumns) {
-					if (column.getBlock(currentTopPiecePos.getY() + this.topStructureGroundLevel).isSolid()) {
+					if (column.getBlock(currentTopPiecePos.getY() + this.topStructureGroundLevel).isAir()) {
 						touchingAirCount++;
-						
 					}
 				}
 				
@@ -207,6 +210,30 @@ public class ConservatoryEntranceStructure extends Structure {
 		PoolElementStructurePiece topPiece = addPiece(builder, context, getPoolElement(this.topStructure), topPos, rotation);
 		if (topJunction.isPresent() && topOffset.isPresent()) {
 			addJunctions(previousPiece, topPiece, offsetJunction(topJunction.get(), previousPos));
+		}
+	}
+	
+	/**
+	 * ChunkGenerator.getWritableArea() precents the lowest layer in the world to be modified by structures
+	 * This post processor scans the area below the `bottom` structure and replaces the bedrock there
+	 */
+	@Override
+	public void afterPlace(WorldGenLevel world, StructureManager structureManager, ChunkGenerator chunkGenerator, RandomSource random, BoundingBox box, ChunkPos chunkPos, PiecesContainer pieces) {
+		if (pieces.pieces().isEmpty() || !(pieces.pieces().getFirst() instanceof PoolElementStructurePiece bottomPiece)) {
+			throw new IllegalStateException("ConservatoryEntrance: bottom structure piece is missing");
+		}
+		
+		BlockState preservationState = SpectrumBlocks.PRESERVATION_STONE.get().defaultBlockState();
+		BlockPos.MutableBlockPos pos = new  BlockPos.MutableBlockPos();
+		BoundingBox bottomBoundingBox = bottomPiece.getBoundingBox();
+		for(int x = bottomBoundingBox.minX(); x <= bottomBoundingBox.maxX(); x++) {
+			for (int z = bottomBoundingBox.minZ(); z <= bottomBoundingBox.maxZ(); z++) {
+				pos.set(x, bottomBoundingBox.minY(), z);
+				if(world.getBlockState(pos).is(SpectrumBlockTags.UNBREAKABLE_STRUCTURE_BLOCKS)) {
+					pos.set(x, bottomBoundingBox.minY() - 1, z);
+					world.setBlock(pos, preservationState, 0);
+				}
+			}
 		}
 	}
 	

@@ -3,6 +3,7 @@ package de.dafuqs.spectrum.worldgen.structures;
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.registries.*;
+import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.level.*;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.*;
 import net.minecraft.world.level.levelgen.structure.pools.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
+import net.minecraft.world.level.storage.loot.*;
 
 import java.util.*;
 
@@ -26,33 +28,37 @@ import java.util.*;
  *
  * Top Structure:
  * - jigsaw block facing down with `name: spectrum:down`
+ *
+ * top_structure_ground_level: the "ground" offset in the "top" structure. If there is just one block used as the ground, the value would be "1". More for structures generating partly into the ground
+ * max_y: how high the structure can generate max
  */
 public class ConservatoryEntranceStructure extends Structure {
 
-	public static final int REQUIRED_AIR_CORNERS = 2;
-
-	public record Entry(ResourceLocation bottomStructure, ResourceLocation middleStructure, ResourceLocation topStructure) {
-		
-		public static final Codec<Entry> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
-					ResourceLocation.CODEC.fieldOf("bottom").forGetter(entry -> entry.bottomStructure),
-					ResourceLocation.CODEC.fieldOf("middle").forGetter(entry -> entry.middleStructure),
-					ResourceLocation.CODEC.fieldOf("top").forGetter(entry -> entry.topStructure)
-				).apply(instance, Entry::new));
-	}
-	
 	public static final MapCodec<ConservatoryEntranceStructure> CODEC = RecordCodecBuilder.mapCodec((instance) ->
 			instance.group(ConservatoryEntranceStructure.settingsCodec(instance),
-					Entry.CODEC.listOf().fieldOf("entries").forGetter((structure) -> structure.entries),
-					HeightProvider.CODEC.fieldOf("start_height").forGetter((structure) -> structure.startHeight)
+					ResourceLocation.CODEC.fieldOf("bottom").forGetter((structure) -> structure.bottomStructure),
+					ResourceLocation.CODEC.fieldOf("middle").forGetter((structure) -> structure.middleStructure),
+					ResourceLocation.CODEC.fieldOf("top").forGetter((structure) -> structure.topStructure),
+					Codec.INT.fieldOf("top_structure_ground_level").forGetter((structure) -> structure.topStructureGroundLevel),
+					MinMaxBounds.Ints.CODEC.fieldOf("required_air_corners").forGetter((structure) -> structure.requiredAirCorners),
+					HeightProvider.CODEC.fieldOf("max_y").forGetter((structure) -> structure.maximumTopY)
 			).apply(instance, ConservatoryEntranceStructure::new));
 	
-	protected final List<Entry> entries;
-	protected final HeightProvider startHeight;
+	protected final ResourceLocation bottomStructure;
+	protected final ResourceLocation middleStructure;
+	protected final ResourceLocation topStructure;
+	protected final int topStructureGroundLevel;
+	protected final MinMaxBounds.Ints requiredAirCorners;
+	protected final HeightProvider maximumTopY;
 	
-	public ConservatoryEntranceStructure(StructureSettings config, List<Entry> entries, HeightProvider startHeight) {
+	public ConservatoryEntranceStructure(StructureSettings config, ResourceLocation bottomStructure, ResourceLocation middleStructure, ResourceLocation topStructure, int topStructureGroundLevel, MinMaxBounds.Ints requiredAirCorners, HeightProvider maximumTopY) {
 		super(config);
-		this.entries = entries;
-		this.startHeight = startHeight;
+		this.bottomStructure = bottomStructure;
+		this.middleStructure = middleStructure;
+		this.topStructure = topStructure;
+		this.topStructureGroundLevel = topStructureGroundLevel;
+		this.requiredAirCorners = requiredAirCorners;
+		this.maximumTopY = maximumTopY;
 	}
 	
 	@Override
@@ -62,28 +68,24 @@ public class ConservatoryEntranceStructure extends Structure {
 
 		int x = context.chunkPos().getMinBlockX() + chunkRandom.nextInt(16);
 		int z = context.chunkPos().getMinBlockZ() + chunkRandom.nextInt(16);
-		if (this.entries.isEmpty()) {
-			return Optional.empty();
-		}
 
 		Rotation rotation = Rotation.getRandom(chunkRandom);
-		Entry entry = this.entries.get(chunkRandom.nextInt(this.entries.size()));
 		StructureTemplateManager templateManager = context.structureTemplateManager();
-		StructureTemplate bottomTemplate = templateManager.getOrCreate(entry.bottomStructure);
-		StructureTemplate middleTemplate = templateManager.getOrCreate(entry.middleStructure);
-		StructureTemplate topTemplate = templateManager.getOrCreate(entry.topStructure);
-		StructurePoolElement bottomElement = getPoolElement(entry.bottomStructure);
-		StructurePoolElement middleElement = getPoolElement(entry.middleStructure);
-		StructurePoolElement topElement = getPoolElement(entry.topStructure);
+		StructureTemplate bottomTemplate = templateManager.getOrCreate(this.bottomStructure);
+		StructureTemplate middleTemplate = templateManager.getOrCreate(this.middleStructure);
+		StructureTemplate topTemplate = templateManager.getOrCreate(this.topStructure);
+		StructurePoolElement bottomElement = getPoolElement(this.bottomStructure);
+		StructurePoolElement middleElement = getPoolElement(this.middleStructure);
+		StructurePoolElement topElement = getPoolElement(this.topStructure);
 		Vec3i bottomSize = bottomElement.getSize(templateManager, rotation);
 		Vec3i middleSize = middleElement.getSize(templateManager, rotation);
 		Vec3i topSize = topElement.getSize(templateManager, rotation);
 		if (bottomSize.getY() <= 0 || middleSize.getY() <= 0 || topSize.getY() <= 0) {
-			throw new IllegalStateException("ConservatoryEntrance: At least one entry template is empty: " + entry);
+			throw new IllegalStateException("ConservatoryEntrance: At least one template is empty: " + this.bottomStructure + ", " + this.middleStructure + ", " + this.topStructure);
 		}
 		int bottomY = context.heightAccessor().getMinBuildHeight() + 1;
-		int startY = this.startHeight.sample(chunkRandom, heightContext);
-		int maxTopY = Math.min(startY, context.heightAccessor().getMaxBuildHeight() - topSize.getY() - 1);
+		int sampledMaxTopY = this.maximumTopY.sample(chunkRandom, heightContext);
+		int maxTopY = Math.min(sampledMaxTopY, context.heightAccessor().getMaxBuildHeight() - topSize.getY() - 1);
 		BlockPos bottomPos = new BlockPos(x, bottomY, z);
 		List<StructureTemplate.StructureBlockInfo> bottomConnectors = getStructureBlockInfos(bottomTemplate, rotation);
 		List<StructureTemplate.StructureBlockInfo> middleConnectors = getStructureBlockInfos(middleTemplate, rotation);
@@ -95,7 +97,7 @@ public class ConservatoryEntranceStructure extends Structure {
 		Optional<BlockPos> repeatedMiddleOffset = middleJunction.map(junction -> getDestinationOrigin(junction, middleConnectors, middleConnectors));
 		Optional<BlockPos> topOffset = topJunction.map(junction -> getDestinationOrigin(junction, middleConnectors, topConnectors));
 		if (topOffset.isEmpty()) {
-			throw new IllegalStateException("ConservatoryEntrance: no matching connection between middle and top structures found: " + entry);
+			throw new IllegalStateException("ConservatoryEntrance: no matching connection between middle and top structures found: " + this.middleStructure + " and " + this.topStructure);
 		}
 		BlockPos centeredTopOffset = getCenteredOffset(bottomElement, topElement, templateManager, rotation);
 		int topX = x + centeredTopOffset.getX();
@@ -106,14 +108,14 @@ public class ConservatoryEntranceStructure extends Structure {
 		if (firstMiddleOffset.isPresent() && repeatedMiddleOffset.isPresent()) {
 			middleToMiddleOffset = repeatedMiddleOffset.get().getY();
 			if (middleToMiddleOffset <= 0) {
-				throw new IllegalStateException("ConservatoryEntrance: Middle jigsaw has invalid layout: " + entry.middleStructure);
+				throw new IllegalStateException("ConservatoryEntrance: Middle jigsaw has invalid layout: " + this.middleStructure);
 			}
 			topX = x + firstMiddleOffset.get().getX() + topOffset.get().getX();
 			topZ = z + firstMiddleOffset.get().getZ() + topOffset.get().getZ();
 			alignmentY = bottomY + firstMiddleOffset.get().getY() + topOffset.get().getY();
 			minimumTopY = Math.max(minimumTopY, alignmentY);
 		} else if (!bottomConnectors.isEmpty() || !middleConnectors.isEmpty()) {
-			throw new IllegalStateException("ConservatoryEntrance: jigsaw connectors do not match: " + entry);
+			throw new IllegalStateException("ConservatoryEntrance: jigsaw connectors do not match: " + this.bottomStructure + " and " + this.middleStructure);
 		}
 		BlockPos topBasePos = new BlockPos(topX, alignmentY, topZ);
 		Optional<BlockPos> topPosition = findValidTopPiecePosition(context, topBasePos, minimumTopY, maxTopY, topElement, rotation, alignmentY, middleToMiddleOffset, repeatedMiddleOffset.get());
@@ -122,7 +124,7 @@ public class ConservatoryEntranceStructure extends Structure {
 		}
 
 		BlockPos topPos = topPosition.get();
-		return Optional.of(new Structure.GenerationStub(topPos, (builder) -> generatePieces(builder, context, bottomPos, topPos, entry, bottomSize, middleSize, rotation, bottomJunction, middleJunction, topJunction, firstMiddleOffset, repeatedMiddleOffset, topOffset)));
+		return Optional.of(new Structure.GenerationStub(topPos, (builder) -> generatePieces(builder, context, bottomPos, topPos, bottomSize, middleSize, rotation, bottomJunction, middleJunction, topJunction, firstMiddleOffset, repeatedMiddleOffset, topOffset)));
 	}
 
 	private Optional<BlockPos> findValidTopPiecePosition(GenerationContext context, BlockPos basePos, int minY, int maxY, StructurePoolElement topElement, Rotation rotation, int alignmentY, int alignmentStep, BlockPos horizontalStep) {
@@ -144,12 +146,14 @@ public class ConservatoryEntranceStructure extends Structure {
 				
 				int touchingAirCount = 0;
 				for (NoiseColumn column : cornerColumns) {
-					if (column.getBlock(currentTopPiecePos.getY() + 1).isAir()) {
+					if (column.getBlock(currentTopPiecePos.getY() + this.topStructureGroundLevel).isSolid()) {
 						touchingAirCount++;
-						if (touchingAirCount == REQUIRED_AIR_CORNERS) {
-							return Optional.of(currentTopPiecePos);
-						}
+						
 					}
+				}
+				
+				if (this.requiredAirCorners.matches(touchingAirCount)) {
+					return Optional.of(currentTopPiecePos);
 				}
 			}
 		}
@@ -157,9 +161,9 @@ public class ConservatoryEntranceStructure extends Structure {
 		return Optional.empty();
 	}
 	
-	private void generatePieces(StructurePiecesBuilder builder, Structure.GenerationContext context, BlockPos bottomPos, BlockPos topPos, Entry entry, Vec3i bottomSize, Vec3i middleSize, Rotation rotation, Optional<JigsawJunction> bottomJunction, Optional<JigsawJunction> middleJunction, Optional<JigsawJunction> topJunction, Optional<BlockPos> firstMiddleOffset, Optional<BlockPos> repeatedMiddleOffset, Optional<BlockPos> topOffset) {
-		StructurePoolElement bottomElement = getPoolElement(entry.bottomStructure);
-		StructurePoolElement middleElement = getPoolElement(entry.middleStructure);
+	private void generatePieces(StructurePiecesBuilder builder, Structure.GenerationContext context, BlockPos bottomPos, BlockPos topPos, Vec3i bottomSize, Vec3i middleSize, Rotation rotation, Optional<JigsawJunction> bottomJunction, Optional<JigsawJunction> middleJunction, Optional<JigsawJunction> topJunction, Optional<BlockPos> firstMiddleOffset, Optional<BlockPos> repeatedMiddleOffset, Optional<BlockPos> topOffset) {
+		StructurePoolElement bottomElement = getPoolElement(this.bottomStructure);
+		StructurePoolElement middleElement = getPoolElement(this.middleStructure);
 		BlockPos centeredMiddleOffset = getCenteredOffset(bottomElement, middleElement, context.structureTemplateManager(), rotation);
 		int middleX = bottomPos.getX() + centeredMiddleOffset.getX();
 		int middleZ = bottomPos.getZ() + centeredMiddleOffset.getZ();
@@ -200,7 +204,7 @@ public class ConservatoryEntranceStructure extends Structure {
 				previousPiece = addPiece(builder, context, middleElement, previousPos, rotation);
 			}
 		}
-		PoolElementStructurePiece topPiece = addPiece(builder, context, getPoolElement(entry.topStructure), topPos, rotation);
+		PoolElementStructurePiece topPiece = addPiece(builder, context, getPoolElement(this.topStructure), topPos, rotation);
 		if (topJunction.isPresent() && topOffset.isPresent()) {
 			addJunctions(previousPiece, topPiece, offsetJunction(topJunction.get(), previousPos));
 		}

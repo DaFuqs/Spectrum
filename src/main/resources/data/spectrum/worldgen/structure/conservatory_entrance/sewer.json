@@ -1,16 +1,17 @@
 {
   "type": "spectrum:conservatory_entrance",
-  "entries": [
-    {
-      "bottom": "spectrum:conservatory_entrance/sewer/bottom",
-      "middle": "spectrum:conservatory_entrance/sewer/middle",
-      "top": "spectrum:conservatory_entrance/sewer/top"
-    }
-  ],
+  "bottom": "spectrum:conservatory_entrance/sewer/bottom",
+  "middle": "spectrum:conservatory_entrance/sewer/middle",
+  "top": "spectrum:conservatory_entrance/sewer/top",
+  "top_structure_ground_level": 1,
+  "required_air_corners": {
+    "min": 1,
+    "max": 3
+  },
   "biomes": "#spectrum:has_structure/conservatory_entrance",
   "step": "strongholds",
   "terrain_adaptation": "none",
-  "start_height": {
+  "max_y": {
     "type": "minecraft:uniform",
     "min_inclusive": {
       "above_bottom": 0

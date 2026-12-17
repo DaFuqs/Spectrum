@@ -23,11 +23,15 @@
     {
       "structure": "spectrum:conservatory_entrance/shrine",
       "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/green",
+      "weight": 1
     }
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 3,
+    "spacing": 5,
     "separation": 2,
     "salt": 1646207470
   }

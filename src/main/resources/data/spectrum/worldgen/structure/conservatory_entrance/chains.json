@@ -9,7 +9,7 @@
     "max": 3
   },
   "biomes": "#spectrum:has_structure/conservatory_entrance",
-  "step": "strongholds",
+  "step": "underground_structures",
   "terrain_adaptation": "none",
   "max_y": {
     "type": "minecraft:uniform",

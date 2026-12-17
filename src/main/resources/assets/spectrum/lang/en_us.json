@@ -3404,7 +3404,7 @@
   "book.spectrum.guidebook.mod_integration.botania.blackest_lotus_reagent.text": "- +3 positive effects\n- +1 negative effect\n- makes the potion unidentifiable.\\\n\\\n*Do I fancy a gamble?*",
   "book.spectrum.guidebook.mod_integration.botania.least_black_lotus.text": "This one... ummm.... hmmm, yeah.",
   "book.spectrum.guidebook.mod_integration.botania.least_black_lotus_reagent.text": "- +1 positive effect\n- +3 negative effects\n- makes the potion unidentifiable.\\\n\\\n*Do I fancy a gamble?*",
-  "book.spectrum.guidebook.mod_integration.botania.life_essence_reagent.text": "- +2.5 potency\n- -3 yield\\\n\\\nRequires other reagents to increase the yield, otherwise I will end up with nothing...",
+  "book.spectrum.guidebook.mod_integration.botania.gaia_spirit_reagent.text": "- +2.5 potency\n- -3 yield\\\n\\\nRequires other reagents to increase the yield, otherwise I will end up with nothing...",
   "book.spectrum.guidebook.mod_integration.botania.mana_powder_reagent.text": "- +25%% duration\n- 15%% chance to add last effect",
   "book.spectrum.guidebook.mod_integration.botania.pixie_dust_reagent.text": "- creates Lingering Potions & Tipped Arrows\n- -25%% potency",
   "book.spectrum.guidebook.mod_integration.botania.name": "Botania",

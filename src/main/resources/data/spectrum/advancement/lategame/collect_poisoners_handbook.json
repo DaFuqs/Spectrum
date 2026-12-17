@@ -1,5 +1,5 @@
 {
-  "parent": "spectrum:lategame/enter_strange_preservation_ruin",
+  "parent": "spectrum:lategame/enter_dream_gate",
   "display": {
     "icon": {
       "id": "spectrum:poisoners_handbook"
@@ -22,7 +22,7 @@
     "gotten_previous": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:lategame/enter_strange_preservation_ruin"
+        "advancement_identifier": "spectrum:lategame/enter_dream_gate"
       }
     }
   }

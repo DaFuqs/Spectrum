@@ -1,18 +1,18 @@
 {
-  "parent": "spectrum:enter_color_mixing_preservation_ruin",
+  "parent": "spectrum:enter_dike_gate_conservatory_remnant",
   "display": {
     "icon": {
       "id": "spectrum:preservation_chest"
     },
     "title": {
-      "translate": "advancements.spectrum.solve_color_mixing_preservation_ruin.title"
+      "translate": "advancements.spectrum.solve_dike_gate_conservatory_remnant.title"
     },
     "description": {
-      "translate": "advancements.spectrum.solve_color_mixing_preservation_ruin.description"
+      "translate": "advancements.spectrum.solve_dike_gate_conservatory_remnant.description"
     }
   },
   "criteria": {
-    "opened_color_mixing_preservation_chest": {
+    "opened_dike_gate_main_preservation_chest": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
         "player": [
@@ -21,18 +21,18 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "feature": "spectrum:preservation_ruins"
+                "feature": "#spectrum:conservatory_remnants"
               }
             }
           }
         ],
-        "loot_table": "spectrum:chests/color_combinations_cmy"
+        "loot_table": "spectrum:chests/ancient_ruins_main"
       }
     },
     "gotten_previous": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:enter_color_mixing_preservation_ruin"
+        "advancement_identifier": "spectrum:enter_dike_gate_conservatory_remnant"
       }
     }
   }

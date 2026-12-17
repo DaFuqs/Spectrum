@@ -5,13 +5,13 @@
     },
     "hidden": true,
     "title": {
-      "translate": "advancements.spectrum.fail_to_glitch_into_preservation_ruin.title"
+      "translate": "advancements.spectrum.fail_to_glitch_into_conservatory_remnant.title"
     },
     "description": {
-      "translate": "advancements.spectrum.fail_to_glitch_into_preservation_ruin.description"
+      "translate": "advancements.spectrum.fail_to_glitch_into_conservatory_remnant.description"
     }
   },
-  "parent": "spectrum:find_preservation_ruins",
+  "parent": "spectrum:enter_conservatory_remnant",
   "criteria": {
     "yeet": {
       "trigger": "spectrum:preservation_check",

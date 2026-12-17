@@ -6,7 +6,7 @@
     "advancement_gotten": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:find_preservation_ruins"
+        "advancement_identifier": "spectrum:solve_color_mixing_conservatory_remnant"
       }
     }
   },

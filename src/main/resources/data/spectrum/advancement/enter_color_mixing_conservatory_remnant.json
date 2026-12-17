@@ -1,15 +1,15 @@
 {
-  "parent": "spectrum:find_preservation_ruins",
+  "parent": "spectrum:enter_conservatory_remnant",
   "display": {
     "icon": {
       "id": "spectrum:powder_chiseled_preservation_stone"
     },
     "hidden": true,
     "title": {
-      "translate": "advancements.spectrum.enter_color_mixing_preservation_ruin.title"
+      "translate": "advancements.spectrum.enter_color_mixing_conservatory_remnant.title"
     },
     "description": {
-      "translate": "advancements.spectrum.enter_color_mixing_preservation_ruin.description"
+      "translate": "advancements.spectrum.enter_color_mixing_conservatory_remnant.description"
     }
   },
   "criteria": {
@@ -23,7 +23,7 @@
     "gotten_previous": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:find_preservation_ruins"
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
       }
     }
   }

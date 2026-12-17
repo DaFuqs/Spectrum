@@ -6,14 +6,14 @@
     },
     "hidden": true,
     "title": {
-      "translate": "advancements.spectrum.find_preservation_ruins.title"
+      "translate": "advancements.spectrum.enter_conservatory_remnant.title"
     },
     "description": {
-      "translate": "advancements.spectrum.find_preservation_ruins.description"
+      "translate": "advancements.spectrum.enter_conservatory_remnant.description"
     }
   },
   "criteria": {
-    "in_preservation_ruins": {
+    "in_conservatory": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -22,7 +22,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "spectrum:preservation_ruins"
+                "structures": "#spectrum:conservatory_remnants"
               }
             }
           }

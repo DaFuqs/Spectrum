@@ -1,18 +1,18 @@
 {
-  "parent": "spectrum:enter_wireless_redstone_preservation_ruin",
+  "parent": "spectrum:enter_color_mixing_conservatory_remnant",
   "display": {
     "icon": {
       "id": "spectrum:preservation_chest"
     },
     "title": {
-      "translate": "advancements.spectrum.solve_wireless_redstone_preservation_ruin.title"
+      "translate": "advancements.spectrum.solve_color_mixing_conservatory_remnant.title"
     },
     "description": {
-      "translate": "advancements.spectrum.solve_wireless_redstone_preservation_ruin.description"
+      "translate": "advancements.spectrum.solve_color_mixing_conservatory_remnant.description"
     }
   },
   "criteria": {
-    "opened_wireless_redstone_main_preservation_chest": {
+    "opened_color_mixing_preservation_chest": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
         "player": [
@@ -21,18 +21,18 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "feature": "spectrum:preservation_ruins"
+                "feature": "#spectrum:conservatory_remnants"
               }
             }
           }
         ],
-        "loot_table": "spectrum:chests/wireless_redstone_main"
+        "loot_table": "spectrum:chests/color_combinations_cmy"
       }
     },
     "gotten_previous": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:enter_wireless_redstone_preservation_ruin"
+        "advancement_identifier": "spectrum:enter_color_mixing_conservatory_remnant"
       }
     }
   }

@@ -3,7 +3,7 @@
     "solved_wireless_redstone_ruin": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:solve_wireless_redstone_preservation_ruin"
+        "advancement_identifier": "spectrum:solve_wireless_redstone_conservatory_remnant"
       }
     },
     "entered_undergrowth_manor": {

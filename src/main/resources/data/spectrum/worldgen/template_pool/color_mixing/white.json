@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:conservatory/color_mixing/gray",
+        "location": "spectrum:conservatory_remnant/color_mixing/gray",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -14,7 +14,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:conservatory/color_mixing/light_gray",
+        "location": "spectrum:conservatory_remnant/color_mixing/light_gray",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

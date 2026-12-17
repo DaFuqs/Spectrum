@@ -12,8 +12,10 @@ import net.minecraft.server.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.structure.*;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraft.world.level.portal.*;
 import net.minecraft.world.level.saveddata.*;
 import net.minecraft.world.phys.*;
@@ -70,6 +72,7 @@ public class ConservatoryDataStore extends SavedData {
 	}
 	
 	protected static final int STRUCTURE_HEIGHT = 64;
+	protected static final int STRUCTURE_MAX_OFFSET = 1024 * 128;
 	protected static final int STRUCTURE_OFFSET = 1024;
 	protected static final int MAX_ALLOWED_PLAYER_DISTANCE_FROM_ORIGIN = 512;
 	
@@ -103,21 +106,32 @@ public class ConservatoryDataStore extends SavedData {
 		UUID uuid = player.getUUID();
 		int i = 0;
 		for(Entry entry : this.entries) {
-			if(entry.returnPos.equals(externalPos) && entry.player.equals(uuid)) {
+			if(entry.player.equals(uuid)
+					&& entry.returnLevel.equals(externalLevel.dimension().location())
+					&& entry.returnPos.distManhattan(externalPos) <= 3) {
 				return entry.conservatoryPos;
 			}
 			i++;
 		}
 		
-		BlockPos structurePos = new BlockPos(i * STRUCTURE_OFFSET, STRUCTURE_HEIGHT, 0);
+		int structureOffset = i * STRUCTURE_OFFSET;
+		int xOffset = structureOffset % STRUCTURE_MAX_OFFSET;
+		int zOffset = structureOffset / STRUCTURE_MAX_OFFSET * STRUCTURE_OFFSET;
+		BlockPos structurePos = new BlockPos(xOffset, STRUCTURE_HEIGHT, zOffset);
 		
 		ServerLevel conservatory = externalLevel.getServer().getLevel(SpectrumDimensionKeys.CONSERVATORY_KEY);
 		Structure structure = externalLevel.registryAccess().registry(Registries.STRUCTURE).get().get(structureToGenerate.structure());
 		if(conservatory == null || structure == null) {
 			return null;
 		}
-		placeStructure(conservatory, structure, structurePos);
-		BlockPos conservatoryPos = new ChunkPos(structurePos).getMiddleBlockPosition(STRUCTURE_HEIGHT).offset(structureToGenerate.spawnOffset());
+		StructureStart structureStart = placeStructure(conservatory, structure, structurePos);
+		if (structureStart == null) {
+			return null;
+		}
+		if (!(structureStart.getPieces().getFirst() instanceof PoolElementStructurePiece startPiece)) {
+			throw new IllegalStateException("Conservatory destination structure must start with a pool element piece");
+		}
+		BlockPos conservatoryPos = startPiece.getPosition().offset(StructureTemplate.transform(structureToGenerate.spawnOffset(), Mirror.NONE, startPiece.getRotation(), BlockPos.ZERO));
 		
 		Entry newEntry = new Entry(uuid, externalLevel.dimension().location(), externalPos, conservatoryPos);
 		this.entries.add(newEntry);
@@ -148,19 +162,20 @@ public class ConservatoryDataStore extends SavedData {
 		return null;
 	}
 	
-	private static void placeStructure(ServerLevel conservatory, Structure structure, BlockPos pos) {
+	private static @Nullable StructureStart placeStructure(ServerLevel conservatory, Structure structure, BlockPos pos) {
 		ChunkGenerator chunkgenerator = conservatory.getChunkSource().getGenerator();
 		StructureStart structurestart = structure.generate(conservatory.registryAccess(), chunkgenerator, chunkgenerator.getBiomeSource(), conservatory.getChunkSource().randomState(),
 				conservatory.getStructureManager(), conservatory.getSeed(), new ChunkPos(pos), 0, conservatory, (b) -> true);
 		
 		if (!structurestart.isValid()) {
-			return;
+			return null;
 		}
 		
 		BoundingBox boundingbox = structurestart.getBoundingBox();
 		ChunkPos chunkpos = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.minX()), SectionPos.blockToSectionCoord(boundingbox.minZ()));
 		ChunkPos chunkpos1 = new ChunkPos(SectionPos.blockToSectionCoord(boundingbox.maxX()), SectionPos.blockToSectionCoord(boundingbox.maxZ()));
 		ChunkPos.rangeClosed(chunkpos, chunkpos1).forEach((cp) -> structurestart.placeInChunk(conservatory, conservatory.structureManager(), chunkgenerator, conservatory.getRandom(), new BoundingBox(cp.getMinBlockX(), conservatory.getMinBuildHeight(), cp.getMinBlockZ(), cp.getMaxBlockX(), conservatory.getMaxBuildHeight(), cp.getMaxBlockZ()), cp));
+		return structurestart;
 	}
 	
 }

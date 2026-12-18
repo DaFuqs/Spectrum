@@ -136,7 +136,7 @@ public class SpectrumClientEventListeners {
 
 			guiGraphics.pose().pushPose();
 			try {
-				guiGraphics.pose().translate(x + 8, y, 200);
+				guiGraphics.pose().translate(x + 8, y, 0);
 				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
 				guiGraphics.renderItem(component.handler().variant(), 0, 0);
 			} finally {
@@ -152,7 +152,7 @@ public class SpectrumClientEventListeners {
 
 			guiGraphics.pose().pushPose();
 			try {
-				guiGraphics.pose().translate(x + 8, y, 200);
+				guiGraphics.pose().translate(x + 8, y, 0);
 				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
 				guiGraphics.renderItem(contents.getItemUnsafe(0), 0, 0);
 			} finally {

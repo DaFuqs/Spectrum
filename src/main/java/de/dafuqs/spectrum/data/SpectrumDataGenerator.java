@@ -29,6 +29,7 @@ public class SpectrumDataGenerator {
 		generator.addProvider(true, new SpectrumMobEffectTagProvider(output, event.getLookupProvider(), existingFileHelper));
 		generator.addProvider(true, new SpectrumPoiTypeTagProvider(output, event.getLookupProvider(), existingFileHelper));
 		generator.addProvider(true, new SpectrumInkColorTagProvider(output, event.getLookupProvider(), existingFileHelper));
+		generator.addProvider(true, new SpectrumNaturesStaffConversionProvider(output));
 		generator.addProvider(true, new SpectrumCustomTagProvider(output));
 	}
 	

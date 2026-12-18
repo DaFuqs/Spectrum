@@ -1,6 +1,7 @@
 package de.dafuqs.spectrum.data_loaders;
 
 import com.google.gson.*;
+import com.mojang.serialization.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.registries.*;
@@ -14,6 +15,8 @@ import java.util.*;
 public class ColorMappingDataLoader<T> extends SimpleJsonResourceReloadListener {
 	
 	public static final String ID = "ink_color_mapping/%s";
+	public static final Codec<Map<ResourceLocation, List<ResourceLocation>>> CODEC =
+			Codec.unboundedMap(ResourceLocation.CODEC, ResourceLocation.CODEC.listOf());
 	
 	protected final String directory;
 	protected final Registry<T> registry;
@@ -29,27 +32,30 @@ public class ColorMappingDataLoader<T> extends SimpleJsonResourceReloadListener 
 	protected void apply(Map<ResourceLocation, JsonElement> prepared, ResourceManager manager, ProfilerFiller profiler) {
 		mappings.clear();
 		prepared.forEach((identifier, jsonElement) -> {
-			
-			JsonObject jsonObject = jsonElement.getAsJsonObject();
-			for(Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
-				String inkColorString = entry.getKey();
-				InkColor inkColor = SpectrumRegistries.INK_COLOR.get(ResourceLocation.parse(inkColorString));
+
+			DataResult<Map<ResourceLocation, List<ResourceLocation>>> result = CODEC.parse(JsonOps.INSTANCE, jsonElement);
+			if (result.error().isPresent()) {
+				SpectrumCommon.LOGGER.error("[ColorMappingDataLoader] Invalid color mapping at {}: {}", getFileStringForLocation(identifier), result.error().get().message());
+				return;
+			}
+
+			result.getOrThrow().forEach((inkColorId, valueIds) -> {
+				InkColor inkColor = SpectrumRegistries.INK_COLOR.get(inkColorId);
 				if(inkColor == null) {
-					SpectrumCommon.LOGGER.error("[ColorMappingDataLoader] Invalid ink color: {} at: {}", inkColorString, getFileStringForLocation(identifier));
-					continue;
+					SpectrumCommon.LOGGER.error("[ColorMappingDataLoader] Invalid ink color: {} at: {}", inkColorId, getFileStringForLocation(identifier));
+					return;
 				}
-				
-				for(JsonElement e :  entry.getValue().getAsJsonArray()) {
-					String s = e.getAsString();
-					Optional<T> value = this.registry.getOptional(ResourceLocation.parse(s));
+
+				for (ResourceLocation valueId : valueIds) {
+					Optional<T> value = this.registry.getOptional(valueId);
 					if(value.isEmpty()) {
-						SpectrumCommon.LOGGER.error("[ColorMappingDataLoader] Invalid value for ink color {}: {} at: {}", inkColorString, s, getFileStringForLocation(identifier));
+						SpectrumCommon.LOGGER.error("[ColorMappingDataLoader] Invalid value for ink color {}: {} at: {}", inkColorId, valueId, getFileStringForLocation(identifier));
 						continue;
 					}
-					
+
 					mappings.put(value.get(), inkColor);
 				}
-			}
+			});
 		});
 	}
 	

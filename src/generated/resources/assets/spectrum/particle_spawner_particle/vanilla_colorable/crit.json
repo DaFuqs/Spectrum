@@ -1,0 +1,5 @@
+{
+  "gui_texture": "minecraft:critical_hit",
+  "particle_type": "minecraft:crit",
+  "supports_coloring": true
+}

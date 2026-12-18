@@ -1,0 +1,29 @@
+{
+  "chance": 0.25,
+  "entities": [
+    {
+      "entity_type": "minecraft:wither_skeleton",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:drowned",
+      "weight": 5
+    },
+    {
+      "entity_type": "spectrum:eraser",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:skeleton",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:creeper",
+      "weight": 2
+    }
+  ],
+  "fluids": [
+    "spectrum:midnight_solution",
+    "spectrum:flowing_midnight_solution"
+  ]
+}

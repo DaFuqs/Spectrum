@@ -1,0 +1,27 @@
+{
+  "chance": 0.02,
+  "dimension": "minecraft:the_nether",
+  "entities": [
+    {
+      "entity_type": "minecraft:magma_cube",
+      "nbt": {
+        "Size": 4
+      }
+    },
+    {
+      "entity_type": "minecraft:blaze",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:strider",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:fireball"
+    }
+  ],
+  "fluids": [
+    "minecraft:lava",
+    "minecraft:flowing_lava"
+  ]
+}

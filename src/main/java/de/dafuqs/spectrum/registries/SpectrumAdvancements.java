@@ -103,6 +103,7 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation UNLOCK_IDOLS = SpectrumCommon.locate("unlocks/blocks/idols");
 	public static final ResourceLocation UNLOCK_LESSER_POTION_PENDANT = SpectrumCommon.locate("unlocks/trinkets/lesser_potion_pendant");
 	public static final ResourceLocation UNLOCK_NATURES_STAFF = SpectrumCommon.locate("unlocks/items/natures_staff");
+	public static final ResourceLocation UNLOCK_GLASS_AMPOULES = SpectrumCommon.locate("unlocks/items/glass_ampoules");
 	public static final ResourceLocation UNLOCK_BLOODSTONE = SpectrumCommon.locate("unlocks/resources/bloodstone");
 	
 	public static final ResourceLocation UNLOCK_AZURE_DIKE_BELT = SpectrumCommon.locate("unlocks/trinkets/azure_dike_belt");
@@ -122,17 +123,24 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation CRAFT_BOTTLE_OF_FAILING = SpectrumCommon.locate("midgame/craft_bottle_of_failing");
 	public static final ResourceLocation CREATE_MIDNIGHT_ABERRATION = SpectrumCommon.locate("midgame/create_midnight_aberration");
 	public static final ResourceLocation ENTER_DIMENSION = SpectrumCommon.locate("midgame/enter_dimension");
+	public static final ResourceLocation ENTER_LIQUID_CRYSTAL = SpectrumCommon.locate("midgame/enter_liquid_crystal");
 	public static final ResourceLocation FIND_EXCAVATION_SITE = SpectrumCommon.locate("lategame/find_excavation_site");
 	public static final ResourceLocation MIDGAME = SpectrumCommon.locate("midgame/spectrum_midgame");
+	public static final ResourceLocation GET_AZURE_DIKE_CHARGE = SpectrumCommon.locate("midgame/get_azure_dike_charge");
 	public static final ResourceLocation LATEGAME = SpectrumCommon.locate("lategame/spectrum_lategame");
 	public static final ResourceLocation ENDGAME = SpectrumCommon.locate("endgame/spectrum_endgame");
 	public static final ResourceLocation BREAK_DECAYED_BEDROCK = locate("midgame/break_decayed_bedrock");
 	public static final ResourceLocation MYSTERIOUS_LOCKET_SOCKETING = SpectrumCommon.locate("unlocks/mysterious_locket_socketing");
 	public static final ResourceLocation PLUCK_RESPLENDENT_FEATHER = SpectrumCommon.locate("pluck_resplendent_feather");
 	public static final ResourceLocation STRIKE_UP_HUMMINGSTONE_HYMN = SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn");
+	public static final ResourceLocation INTERACT_WITH_DOOMBLOOM = SpectrumCommon.locate("hidden/interact_with_doombloom");
+	public static final ResourceLocation VISIT_HOWLING_SPIRES = SpectrumCommon.locate("hidden/visit_dd_biomes/howling_spires");
+	public static final ResourceLocation COLLECT_VANILLA_ECHO_SHARD = SpectrumCommon.locate("hidden/collect_vanilla/echo_shard");
+	public static final ResourceLocation COLLECT_VANILLA_NAUTILUS_SHELL = SpectrumCommon.locate("hidden/collect_vanilla/nautilus_shell");
 	public static final ResourceLocation VIVISECT_KINDLING = SpectrumCommon.locate("mod_integration/neepmeat/vivisect_kindling");
 	
 	public static final ResourceLocation COLLECT_ALL_BASIC_PIGMENTS_BESIDES_BROWN = SpectrumCommon.locate("collect_all_basic_pigments_besides_brown");
+	public static final ResourceLocation COLLECT_SHIMMERSTONE = SpectrumCommon.locate("collect_shimmerstone");
 	public static final ResourceLocation COLLECT_TOPAZ = SpectrumCommon.locate("hidden/collect_shards/topaz");
 	public static final ResourceLocation COLLECT_AMETHYST = SpectrumCommon.locate("hidden/collect_shards/amethyst");
 	public static final ResourceLocation COLLECT_CITRINE = SpectrumCommon.locate("hidden/collect_shards/citrine");

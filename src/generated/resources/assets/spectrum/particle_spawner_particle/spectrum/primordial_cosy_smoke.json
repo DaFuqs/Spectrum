@@ -1,0 +1,5 @@
+{
+  "gui_texture": "spectrum:large_primordial_smoke_0",
+  "particle_type": "spectrum:primordial_cosy_smoke",
+  "unlock_identifier": "spectrum:hidden/interact_with_doombloom"
+}

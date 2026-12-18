@@ -1,0 +1,10 @@
+{
+  "biome": "spectrum:razor_edge",
+  "environmental_data": {
+    "environmental_lighting_multiplier": 0.9,
+    "fog_brightness_multiplier": 0.8,
+    "fog_far_multiplier": 0.75,
+    "fog_near_multiplier": 0.5,
+    "ultradark": true
+  }
+}

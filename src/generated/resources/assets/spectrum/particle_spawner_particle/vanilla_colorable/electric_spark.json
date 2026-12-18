@@ -1,0 +1,5 @@
+{
+  "gui_texture": "minecraft:glow",
+  "particle_type": "minecraft:electric_spark",
+  "supports_coloring": true
+}

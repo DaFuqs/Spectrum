@@ -1,0 +1,17 @@
+{
+  "biome": "spectrum:deep_barrens",
+  "color_grading": {
+    "bloom": 0.2,
+    "rubedo": 0.0,
+    "saturation": 0.75,
+    "temperature": 55.0,
+    "threshold": 0.7
+  },
+  "environmental_data": {
+    "environmental_lighting_multiplier": 0.75,
+    "fog_brightness_multiplier": 0.75,
+    "fog_far_multiplier": 1.0,
+    "fog_near_multiplier": 0.75,
+    "ultradark": true
+  }
+}

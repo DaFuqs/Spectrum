@@ -1,5 +1,10 @@
 package de.dafuqs.spectrum.registries;
 
+import com.klikli_dev.modonomicon.book.*;
+import com.klikli_dev.modonomicon.item.*;
+import com.klikli_dev.modonomicon.networking.*;
+import com.klikli_dev.modonomicon.platform.*;
+import com.klikli_dev.modonomicon.registry.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
@@ -31,6 +36,7 @@ import net.neoforged.neoforge.common.*;
 import org.jspecify.annotations.*;
 
 import java.util.*;
+import java.util.function.*;
 
 public class SpectrumItemProjectileBehaviors {
 	
@@ -333,6 +339,21 @@ public class SpectrumItemProjectileBehaviors {
 				return stack;
 			}
 		}, () -> ItemPredicate.Builder.item().of(SpectrumItems.CRAFTING_TABLET.get()).build());
+		
+		ItemProjectileBehavior.register(new ItemProjectileBehavior.Default() {
+			@Override
+			public ItemStack onEntityHit(ItemProjectileEntity projectile, ItemStack stack, @Nullable Entity owner, EntityHitResult hitResult) {
+				if (hitResult.getEntity() instanceof ServerPlayer target) {
+					Book book = ModonomiconItem.getBook(stack);
+					if (book != null) {
+						stack.set(DataComponentRegistry.BOOK_OPEN.get(), true);
+						Services.NETWORK.sendTo(target, new OpenBookOnClientMessage(book.getId()));
+					}
+					target.getInventory().add(stack);
+				}
+				return stack;
+			}
+		}, () -> ItemPredicate.Builder.item().of(SpectrumItems.GUIDEBOOK.get()).build());
 	}
 	
 }

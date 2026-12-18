@@ -2,7 +2,7 @@
   "type": "spectrum:ink_converting",
   "ingredient": [
     {
-      "item": "botania:orange_petal"
+      "item": "botania:orange_mystical_petal"
     }
   ],
   "ink_color": "spectrum:orange",

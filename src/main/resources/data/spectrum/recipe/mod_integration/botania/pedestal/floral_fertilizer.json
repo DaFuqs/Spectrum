@@ -14,7 +14,7 @@
     "S": "#spectrum:pigments"
   },
   "result": {
-    "id": "botania:fertilizer",
+    "id": "botania:floral_fertilizer",
     "count": 4
   },
   "required_advancement": "spectrum:collect_pigment",

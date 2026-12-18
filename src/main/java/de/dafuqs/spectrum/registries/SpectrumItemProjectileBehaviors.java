@@ -36,7 +36,6 @@ import net.neoforged.neoforge.common.*;
 import org.jspecify.annotations.*;
 
 import java.util.*;
-import java.util.function.*;
 
 public class SpectrumItemProjectileBehaviors {
 	
@@ -171,19 +170,21 @@ public class SpectrumItemProjectileBehaviors {
 			
 			@Override
 			public ItemStack onBlockHit(ItemProjectileEntity projectile, ItemStack accelerator, @Nullable Entity owner, BlockHitResult hitResult) {
-				Optional<ItemStack> optionalAcceleratorContentStack = OmniAcceleratorItem.getFirstStack(projectile.level().registryAccess(), accelerator);
+				Optional<ItemStack> optionalAcceleratorContentStack = OmniAcceleratorItem.getFirstStack(accelerator);
 				if (optionalAcceleratorContentStack.isPresent() && owner instanceof LivingEntity livingOwner) {
 					ItemStack acceleratorContentStack = optionalAcceleratorContentStack.get();
 					
-					Level world = projectile.level();
-					OmniAcceleratorProjectile newProjectile = OmniAcceleratorProjectile.get(optionalAcceleratorContentStack.get());
-					Entity newEntity = newProjectile.createProjectile(acceleratorContentStack, livingOwner, world, accelerator);
+					Level level = projectile.level();
+					OmniAcceleratorProjectile newProjectile;
+					newProjectile = OmniAcceleratorProjectile.get(acceleratorContentStack);
+					float speedMultiplier = OmniAcceleratorItem.getProjectileSpeedMultiplier(level.registryAccess(), acceleratorContentStack);
+					Entity newEntity = newProjectile.createProjectile(acceleratorContentStack, livingOwner, level, accelerator, speedMultiplier);
 					
 					if (newEntity != null) {
 						Vec3 pos = hitResult.getLocation();
 						newEntity.setPosRaw(pos.x(), pos.y(), pos.z());
-						OmniAcceleratorProjectile.setVelocity(newEntity, projectile, 20, world.getRandom().nextFloat() * 360, 0.0F, 2.0F, 1.0F);
-						world.playSound(null, pos.x(), pos.y(), pos.z(), newProjectile.getSoundEffect(), SoundSource.PLAYERS, 0.5F, 0.4F / (world.getRandom().nextFloat() * 0.4F + 0.8F));
+						OmniAcceleratorProjectile.setVelocity(newEntity, projectile, 20, level.getRandom().nextFloat() * 360, 0.0F, 2.0F, 1.0F);
+						level.playSound(null, pos.x(), pos.y(), pos.z(), newProjectile.getSoundEffect(), SoundSource.PLAYERS, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
 						OmniAcceleratorItem.decrementFirstItem(accelerator);
 					}
 				}

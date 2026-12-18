@@ -16,8 +16,7 @@ import net.minecraft.world.phys.shapes.*;
 
 /**
  * Rendering Spectrum's puzzle blocks is done as a custom renderer
- * instead of block entity renderers, since the rendering is based
- * on a game rule which is turned off 99.9% of the time
+ * instead of block entity renderers, since the rendering is not running 99% of the time
  */
 public final class StructureDebugRenderer {
 

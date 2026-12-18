@@ -142,7 +142,7 @@ public class SpectrumLootPoolModifiers {
 				});
 			} else if (key.equals(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse("entities/fox")))) {
 				Holder.Reference<Enchantment> enchant = getTreasureHunter(wrapperLookup);
-				builder.pool(getFoxLootPool(enchant, Fox.Type.RED, new TreasureHunterDropDefinition(SpectrumSkullType.FOX, 0.02F)));
+				builder.pool(getFoxLootPool(enchant, Fox.Type.RED, new TreasureHunterDropDefinition(SpectrumSkullType.FOX_RED, 0.02F)));
 				builder.pool(getFoxLootPool(enchant, Fox.Type.SNOW, new TreasureHunterDropDefinition(SpectrumSkullType.FOX_ARCTIC, 0.02F)));
 			} else if (key.equals(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse("entities/mooshroom")))) {
 				Holder.Reference<Enchantment> enchant = getTreasureHunter(wrapperLookup);
@@ -194,10 +194,10 @@ public class SpectrumLootPoolModifiers {
 				builder.pool(getAxolotlLootPool(enchant, Axolotl.Variant.WILD, new TreasureHunterDropDefinition(SpectrumSkullType.AXOLOTL_WILD, 0.02F)));
 			} else if (key.equals(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse("entities/parrot")))) {
 				Holder.Reference<Enchantment> enchant = getTreasureHunter(wrapperLookup);
-				builder.pool(getParrotLootPool(enchant, Parrot.Variant.RED_BLUE, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_RED, 0.02F)));
+				builder.pool(getParrotLootPool(enchant, Parrot.Variant.RED_BLUE, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_RED_BLUE, 0.02F)));
 				builder.pool(getParrotLootPool(enchant, Parrot.Variant.BLUE, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_BLUE, 0.02F)));
 				builder.pool(getParrotLootPool(enchant, Parrot.Variant.GREEN, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_GREEN, 0.02F)));
-				builder.pool(getParrotLootPool(enchant, Parrot.Variant.YELLOW_BLUE, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_CYAN, 0.02F)));
+				builder.pool(getParrotLootPool(enchant, Parrot.Variant.YELLOW_BLUE, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_YELLOW_BLUE, 0.02F)));
 				builder.pool(getParrotLootPool(enchant, Parrot.Variant.GRAY, new TreasureHunterDropDefinition(SpectrumSkullType.PARROT_GRAY, 0.02F)));
 			} else if (key.equals(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse("entities/frog")))) {
 				Holder.Reference<Enchantment> enchant = getTreasureHunter(wrapperLookup);

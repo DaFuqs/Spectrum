@@ -8,9 +8,13 @@ import net.minecraft.network.chat.*;
 import net.minecraft.network.codec.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
+import net.minecraft.util.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.material.*;
+import org.jetbrains.annotations.*;
 import org.joml.*;
 import org.jspecify.annotations.*;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
@@ -99,15 +103,32 @@ public class InkColor {
 	}
 	
 	public MutableComponent getColoredInkName() {
-		return Component.translatable("ink.suffix", getName()).setStyle(Style.EMPTY.withColor(textColor));
+		return Component.translatable("ink.spectrum.suffix", getName()).setStyle(Style.EMPTY.withColor(textColor));
 	}
 	
 	public Vector3f getColorVec() {
 		return this.colorVec;
 	}
 	
+	public Vector3f getColorVec(float tintStrength) {
+		return new Vector3f(
+				1.0F + (colorVec.x - 1.0F) * tintStrength,
+				1.0F + (colorVec.y - 1.0F) * tintStrength,
+				1.0F + (colorVec.z - 1.0F) * tintStrength
+		);
+	}
+	
+	@Deprecated(forRemoval = true)
 	public int getColorInt() {
 		return this.colorInt;
+	}
+	
+	public int getColorARGB() {
+		return this.colorInt;
+	}
+	
+	public int getColorRGB() {
+		return FastColor.ARGB32.opaque(this.colorInt);
 	}
 	
 	public int getTextColorInt() {
@@ -116,6 +137,10 @@ public class InkColor {
 	
 	public Vector3f getTextColorVec() {
 		return this.textColorVec;
+	}
+	
+	public MapColor getMapColor() {
+		return getDyeColor().orElse(DyeColor.MAGENTA).getMapColor();
 	}
 	
 	public ResourceLocation getRequiredAdvancement() {

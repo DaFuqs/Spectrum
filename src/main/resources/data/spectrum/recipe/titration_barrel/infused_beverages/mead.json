@@ -3,7 +3,7 @@
   "group": "infused_beverages",
   "ingredients": [
     {
-      "item": "minecraft:honey_bottle",
+      "tag": "c:drinks/honey",
       "count": 4
     }
   ],
@@ -109,8 +109,7 @@
   "required_advancement": "spectrum:triggers/confirmed_drinking_age",
   "neoforge:conditions": [
     {
-      "type": "neoforge:tag_empty",
-      "registry": "minecraft:fluid",
+      "type": "spectrum:fluid_tag_empty",
       "tag": "c:honey"
     }
   ]

@@ -6,7 +6,7 @@
         "min": 3,
         "max": 7
       },
-      "bonus_rolls": 1,
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",

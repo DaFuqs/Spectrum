@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "galvantula-1S",
+            "pokemon": "galvantula",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "37-43",
+            "weight": 31.67,
+            "condition": {
+                "biomes": [
+                    "spectrum:noxshroom_forest"
+                ]
+            }
+        }
+    ]
+}

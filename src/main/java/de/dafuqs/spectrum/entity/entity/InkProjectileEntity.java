@@ -1,11 +1,10 @@
 package de.dafuqs.spectrum.entity.entity;
 
-import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.compat.claims.*;
-import de.dafuqs.spectrum.entity.*;
 import de.dafuqs.spectrum.helpers.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.particle.effect.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.registries.*;
@@ -21,23 +20,19 @@ import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.player.*;
-import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.phys.*;
-import org.jspecify.annotations.*;
 
 import java.util.*;
 
 public class InkProjectileEntity extends MagicProjectileEntity {
 	
-	private static final int COLOR_SPLAT_RANGE = 2;
 	private static final int SPELL_POTENCY = 2;
 	private static final float DAMAGE_PER_POTENCY = 0.5F;
 	
-	private static final EntityDataAccessor<InkColor> COLOR = SynchedEntityData.defineId(InkProjectileEntity.class, SpectrumTrackedDataHandlerRegistry.INK_COLOR);
+	private static final EntityDataAccessor<InkColor> COLOR = SynchedEntityData.defineId(InkProjectileEntity.class, SpectrumEntityDataSerializers.INK_COLOR);
 	
 	public InkProjectileEntity(EntityType<InkProjectileEntity> type, Level world) {
 		super(type, world);
@@ -109,7 +104,7 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 		InkColor inkColor = this.getInkColor();
 		if (amount > 0) {
 			for (int j = 0; j < amount; ++j) {
-				this.level().addParticle(ColoredCraftingParticleEffect.of(inkColor.getColorInt()), this.getRandomX(0.5D), this.getRandomY(), this.getRandomZ(0.5D), 0, 0, 0);
+				this.level().addParticle(ColoredCraftingParticleEffect.of(inkColor.getColorARGB()), this.getRandomX(0.5D), this.getRandomY(), this.getRandomZ(0.5D), 0, 0, 0);
 			}
 		}
 	}
@@ -121,7 +116,7 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 		Entity target = entityHitResult.getEntity();
 		Entity owner = this.getOwner();
 		
-		if (EntityColorProcessorRegistry.colorEntity(target, getInkColor().getDyeColor(), owner instanceof Player player ? player : null)) {
+		if (EntityColorProcessorRegistry.colorEntity(target, Optional.of(getInkColor()), owner instanceof Player player ? player : null)) {
 			target.level().playSound(null, target, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 		
@@ -179,21 +174,11 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 		this.playSound(this.getHitSound(), 1.0F, 1.2F / (this.getRandom().nextFloat() * 0.2F + 0.9F));
 		
 		InkColor inkColor = this.getInkColor();
-		for (BlockPos blockPos : BlockPos.withinManhattan(blockHitResult.getBlockPos(), COLOR_SPLAT_RANGE, COLOR_SPLAT_RANGE, COLOR_SPLAT_RANGE)) {
-			Optional<DyeColor> dyeColor = inkColor.getDyeColor();
-			if (this.level().getBlockState(blockPos).getBlock() instanceof ColorableBlock colorableBlock) {
-				if (!GenericClaimModsCompat.canModify(this.level(), blockPos, this.getOwner())) {
-					continue;
-				}
-				colorableBlock.color(this.level(), blockPos, dyeColor, getOwner());
+		for (BlockPos blockPos : BlockPos.withinManhattan(blockHitResult.getBlockPos(), SPELL_POTENCY, SPELL_POTENCY, SPELL_POTENCY)) {
+			if(blockPos.distSqr(blockHitResult.getBlockPos()) > SPELL_POTENCY * 2.5F) {
 				continue;
 			}
-			if (dyeColor.isPresent()) {
-				@Nullable BlockState coloredBlockState = VariantHelper.getColoredBlockState(this.level(), blockPos, inkColor);
-				if (coloredBlockState != null) {
-					this.level().setBlockAndUpdate(blockPos, coloredBlockState);
-				}
-			}
+			VariantHelper.colorBlockPos(level(), blockPos, inkColor, getOwner(), entity -> true);
 		}
 		
 		affectEntitiesInRange(this.getOwner());
@@ -253,7 +238,7 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 				continue;
 			}
 			
-			if (EntityColorProcessorRegistry.colorEntity(entity, getInkColor().getDyeColor(), owner instanceof Player player ? player : null)) {
+			if (EntityColorProcessorRegistry.colorEntity(entity, Optional.of(getInkColor()), owner instanceof Player player ? player : null)) {
 				entity.level().playSound(null, entity, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
 			
@@ -290,11 +275,10 @@ public class InkProjectileEntity extends MagicProjectileEntity {
 		InkColor inkColor = getInkColor();
 		Level world = level();
 		Vec3 targetPos = position();
-		Vec3 velocity = getDeltaMovement();
 		
-		world.addParticle(ColoredExplosionParticleEffect.of(inkColor.getColorInt()), targetPos.x, targetPos.y, targetPos.z, 0, 0, 0);
-		for (int i = 0; i < 10; i++) {
-			world.addParticle(ColoredCraftingParticleEffect.of(inkColor.getColorInt()), targetPos.x, targetPos.y, targetPos.z, -velocity.x * 3, -velocity.y * 3, -velocity.z * 3);
+		world.addParticle(ColoredExplosionParticleEffect.of(inkColor.getColorARGB()), targetPos.x, targetPos.y, targetPos.z, 0, 0, 0);
+		for (int i = 0; i < 20; i++) {
+			world.addParticle(ColoredFluidRisingParticleEffect.of(inkColor.getColorARGB()), targetPos.x, targetPos.y, targetPos.z, random.triangle(0, 0.2), 0.05 + random.nextFloat() * 0.2, random.triangle(0, 0.2));
 		}
 	}
 	

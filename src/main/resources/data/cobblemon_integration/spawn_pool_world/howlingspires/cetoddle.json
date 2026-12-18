@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "cetoddle-1S",
+            "pokemon": "cetoddle",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "21-34",
+            "weight": 35.5,
+            "condition": {
+                "biomes": [
+                    "spectrum:howling_spires"
+                ]
+            }
+        }
+    ]
+}

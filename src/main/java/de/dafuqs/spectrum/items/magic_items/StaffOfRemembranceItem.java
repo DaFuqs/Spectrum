@@ -39,8 +39,10 @@ public class StaffOfRemembranceItem extends Item implements InkPowered, Prioriti
 		super.appendHoverText(stack, context, tooltip, type);
 		
 		tooltip.add(Component.translatable("item.spectrum.staff_of_remembrance.tooltip").withStyle(ChatFormatting.GRAY));
-		addInkPoweredTooltip(tooltip);
+		addInkPoweredTooltip(stack, tooltip);
 	}
+	
+	
 	
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player user, LivingEntity entity, InteractionHand hand) {
@@ -133,7 +135,7 @@ public class StaffOfRemembranceItem extends Item implements InkPowered, Prioriti
 	}
 	
 	@Override
-	public List<InkColor> getUsedColors() {
+	public List<InkColor> getUsedColors(ItemStack stack) {
 		return List.of(USED_COLOR);
 	}
 	

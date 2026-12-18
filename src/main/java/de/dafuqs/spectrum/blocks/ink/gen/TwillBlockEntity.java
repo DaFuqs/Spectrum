@@ -19,7 +19,7 @@ public class TwillBlockEntity extends InkGeneratorBlockEntity {
 	
 	public static final int MAX_BLOCK_CHECK_DISTANCE_HORIZONTAL = 16;
 	public static final int MAX_BLOCK_CHECK_DISTANCE_UP = 6;
-	public static final long GENERATED_INK_PER_VALID_BLOCK = (long) Math.pow(2, 2);
+	public static final long GENERATED_INK_PER_VALID_BLOCK = (long) Math.pow(2, 3);
 	
 	public TwillBlockEntity(BlockPos blockPos, BlockState blockState) {
 		super(SpectrumBlockEntities.TWILL.get(), blockPos, blockState, 1, 1);
@@ -46,13 +46,18 @@ public class TwillBlockEntity extends InkGeneratorBlockEntity {
 			}
 			PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity((ServerLevel) level,
 					new Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 0.7, worldPosition.getZ() + 0.5),
-					ColoredFluidRisingParticleEffect.of(inkColor.getColorInt()),
+					ColoredFluidRisingParticleEffect.of(inkColor.getColorARGB()),
 					5,
 					new Vec3(0.22, 0.0, 0.22),
 					new Vec3(0.0, 0.1, 0.0)
 			);
 			return true;
 		}
+		return false;
+	}
+	
+	@Override
+	public boolean pauseWhenInactive() {
 		return false;
 	}
 	

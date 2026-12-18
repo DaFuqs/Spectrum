@@ -22,6 +22,7 @@ import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 
@@ -52,12 +53,7 @@ public class RadianceStaffItem extends Item implements InkPowered {
 		BlockState targetBlockState = world.getBlockState(targetPos);
 		if (targetBlockState.isAir()) {
 			if (payForUse(playerEntity, radianceStaff, INK_COST, COST)) {
-				world.setBlock(targetPos, SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState(), 3);
-				return true;
-			}
-		} else if (targetBlockState.is(Blocks.WATER)) {
-			if (payForUse(playerEntity, radianceStaff, INK_COST, COST)) {
-				world.setBlock(targetPos, SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState().setValue(WATERLOGGED, true), 3);
+				world.setBlockAndUpdate(targetPos, SpectrumBlocks.PERSISTENT_LIGHT.get().defaultBlockState().setValue(LEVEL, BlockStateProperties.MAX_LEVEL_15));
 				return true;
 			}
 		}
@@ -98,9 +94,7 @@ public class RadianceStaffItem extends Item implements InkPowered {
 	
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
-		if (!world.isClientSide()) {
-			world.playSound(null, user.getX(), user.getY(), user.getZ(), SpectrumSoundEvents.RADIANCE_STAFF_CHARGING, SoundSource.PLAYERS, 1.0F, 1.0F);
-		}
+		world.playSound(user, user.getX(), user.getY(), user.getZ(), SpectrumSoundEvents.RADIANCE_STAFF_CHARGING, SoundSource.PLAYERS, 1.0F, 1.0F);
 		return ItemUtils.startUsingInstantly(world, user, hand);
 	}
 	
@@ -205,7 +199,7 @@ public class RadianceStaffItem extends Item implements InkPowered {
 	}
 	
 	@Override
-	public List<InkColor> getUsedColors() {
+	public List<InkColor> getUsedColors(ItemStack stack) {
 		return List.of(INK_COST.color());
 	}
 }

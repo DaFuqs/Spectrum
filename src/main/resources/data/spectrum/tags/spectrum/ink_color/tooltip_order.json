@@ -1,0 +1,20 @@
+{
+  "values": [
+    "spectrum:cyan",
+    "spectrum:light_blue",
+    "spectrum:blue",
+    "spectrum:purple",
+    "spectrum:magenta",
+    "spectrum:pink",
+    "spectrum:red",
+    "spectrum:orange",
+    "spectrum:yellow",
+    "spectrum:lime",
+    "spectrum:green",
+    "spectrum:brown",
+    "spectrum:black",
+    "spectrum:gray",
+    "spectrum:light_gray",
+    "spectrum:white"
+  ]
+}

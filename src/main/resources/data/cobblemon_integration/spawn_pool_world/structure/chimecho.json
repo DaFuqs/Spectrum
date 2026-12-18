@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "chimecho-1S",
+            "pokemon": "chimecho",
+            "presets": [
+            
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "22-42",
+            "weight": 30.5,
+            "condition": {
+                "structures": [
+                    "spectrum:undergrowth_manor"
+                ]
+            }
+        }
+    ]
+}

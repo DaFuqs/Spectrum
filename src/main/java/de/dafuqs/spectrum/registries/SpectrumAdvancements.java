@@ -28,6 +28,8 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation REVEAL_STRATINE = locate("milestones/reveal_stratine");
 	public static final ResourceLocation REVEAL_FROSTBITE_RESOURCES = SpectrumCommon.locate("milestones/reveal_frostbite_resources");
 	public static final ResourceLocation REVEAL_INCANDESCENT_RESOURCES = SpectrumCommon.locate("milestones/reveal_incandescent_resources");
+	public static final ResourceLocation REVEAL_COLORED_GRASS = SpectrumCommon.locate("milestones/reveal_colored_grass");
+	public static final ResourceLocation REVEAL_PRISM_SCALE = SpectrumCommon.locate("milestones/reveal_prism_scale");
 	
 	// Milestones with unlocks
 	public static final ResourceLocation UNLOCK_INK_USE = locate("milestones/unlock_ink_use");
@@ -45,8 +47,8 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation PASTEL_NODE_COLORING = SpectrumCommon.locate("unlocks/pastel_network/unlock_pastel_node_coloring");
 	
 	// Paintbrush Abilities
-	public static final ResourceLocation PAINTBRUSH_COLORING = SpectrumCommon.locate("collect_pigment");
-	public static final ResourceLocation PAINTBRUSH_INK_SLINGING = SpectrumCommon.locate("midgame/fill_ink_container");
+	public static final ResourceLocation PAINTBRUSH_COLORING = SpectrumCommon.locate("milestones/unlock_paintbrush_coloring");
+	public static final ResourceLocation PAINTBRUSH_INK_SLINGING = SpectrumCommon.locate("milestones/unlock_paintbrush_ink_slinging");
 	
 	// Enchantments
 	public static final ResourceLocation ENCHANTMENTS_BIG_CATCH = SpectrumCommon.locate("unlocks/enchantments/big_catch");
@@ -115,14 +117,15 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation ASCEND_KINDLING = SpectrumCommon.locate("ascend_kindling");
 	public static final ResourceLocation BREAK_CRACKED_DRAGONBONE = SpectrumCommon.locate("break_cracked_dragonbone");
 	public static final ResourceLocation COLLECT_HIBERNATING_JADE_VINE_BULB = SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb");
-	public static final ResourceLocation COLLECT_NECTARDEW = SpectrumCommon.locate("lategame/collect_nectardew");
+	public static final ResourceLocation COLLECT_NECTARDEW = SpectrumCommon.locate("hidden/collect_nectardew_burgeon");
 	public static final ResourceLocation CRAFT_BOTTLE_OF_FADING = SpectrumCommon.locate("craft_bottle_of_fading");
 	public static final ResourceLocation CRAFT_BOTTLE_OF_FAILING = SpectrumCommon.locate("midgame/craft_bottle_of_failing");
 	public static final ResourceLocation CREATE_MIDNIGHT_ABERRATION = SpectrumCommon.locate("midgame/create_midnight_aberration");
 	public static final ResourceLocation ENTER_DIMENSION = SpectrumCommon.locate("midgame/enter_dimension");
 	public static final ResourceLocation FIND_EXCAVATION_SITE = SpectrumCommon.locate("lategame/find_excavation_site");
-	public static final ResourceLocation LATEGAME = SpectrumCommon.locate("lategame/spectrum_lategame");
 	public static final ResourceLocation MIDGAME = SpectrumCommon.locate("midgame/spectrum_midgame");
+	public static final ResourceLocation LATEGAME = SpectrumCommon.locate("lategame/spectrum_lategame");
+	public static final ResourceLocation ENDGAME = SpectrumCommon.locate("endgame/spectrum_endgame");
 	public static final ResourceLocation BREAK_DECAYED_BEDROCK = locate("midgame/break_decayed_bedrock");
 	public static final ResourceLocation MYSTERIOUS_LOCKET_SOCKETING = SpectrumCommon.locate("unlocks/mysterious_locket_socketing");
 	public static final ResourceLocation PLUCK_RESPLENDENT_FEATHER = SpectrumCommon.locate("pluck_resplendent_feather");

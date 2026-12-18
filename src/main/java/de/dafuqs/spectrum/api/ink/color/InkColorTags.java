@@ -6,6 +6,10 @@ import net.minecraft.tags.*;
 
 public class InkColorTags {
 	
+	// all ink colors should be added there
+	// this tag is responsible for the order of Ink entries in Ink widgets and similar
+	public static final TagKey<InkColor> TOOLTIP_ORDER = getReference("tooltip_order");
+	
 	public static final TagKey<InkColor> ELEMENTAL_COLORS = getReference("elementals");
 	public static final TagKey<InkColor> COMPOUND_COLORS = getReference("compounds");
 	

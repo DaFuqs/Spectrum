@@ -2,13 +2,13 @@
   "type": "spectrum:anvil_crushing",
   "ingredient": [
     {
-      "item": "botania:purple_double_flower"
+      "item": "botania:purple_tall_mystical_flower"
     }
   ],
   "crushedItemsPerPointOfDamage": 2,
   "experience": 0.2,
   "result": {
-    "id": "botania:purple_petal",
+    "id": "botania:purple_mystical_petal",
     "count": 8
   },
   "particleEffectIdentifier": "cloud",

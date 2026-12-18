@@ -12,13 +12,12 @@ public class SpectrumSoundEvents {
 	
 	private static final DeferredRegister<SoundEvent> REGISTRAR = DeferredRegister.create(Registries.SOUND_EVENT, SpectrumCommon.MOD_ID);
 	
-	// Music
+	// Jukebox Songs (mono channel)
 	public static final SoundEvent MUSIC_DISCOVERY = register("music.discovery");
 	public static final SoundEvent MUSIC_CREDITS = register("music.credits");
 	public static final SoundEvent MUSIC_DIVINITY = register("music.divinity");
-	
-	// Fishposting
-	public static final SoundEvent MUSIC_LE_FISHE_AU_CHOCOLAT = register("music.le_fishe_au_chocolat");
+	public static final SoundEvent MUSIC_IT_LL_BE_ALRIGHT = register("music.radiarc_it_ll_be_alright");
+	public static final SoundEvent MUSIC_LE_FISHE_AU_CHOCOLAT = register("music.le_fishe_au_chocolat"); // Fishposting
 	
 	// Music referenced in the biome.jsons
 	public static final SoundEvent MUSIC_DEEPER_DOWN_BLACK_LANGAST = register("music.deeper_down.black_langast");
@@ -298,6 +297,16 @@ public class SpectrumSoundEvents {
 	public static final SoundEvent ENTITY_SPLINTERSPAWN_HURT = register("entity.splinterspawn.hurt");
 	public static final SoundEvent ENTITY_SPLINTERSPAWN_DEATH = register("entity.splinterspawn.death");
 	public static final SoundEvent ENTITY_SPLINTERSPAWN_STEP = register("entity.splinterspawn.step");
+	
+	public static final SoundEvent ENTITY_KOI_AMBIENT = register("entity.koi.ambient");
+	public static final SoundEvent ENTITY_KOI_DEATH = register("entity.koi.hurt");
+	public static final SoundEvent ENTITY_KOI_HURT = register("entity.koi.death");
+	public static final SoundEvent ENTITY_KOI_FLOP = register("entity.koi.flop");
+	
+	public static final SoundEvent ENTITY_CRAWFISH_AMBIENT = register("entity.crawfish.ambient");
+	public static final SoundEvent ENTITY_CRAWFISH_HURT = register("entity.crawfish.hurt");
+	public static final SoundEvent ENTITY_CRAWFISH_DEATH = register("entity.crawfish.death");
+	public static final SoundEvent ENTITY_CRAWFISH_STEP = register("entity.crawfish.step");
 	
 	// OST - AMBIENT
 	public static final SoundEvent OST_AZURE = register("ost.azure");

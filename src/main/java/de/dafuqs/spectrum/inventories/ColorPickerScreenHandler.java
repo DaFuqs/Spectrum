@@ -25,7 +25,7 @@ public class ColorPickerScreenHandler extends BaseInkScreenHandler {
 	@Override
 	public void addBlockEntitySlots() {
 		this.addSlot(new ColorPickerInputSlot(blockEntity, ColorPickerBlockEntity.INPUT_SLOT_ID, 26, 33));
-		this.addSlot(new InkStorageSlot(blockEntity, ColorPickerBlockEntity.INK_SLOT_ID, 133, 33));
+		this.addSlot(new InkSlot(blockEntity, ColorPickerBlockEntity.INK_SLOT_ID, 133, 33));
 	}
 	
 }

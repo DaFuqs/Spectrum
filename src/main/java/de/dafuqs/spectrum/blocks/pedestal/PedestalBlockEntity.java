@@ -103,9 +103,9 @@ public class PedestalBlockEntity extends BaseContainerBlockEntity implements Mul
 					
 					float particleAmount = Support.getIntFromDecimalWithChance(amount * 0.125, world.getRandom());
 					for (int i = 0; i < particleAmount; i++) {
-						float randomX = 2.0F - world.getRandom().nextFloat() * 5;
-						float randomZ = 2.0F - world.getRandom().nextFloat() * 5;
-						world.addParticle(particleEffect, blockPos.getX() + randomX, blockPos.getY(), blockPos.getZ() + randomZ, 0.0D, 0.03D, 0.0D);
+						double randomX = world.getRandom().triangle(blockPos.getX(), 4);
+						double randomZ = world.getRandom().triangle(blockPos.getZ(), 4);
+						world.addParticle(particleEffect, randomX, blockPos.getY(), randomZ, 0.0D, 0.035D, 0.0D);
 					}
 				}
 			}
@@ -846,7 +846,7 @@ public class PedestalBlockEntity extends BaseContainerBlockEntity implements Mul
 			return PedestalRecipeTier.COMPLEX;
 		}
 		
-		multiblock = SpectrumMultiblocks.get(SpectrumMultiblocks.PEDESTAL_COMPLEX_WITHOUT_MOONSTONE);
+		multiblock = SpectrumMultiblocks.get(SpectrumMultiblocks.PEDESTAL_COMPLEX_WITHOUT_ENGRAVINGS);
 		if (multiblock.validate(level, worldPosition.below(), Rotation.NONE)) {
 			SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.trigger((ServerPlayer) this.getOwnerIfOnline(level), multiblock);
 			return PedestalRecipeTier.ADVANCED;
@@ -887,8 +887,10 @@ public class PedestalBlockEntity extends BaseContainerBlockEntity implements Mul
 		setChanged();
 	}
 	
-	public void setInventoryChanged() {
+	@Override
+	public void inventoryChanged() {
 		this.inventoryChanged = true;
+		this.setChanged();
 	}
 	
 }

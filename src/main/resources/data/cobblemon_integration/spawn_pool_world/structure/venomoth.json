@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "venomoth-1S",
+            "pokemon": "venomoth",
+            "presets": [
+                
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "32-43",
+            "weight": 26.5,
+            "condition": {
+                "structures": [
+                    "spectrum:undergrowth_manor"
+                ]
+            }
+        }
+    ]
+}

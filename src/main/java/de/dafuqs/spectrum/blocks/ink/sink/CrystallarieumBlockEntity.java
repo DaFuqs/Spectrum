@@ -6,6 +6,7 @@ import de.dafuqs.spectrum.api.ink.storage.*;
 import de.dafuqs.spectrum.blocks.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.helpers.*;
+import de.dafuqs.spectrum.helpers.InventoryHelper;
 import de.dafuqs.spectrum.particle.effect.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.recipe.crystallarieum.*;
@@ -14,6 +15,7 @@ import de.dafuqs.spectrum.render.animation.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.*;
+import net.minecraft.network.chat.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.entity.item.*;
@@ -24,10 +26,11 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.*;
 import net.neoforged.neoforge.fluids.capability.templates.*;
 import org.jspecify.annotations.*;
+import org.violetmoon.botania.common.helper.*;
 
 import java.util.*;
 
-public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity implements PlayerOwned, InkStorageBlockEntity<IndividualCappedInkStorage>, SpectrumFluidTank.Callback {
+public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity implements PlayerOwned, InkStorageBlockEntity<IndividualCappedInkStorage>, SpectrumFluidTank.Callback, PaintbrushHoverInfo {
 	
 	private final static FlowAnimator.Factory<CrystallarieumBlockEntity> FACTORY;
 	
@@ -71,7 +74,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 		}
 		
 		if (crystallarieum.canWork && crystallarieum.currentRecipe != null) {
-			ParticleOptions particleEffect = ColoredSparkleRisingParticleEffect.of(crystallarieum.currentRecipe.value().getInkColor().getColorInt());
+			ParticleOptions particleEffect = ColoredSparkleRisingParticleEffect.of(crystallarieum.currentRecipe.value().getInkColor().getColorARGB());
 			
 			int amount = 1 + crystallarieum.currentRecipe.value().getInkCostTier();
 			if (Support.getIntFromDecimalWithChance(amount / 20.0, world.getRandom()) > 0) {
@@ -121,11 +124,13 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	private static void tickRecipe(Level level, BlockPos pos, CrystallarieumBlockEntity crystallarieum, RecipeHolder<CrystallarieumRecipe> recipe) {
 		if (crystallarieum.currentAdditive == CrystallarieumAdditive.EMPTY && !recipe.value().growsWithoutAdditive()) {
 			crystallarieum.canWork = false;
+			crystallarieum.updateInClientWorld();
 			return;
 		}
 		
 		if (!recipe.value().getFluid().test(crystallarieum.tank.getFluid())) {
 			crystallarieum.canWork = false;
+			crystallarieum.updateInClientWorld();
 			return;
 		}
 		
@@ -133,10 +138,10 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 		int inkCostBase = recipe.value().getInkCost();
 		if(inkCostBase > 0) {
 			float consumedInkFloat = inkCostBase * crystallarieum.currentAdditive.growthAccelerationMod() * crystallarieum.currentAdditive.inkConsumptionMod();
-			int inkToConsume = Support.getIntFromDecimalWithChance(consumedInkFloat, level.getRandom());
+			int inkToConsume = Math.max(1, Support.getIntFromDecimalWithChance(consumedInkFloat, level.getRandom()));
 			if (crystallarieum.inkStorage.drainEnergy(recipe.value().getInkColor(), inkToConsume) < inkToConsume) {
-				crystallarieum.canWork = false;
 				crystallarieum.setInkDirty();
+				crystallarieum.canWork = false;
 				crystallarieum.updateInClientWorld();
 				return;
 			}
@@ -154,6 +159,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 				crystallarieum.currentAdditive = CrystallarieumAdditive.EMPTY;
 				if (!recipe.value().growsWithoutAdditive()) {
 					crystallarieum.canWork = false;
+					crystallarieum.updateInClientWorld();
 				}
 			}
 		}
@@ -171,6 +177,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 				}
 			} else {
 				crystallarieum.canWork = false;
+				crystallarieum.updateInClientWorld();
 			}
 			crystallarieum.currentGrowthStageTicks = 0;
 		}
@@ -196,7 +203,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
 		super.loadAdditional(nbt, registryLookup);
 		
-		CodecHelper.fromNbt(InkStorageComponent.CODEC, nbt.get("InkStorage")).ifPresent(storage ->
+		CodecHelper.fromNbt(InkStorageComponent.CODEC, nbt.get("ink_storage")).ifPresent(storage ->
 				this.inkStorage = new IndividualCappedInkStorage(storage.maxPerColor(), storage.storedEnergy()));
 		if (nbt.contains("Looper", Tag.TAG_COMPOUND)) {
 			this.tickLooper = TickLooper.fromNbt(nbt.getCompound("Looper"));
@@ -217,7 +224,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
 		super.saveAdditional(nbt, registryLookup);
 		
-		CodecHelper.writeNbt(nbt, "InkStorage", InkStorageComponent.CODEC, new InkStorageComponent(this.inkStorage));
+		CodecHelper.writeNbt(nbt, "ink_storage", InkStorageComponent.CODEC, new InkStorageComponent(this.inkStorage));
 		nbt.put("Looper", this.tickLooper.toNbt());
 		
 		this.tank.writeToNBT(registryLookup, nbt);
@@ -243,18 +250,18 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	/**
 	 * Searches recipes for a valid one using inkAmount and plants the first block of that recipe on top
 	 *
-	 * @param itemStack stack that is tried to plant on top, if a valid recipe
+	 * @param stack stack that is tried to plant on top, if a valid recipe
 	 */
-	public void acceptStack(ItemStack itemStack, boolean creative, @Nullable UUID player) {
+	public void acceptStack(ItemStack stack, boolean creative, @Nullable UUID player) {
 		boolean changed = false;
 		
 		if (level == null) return;
 		
 		if (level.getBlockState(worldPosition.above()).isAir()) {
-			var recipe = level.getRecipeManager().getRecipeFor(SpectrumRecipeTypes.CRYSTALLARIEUM, new SingleRecipeInput(itemStack), level);
+			var recipe = level.getRecipeManager().getRecipeFor(SpectrumRecipeTypes.CRYSTALLARIEUM, new CrystallarieumRecipe.CrystallarieumRecipeInput(stack, getFluidTank().getFluid()), level);
 			if (recipe.isPresent()) {
 				if (!creative) {
-					itemStack.shrink(1);
+					stack.shrink(1);
 				}
 				BlockState placedState = recipe.get().value().getGrowthStages().getFirst();
 				level.setBlockAndUpdate(worldPosition.above(), placedState);
@@ -264,17 +271,17 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 		} else if (this.currentRecipe != null) {
 			ItemStack currentCatalystStack = getItem(ADDITIVE_SLOT_ID);
 			if (currentCatalystStack.isEmpty()) {
-				CrystallarieumAdditive catalyst = this.currentRecipe.value().getAdditive(itemStack);
+				CrystallarieumAdditive catalyst = this.currentRecipe.value().getAdditive(stack);
 				if (catalyst != CrystallarieumAdditive.EMPTY) {
-					setItem(ADDITIVE_SLOT_ID, itemStack.copy());
+					setItem(ADDITIVE_SLOT_ID, stack.copy());
 					if (!creative) {
-						itemStack.setCount(0);
+						stack.setCount(0);
 					}
 					this.currentAdditive = catalyst;
 					changed = true;
 				}
-			} else if (ItemStack.isSameItemSameComponents(currentCatalystStack, itemStack)) {
-				InventoryHelper.combineStacks(currentCatalystStack, itemStack);
+			} else if (ItemStack.isSameItemSameComponents(currentCatalystStack, stack)) {
+				InventoryHelper.combineStacks(currentCatalystStack, stack);
 				changed = true;
 			}
 		}
@@ -307,7 +314,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 			setChanged();
 			updateInClientWorld();
 		} else {
-			this.currentRecipe = recipe == null ? CrystallarieumRecipe.getRecipeForState(level, newState) : recipe;
+			this.currentRecipe = recipe == null ? CrystallarieumRecipe.getRecipeForState(level, newState, getFluidTank().getFluid()) : recipe;
 			if (this.currentRecipe != null) {
 				ItemStack catalystStack = getItem(ADDITIVE_SLOT_ID);
 				if (!catalystStack.isEmpty()) {
@@ -339,6 +346,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	public void setChanged() {
 		super.setChanged();
 		this.canWork = true;
+		updateInClientWorld();
 	}
 	
 	@Override
@@ -388,6 +396,22 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	@Override
 	public void onFluidContentsChanged() {
 		this.inventoryChanged();
+	}
+	
+	@Override
+	public List<Component> getPaintbrushHoverInfo(boolean includeDebugInfo) {
+		if(currentRecipe == null) {
+			return List.of(Component.translatable("spectrum.hover.no_valid_recipe"));
+		}
+		if(currentAdditive == CrystallarieumAdditive.EMPTY && !currentRecipe.value().growsWithoutAdditive()) {
+			return List.of(Component.translatable("spectrum.hover.missing_additive"));
+		}
+		if(!canWork) {
+			return List.of(Component.translatable("spectrum.hover.missing_something" , currentRecipe.value().getInkColor().getColoredInkName()));
+		}
+		return List.of(
+			Component.translatable("spectrum.hover.progress_percent", Support.getSensiblePercentString(this.currentGrowthStageTicks, currentRecipe.value().getSecondsPerGrowthStage() * SECOND))
+		);
 	}
 	
 }

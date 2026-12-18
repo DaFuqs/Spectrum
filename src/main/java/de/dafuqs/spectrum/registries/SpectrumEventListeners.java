@@ -8,12 +8,12 @@ import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
+import de.dafuqs.spectrum.blocks.end_portal.*;
 import de.dafuqs.spectrum.blocks.idols.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
-import de.dafuqs.spectrum.blocks.portal.*;
+import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
-import de.dafuqs.spectrum.dimensions.*;
 import de.dafuqs.spectrum.entity.spawners.*;
 import de.dafuqs.spectrum.events.*;
 import de.dafuqs.spectrum.helpers.*;
@@ -61,9 +61,9 @@ import net.minecraft.world.item.context.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
-import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.bus.api.*;
@@ -84,6 +84,8 @@ import net.neoforged.neoforge.items.*;
 import net.neoforged.neoforge.items.wrapper.*;
 import net.neoforged.neoforgespi.locating.*;
 import org.jspecify.annotations.*;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.*;
 import top.theillusivec4.curios.api.*;
 import top.theillusivec4.curios.api.type.capability.*;
 
@@ -137,24 +139,28 @@ public class SpectrumEventListeners {
 	
 	@SubscribeEvent
 	public static void playerInteraction(PlayerInteractEvent.EntityInteractSpecific event) {
-		if (event.getLevel().isClientSide()) return;
-		
 		Entity target = event.getTarget();
 		Component entityCustomName = target.getCustomName();
-		if (entityCustomName == null || !(target instanceof Cat cat)) return;
+		if (!(target instanceof Cat cat)) return;
 		
 		Player player = event.getEntity();
 		InteractionHand hand = event.getHand();
 		ItemStack itemStack = player.getItemInHand(hand);
 		
+		if(cat.getVariant().equals(SpectrumCatVariants.FELIS) && cat.isFood(itemStack)) {
+			cat.playSound(SoundEvents.CAT_PURR);
+			cat.handleEntityEvent(EntityEvent.TAMING_SUCCEEDED);
+		}
+		
+		if (entityCustomName == null) return;
+		if (event.getLevel().isClientSide()) return;
+		
 		String customName = target.getCustomName().getString().toUpperCase(Locale.ROOT);
 		boolean howMany = customName.equals("AAA") || customName.equals("AAA ❣");
-		if (player instanceof ServerPlayer serverPlayerEntity) {
-			if (itemStack.is(SpectrumItems.STRATINE_GEM) && cat.hasEffect(MobEffects.LEVITATION) && howMany) {
-				Support.grantAdvancementCriterion(serverPlayerEntity, ResourceLocation.fromNamespaceAndPath("spectrum", "midgame/become_enlightened"), "confirmed");
-				cat.removeEffect(MobEffects.LEVITATION);
-				cat.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 1));
-			}
+		if (howMany && player instanceof ServerPlayer serverPlayerEntity && itemStack.is(SpectrumItems.STRATINE_GEM) && cat.hasEffect(MobEffects.LEVITATION)) {
+			Support.grantAdvancementCriterion(serverPlayerEntity, ResourceLocation.fromNamespaceAndPath("spectrum", "midgame/become_enlightened"), "confirmed");
+			cat.removeEffect(MobEffects.LEVITATION);
+			cat.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 600, 1));
 		}
 	}
 	
@@ -201,13 +207,12 @@ public class SpectrumEventListeners {
 	
 	@SubscribeEvent
 	private static void entityTick(EntityTickEvent.Post event) {
-		var entity = event.getEntity();
-		
-		if (entity instanceof LivingEntity living) {
+		if (event.getEntity() instanceof LivingEntity living) {
 			PrimordialFireAttachmentType.tick(living);
 			
-			if (living.level().isClientSide())
+			if (living.level().isClientSide()) {
 				return;
+			}
 			AzureDikeAttachmentType azureDikeAttachment = living.getData(AzureDikeAttachmentType.ATTACHMENT_TYPE);
 			azureDikeAttachment.serverTick(living);
 		}
@@ -222,28 +227,14 @@ public class SpectrumEventListeners {
 		ItemStack handStack = player.getItemInHand(hand);
 		
 		if (handStack.getItem() instanceof PrioritizedEntityInteraction && entity instanceof LivingEntity livingEntity) {
-			return handStack.interactLivingEntity(player, livingEntity, hand);
+			event.setCanceled(true);
+			event.setCancellationResult(handStack.interactLivingEntity(player, livingEntity, hand));
 		}
 		return InteractionResult.PASS;
-		
-	}
-	
-	@SubscribeEvent
-	public static InteractionResult triggerPrioritizedBlockInteraction(PlayerInteractEvent.RightClickBlock event) {
-		Player player = event.getEntity();
-		InteractionHand hand = event.getHand();
-		BlockHitResult hitResult = event.getHitVec();
-		ItemStack handStack = player.getItemInHand(hand);
-		
-		if (handStack.getItem() instanceof PrioritizedBlockInteraction) {
-			return handStack.useOn(new UseOnContext(player, hand, hitResult));
-		}
-		return InteractionResult.PASS;
-		
 	}
 	
 	//Curious: I'm basically checking the sleep timer when the player wakes up here
-	//Curious: Miraculously this works due to a single line in the Player class which is awesome
+	//Curious: Miraculously, this works due to a single line in the Player class which is awesome
 	@SubscribeEvent
 	public static void triggerWhispyCirclet(PlayerWakeUpEvent event) {
 		Player player = event.getEntity();
@@ -252,7 +243,6 @@ public class SpectrumEventListeners {
 			player.setHealth(player.getMaxHealth());
 			MobEffectHelper.clearEffects(player, WhispyCircletItem.EFFECT_CLEAR_PREDICATE);
 		}
-		
 	}
 	
 	@SubscribeEvent
@@ -299,6 +289,13 @@ public class SpectrumEventListeners {
 	@SubscribeEvent
 	public static void tickPastelNetwork(ServerTickEvent.Post event) {
 		MinecraftServer server = event.getServer();
+		
+		try {
+			Pastel.getServerInstance().flushSyncs();
+		} catch (Exception e) {
+			SpectrumCommon.logError("Error syncing Pastel Networks.");
+			e.printStackTrace();
+		}
 		
 		if (!server.tickRateManager().runsNormally()) {
 			return;
@@ -467,8 +464,13 @@ public class SpectrumEventListeners {
 	
 	@SubscribeEvent
 	private static void mobEffectRemoval(MobEffectEvent.Remove event) {
-		if(event.getCure() == null && event.getEffect().is(SpectrumMobEffects.FATAL_SLUMBER)) {
-			FATAL_SLUMBER_CURES.add(event.getEntity());
+		if(event.getEffect().is(SpectrumMobEffects.FATAL_SLUMBER)) {
+			if(event.getCure() == null) {
+				FATAL_SLUMBER_CURES.add(event.getEntity());
+			}
+			if (event.getEntity().isAlive() && event.getEntity() instanceof ServerPlayer serverPlayer && !serverPlayer.isCreative()) {
+				Support.grantAdvancementCriterion(serverPlayer, "lategame/survive_fatal_slumber", "survived_fatal_slumber");
+			}
 		}
 	}
 	
@@ -629,6 +631,21 @@ public class SpectrumEventListeners {
 		});
 	}
 	
+	@SubscribeEvent
+	private static void onPickupXP(PlayerXpEvent.PickupXp event) {
+		for (InteractionHand hand : InteractionHand.values()) {
+			ItemStack handStack = event.getEntity().getItemInHand(hand);
+			if (handStack.getItem() instanceof ExperienceStorageItem) {
+				ExperienceOrb orb = event.getOrb();
+				int orbXp = orb.getValue();
+				if (orbXp < 1) {
+					return;
+				}
+				orb.value = ExperienceStorageItem.addStoredExperience(event.getEntity().registryAccess(), handStack, orbXp);
+			}
+		}
+	}
+	
 	
 	public static void register() {
 		CrossbowShootingCallback.register((world, shooter, crossbow, projectile) -> {
@@ -677,7 +694,7 @@ public class SpectrumEventListeners {
 			if (!shouldDropHead && source.getEntity() instanceof LivingEntity livingAttacker) {
 				int damageSourceTreasureHunt = SpectrumEnchantmentHelper.getEquipmentLevel(
 						serverWorld.registryAccess(),
-						SpectrumEnchantmentKeys.TREASURE_HUNTER,
+						SpectrumEnchantmentKeys.TROPHY_HUNTER,
 						livingAttacker);
 				
 				shouldDropHead = damageSourceTreasureHunt > 0 && serverWorld.getRandom().nextFloat() < 0.2 * damageSourceTreasureHunt;
@@ -694,7 +711,7 @@ public class SpectrumEventListeners {
 	}
 	
 	@SubscribeEvent
-	private static void dropHealingWhenScarred(LivingHealEvent event) {
+	private static void preventHealingWhenScarred(LivingHealEvent event) {
 		if(event.getEntity().hasEffect(SpectrumMobEffects.SCARRED)) {
 			event.setCanceled(true);
 		}
@@ -763,15 +780,17 @@ public class SpectrumEventListeners {
 			float h = target.getHealth();
 			target.setHealth(h - amount);
 			target.getCombatTracker().recordDamage(source, amount);
-			if (target.isDeadOrDying()) {
-				var deathSound = ((LivingEntityAccessor) target).invokeGetDeathSound();
-				if (deathSound != null) {
-					target.makeSound(deathSound);
+			if (!target.checkTotemDeathProtection(source)) {
+				if (target.isDeadOrDying()) {
+					var deathSound = ((LivingEntityAccessor) target).invokeGetDeathSound();
+					if (deathSound != null) {
+						target.makeSound(deathSound);
+					}
+					target.die(source);
 				}
-				target.die(source);
+				event.setCanceled(true);
+				return;
 			}
-			event.setCanceled(true);
-			return;
 		}
 		
 		// If this entity is hit with a SplitDamageItem, damage() gets called recursively for each type of damage dealt
@@ -1046,7 +1065,7 @@ public class SpectrumEventListeners {
 	}
 	
 	@SubscribeEvent
-	private static void onEntityJoinLevel(FinalizeSpawnEvent event) {
+	private static void onEntityJoinLevel(EntityJoinLevelEvent event) {
 		event.getEntity().gameEvent(SpectrumGameEvents.ENTITY_SPAWNED);
 	}
 	

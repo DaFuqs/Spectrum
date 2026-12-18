@@ -4,6 +4,7 @@ import com.mojang.blaze3d.shaders.*;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.datafixers.util.*;
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.ink.*;
 import de.dafuqs.spectrum.api.ink.capability.*;
 import de.dafuqs.spectrum.api.interaction.*;
@@ -18,6 +19,7 @@ import de.dafuqs.spectrum.items.magic_items.*;
 import de.dafuqs.spectrum.items.tooltip.*;
 import de.dafuqs.spectrum.mixin.accessors.*;
 import de.dafuqs.spectrum.particle.render.*;
+import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.registries.*;
 import de.dafuqs.spectrum.render.*;
 import de.dafuqs.spectrum.render.armor.*;
@@ -174,10 +176,14 @@ public class SpectrumClientEventListeners {
 	@SubscribeEvent
 	private static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
 		Pastel.clearClientInstance();
+		UnlockToastManager.clear();
 	}
 	
 	@SubscribeEvent
 	private static void afterClientTick(ClientTickEvent.Post event) {
+		HudRenderers.hoveredCapability = null;
+		HudRenderers.paintbrushHoverInfo = null;
+		
 		Minecraft client = Minecraft.getInstance();
 		ClientLevel world = client.level;
 		Entity cameraEntity = client.getCameraEntity();
@@ -306,8 +312,6 @@ public class SpectrumClientEventListeners {
 	
 	@SubscribeEvent
 	private static void onRenderBlockOutlines(RenderHighlightEvent.Block event) {
-		HudRenderers.hoveredCapability = null;
-		
 		Minecraft client = Minecraft.getInstance();
 		if (client.player == null) {
 			return;
@@ -317,17 +321,19 @@ public class SpectrumClientEventListeners {
 		
 		for (ItemStack handStack : client.player.getHandSlots()) {
 			switch (handStack.getItem()) {
-				case PaintbrushItem paintbrushItem:
+				case PaintbrushItem ignored:
 					InkCapability inkCapability = client.level.getCapability(InkCapabilities.BLOCK, target.getBlockPos());
 					if (inkCapability != null) {
 						HudRenderers.hoveredCapability = inkCapability;
-						return;
 					}
-					break;
-				case ConstructorsStaffItem constructorsStaffItem:
+					if (client.level.getBlockEntity(target.getBlockPos()) instanceof PaintbrushHoverInfo paintbrushHoverInfo) {
+						HudRenderers.paintbrushHoverInfo = paintbrushHoverInfo;
+					}
+					return;
+				case ConstructorsStaffItem ignored:
 					event.setCanceled(renderPlacementStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), target));
 					return;
-				case ExchangeStaffItem exchangeStaffItem:
+				case ExchangeStaffItem ignored:
 					event.setCanceled(renderExchangeStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), handStack, target));
 					return;
 				default:

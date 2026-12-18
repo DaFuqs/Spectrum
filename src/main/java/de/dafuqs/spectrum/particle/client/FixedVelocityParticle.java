@@ -74,7 +74,7 @@ public class FixedVelocityParticle extends TextureSheetParticle {
 			particle.setLifetime((int) (8.0D / (world.getRandom().nextDouble() * 0.8D + 0.2D)));
 			particle.pickSprite(this.spriteProvider);
 			
-			Vector3f color = particleEffect.getColor();
+			Vector3f color = particleEffect.color();
 			particle.setColor(color.x, color.y, color.z);
 			
 			return particle;

@@ -25,6 +25,7 @@ import de.dafuqs.spectrum.blocks.pastel_network.nodes.*;
 import de.dafuqs.spectrum.blocks.pedestal.*;
 import de.dafuqs.spectrum.blocks.potion_workshop.*;
 import de.dafuqs.spectrum.blocks.present.*;
+import de.dafuqs.spectrum.blocks.primordial_fire.*;
 import de.dafuqs.spectrum.blocks.redstone.*;
 import de.dafuqs.spectrum.blocks.spirit_instiller.*;
 import de.dafuqs.spectrum.blocks.spirit_sallow.*;
@@ -69,10 +70,10 @@ public class SpectrumBlockEntities {
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystalApothecaryBlockEntity>> CRYSTAL_APOTHECARY = register("crystal_apothecary", CrystalApothecaryBlockEntity::new, SpectrumBlocks.CRYSTAL_APOTHECARY);
 	
 	// Ink Generators
-	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ColorPickerBlockEntity>> COLOR_PICKER = register("color_picker", ColorPickerBlockEntity::new, SpectrumBlocks.COLOR_PICKER);
-	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TwillBlockEntity>> TWILL = register("twill", TwillBlockEntity::new, SpectrumBlocks.TWILL);
+	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ColorPickerBlockEntity>> COLOR_PICKER = register("color_picker", ColorPickerBlockEntity::new, SpectrumBlocks.COLOR_PICKER, SpectrumBlocks.VINTAGE_COLOR_PICKER);
+	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TwillBlockEntity>> TWILL = register("twill", TwillBlockEntity::new, SpectrumBlocks.TWILL, SpectrumBlocks.BRIGHT_TWILL, SpectrumBlocks.JADE_TWILL);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<VantaclastBlockEntity>> VANTACLAST = register("vantaclast", VantaclastBlockEntity::new, SpectrumBlocks.VANTACLAST);
-	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<DawnbrushBlockEntity>> DAWNBRUSH = register("dawnbrush", DawnbrushBlockEntity::new, SpectrumBlocks.DAWNBRUSH);
+	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<DaydreamerBlockEntity>> DAYDREAMER = register("daydreamer", DaydreamerBlockEntity::new, SpectrumBlocks.DAYDREAMER);
 	
 	// Ink Sinks
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallarieumBlockEntity>> CRYSTALLARIEUM = register("crystallarieum", CrystallarieumBlockEntity::new, SpectrumBlocks.CRYSTALLARIEUM);
@@ -110,10 +111,12 @@ public class SpectrumBlockEntities {
 	
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PreservationControllerBlockEntity>> PRESERVATION_CONTROLLER = register("preservation_controller", PreservationControllerBlockEntity::new, SpectrumBlocks.PRESERVATION_CONTROLLER);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PreservationRoundelBlockEntity>> PRESERVATION_ROUNDEL = register("preservation_roundel", PreservationRoundelBlockEntity::new, SpectrumBlocks.PRESERVATION_ROUNDEL);
+	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PreservationSensorBlockEntity>> PRESERVATION_SENSOR = register("preservation_sensor", PreservationSensorBlockEntity::new, SpectrumBlocks.PRESERVATION_SENSOR);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PreservationBlockDetectorBlockEntity>> PRESERVATION_BLOCK_DETECTOR = register("preservation_block_detector", PreservationBlockDetectorBlockEntity::new, SpectrumBlocks.PRESERVATION_BLOCK_DETECTOR);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PreservationDetectorBlockEntity>> PRESERVATION_DETECTOR = register("preservation_redstone_detector", PreservationDetectorBlockEntity::new, SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<DeepLightBlockEntity>> DEEP_LIGHT = register("deep_light", DeepLightBlockEntity::new, SpectrumBlocks.DEEP_LIGHT_CHISELED_PRESERVATION_STONE);
 	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PlayerTrackerBlockEntity>> PLAYER_TRACKING = register("player_tracking", PlayerTrackerBlockEntity::new, SpectrumBlocks.MANXI, SpectrumBlocks.PRESERVATION_ITEM_BOWL);
+	public static DeferredHolder<BlockEntityType<?>, BlockEntityType<PrimordialCampfireBlockEntity>> PRIMORDIAL_CAMPFIRE = register("primordial_campfire", PrimordialCampfireBlockEntity::new, SpectrumBlocks.PRIMORDIAL_CAMPFIRE);
 	
 	@SafeVarargs
 	private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<? extends Block>... blocks) {
@@ -134,32 +137,85 @@ public class SpectrumBlockEntities {
 		skullBlocksList.addAll(SpectrumWallSkullBlock.getMobWallHeads());
 		
 		event.modify(SpectrumBlockEntities.SKULL.get(), skullBlocksList.toArray(new Block[0]));
+		event.modify(BlockEntityType.BRUSHABLE_BLOCK, SpectrumBlocks.SUSPICIOUS_ASH.get(), SpectrumBlocks.SUSPICIOUS_BLACK_SLUDGE.get(), SpectrumBlocks.SUSPICIOUS_SLUSH.get(), SpectrumBlocks.SUSPICIOUS_ROTTEN_GROUND.get());
+		event.modify(BlockEntityType.SIGN,
+				SpectrumBlocks.BLACK_SIGN.getFirst().get(), SpectrumBlocks.BLACK_SIGN.getSecond().get(),
+				SpectrumBlocks.BLUE_SIGN.getFirst().get(), SpectrumBlocks.BLUE_SIGN.getSecond().get(),
+				SpectrumBlocks.BROWN_SIGN.getFirst().get(), SpectrumBlocks.BROWN_SIGN.getSecond().get(),
+				SpectrumBlocks.CYAN_SIGN.getFirst().get(), SpectrumBlocks.CYAN_SIGN.getSecond().get(),
+				SpectrumBlocks.GRAY_SIGN.getFirst().get(), SpectrumBlocks.GRAY_SIGN.getSecond().get(),
+				SpectrumBlocks.GREEN_SIGN.getFirst().get(), SpectrumBlocks.GREEN_SIGN.getSecond().get(),
+				SpectrumBlocks.LIGHT_BLUE_SIGN.getFirst().get(), SpectrumBlocks.LIGHT_BLUE_SIGN.getSecond().get(),
+				SpectrumBlocks.LIGHT_GRAY_SIGN.getFirst().get(), SpectrumBlocks.LIGHT_GRAY_SIGN.getSecond().get(),
+				SpectrumBlocks.LIME_SIGN.getFirst().get(), SpectrumBlocks.LIME_SIGN.getSecond().get(),
+				SpectrumBlocks.MAGENTA_SIGN.getFirst().get(), SpectrumBlocks.MAGENTA_SIGN.getSecond().get(),
+				SpectrumBlocks.ORANGE_SIGN.getFirst().get(), SpectrumBlocks.ORANGE_SIGN.getSecond().get(),
+				SpectrumBlocks.PINK_SIGN.getFirst().get(), SpectrumBlocks.PINK_SIGN.getSecond().get(),
+				SpectrumBlocks.PURPLE_SIGN.getFirst().get(), SpectrumBlocks.PURPLE_SIGN.getSecond().get(),
+				SpectrumBlocks.RED_SIGN.getFirst().get(), SpectrumBlocks.RED_SIGN.getSecond().get(),
+				SpectrumBlocks.WHITE_SIGN.getFirst().get(), SpectrumBlocks.WHITE_SIGN.getSecond().get(),
+				SpectrumBlocks.YELLOW_SIGN.getFirst().get(), SpectrumBlocks.YELLOW_SIGN.getSecond().get(),
+				
+				SpectrumBlocks.EBONY_NOXWOOD_SIGN.getFirst().get(), SpectrumBlocks.EBONY_NOXWOOD_SIGN.getSecond().get(),
+				SpectrumBlocks.IVORY_NOXWOOD_SIGN.getFirst().get(), SpectrumBlocks.IVORY_NOXWOOD_SIGN.getSecond().get(),
+				SpectrumBlocks.SLATE_NOXWOOD_SIGN.getFirst().get(), SpectrumBlocks.SLATE_NOXWOOD_SIGN.getSecond().get(),
+				SpectrumBlocks.CHESTNUT_NOXWOOD_SIGN.getFirst().get(), SpectrumBlocks.CHESTNUT_NOXWOOD_SIGN.getSecond().get(),
+				
+				SpectrumBlocks.WEEPING_GALA_SIGN.getFirst().get(), SpectrumBlocks.WEEPING_GALA_SIGN.getSecond().get()
+		);
+		
+		event.modify(BlockEntityType.HANGING_SIGN,
+				SpectrumBlocks.BLACK_HANGING_SIGN.getFirst().get(), SpectrumBlocks.BLACK_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.BLUE_HANGING_SIGN.getFirst().get(), SpectrumBlocks.BLUE_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.BROWN_HANGING_SIGN.getFirst().get(), SpectrumBlocks.BROWN_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.CYAN_HANGING_SIGN.getFirst().get(), SpectrumBlocks.CYAN_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.GRAY_HANGING_SIGN.getFirst().get(), SpectrumBlocks.GRAY_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.GREEN_HANGING_SIGN.getFirst().get(), SpectrumBlocks.GREEN_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.LIGHT_BLUE_HANGING_SIGN.getFirst().get(), SpectrumBlocks.LIGHT_BLUE_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.LIGHT_GRAY_HANGING_SIGN.getFirst().get(), SpectrumBlocks.LIGHT_GRAY_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.LIME_HANGING_SIGN.getFirst().get(), SpectrumBlocks.LIME_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.MAGENTA_HANGING_SIGN.getFirst().get(), SpectrumBlocks.MAGENTA_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.ORANGE_HANGING_SIGN.getFirst().get(), SpectrumBlocks.ORANGE_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.PINK_HANGING_SIGN.getFirst().get(), SpectrumBlocks.PINK_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.PURPLE_HANGING_SIGN.getFirst().get(), SpectrumBlocks.PURPLE_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.RED_HANGING_SIGN.getFirst().get(), SpectrumBlocks.RED_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.WHITE_HANGING_SIGN.getFirst().get(), SpectrumBlocks.WHITE_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.YELLOW_HANGING_SIGN.getFirst().get(), SpectrumBlocks.YELLOW_HANGING_SIGN.getSecond().get(),
+				
+				SpectrumBlocks.EBONY_NOXWOOD_HANGING_SIGN.getFirst().get(), SpectrumBlocks.EBONY_NOXWOOD_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.IVORY_NOXWOOD_HANGING_SIGN.getFirst().get(), SpectrumBlocks.IVORY_NOXWOOD_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.SLATE_NOXWOOD_HANGING_SIGN.getFirst().get(), SpectrumBlocks.SLATE_NOXWOOD_HANGING_SIGN.getSecond().get(),
+				SpectrumBlocks.CHESTNUT_NOXWOOD_HANGING_SIGN.getFirst().get(), SpectrumBlocks.CHESTNUT_NOXWOOD_HANGING_SIGN.getSecond().get(),
+				
+				SpectrumBlocks.WEEPING_GALA_HANGING_SIGN.getFirst().get(), SpectrumBlocks.WEEPING_GALA_HANGING_SIGN.getSecond().get()
+		);
 	}
 	
 	public static void registerClient(FMLClientSetupEvent event) {
-		BlockEntityRenderers.register(SpectrumBlockEntities.PEDESTAL.get(), PedestalBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.BOTTOMLESS_BUNDLE.get(), BottomlessBundleBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.HEARTBOUND_CHEST.get(), HeartboundChestBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.COMPACTING_CHEST.get(), CompactingChestBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.FABRICATION_CHEST.get(), FabricationChestBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PRESERVATION_CHEST.get(), SpectrumChestBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.BLACK_HOLE_CHEST.get(), BlackHoleChestBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.UPGRADE_BLOCK.get(), UpgradeBlockBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.FUSION_SHRINE.get(), FusionShrineBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.ENCHANTER.get(), EnchanterBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.ITEM_BOWL.get(), ItemBowlBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.ITEM_ROUNDEL.get(), ItemRoundelBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PRESERVATION_ROUNDEL.get(), ItemRoundelBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.SKULL.get(), SpectrumSkullBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.SPIRIT_INSTILLER.get(), SpiritInstillerBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.JADE_VINE_ROOTS.get(), JadeVineRootsBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.CRYSTALLARIEUM.get(), CrystallarieumBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.COLOR_PICKER.get(), ColorPickerBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PRESERVATION_CONTROLLER.get(), PreservationControllerBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PROJECTOR.get(), ProjectorBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.DEEP_LIGHT.get(), DeepLightBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PLAYER_TRACKING.get(), PlayerTrackingBlockEntityRenderer::new);
-		BlockEntityRenderers.register(SpectrumBlockEntities.PASTEL_NODE.get(), PastelNodeBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PEDESTAL.get(), PedestalBlockEntityRenderer::new);
+		BlockEntityRenderers.register(BOTTOMLESS_BUNDLE.get(), BottomlessBundleBlockEntityRenderer::new);
+		BlockEntityRenderers.register(HEARTBOUND_CHEST.get(), HeartboundChestBlockEntityRenderer::new);
+		BlockEntityRenderers.register(COMPACTING_CHEST.get(), CompactingChestBlockEntityRenderer::new);
+		BlockEntityRenderers.register(FABRICATION_CHEST.get(), FabricationChestBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PRESERVATION_CHEST.get(), SpectrumChestBlockEntityRenderer::new);
+		BlockEntityRenderers.register(BLACK_HOLE_CHEST.get(), BlackHoleChestBlockEntityRenderer::new);
+		BlockEntityRenderers.register(UPGRADE_BLOCK.get(), UpgradeBlockBlockEntityRenderer::new);
+		BlockEntityRenderers.register(FUSION_SHRINE.get(), FusionShrineBlockEntityRenderer::new);
+		BlockEntityRenderers.register(ENCHANTER.get(), EnchanterBlockEntityRenderer::new);
+		BlockEntityRenderers.register(ITEM_BOWL.get(), ItemBowlBlockEntityRenderer::new);
+		BlockEntityRenderers.register(ITEM_ROUNDEL.get(), ItemRoundelBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PRESERVATION_ROUNDEL.get(), ItemRoundelBlockEntityRenderer::new);
+		BlockEntityRenderers.register(SKULL.get(), SpectrumSkullBlockEntityRenderer::new);
+		BlockEntityRenderers.register(SPIRIT_INSTILLER.get(), SpiritInstillerBlockEntityRenderer::new);
+		BlockEntityRenderers.register(JADE_VINE_ROOTS.get(), JadeVineRootsBlockEntityRenderer::new);
+		BlockEntityRenderers.register(CRYSTALLARIEUM.get(), CrystallarieumBlockEntityRenderer::new);
+		BlockEntityRenderers.register(COLOR_PICKER.get(), ColorPickerBlockEntityRenderer::new);
+		BlockEntityRenderers.register(VANTACLAST.get(), VantaclastBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PRESERVATION_CONTROLLER.get(), PreservationControllerBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PROJECTOR.get(), ProjectorBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PLAYER_TRACKING.get(), PlayerTrackingBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PASTEL_NODE.get(), PastelNodeBlockEntityRenderer::new);
+		BlockEntityRenderers.register(PRIMORDIAL_CAMPFIRE.get(), PrimordialCampfireBlockEntityRenderer::new);
 	}
 	
 }

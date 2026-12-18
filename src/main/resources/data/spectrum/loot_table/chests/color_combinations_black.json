@@ -15,7 +15,7 @@
         "min": 3,
         "max": 5
       },
-      "bonus_rolls": 1,
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:loot_table",
@@ -25,7 +25,7 @@
     },
     {
       "rolls": 1,
-      "bonus_rolls": 1,
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:loot_table",

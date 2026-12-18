@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.api.ink.color;
 
+import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
@@ -7,6 +8,8 @@ import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 
 import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
 
 public class InkColors {
 	
@@ -55,21 +58,25 @@ public class InkColors {
 	public static final InkColor LIGHT_GRAY = register("light_gray", new InkColor(DyeColor.LIGHT_GRAY, LIGHT_GRAY_COLOR, WHITE_ADVANCEMENT_ID));
 	public static final InkColor WHITE = register("white", new InkColor(DyeColor.WHITE, WHITE_COLOR, WHITE_ADVANCEMENT_ID));
 	
-	public static final List<InkColor> BUILTIN_COLORS = List.of(
-			CYAN, LIGHT_BLUE, BLUE, PURPLE,
-			MAGENTA, PINK, RED, ORANGE,
-			YELLOW, LIME, GREEN, BROWN,
-			BLACK, GRAY, LIGHT_GRAY, WHITE
-	);
-	
 	protected static InkColor register(String name, InkColor inkColor) {
 		return Registry.register(SpectrumRegistries.INK_COLOR, SpectrumCommon.locate(name), inkColor);
 	}
 	
 	public static void register() {}
 	
-	public static Iterable<InkColor> all() {
-		return SpectrumRegistries.INK_COLOR;
+	public static Iterable<InkColor> ordered() {
+		return SpectrumRegistries.INK_COLOR.getOrCreateTag(InkColorTags.TOOLTIP_ORDER)
+				.stream()
+				.map(Holder::value)
+				.toList();
+	}
+	
+	public static List<InkColor> ordered(Predicate<? super Holder<InkColor>> predicate) {
+		return SpectrumRegistries.INK_COLOR.getOrCreateTag(InkColorTags.TOOLTIP_ORDER)
+				.stream()
+				.filter(predicate)
+				.map(Holder::value)
+				.toList();
 	}
 	
 	public static List<InkColor> elementals() {

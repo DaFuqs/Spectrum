@@ -2,13 +2,7 @@
   "type": "spectrum:pedestal",
   "time": 300,
   "tier": "basic",
-  "colors": {
-    "spectrum:cyan": 0,
-    "spectrum:magenta": 0,
-    "spectrum:yellow": 0,
-    "spectrum:black": 0,
-    "spectrum:white": 0
-  },
+  "colors": {},
   "experience": 1.0,
   "pattern": [
     "CHC",
@@ -30,7 +24,7 @@
         }
       }
     },
-    "H": "minecraft:honey_bottle",
+    "H": "#c:drinks/honey",
     "B": "minecraft:sweet_berries",
     "M": "spectrum:clotted_cream",
     "C": "spectrum:fresh_chocolate"

@@ -24,6 +24,8 @@ public class JadeVineRootsBlock extends BaseEntityBlock implements JadeVine, Nat
 	
 	public static final BooleanProperty DEAD = JadeVine.DEAD;
 	
+	public static final VoxelShape COLLISION_SHAPE = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 16.0D, 10.0D);
+	
 	public JadeVineRootsBlock(Properties settings) {
 		super(settings);
 		this.registerDefaultState(this.stateDefinition.any().setValue(DEAD, false));
@@ -58,6 +60,11 @@ public class JadeVineRootsBlock extends BaseEntityBlock implements JadeVine, Nat
 	
 	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return COLLISION_SHAPE;
+	}
+	
+	@Override
+	protected VoxelShape getInteractionShape(BlockState state, BlockGetter level, BlockPos pos) {
 		return SHAPE;
 	}
 	

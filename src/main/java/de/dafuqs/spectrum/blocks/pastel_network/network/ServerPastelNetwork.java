@@ -5,9 +5,11 @@ import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.pastel_network.nodes.*;
+import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.registries.*;
+import it.unimi.dsi.fastutil.longs.*;
 import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.core.*;
 import net.minecraft.server.level.*;
@@ -29,19 +31,23 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			TickLooper.CODEC.fieldOf("looper").forGetter(b -> b.transferLooper)
 	).apply(i, ServerPastelNetwork::new));
 	
+	public static final int TRANSFER_INTERVAL_TICKS = SpectrumConfig.CONFIG.PastelNetworkInkSyncTicks.get();
+	
 	protected final Map<PastelNodeType, Set<PastelNodeBlockEntity>> loadedNodes = new ConcurrentHashMap<>();
 	
-	// new transfers are checked for every 10 ticks
+	// new transfers are checked every TRANSFER_INTERVAL_TICKS ticks
 	private final TickLooper transferLooper;
 	protected final SchedulerMap<PastelTransmission> transmissions;
 	protected final PastelTransmissionLogic transmissionLogic;
+	protected int loadedNodesVersion = 0;
+	private final LongSet pendingSyncChunks = new LongOpenHashSet();
 	
 	public ServerPastelNetwork(ServerLevel world, UUID uuid, int color) {
-		this(world, uuid, color, new TickLooper(10));
+		this(world, uuid, color, new TickLooper(TRANSFER_INTERVAL_TICKS));
 	}
 	
 	public ServerPastelNetwork(ServerLevel world, PastelNodeBlockEntity initialNode) {
-		this(world, UUID.randomUUID(), initialNode.getPastelNetworkColor(), new TickLooper(10));
+		this(world, UUID.randomUUID(), initialNode.getPastelNetworkColor(), new TickLooper(TRANSFER_INTERVAL_TICKS));
 		addNode(initialNode);
 	}
 	
@@ -60,6 +66,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 	}
 	
 	public boolean addLoadedNode(PastelNodeBlockEntity node) {
+		this.loadedNodesVersion++;
 		return !this.loadedNodes.get(node.getNodeType()).add(node);
 	}
 	
@@ -107,6 +114,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 		//If this node already has a vertex, then all we are doing it is loading it
 		if (graph.containsVertex(node.getBlockPos())) {
 			loadedNodes.get(node.getNodeType()).add(node);
+			this.loadedNodesVersion++;
 			
 		} else {
 			if (addLoadedNode(node)) {
@@ -169,7 +177,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 				blockEntity.ifPresent(pastelNodeBlockEntity -> pastelNodeBlockEntity.setNetworkUUID(null));
 			}
 			
-			PastelNetworkRemovedPayload.send(this);
+			Pastel.getServerInstance().removeNetwork(this.getUUID());
 			return;
 		}
 		
@@ -224,7 +232,7 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			this.removeNode(p, NodeRemovalReason.REMOVED);
 		}
 		
-		PastelNetworkEdgeSyncPayload.send(this, sourcePos);
+		requestSync(sourcePos);
 		this.transmissionLogic.invalidateCache();
 	}
 	
@@ -258,10 +266,11 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 			graph.removeVertex(node.getBlockPos());
 		
 		this.loadedNodes.get(node.getNodeType()).remove(node);
+		this.loadedNodesVersion++;
 		
 		if (reason.checksForNetworkSplit) {
 			checkForNetworkSplit(node.getBlockPos());
-			PastelNetworkEdgeSyncPayload.send(this, node.getBlockPos());
+			requestSync(node.getBlockPos());
 		}
 		if (reason != NodeRemovalReason.REMOVED)
 			node.setNetworkUUID(null);
@@ -297,7 +306,18 @@ public class ServerPastelNetwork extends PastelNetwork<ServerLevel> {
 	
 	public void markDirty(BlockPos syncPos) {
 		this.transmissionLogic.invalidateCache();
-		PastelNetworkEdgeSyncPayload.send(this, syncPos);
+		requestSync(syncPos);
+	}
+	
+	public void requestSync(BlockPos pos) {
+		this.pendingSyncChunks.add(ChunkPos.asLong(pos));
+	}
+	
+	protected void flushSync() {
+		if (!this.pendingSyncChunks.isEmpty()) {
+			PastelNetworkEdgeSyncPayload.send(this, this.pendingSyncChunks);
+			this.pendingSyncChunks.clear();
+		}
 	}
 	
 	protected void tick() {

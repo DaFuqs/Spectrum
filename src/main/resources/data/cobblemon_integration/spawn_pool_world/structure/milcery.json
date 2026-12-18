@@ -1,0 +1,24 @@
+{
+    "enabled": true,
+    "neededInstalledMods": [],
+    "neededUninstalledMods": [],
+    "spawns": [
+        {
+            "id": "milcery-1S",
+            "pokemon": "milcery",
+            "presets": [
+                
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "12-21",
+            "weight": 35.5,
+            "condition": {
+                "structures": [
+                    "spectrum:city_below"
+                ]
+            }
+        }
+    ]
+}

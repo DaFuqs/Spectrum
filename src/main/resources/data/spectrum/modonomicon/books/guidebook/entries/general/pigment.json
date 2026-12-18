@@ -257,8 +257,8 @@
       "text": "book.spectrum.guidebook.pigment.page17.text"
     },
     {
-      "title": "book.spectrum.guidebook.pigment.page18.title",
       "type": "modonomicon:crafting_recipe",
+      "title1": "book.spectrum.guidebook.pigment.page18.title",
       "recipe_id_1": "spectrum:crafting_table/pigment_blocks/magenta_block",
       "text": "book.spectrum.guidebook.pigment.page18.text"
     }

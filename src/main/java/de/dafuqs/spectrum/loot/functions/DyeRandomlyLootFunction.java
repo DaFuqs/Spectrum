@@ -18,7 +18,7 @@ import java.util.*;
 public class DyeRandomlyLootFunction extends LootItemConditionalFunction {
 	
 	public static final MapCodec<DyeRandomlyLootFunction> CODEC = RecordCodecBuilder.mapCodec((instance) -> commonFields(instance).and(instance.group(
-			SpectrumColorHelper.CODEC.listOf().fieldOf("colors").forGetter((function) -> function.colors),
+			SpectrumColorHelper.COLOR_CODEC.listOf().fieldOf("colors").forGetter((function) -> function.colors),
 			Codec.BOOL.optionalFieldOf("show_in_tooltip", false).forGetter((function) -> function.showInTooltip))
 	).apply(instance, DyeRandomlyLootFunction::new));
 	

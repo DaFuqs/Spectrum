@@ -11,6 +11,10 @@ import de.dafuqs.spectrum.entity.entity.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.items.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
+import de.dafuqs.spectrum.particle.*;
+import de.dafuqs.spectrum.particle.client.*;
+import de.dafuqs.spectrum.particle.effect.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
@@ -26,11 +30,13 @@ import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.fml.loading.*;
 import org.jspecify.annotations.*;
 
 import java.util.*;
+import java.util.function.*;
 
 public class PaintbrushItem extends Item implements SignApplicator {
 	
@@ -100,7 +106,11 @@ public class PaintbrushItem extends Item implements SignApplicator {
 	}
 	
 	public static void setColor(ItemStack stack, @Nullable InkColor color) {
-		stack.set(SpectrumDataComponentTypes.INK_COLOR, color);
+		if(color == null) {
+			stack.remove(SpectrumDataComponentTypes.INK_COLOR);
+		} else {
+			stack.set(SpectrumDataComponentTypes.INK_COLOR, color);
+		}
 	}
 	
 	public static Optional<InkColor> getColor(ItemStack stack) {
@@ -112,6 +122,12 @@ public class PaintbrushItem extends Item implements SignApplicator {
 		if (context.getPlayer() != null && context.getPlayer().isCreative() && StructureTriggerSender.tryLinkWithPaintbrush(stack, context.getLevel(), context.getClickedPos(), context.getPlayer())) {
 			return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
 		}
+		
+		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+		if(state.getBlock() instanceof PaintbrushTriggered paintbrushTriggered) {
+			return paintbrushTriggered.checkAndDoPaintbrushTrigger(state, context.getLevel(), context.getClickedPos(), context.getPlayer(), context.getHand()).result();
+		}
+		
 		if (canColor(context.getPlayer()) && tryColorBlock(context)) {
 			return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
 		}
@@ -123,54 +139,25 @@ public class PaintbrushItem extends Item implements SignApplicator {
 		if (inkColor.isEmpty()) {
 			return false;
 		}
-		Optional<DyeColor> dyeColor = inkColor.get().getDyeColor();
 		
-		Level world = context.getLevel();
-		BlockPos pos = context.getClickedPos();
-		BlockState state = world.getBlockState(pos);
-		if (state.getBlock() instanceof ColorableBlock colorableBlock) {
-			if (!colorableBlock.isColor(world, pos, dyeColor)) {
-				if (payBlockColorCost(context.getPlayer(), inkColor.get()) && colorableBlock.color(world, pos, dyeColor, context.getPlayer())) {
-					context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.PAINTBRUSH_PAINT, SoundSource.BLOCKS, 1.0F, 1.0F);
-				} else {
-					context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.USE_FAIL, SoundSource.BLOCKS, 1.0F, 1.0F);
-				}
+		boolean colored = false;
+		Level level = context.getLevel();
+		if (context.getPlayer() != null) {
+			InkColor inkColor1 = inkColor.get();
+			BlockPos pos = context.getClickedPos();
+			colored = VariantHelper.colorBlockPos(level, pos, inkColor1, context.getPlayer(), entity -> entity instanceof Player player && payBlockColorCost(player, inkColor1));
+		}
+		
+		if(colored) {
+			if(level instanceof ServerLevel serverLevel) {
+				PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(serverLevel, 8, context.getClickedPos(), new Vec3(0, -0.05, 0), ColoredFluidRisingParticleEffect.of(inkColor.get().getTextColorInt()), player -> true, context.getClickedFace());
 			}
-			return true;
-		}
-		
-		return cursedColor(context);
-	}
-	
-	private boolean cursedColor(UseOnContext context) {
-		Level world = context.getLevel();
-		if (context.getPlayer() == null) {
-			return false;
-		}
-		
-		Optional<InkColor> optionalInkColor = getColor(context.getItemInHand());
-		if (optionalInkColor.isEmpty()) {
-			return false;
-		}
-		
-		InkColor inkColor = optionalInkColor.get();
-		@Nullable BlockState newBlockState = VariantHelper.getColoredBlockState(context.getLevel(), context.getClickedPos(), inkColor);
-		if (newBlockState == null) {
-			return false;
-		}
-		
-		if (payBlockColorCost(context.getPlayer(), inkColor)) {
-			if (!world.isClientSide()) {
-				world.setBlockAndUpdate(context.getClickedPos(), newBlockState);
-				world.playSound(null, context.getClickedPos(), SpectrumSoundEvents.PAINTBRUSH_PAINT, SoundSource.BLOCKS, 1.0F, 1.0F);
-			}
-			return true;
+			context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.PAINTBRUSH_PAINT, SoundSource.BLOCKS, 1.0F, 1.0F);
 		} else {
-            if (world.isClientSide()) {
-                context.getPlayer().playSound(SpectrumSoundEvents.USE_FAIL, 1.0F, 1.0F);
-            }
+			context.getLevel().playSound(null, context.getClickedPos(), SpectrumSoundEvents.USE_FAIL, SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
-		return false;
+		
+		return colored;
 	}
 	
 	private boolean payBlockColorCost(@Nullable Player player, InkColor inkColor) {
@@ -246,7 +233,7 @@ public class PaintbrushItem extends Item implements SignApplicator {
 			
 			if (color.isPresent()
 					&& payBlockColorCost(user, color.get())
-					&& EntityColorProcessorRegistry.colorEntity(entity, color.get().getDyeColor(), entity instanceof Player player ? player : null)) {
+					&& EntityColorProcessorRegistry.colorEntity(entity, color, entity instanceof Player player ? player : null)) {
 				
 				entity.level().playSound(null, entity, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
 				return InteractionResult.sidedSuccess(world.isClientSide());

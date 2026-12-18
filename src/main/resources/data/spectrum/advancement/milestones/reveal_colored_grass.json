@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "colored_grass": {
+      "trigger": "revelationary:advancement_gotten",
+      "conditions": {
+        "advancement_identifier": "spectrum:color_grass"
+      }
+    }
+  }
+}

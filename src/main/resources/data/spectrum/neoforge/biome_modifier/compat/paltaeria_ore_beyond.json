@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_beyond"
+    }
+  ],
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_end",
+  "features": "spectrum:compat/paltaeria_ore_beyond",
+  "step": "underground_ores"
+}

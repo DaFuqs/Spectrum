@@ -72,7 +72,7 @@ public class CreativeInkAssortmentItem extends Item implements InkStorageItem<Cr
 		
 		var time = player.level().getGameTime() % 864000;
 		
-		for (InkColor inkColor : SpectrumRegistries.INK_COLOR) {
+		for (InkColor inkColor : InkColors.ordered()) {
 			colors.add(inkColor);
 		}
 		

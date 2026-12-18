@@ -65,13 +65,15 @@ public class FusionShrineBlockEntity extends InWorldInteractionBlockEntity imple
 			if (!randomStack.isEmpty()) {
 				Optional<InkColor> optionalItemColor = ColorRegistry.ITEM_COLORS.getInkColor(randomStack.getItem());
 				if (optionalItemColor.isPresent()) {
-					ParticleOptions particleEffect = ColoredCraftingParticleEffect.of(optionalItemColor.get().getColorInt());
+					ParticleOptions particleEffect = ColoredCraftingParticleEffect.of(optionalItemColor.get().getColorARGB());
 					
 					int particleAmount = (int) StrictMath.ceil(randomStack.getCount() / 8.0F);
 					for (int i = 0; i < particleAmount; i++) {
-						float randomX = 3.0F - world.getRandom().nextFloat() * 7;
-						float randomZ = 3.0F - world.getRandom().nextFloat() * 7;
-						world.addParticle(particleEffect, blockPos.getX() + randomX, blockPos.getY(), blockPos.getZ() + randomZ, 0.0D, 0.0D, 0.0D);
+						double randomX = world.getRandom().triangle(blockPos.getX(), 4);
+						double randomZ = world.getRandom().triangle(blockPos.getZ(), 4);
+						double randomXSpeed = world.getRandom().triangle(0.0, 0.05);
+						double randomZSpeed = world.getRandom().triangle(0.0, 0.05);
+						world.addParticle(particleEffect, randomX, blockPos.getY(), randomZ, randomXSpeed, 0.1D, randomZSpeed);
 					}
 				}
 			}
@@ -85,7 +87,7 @@ public class FusionShrineBlockEntity extends InWorldInteractionBlockEntity imple
 			Fluid fluid = this.getTank().getFluid().getFluid();
 			Optional<InkColor> optionalFluidColor = ColorRegistry.FLUID_COLORS.getInkColor(fluid);
 			if (optionalFluidColor.isPresent()) {
-				ParticleOptions particleEffect = ColoredFluidRisingParticleEffect.of(optionalFluidColor.get().getColorInt());
+				ParticleOptions particleEffect = ColoredFluidRisingParticleEffect.of(optionalFluidColor.get().getColorARGB());
 				
 				float randomX = 0.1F + level.getRandom().nextFloat() * 0.8F;
 				float randomZ = 0.1F + level.getRandom().nextFloat() * 0.8F;
@@ -133,7 +135,7 @@ public class FusionShrineBlockEntity extends InWorldInteractionBlockEntity imple
 		
 		// check the crafting conditions from time to time
 		// good for performance because of the many checks
-		if (fusionShrine.craftingTime % 60 == 0) {
+		if (fusionShrine.craftingTime % 120 == 0) {
 			Player lastInteractedPlayer = fusionShrine.getOwnerIfOnline(level);
 			
 			boolean recipeConditionsMet = recipe.value().canPlayerCraft(lastInteractedPlayer) && recipe.value().areConditionMetCurrently((ServerLevel) level, pos);

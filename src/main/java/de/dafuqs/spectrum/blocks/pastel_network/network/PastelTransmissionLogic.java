@@ -33,6 +33,8 @@ public class PastelTransmissionLogic {
 	
 	private DijkstraShortestPath<BlockPos, DefaultEdge> dijkstra;
 	private Map<BlockPos, Map<BlockPos, GraphPath<BlockPos, DefaultEdge>>> pathCache = new HashMap<>();
+	private final Map<PastelPayloadType, Set<PastelNodeBlockEntity>> payloadNodeCache = new HashMap<>();
+	private int payloadNodeCacheVersion = -1;
 	
 	
 	public PastelTransmissionLogic(ServerPastelNetwork network) {
@@ -85,7 +87,7 @@ public class PastelTransmissionLogic {
 	
 	private Set<PastelNodeBlockEntity> getLoadedNodes(@Nullable PastelNodeType type) {
 		if(type == null) {
-			Set<PastelNodeBlockEntity> set = new ObjectArraySet<>();
+			Set<PastelNodeBlockEntity> set = new ReferenceOpenHashSet<>();
 			for(Set<PastelNodeBlockEntity> e : this.network.loadedNodes.values()) {
 				set.addAll(e);
 			}
@@ -95,6 +97,17 @@ public class PastelTransmissionLogic {
 	}
 	
 	public Set<PastelNodeBlockEntity> getLoadedNodes(DeferredHolder<PastelPayloadType, ?> payloadType, @Nullable PastelNodeType nodeType) {
+		if (nodeType == null) {
+			if (this.payloadNodeCacheVersion != this.network.loadedNodesVersion) {
+				this.payloadNodeCache.clear();
+				this.payloadNodeCacheVersion = this.network.loadedNodesVersion;
+			}
+			return Collections.unmodifiableSet(this.payloadNodeCache.computeIfAbsent(payloadType.get(), type -> collectLoadedNodes(payloadType, null)));
+		}
+		return collectLoadedNodes(payloadType, nodeType);
+	}
+	
+	private Set<PastelNodeBlockEntity> collectLoadedNodes(DeferredHolder<PastelPayloadType, ?> payloadType, @Nullable PastelNodeType nodeType) {
 		Set<PastelNodeBlockEntity> nodes = new HashSet<>();
 		var loaded = this.getLoadedNodes(nodeType);
 		for(PastelNodeBlockEntity entity : loaded) {

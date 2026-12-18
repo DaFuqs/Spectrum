@@ -1,5 +1,5 @@
 {
-  "budding_block": "geore:budding_emerald",
+  "budding_block": "geore:budding_tungsten",
   "valid_neighbor_blocks": [
     "geore:small_tungsten_bud",
     "geore:medium_tungsten_bud",

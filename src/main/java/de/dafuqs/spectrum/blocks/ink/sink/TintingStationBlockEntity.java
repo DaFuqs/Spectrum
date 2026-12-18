@@ -34,14 +34,16 @@ import java.util.*;
 
 public class TintingStationBlockEntity extends InkSinkBlockEntity implements MenuProvider {
 	
+	public static final int INVENTORY_SIZE = 3;
 	public static final int INPUT_SLOT_ID = 0;
 	public static final int OUTPUT_SLOT_ID = 1;
+	public static final int INK_SLOT_ID = 2;
 	
 	public static final long TICKS_PER_CONVERSION = 5;
 	public static final long ITEM_COLORING_COST = 10;
 	
 	public TintingStationBlockEntity(BlockPos blockPos, BlockState blockState) {
-		super(SpectrumBlockEntities.TINTING_STATION.get(), blockPos, blockState, 4, 2, INPUT_SLOT_ID);
+		super(SpectrumBlockEntities.TINTING_STATION.get(), blockPos, blockState, 4, INVENTORY_SIZE, INK_SLOT_ID);
 	}
 	
 	public boolean shouldTickLogic(Level world) {
@@ -83,7 +85,7 @@ public class TintingStationBlockEntity extends InkSinkBlockEntity implements Men
 								
 								PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity((ServerLevel) this.getLevel(),
 										new Vec3(this.getBlockPos().getX() + 0.5, this.getBlockPos().getY() + 0.7, this.getBlockPos().getZ() + 0.5),
-										ColoredFluidRisingParticleEffect.of(selectedInkColor.getColorInt()),
+										ColoredFluidRisingParticleEffect.of(selectedInkColor.getColorARGB()),
 										5,
 										new Vec3(0.22, 0.0, 0.22),
 										new Vec3(0.0, 0.1, 0.0)
@@ -123,7 +125,7 @@ public class TintingStationBlockEntity extends InkSinkBlockEntity implements Men
 			i1++;
 		}
 		
-		int j3 = inkColor.getColorInt();
+		int j3 = inkColor.getColorARGB();
 		int i2 = FastColor.ARGB32.red(j3);
 		int j2 = FastColor.ARGB32.green(j3);
 		int k2 = FastColor.ARGB32.blue(j3);
@@ -152,7 +154,7 @@ public class TintingStationBlockEntity extends InkSinkBlockEntity implements Men
 		if(pc == null) {
 			return ItemStack.EMPTY;
 		}
-		int newColor = inkColor.getColorInt();
+		int newColor = inkColor.getColorARGB();
 		if(pc.customColor().isPresent() && pc.customColor().get() == newColor) {
 			return ItemStack.EMPTY;
 		}

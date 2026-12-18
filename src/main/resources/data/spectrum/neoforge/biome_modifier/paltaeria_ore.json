@@ -1,4 +1,13 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "the_beyond"
+      }
+    }
+  ],
   "type": "neoforge:add_features",
   "biomes": "#c:is_end",
   "features": "spectrum:paltaeria_ore",

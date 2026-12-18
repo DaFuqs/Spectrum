@@ -61,7 +61,7 @@
   "ingredient": {
     "item": "minecraft:coal"
   },
-  "ink_color": "spectrum:brown",
+  "ink_color": "spectrum:magenta",
   "ink_cost_tier": 1,
   "seconds_per_growth_stage": 60
 }

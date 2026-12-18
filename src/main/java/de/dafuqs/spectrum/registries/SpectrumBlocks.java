@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.registries;
 
+import com.mojang.datafixers.util.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.blocks.*;
@@ -44,6 +45,7 @@ import de.dafuqs.spectrum.blocks.pedestal.*;
 import de.dafuqs.spectrum.blocks.portal.*;
 import de.dafuqs.spectrum.blocks.potion_workshop.*;
 import de.dafuqs.spectrum.blocks.present.*;
+import de.dafuqs.spectrum.blocks.primordial_fire.*;
 import de.dafuqs.spectrum.blocks.redstone.*;
 import de.dafuqs.spectrum.blocks.shooting_star.*;
 import de.dafuqs.spectrum.blocks.spirit_instiller.*;
@@ -92,7 +94,6 @@ import net.minecraft.world.level.material.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.*;
-import net.neoforged.fml.*;
 import net.neoforged.fml.event.lifecycle.*;
 import net.neoforged.neoforge.registries.*;
 import org.jspecify.annotations.*;
@@ -108,6 +109,8 @@ import static net.minecraft.world.level.block.Blocks.*;
 @SuppressWarnings({"unused"})
 public class SpectrumBlocks {
 	
+	public static final DeferredRegister.Blocks REGISTRAR = DeferredRegister.createBlocks(MOD_ID);
+	
 	private static BlockBehaviour.Properties settings(MapColor mapColor, SoundType blockSoundGroup, float strength) {
 		return BlockBehaviour.Properties.of().mapColor(mapColor).sound(blockSoundGroup).strength(strength);
 	}
@@ -119,9 +122,6 @@ public class SpectrumBlocks {
 	private static BlockBehaviour.Properties craftingBlock(MapColor mapColor, SoundType blockSoundGroup) {
 		return settings(mapColor, blockSoundGroup, 5.0F, 8.0F).isRedstoneConductor(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never).noOcclusion().requiresCorrectToolForDrops();
 	}
-	
-	public static final DeferredRegister.Blocks REGISTRAR = DeferredRegister.createBlocks(MOD_ID);
-	private static final DeferredWorkQueue CLIENT_QUEUE = new DeferredWorkQueue("spectrum_client");
 	
 	public static final DeferredBlock<Block> PEDESTAL_BASIC_TOPAZ = register(pedestal(blockWithItem("pedestal_basic_topaz", () -> new PedestalBlock(craftingBlock(MapColor.DIAMOND, SpectrumSoundTypes.TOPAZ_BLOCK), BuiltinPedestalVariant.BASIC_TOPAZ), block -> new PedestalBlockItem(block, IS.of(), BuiltinPedestalVariant.BASIC_TOPAZ, "item.spectrum.pedestal.tooltip.basic_topaz"))));
 	public static final DeferredBlock<Block> PEDESTAL_BASIC_AMETHYST = register(pedestal(blockWithItem("pedestal_basic_amethyst", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_PURPLE, SoundType.AMETHYST), BuiltinPedestalVariant.BASIC_AMETHYST), block -> new PedestalBlockItem(block, IS.of(), BuiltinPedestalVariant.BASIC_AMETHYST, "item.spectrum.pedestal.tooltip.basic_amethyst"))));
@@ -142,9 +142,12 @@ public class SpectrumBlocks {
 	
 	// Ink Generators
 	public static final DeferredBlock<Block> COLOR_PICKER = register(defaultWestHorizontalFacing(blockWithItem("color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
+	public static final DeferredBlock<Block> VINTAGE_COLOR_PICKER = register(defaultWestHorizontalFacing(blockWithItem("vintage_color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
 	public static final DeferredBlock<Block> TWILL = register(defaultWestHorizontalFacing(blockWithItem("twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
+	public static final DeferredBlock<Block> BRIGHT_TWILL = register(defaultWestHorizontalFacing(blockWithItem("bright_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
+	public static final DeferredBlock<Block> JADE_TWILL = register(defaultWestHorizontalFacing(blockWithItem("jade_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
 	public static final DeferredBlock<Block> VANTACLAST = register(defaultWestHorizontalFacing(blockWithItem("vantaclast", () -> new VantaclastBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
-	public static final DeferredBlock<Block> DAWNBRUSH = register(defaultWestHorizontalFacing(blockWithItem("dawnbrush", () -> new DawnbrushBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
+	public static final DeferredBlock<Block> DAYDREAMER = register(defaultWestHorizontalFacing(blockWithItem("daydreamer", () -> new DaydreamerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
 	
 	// Ink Sinks
 	public static final DeferredBlock<Block> TINTING_STATION = register(defaultWestHorizontalFacing(blockWithItem("tinting_station", () -> new TintingStationBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()), ModelLocationUtils::getModelLocation));
@@ -208,7 +211,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> MOONSTONE_POWDER_BLOCK = register(simple(blockWithItem("moonstone_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.WHITE.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(SAND).mapColor(MapColor.SNOW)))));
 	
 	public static final DeferredBlock<Block> VEGETAL_BLOCK = register(singleton(blockWithItem("vegetal_block", () -> new FlammableBlock(settings(MapColor.GRASS, SoundType.FUNGUS, 2.0F).noOcclusion())), TexturedModel.createDefault(TextureMapping::defaultTexture, SpectrumModelTemplates.TRANSLUCENT_OUTER1)));
-	public static final DeferredBlock<Block> NEOLITH_BLOCK = register(simple(blockWithItem("neolith_block", () -> new Block(settings(MapColor.COLOR_PURPLE, SoundType.COPPER, 6.0F).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM).lightLevel(state -> 13).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)))));
+	public static final DeferredBlock<Block> NEOLITH_BLOCK = register(simple(blockWithItem("neolith_block", () -> new SpectrumDirectionalBlock(settings(MapColor.COLOR_PURPLE, SoundType.COPPER, 6.0F).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM).lightLevel(state -> 13).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)))));
 	// TODO: rename to shattered_bedrock_block
 	public static final DeferredBlock<Block> BEDROCK_DUST_BLOCK = register(simple(blockWithItem("bedrock_dust_block", () -> new BlockWithTooltip(settings(MapColor.STONE, SoundType.STONE, 100.0F, 3600.0F).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM), Component.translatable("spectrum.tooltip.dragon_and_wither_immune")), () -> IS.of(Rarity.UNCOMMON))));
 	
@@ -216,6 +219,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<BismuthBudBlock> LARGE_BISMUTH_BUD = register(cluster(blockWithItem("large_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 6).randomTicks(), SpectrumClusterBlock.GrowthStage.LARGE, (SpectrumClusterBlock) BISMUTH_CLUSTER.get()), () -> IS.of(Rarity.UNCOMMON)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
 	public static final DeferredBlock<BismuthBudBlock> SMALL_BISMUTH_BUD = register(cluster(blockWithItem("small_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 4).randomTicks(), SpectrumClusterBlock.GrowthStage.SMALL, (BismuthBudBlock) LARGE_BISMUTH_BUD.get()), () -> IS.of(Rarity.UNCOMMON)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
 	public static final DeferredBlock<Block> BISMUTH_BLOCK = register(simple(blockWithItem("bismuth_block", () -> new Block(gemstoneBlock(MapColor.WARPED_STEM, SoundType.CHAIN)))));
+	public static final DeferredBlock<Block> BISMUTH_BRICKS = register(simple(blockWithItem("bismuth_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BISMUTH_BLOCK.get())))));
 	
 	// DD BLOCKS
 	private static final float BLACKSLAG_HARDNESS = 5.0F;
@@ -258,7 +262,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> CHISELED_POLISHED_BLACKSLAG = register(blockWithItem("chiseled_polished_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS))));
 	
 	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_PILLAR = register(axisRotated(blockWithItem("polished_blackslag_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))), TexturedModel.createDefault(b -> SpectrumTextureMaps.sideEnd(b, "", CHISELED_POLISHED_BLACKSLAG.get(), ""), ModelTemplates.CUBE_COLUMN)));
-	public static final DeferredBlock<Block> ANCIENT_CHISELED_POLISHED_BLACKSLAG = register(simple(blockWithItem("ancient_chiseled_polished_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS)))));
+	public static final DeferredBlock<GlazedTerracottaBlock> ANCIENT_CHISELED_POLISHED_BLACKSLAG = register(simple(blockWithItem("ancient_chiseled_polished_blackslag", () -> new GlazedTerracottaBlock(blackslag(SoundType.DEEPSLATE_BRICKS)))));
 	
 	public static final DeferredBlock<Block> SHALE_CLAY = register(singleton(blockWithItem("shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, blackslag(SoundType.MUD_BRICKS))), TexturedModel.COLUMN));
 	public static final DeferredBlock<Block> TILLED_SHALE_CLAY = register(singleton(blockWithItem("tilled_shale_clay", () -> new ImmutableFarmlandBlock(BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()), SHALE_CLAY.get().defaultBlockState())), SpectrumTexturedModelProviders.farmland(b -> SHALE_CLAY.get(), "_side", b -> b, "")));
@@ -313,7 +317,8 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> PYRITE_STACK = register(simple(blockWithItem("pyrite_stack", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())))));
 	public static final DeferredBlock<Block> PYRITE_PANELING = register(singleton(blockWithItem("pyrite_paneling", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))), SpectrumTexturedModelProviders.cubeColumn(b -> b, "", b -> PYRITE_PLATING.get(), "")));
 	public static final DeferredBlock<Block> PYRITE_VENT = register(singleton(blockWithItem("pyrite_vent", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))), SpectrumTexturedModelProviders.cubeColumn(b -> b, "", b -> PYRITE_PLATING.get(), "")));
-	public static final DeferredBlock<PyriteRipperBlock> PYRITE_RIPPER = register(blockWithItem("pyrite_ripper", () -> new PyriteRipperBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.properties(BlockStateProperties.FACING, PyriteRipperBlock.MIRRORED)
+	public static final DeferredBlock<PyriteRipperBlock> PYRITE_RIPPER = register(blockWithItem("pyrite_ripper", () -> new PyriteRipperBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)))
+			.withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.properties(BlockStateProperties.FACING, PyriteRipperBlock.MIRRORED)
 			.select(Direction.EAST, false, SpectrumModelHelper.createModelVariant(block, "").with(VariantProperties.X_ROT, VariantProperties.Rotation.R90).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
 			.select(Direction.NORTH, false, SpectrumModelHelper.createModelVariant(block, "").with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
 			.select(Direction.SOUTH, false, SpectrumModelHelper.createModelVariant(block, "").with(VariantProperties.X_ROT, VariantProperties.Rotation.R270))
@@ -358,7 +363,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> BONE_ASH_TILE_WALL = register(blockWithItem("bone_ash_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get()))));
 	
 	public static final DeferredBlock<Block> SLUSH = register(simple(blockWithItem("slush", () -> new SlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS)))));
-	public static final DeferredBlock<Block> OVERGROWN_SLUSH = register(snowy(blockWithItem("overgrown_slush", () -> new OvergrownSlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS))), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_side", b -> b, "_top", b -> SLUSH.get(), "", b -> b, "_top"), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_snow_side", b -> b, "_snow_top", b -> SLUSH.get(), "", b -> b, "_snow_top")));
+	public static final DeferredBlock<Block> OVERGROWN_SLUSH = register(snowy(blockWithItem("overgrown_slush", () -> new OvergrownSlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS).randomTicks())), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_side", b -> b, "_top", b -> SLUSH.get(), "", b -> b, "_top"), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_snow_side", b -> b, "_snow_top", b -> SLUSH.get(), "", b -> b, "_snow_top")));
 	public static final DeferredBlock<Block> TILLED_SLUSH = register(singleton(blockWithItem("tilled_slush", () -> new TilledSlushBlock(BlockBehaviour.Properties.ofFullCopy(SLUSH.get()), SLUSH.get().defaultBlockState())), SpectrumTexturedModelProviders.farmland(b -> SLUSH.get(), "", b -> b, "")));
 	
 	public static final DeferredBlock<Block> BLACK_MATERIA = register(simple(blockWithItem("black_materia", () -> new BlackMateriaBlock(settings(MapColor.TERRACOTTA_BLACK, SoundType.SAND, 0.0F).instrument(NoteBlockInstrument.SNARE).randomTicks()))));
@@ -385,6 +390,8 @@ public class SpectrumBlocks {
 	}));
 	public static final DeferredBlock<Block> PRIMORDIAL_WALL_TORCH = register(defaultEastHorizontalFacing(block("primordial_wall_torch", () -> new WallTorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_WALL_TORCH).lightLevel(s -> 13))), ModelLocationUtils::getModelLocation));
 	public static final DeferredBlock<TorchBlock> PRIMORDIAL_TORCH = register(singletonWithSoup(blockWithItem("primordial_torch", () -> new TorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_TORCH).lightLevel(s -> 13)), block -> new StandingAndWallBlockItem(block, PRIMORDIAL_WALL_TORCH.get(), IS.of(), Direction.DOWN)), ModelLocationUtils::getModelLocation).withItemModel(SpectrumModelHelper::registerItemModel));
+	public static final DeferredBlock<PrimordialCampfireBlock> PRIMORDIAL_CAMPFIRE = register(blockWithItem("primordial_campfire", () -> new PrimordialCampfireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion().ignitedByLava())));
+	public static final DeferredBlock<PrimordialBrazierBlock> PRIMORDIAL_BRAZIER = register(blockWithItem("primordial_brazier", () -> new PrimordialBrazierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(2.0F).sound(SoundType.METAL).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion())));
 	
 	public static <T extends Block> BlockRegistrar<T> moonstoneChiseled(BlockRegistrar<T> registrar, ResourceLocation capTexture) {
 		return registrar.withBlockItemModel((ctx, block) -> SpectrumModelHelper.registerParentedItemModel(ctx, block, block, "_down")).withBlockModel((ctx, block) -> {
@@ -405,7 +412,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> POLISHED_BASALT_WALL = register(blockWithItem("polished_basalt_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
 	public static final DeferredBlock<Block> POLISHED_BASALT_BUTTON = register(blockWithItem("polished_basalt_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_BASALT, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
 	public static final DeferredBlock<Block> POLISHED_BASALT_PRESSURE_PLATE = register(blockWithItem("polished_basalt_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_BASALT, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> CHISELED_POLISHED_BASALT = register(blockWithItem("chiseled_polished_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
+	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_BASALT = register(blockWithItem("chiseled_polished_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
 	
 	public static final DeferredBlock<Block> POLISHED_BASALT_PILLAR = register(axisRotated(blockWithItem("polished_basalt_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))), TexturedModel.COLUMN));
 	public static final DeferredBlock<CardinalFacingBlock> POLISHED_BASALT_CREST = register(blockWithItem("polished_basalt_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))).withBlockModel((ctx, block) -> SpectrumModelHelper.createVariantsSupplier(ctx, block, TexturedModel.COLUMN).with(SpectrumModelHelper.createCardinalFacingVariantMap())));
@@ -427,8 +434,8 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> AMETHYST_CHISELED_BASALT = register(simple(blockWithItem("amethyst_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 5)))));
 	public static final DeferredBlock<Block> CITRINE_CHISELED_BASALT = register(simple(blockWithItem("citrine_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7)))));
 	public static final DeferredBlock<Block> ONYX_CHISELED_BASALT = register(simple(blockWithItem("onyx_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
-	public static final DeferredBlock<Block> MOONSTONE_CHISELED_BASALT = register(moonstoneChiseled(blockWithItem("moonstone_chiseled_basalt", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.BASALT_CAP));
-
+	public static final DeferredBlock<Block> MOONSTONE_CHISELED_BASALT = register(simple(blockWithItem("moonstone_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12)))));
+	
 	public static final DeferredBlock<Block> CALCITE_STAIRS = register(blockWithItem("calcite_stairs", () -> new StairBlock(CALCITE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE))));
 	public static final DeferredBlock<Block> CALCITE_SLAB = register(blockWithItem("calcite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE))));
 	public static final DeferredBlock<Block> CALCITE_WALL = register(blockWithItem("calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE))));
@@ -439,7 +446,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> POLISHED_CALCITE_WALL = register(blockWithItem("polished_calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
 	public static final DeferredBlock<Block> POLISHED_CALCITE_BUTTON = register(blockWithItem("polished_calcite_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
 	public static final DeferredBlock<Block> POLISHED_CALCITE_PRESSURE_PLATE = register(blockWithItem("polished_calcite_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> CHISELED_POLISHED_CALCITE = register(blockWithItem("chiseled_polished_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
+	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_CALCITE = register(blockWithItem("chiseled_polished_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
 	
 	public static final DeferredBlock<Block> POLISHED_CALCITE_PILLAR = register(axisRotated(blockWithItem("polished_calcite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))), TexturedModel.COLUMN));
 	public static final DeferredBlock<CardinalFacingBlock> POLISHED_CALCITE_CREST = register(blockWithItem("polished_calcite_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))).withBlockModel((ctx, block) -> SpectrumModelHelper.createVariantsSupplier(ctx, block, TexturedModel.COLUMN).with(SpectrumModelHelper.createCardinalFacingVariantMap())));
@@ -461,7 +468,53 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> AMETHYST_CHISELED_CALCITE = register(simple(blockWithItem("amethyst_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 5)))));
 	public static final DeferredBlock<Block> CITRINE_CHISELED_CALCITE = register(simple(blockWithItem("citrine_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7)))));
 	public static final DeferredBlock<Block> ONYX_CHISELED_CALCITE = register(simple(blockWithItem("onyx_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
-	public static final DeferredBlock<Block> MOONSTONE_CHISELED_CALCITE = register(moonstoneChiseled(blockWithItem("moonstone_chiseled_calcite", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.CALCITE_CAP));
+	public static final DeferredBlock<Block> MOONSTONE_CHISELED_CALCITE = register(simple(blockWithItem("moonstone_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 12)))));
+	
+	//public static final DeferredBlock<Block> TOPAZ_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
+	//public static final DeferredBlock<Block> AMETHYST_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
+	//public static final DeferredBlock<Block> CITRINE_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
+	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
+	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_CALCITE = register(moonstoneChiseled(blockWithItem("moonstone_engraved_calcite", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.CALCITE_CAP));
+	
+	//public static final DeferredBlock<Block> TOPAZ_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
+	//public static final DeferredBlock<Block> AMETHYST_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
+	//public static final DeferredBlock<Block> CITRINE_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
+	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
+	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_BASALT = register(moonstoneChiseled(blockWithItem("moonstone_engraved_basalt", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.BASALT_CAP));
+	
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_CALCITE = register(blockWithItem("white_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_CALCITE = register(blockWithItem("light_gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_CALCITE = register(blockWithItem("gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_CALCITE = register(blockWithItem("black_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_CALCITE = register(blockWithItem("brown_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_CALCITE = register(blockWithItem("red_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_CALCITE = register(blockWithItem("orange_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_CALCITE = register(blockWithItem("yellow_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_CALCITE = register(blockWithItem("lime_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_CALCITE = register(blockWithItem("green_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_CALCITE = register(blockWithItem("cyan_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_CALCITE = register(blockWithItem("light_blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_CALCITE = register(blockWithItem("blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_CALCITE = register(blockWithItem("purple_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_CALCITE = register(blockWithItem("magenta_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_CALCITE = register(blockWithItem("pink_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_BASALT = register(blockWithItem("white_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_BASALT = register(blockWithItem("light_gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_BASALT = register(blockWithItem("gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_BASALT = register(blockWithItem("black_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_BASALT = register(blockWithItem("brown_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_BASALT = register(blockWithItem("red_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_BASALT = register(blockWithItem("orange_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_BASALT = register(blockWithItem("yellow_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_BASALT = register(blockWithItem("lime_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_BASALT = register(blockWithItem("green_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_BASALT = register(blockWithItem("cyan_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_BASALT = register(blockWithItem("light_blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_BASALT = register(blockWithItem("blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_BASALT = register(blockWithItem("purple_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_BASALT = register(blockWithItem("magenta_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_BASALT = register(blockWithItem("pink_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
 	
 	public static DeferredBlock<Block> registerGemstoneLight(String name, DeferredBlock<Block> gemBlock, DeferredBlock<Block> baseBlock, ResourceLocation capTexture, InkColor color) {
 		return register(axisRotated(blockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(baseBlock.get()).lightLevel(s -> 15).noOcclusion().forceSolidOn())), TexturedModel.createDefault(block -> SpectrumTextureMaps.sideTopInside(TextureMapping.getBlockTexture(block), capTexture, TextureMapping.getBlockTexture(gemBlock.get())), SpectrumModelTemplates.MULTILAYER_LIGHT)));
@@ -487,18 +540,28 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.ofFullCopy(GLASS).sound(soundGroup).mapColor(mapColor);
 	}
 	
-	public static final DeferredBlock<Block> TOPAZ_GLASS = register(simple(blockWithItem("topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN))));
-	public static final DeferredBlock<Block> AMETHYST_GLASS = register(simple(blockWithItem("amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA))));
-	public static final DeferredBlock<Block> CITRINE_GLASS = register(simple(blockWithItem("citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW))));
-	public static final DeferredBlock<Block> ONYX_GLASS = register(simple(blockWithItem("onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK))));
-	public static final DeferredBlock<Block> MOONSTONE_GLASS = register(simple(blockWithItem("moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE))));
-	public static final DeferredBlock<Block> RADIANT_GLASS = register(simple(blockWithItem("radiant_glass", () -> new RadiantGlassBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12)))));
+	public static final DeferredBlock<GemstoneGlassBlock> TOPAZ_GLASS = register(blockWithItem("topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
+	public static final DeferredBlock<Block> AMETHYST_GLASS = register(blockWithItem("amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
+	public static final DeferredBlock<Block> CITRINE_GLASS = register(blockWithItem("citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
+	public static final DeferredBlock<Block> ONYX_GLASS = register(blockWithItem("onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK)));
+	public static final DeferredBlock<Block> MOONSTONE_GLASS = register(blockWithItem("moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE)));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS = register(blockWithItem("chiseled_topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS = register(blockWithItem("chiseled_amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
+	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS = register(blockWithItem("chiseled_citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
+	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS = register(blockWithItem("chiseled_onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK)));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS = register(blockWithItem("chiseled_moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE)));
+	public static final DeferredBlock<Block> RADIANT_GLASS = register(blockWithItem("radiant_glass", () -> new RadiantGlassBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12))));
 	
 	public static final DeferredBlock<Block> TOPAZ_GLASS_PANE = register(blockWithItem("topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN))));
 	public static final DeferredBlock<Block> AMETHYST_GLASS_PANE = register(blockWithItem("amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA))));
 	public static final DeferredBlock<Block> CITRINE_GLASS_PANE = register(blockWithItem("citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW))));
 	public static final DeferredBlock<Block> ONYX_GLASS_PANE = register(blockWithItem("onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK))));
 	public static final DeferredBlock<Block> MOONSTONE_GLASS_PANE = register(blockWithItem("moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW))));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS_PANE = register(blockWithItem("chiseled_topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN))));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS_PANE = register(blockWithItem("chiseled_amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA))));
+	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS_PANE = register(blockWithItem("chiseled_citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW))));
+	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS_PANE = register(blockWithItem("chiseled_onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK))));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS_PANE = register(blockWithItem("chiseled_moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW))));
 	public static final DeferredBlock<Block> RADIANT_GLASS_PANE = register(blockWithItem("radiant_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12))));
 	
 	public static final DeferredBlock<Block> ETHEREAL_PLATFORM = register(simple(blockWithItem("ethereal_platform", () -> new EtherealPlatformBlock(gemstoneGlass(SoundType.AMETHYST, MapColor.NONE).pushReaction(PushReaction.NORMAL)))));
@@ -553,7 +616,7 @@ public class SpectrumBlocks {
 			.withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(SpectrumModelHelper.createBooleanModelMap(BottomlessBundleBlock.LOCKED, ModelLocationUtils.getModelLocation(block, "_locked"), ModelLocationUtils.getModelLocation(block, "_unlocked"))))
 			.withPredefinedItemModel());
 	
-	public static final DeferredBlock<Block> PERSISTENT_LIGHT = register(singleton(block("persistent_light", () -> new PersistentLightBlock(BlockBehaviour.Properties.ofFullCopy(LIGHT).replaceable().sound(SpectrumSoundTypes.LIGHT).instabreak())), SpectrumTexturedModelProviders.particle(SpectrumTextures.SHIMMERSTONE_LIGHT)));
+	public static final DeferredBlock<Block> PERSISTENT_LIGHT = register(singleton(block("persistent_light", () -> new PersistentLightBlock(BlockBehaviour.Properties.of().replaceable().strength(-1.0F, 3600000.8F).mapColor(MapColor.NONE).noLootTable().noOcclusion().lightLevel(PersistentLightBlock.LIGHT_EMISSION).sound(SpectrumSoundTypes.LIGHT).instabreak())), SpectrumTexturedModelProviders.particle(SpectrumTextures.SHIMMERSTONE_LIGHT)));
 	public static final DeferredBlock<Block> TRANSIENT_LIGHT = register(parented(block("transient_light", () -> new TransientLightBlock(BlockBehaviour.Properties.ofFullCopy(PERSISTENT_LIGHT.get()).randomTicks())), b -> PERSISTENT_LIGHT.get()));
 	
 	private static BlockBehaviour.Properties decay(MapColor mapColor, SoundType soundGroup, float strength, float resistance, PushReaction pistonBehavior) {
@@ -618,8 +681,8 @@ public class SpectrumBlocks {
 		return register(blockWithItem(name, () -> new ColoredFenceBlock(copyWithMapColor(OAK_FENCE, baseBlock.get().defaultMapColor()), color)));
 	}
 	
-	public static DeferredBlock<ColoredFenceGateBlock> registerColoredFenceGate(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredFenceGateBlock(copyWithMapColor(OAK_FENCE_GATE, baseBlock.get().defaultMapColor()), color)));
+	public static DeferredBlock<ColoredFenceGateBlock> registerColoredFenceGate(String name, DeferredBlock<ColoredPlankBlock> baseBlock, WoodType woodType, InkColor color) {
+		return register(blockWithItem(name, () -> new ColoredFenceGateBlock(copyWithMapColor(OAK_FENCE_GATE, baseBlock.get().defaultMapColor()), woodType, color)));
 	}
 	
 	public static DeferredBlock<ColoredWoodenButtonBlock> registerColoredButton(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
@@ -634,7 +697,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> BLACK_STAIRS = registerColoredStairs("black_stairs", BLACK_PLANKS, InkColors.BLACK);
 	public static final DeferredBlock<ColoredPressurePlateBlock> BLACK_PRESSURE_PLATE = registerColoredPressurePlate("black_pressure_plate", BLACK_PLANKS, InkColors.BLACK);
 	public static final DeferredBlock<ColoredFenceBlock> BLACK_FENCE = registerColoredFence("black_fence", BLACK_PLANKS, InkColors.BLACK);
-	public static final DeferredBlock<ColoredFenceGateBlock> BLACK_FENCE_GATE = registerColoredFenceGate("black_fence_gate", BLACK_PLANKS, InkColors.BLACK);
+	public static final DeferredBlock<ColoredFenceGateBlock> BLACK_FENCE_GATE = registerColoredFenceGate("black_fence_gate", BLACK_PLANKS, SpectrumWoodTypes.BLACK, InkColors.BLACK);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> BLACK_BUTTON = registerColoredButton("black_button", BLACK_PLANKS, InkColors.BLACK);
 	public static final DeferredBlock<ColoredSlabBlock> BLACK_SLAB = registerColoredSlab("black_slab", BLACK_PLANKS, InkColors.BLACK);
 	
@@ -642,7 +705,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> BLUE_STAIRS = registerColoredStairs("blue_stairs", BLUE_PLANKS, InkColors.BLUE);
 	public static final DeferredBlock<ColoredPressurePlateBlock> BLUE_PRESSURE_PLATE = registerColoredPressurePlate("blue_pressure_plate", BLUE_PLANKS, InkColors.BLUE);
 	public static final DeferredBlock<ColoredFenceBlock> BLUE_FENCE = registerColoredFence("blue_fence", BLUE_PLANKS, InkColors.BLUE);
-	public static final DeferredBlock<ColoredFenceGateBlock> BLUE_FENCE_GATE = registerColoredFenceGate("blue_fence_gate", BLUE_PLANKS, InkColors.BLUE);
+	public static final DeferredBlock<ColoredFenceGateBlock> BLUE_FENCE_GATE = registerColoredFenceGate("blue_fence_gate", BLUE_PLANKS, SpectrumWoodTypes.BLUE, InkColors.BLUE);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> BLUE_BUTTON = registerColoredButton("blue_button", BLUE_PLANKS, InkColors.BLUE);
 	public static final DeferredBlock<ColoredSlabBlock> BLUE_SLAB = registerColoredSlab("blue_slab", BLUE_PLANKS, InkColors.BLUE);
 	
@@ -650,7 +713,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> BROWN_STAIRS = registerColoredStairs("brown_stairs", BROWN_PLANKS, InkColors.BROWN);
 	public static final DeferredBlock<ColoredPressurePlateBlock> BROWN_PRESSURE_PLATE = registerColoredPressurePlate("brown_pressure_plate", BROWN_PLANKS, InkColors.BROWN);
 	public static final DeferredBlock<ColoredFenceBlock> BROWN_FENCE = registerColoredFence("brown_fence", BROWN_PLANKS, InkColors.BROWN);
-	public static final DeferredBlock<ColoredFenceGateBlock> BROWN_FENCE_GATE = registerColoredFenceGate("brown_fence_gate", BROWN_PLANKS, InkColors.BROWN);
+	public static final DeferredBlock<ColoredFenceGateBlock> BROWN_FENCE_GATE = registerColoredFenceGate("brown_fence_gate", BROWN_PLANKS, SpectrumWoodTypes.BROWN, InkColors.BROWN);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> BROWN_BUTTON = registerColoredButton("brown_button", BROWN_PLANKS, InkColors.BROWN);
 	public static final DeferredBlock<ColoredSlabBlock> BROWN_SLAB = registerColoredSlab("brown_slab", BROWN_PLANKS, InkColors.BROWN);
 	
@@ -658,7 +721,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> CYAN_STAIRS = registerColoredStairs("cyan_stairs", CYAN_PLANKS, InkColors.CYAN);
 	public static final DeferredBlock<ColoredPressurePlateBlock> CYAN_PRESSURE_PLATE = registerColoredPressurePlate("cyan_pressure_plate", CYAN_PLANKS, InkColors.CYAN);
 	public static final DeferredBlock<ColoredFenceBlock> CYAN_FENCE = registerColoredFence("cyan_fence", CYAN_PLANKS, InkColors.CYAN);
-	public static final DeferredBlock<ColoredFenceGateBlock> CYAN_FENCE_GATE = registerColoredFenceGate("cyan_fence_gate", CYAN_PLANKS, InkColors.CYAN);
+	public static final DeferredBlock<ColoredFenceGateBlock> CYAN_FENCE_GATE = registerColoredFenceGate("cyan_fence_gate", CYAN_PLANKS, SpectrumWoodTypes.CYAN, InkColors.CYAN);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> CYAN_BUTTON = registerColoredButton("cyan_button", CYAN_PLANKS, InkColors.CYAN);
 	public static final DeferredBlock<ColoredSlabBlock> CYAN_SLAB = registerColoredSlab("cyan_slab", CYAN_PLANKS, InkColors.CYAN);
 	
@@ -666,7 +729,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> GRAY_STAIRS = registerColoredStairs("gray_stairs", GRAY_PLANKS, InkColors.GRAY);
 	public static final DeferredBlock<ColoredPressurePlateBlock> GRAY_PRESSURE_PLATE = registerColoredPressurePlate("gray_pressure_plate", GRAY_PLANKS, InkColors.GRAY);
 	public static final DeferredBlock<ColoredFenceBlock> GRAY_FENCE = registerColoredFence("gray_fence", GRAY_PLANKS, InkColors.GRAY);
-	public static final DeferredBlock<ColoredFenceGateBlock> GRAY_FENCE_GATE = registerColoredFenceGate("gray_fence_gate", GRAY_PLANKS, InkColors.GRAY);
+	public static final DeferredBlock<ColoredFenceGateBlock> GRAY_FENCE_GATE = registerColoredFenceGate("gray_fence_gate", GRAY_PLANKS, SpectrumWoodTypes.GRAY, InkColors.GRAY);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> GRAY_BUTTON = registerColoredButton("gray_button", GRAY_PLANKS, InkColors.GRAY);
 	public static final DeferredBlock<ColoredSlabBlock> GRAY_SLAB = registerColoredSlab("gray_slab", GRAY_PLANKS, InkColors.GRAY);
 	
@@ -674,7 +737,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> GREEN_STAIRS = registerColoredStairs("green_stairs", GREEN_PLANKS, InkColors.GREEN);
 	public static final DeferredBlock<ColoredPressurePlateBlock> GREEN_PRESSURE_PLATE = registerColoredPressurePlate("green_pressure_plate", GREEN_PLANKS, InkColors.GREEN);
 	public static final DeferredBlock<ColoredFenceBlock> GREEN_FENCE = registerColoredFence("green_fence", GREEN_PLANKS, InkColors.GREEN);
-	public static final DeferredBlock<ColoredFenceGateBlock> GREEN_FENCE_GATE = registerColoredFenceGate("green_fence_gate", GREEN_PLANKS, InkColors.GREEN);
+	public static final DeferredBlock<ColoredFenceGateBlock> GREEN_FENCE_GATE = registerColoredFenceGate("green_fence_gate", GREEN_PLANKS, SpectrumWoodTypes.GREEN, InkColors.GREEN);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> GREEN_BUTTON = registerColoredButton("green_button", GREEN_PLANKS, InkColors.GREEN);
 	public static final DeferredBlock<ColoredSlabBlock> GREEN_SLAB = registerColoredSlab("green_slab", GREEN_PLANKS, InkColors.GREEN);
 	
@@ -682,7 +745,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> LIGHT_BLUE_STAIRS = registerColoredStairs("light_blue_stairs", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
 	public static final DeferredBlock<ColoredPressurePlateBlock> LIGHT_BLUE_PRESSURE_PLATE = registerColoredPressurePlate("light_blue_pressure_plate", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
 	public static final DeferredBlock<ColoredFenceBlock> LIGHT_BLUE_FENCE = registerColoredFence("light_blue_fence", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
-	public static final DeferredBlock<ColoredFenceGateBlock> LIGHT_BLUE_FENCE_GATE = registerColoredFenceGate("light_blue_fence_gate", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredFenceGateBlock> LIGHT_BLUE_FENCE_GATE = registerColoredFenceGate("light_blue_fence_gate", LIGHT_BLUE_PLANKS, SpectrumWoodTypes.LIGHT_BLUE, InkColors.LIGHT_BLUE);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> LIGHT_BLUE_BUTTON = registerColoredButton("light_blue_button", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
 	public static final DeferredBlock<ColoredSlabBlock> LIGHT_BLUE_SLAB = registerColoredSlab("light_blue_slab", LIGHT_BLUE_PLANKS, InkColors.LIGHT_BLUE);
 	
@@ -690,7 +753,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> LIGHT_GRAY_STAIRS = registerColoredStairs("light_gray_stairs", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
 	public static final DeferredBlock<ColoredPressurePlateBlock> LIGHT_GRAY_PRESSURE_PLATE = registerColoredPressurePlate("light_gray_pressure_plate", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
 	public static final DeferredBlock<ColoredFenceBlock> LIGHT_GRAY_FENCE = registerColoredFence("light_gray_fence", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
-	public static final DeferredBlock<ColoredFenceGateBlock> LIGHT_GRAY_FENCE_GATE = registerColoredFenceGate("light_gray_fence_gate", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredFenceGateBlock> LIGHT_GRAY_FENCE_GATE = registerColoredFenceGate("light_gray_fence_gate", LIGHT_GRAY_PLANKS, SpectrumWoodTypes.LIGHT_GRAY, InkColors.LIGHT_GRAY);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> LIGHT_GRAY_BUTTON = registerColoredButton("light_gray_button", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
 	public static final DeferredBlock<ColoredSlabBlock> LIGHT_GRAY_SLAB = registerColoredSlab("light_gray_slab", LIGHT_GRAY_PLANKS, InkColors.LIGHT_GRAY);
 	
@@ -698,7 +761,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> LIME_STAIRS = registerColoredStairs("lime_stairs", LIME_PLANKS, InkColors.LIME);
 	public static final DeferredBlock<ColoredPressurePlateBlock> LIME_PRESSURE_PLATE = registerColoredPressurePlate("lime_pressure_plate", LIME_PLANKS, InkColors.LIME);
 	public static final DeferredBlock<ColoredFenceBlock> LIME_FENCE = registerColoredFence("lime_fence", LIME_PLANKS, InkColors.LIME);
-	public static final DeferredBlock<ColoredFenceGateBlock> LIME_FENCE_GATE = registerColoredFenceGate("lime_fence_gate", LIME_PLANKS, InkColors.LIME);
+	public static final DeferredBlock<ColoredFenceGateBlock> LIME_FENCE_GATE = registerColoredFenceGate("lime_fence_gate", LIME_PLANKS, SpectrumWoodTypes.LIME, InkColors.LIME);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> LIME_BUTTON = registerColoredButton("lime_button", LIME_PLANKS, InkColors.LIME);
 	public static final DeferredBlock<ColoredSlabBlock> LIME_SLAB = registerColoredSlab("lime_slab", LIME_PLANKS, InkColors.LIME);
 	
@@ -706,7 +769,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> MAGENTA_STAIRS = registerColoredStairs("magenta_stairs", MAGENTA_PLANKS, InkColors.MAGENTA);
 	public static final DeferredBlock<ColoredPressurePlateBlock> MAGENTA_PRESSURE_PLATE = registerColoredPressurePlate("magenta_pressure_plate", MAGENTA_PLANKS, InkColors.MAGENTA);
 	public static final DeferredBlock<ColoredFenceBlock> MAGENTA_FENCE = registerColoredFence("magenta_fence", MAGENTA_PLANKS, InkColors.MAGENTA);
-	public static final DeferredBlock<ColoredFenceGateBlock> MAGENTA_FENCE_GATE = registerColoredFenceGate("magenta_fence_gate", MAGENTA_PLANKS, InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredFenceGateBlock> MAGENTA_FENCE_GATE = registerColoredFenceGate("magenta_fence_gate", MAGENTA_PLANKS, SpectrumWoodTypes.MAGENTA, InkColors.MAGENTA);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> MAGENTA_BUTTON = registerColoredButton("magenta_button", MAGENTA_PLANKS, InkColors.MAGENTA);
 	public static final DeferredBlock<ColoredSlabBlock> MAGENTA_SLAB = registerColoredSlab("magenta_slab", MAGENTA_PLANKS, InkColors.MAGENTA);
 	
@@ -714,7 +777,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> ORANGE_STAIRS = registerColoredStairs("orange_stairs", ORANGE_PLANKS, InkColors.ORANGE);
 	public static final DeferredBlock<ColoredPressurePlateBlock> ORANGE_PRESSURE_PLATE = registerColoredPressurePlate("orange_pressure_plate", ORANGE_PLANKS, InkColors.ORANGE);
 	public static final DeferredBlock<ColoredFenceBlock> ORANGE_FENCE = registerColoredFence("orange_fence", ORANGE_PLANKS, InkColors.ORANGE);
-	public static final DeferredBlock<ColoredFenceGateBlock> ORANGE_FENCE_GATE = registerColoredFenceGate("orange_fence_gate", ORANGE_PLANKS, InkColors.ORANGE);
+	public static final DeferredBlock<ColoredFenceGateBlock> ORANGE_FENCE_GATE = registerColoredFenceGate("orange_fence_gate", ORANGE_PLANKS, SpectrumWoodTypes.ORANGE, InkColors.ORANGE);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> ORANGE_BUTTON = registerColoredButton("orange_button", ORANGE_PLANKS, InkColors.ORANGE);
 	public static final DeferredBlock<ColoredSlabBlock> ORANGE_SLAB = registerColoredSlab("orange_slab", ORANGE_PLANKS, InkColors.ORANGE);
 	
@@ -722,7 +785,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> PINK_STAIRS = registerColoredStairs("pink_stairs", PINK_PLANKS, InkColors.PINK);
 	public static final DeferredBlock<ColoredPressurePlateBlock> PINK_PRESSURE_PLATE = registerColoredPressurePlate("pink_pressure_plate", PINK_PLANKS, InkColors.PINK);
 	public static final DeferredBlock<ColoredFenceBlock> PINK_FENCE = registerColoredFence("pink_fence", PINK_PLANKS, InkColors.PINK);
-	public static final DeferredBlock<ColoredFenceGateBlock> PINK_FENCE_GATE = registerColoredFenceGate("pink_fence_gate", PINK_PLANKS, InkColors.PINK);
+	public static final DeferredBlock<ColoredFenceGateBlock> PINK_FENCE_GATE = registerColoredFenceGate("pink_fence_gate", PINK_PLANKS, SpectrumWoodTypes.PINK, InkColors.PINK);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> PINK_BUTTON = registerColoredButton("pink_button", PINK_PLANKS, InkColors.PINK);
 	public static final DeferredBlock<ColoredSlabBlock> PINK_SLAB = registerColoredSlab("pink_slab", PINK_PLANKS, InkColors.PINK);
 	
@@ -730,7 +793,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> PURPLE_STAIRS = registerColoredStairs("purple_stairs", PURPLE_PLANKS, InkColors.PURPLE);
 	public static final DeferredBlock<ColoredPressurePlateBlock> PURPLE_PRESSURE_PLATE = registerColoredPressurePlate("purple_pressure_plate", PURPLE_PLANKS, InkColors.PURPLE);
 	public static final DeferredBlock<ColoredFenceBlock> PURPLE_FENCE = registerColoredFence("purple_fence", PURPLE_PLANKS, InkColors.PURPLE);
-	public static final DeferredBlock<ColoredFenceGateBlock> PURPLE_FENCE_GATE = registerColoredFenceGate("purple_fence_gate", PURPLE_PLANKS, InkColors.PURPLE);
+	public static final DeferredBlock<ColoredFenceGateBlock> PURPLE_FENCE_GATE = registerColoredFenceGate("purple_fence_gate", PURPLE_PLANKS, SpectrumWoodTypes.PURPLE, InkColors.PURPLE);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> PURPLE_BUTTON = registerColoredButton("purple_button", PURPLE_PLANKS, InkColors.PURPLE);
 	public static final DeferredBlock<ColoredSlabBlock> PURPLE_SLAB = registerColoredSlab("purple_slab", PURPLE_PLANKS, InkColors.PURPLE);
 	
@@ -738,7 +801,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> RED_STAIRS = registerColoredStairs("red_stairs", RED_PLANKS, InkColors.RED);
 	public static final DeferredBlock<ColoredPressurePlateBlock> RED_PRESSURE_PLATE = registerColoredPressurePlate("red_pressure_plate", RED_PLANKS, InkColors.RED);
 	public static final DeferredBlock<ColoredFenceBlock> RED_FENCE = registerColoredFence("red_fence", RED_PLANKS, InkColors.RED);
-	public static final DeferredBlock<ColoredFenceGateBlock> RED_FENCE_GATE = registerColoredFenceGate("red_fence_gate", RED_PLANKS, InkColors.RED);
+	public static final DeferredBlock<ColoredFenceGateBlock> RED_FENCE_GATE = registerColoredFenceGate("red_fence_gate", RED_PLANKS, SpectrumWoodTypes.RED, InkColors.RED);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> RED_BUTTON = registerColoredButton("red_button", RED_PLANKS, InkColors.RED);
 	public static final DeferredBlock<ColoredSlabBlock> RED_SLAB = registerColoredSlab("red_slab", RED_PLANKS, InkColors.RED);
 	
@@ -746,7 +809,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> WHITE_STAIRS = registerColoredStairs("white_stairs", WHITE_PLANKS, InkColors.WHITE);
 	public static final DeferredBlock<ColoredPressurePlateBlock> WHITE_PRESSURE_PLATE = registerColoredPressurePlate("white_pressure_plate", WHITE_PLANKS, InkColors.WHITE);
 	public static final DeferredBlock<ColoredFenceBlock> WHITE_FENCE = registerColoredFence("white_fence", WHITE_PLANKS, InkColors.WHITE);
-	public static final DeferredBlock<ColoredFenceGateBlock> WHITE_FENCE_GATE = registerColoredFenceGate("white_fence_gate", WHITE_PLANKS, InkColors.WHITE);
+	public static final DeferredBlock<ColoredFenceGateBlock> WHITE_FENCE_GATE = registerColoredFenceGate("white_fence_gate", WHITE_PLANKS, SpectrumWoodTypes.WHITE, InkColors.WHITE);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> WHITE_BUTTON = registerColoredButton("white_button", WHITE_PLANKS, InkColors.WHITE);
 	public static final DeferredBlock<ColoredSlabBlock> WHITE_SLAB = registerColoredSlab("white_slab", WHITE_PLANKS, InkColors.WHITE);
 	
@@ -754,7 +817,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStairBlock> YELLOW_STAIRS = registerColoredStairs("yellow_stairs", YELLOW_PLANKS, InkColors.YELLOW);
 	public static final DeferredBlock<ColoredPressurePlateBlock> YELLOW_PRESSURE_PLATE = registerColoredPressurePlate("yellow_pressure_plate", YELLOW_PLANKS, InkColors.YELLOW);
 	public static final DeferredBlock<ColoredFenceBlock> YELLOW_FENCE = registerColoredFence("yellow_fence", YELLOW_PLANKS, InkColors.YELLOW);
-	public static final DeferredBlock<ColoredFenceGateBlock> YELLOW_FENCE_GATE = registerColoredFenceGate("yellow_fence_gate", YELLOW_PLANKS, InkColors.YELLOW);
+	public static final DeferredBlock<ColoredFenceGateBlock> YELLOW_FENCE_GATE = registerColoredFenceGate("yellow_fence_gate", YELLOW_PLANKS, SpectrumWoodTypes.YELLOW, InkColors.YELLOW);
 	public static final DeferredBlock<ColoredWoodenButtonBlock> YELLOW_BUTTON = registerColoredButton("yellow_button", YELLOW_PLANKS, InkColors.YELLOW);
 	public static final DeferredBlock<ColoredSlabBlock> YELLOW_SLAB = registerColoredSlab("yellow_slab", YELLOW_PLANKS, InkColors.YELLOW);
 	
@@ -765,7 +828,7 @@ public class SpectrumBlocks {
 	
 	public static final DeferredBlock<Block> SAWBLADE_GRASS = register(snowy(blockWithItem("sawblade_grass", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.SAND, SoundType.AZALEA_LEAVES))), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_side", b -> b, "_top", b -> BLACKSLAG.get(), "_top", b -> b, "_top"), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_snow_side", b -> b, "_snow_top", b -> BLACKSLAG.get(), "_top", b -> b, "_snow_top")));
 	public static final DeferredBlock<Block> SHIMMEL = register(snowy(blockWithItem("shimmel", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.TERRACOTTA_GRAY, SoundType.WART_BLOCK))), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_side", b -> b, "_top", b -> BLACKSLAG.get(), "_top", b -> BLACKSLAG.get(), "_top"), SpectrumTexturedModelProviders.cubeBottomTopParticle(b -> b, "_snow_side", b -> b, "_snow_top", b -> BLACKSLAG.get(), "_top", b -> BLACKSLAG.get(), "_top")));
-	public static final DeferredBlock<Block> OVERGROWN_BLACKSLAG = register(snowy(blockWithItem("overgrown_blackslag", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.PLANT, SoundType.VINE).speedFactor(0.925F))), SpectrumTexturedModelProviders.overgrown(b -> b, "_side", b -> b, "_top", b -> BLACKSLAG.get(), "_top", b -> b, "_fronds"), SpectrumTexturedModelProviders.overgrown(b -> b, "_snow_side", b -> b, "_snow_top", b -> BLACKSLAG.get(), "_top", b -> b, "_snow_fronds")));
+	public static final DeferredBlock<Block> OVERGROWN_BLACKSLAG = register(snowy(blockWithItem("overgrown_blackslag", () -> new OvergrownBlackslagBlock(overgrownBlackslag(MapColor.PLANT, SoundType.VINE).speedFactor(0.925F))), SpectrumTexturedModelProviders.overgrown(b -> b, "_side", b -> b, "_top", b -> BLACKSLAG.get(), "_top", b -> b, "_fronds"), SpectrumTexturedModelProviders.overgrown(b -> b, "_snow_side", b -> b, "_snow_top", b -> BLACKSLAG.get(), "_top", b -> b, "_snow_fronds")));
 	public static final DeferredBlock<RottenGroundBlock> ROTTEN_GROUND = register(blockWithItem("rotten_ground", () -> new RottenGroundBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).mapColor(MapColor.STONE).sound(SoundType.HONEY_BLOCK).jumpFactor(0.9F).strength(5F, 15F).isValidSpawn((blockState, blockGetter, blockPos, entityType) -> true))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block, SpectrumModelHelper.createModelVariant(TexturedModel.CUBE.create(block, ctx.modelOutput)).with(VariantProperties.WEIGHT, 4), SpectrumModelHelper.createModelVariant(SpectrumTexturedModelProviders.cubeAll(b -> b, "_bony").createWithSuffix(block, "_bony", ctx.modelOutput)), SpectrumModelHelper.createModelVariant(SpectrumTexturedModelProviders.cubeAll(b -> b, "_boil").createWithSuffix(block, "_boil", ctx.modelOutput)))));
 	
 	public static final float ASH_STRENGTH = 2F;
@@ -930,6 +993,31 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_BUTTON = register(blockWithItem("chestnut_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.CRIMSON_NYLIUM).pushReaction(PushReaction.DESTROY))));
 	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PRESSURE_PLATE = register(blockWithItem("chestnut_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM))));
 	
+	public static Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> registerSign(String name, WoodType woodType, BlockBehaviour.Properties properties) {
+		BlockBehaviour.Properties signProperties = properties.forceSolidOn().noCollission().strength(1.0F);
+		DeferredBlock<StandingSignBlock> sign = register(block(name + "_sign", () -> new StandingSignBlock(woodType, signProperties)));
+		DeferredBlock<WallSignBlock> wallSign = register(block(name + "_wall_sign", () -> new WallSignBlock(woodType, signProperties.lootFrom(sign))));
+		SpectrumItems.register(name + "_sign", () -> new SignItem(new Item.Properties().stacksTo(16), sign.get(), wallSign.get()));
+		return Pair.of(sign, wallSign);
+	}
+	
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> EBONY_NOXWOOD_SIGN = registerSign("ebony_noxwood", SpectrumWoodTypes.EBONY_NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> IVORY_NOXWOOD_SIGN = registerSign("ivory_noxwood", SpectrumWoodTypes.IVORY_NOXWOOD, noxcap(MapColor.QUARTZ));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> SLATE_NOXWOOD_SIGN = registerSign("slate_noxwood", SpectrumWoodTypes.SLATE_NOXWOOD, noxcap(MapColor.COLOR_GRAY));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> CHESTNUT_NOXWOOD_SIGN = registerSign("chestnut_noxwood", SpectrumWoodTypes.CHESTNUT_NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM));
+	
+	public static Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> registerHangingSign(String name, WoodType woodType, BlockBehaviour.Properties properties) {
+		DeferredBlock<CeilingHangingSignBlock> sign = register(block(name + "_hanging_sign", () -> new CeilingHangingSignBlock(woodType, properties)));
+		DeferredBlock<WallHangingSignBlock> wallSign = register(block(name + "_wall_hanging_sign", () -> new WallHangingSignBlock(woodType, BlockBehaviour.Properties.ofFullCopy(sign.get()).lootFrom(sign))));
+		SpectrumItems.register(name + "_hanging_sign", () -> new HangingSignItem(sign.get(), wallSign.get(), new Item.Properties().stacksTo(16)));
+		return Pair.of(sign, wallSign);
+	}
+	
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> EBONY_NOXWOOD_HANGING_SIGN = registerHangingSign("ebony_noxwood", SpectrumWoodTypes.EBONY_NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> IVORY_NOXWOOD_HANGING_SIGN = registerHangingSign("ivory_noxwood", SpectrumWoodTypes.IVORY_NOXWOOD, noxcap(MapColor.QUARTZ));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> SLATE_NOXWOOD_HANGING_SIGN = registerHangingSign("slate_noxwood", SpectrumWoodTypes.SLATE_NOXWOOD, noxcap(MapColor.COLOR_GRAY));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> CHESTNUT_NOXWOOD_HANGING_SIGN = registerHangingSign("chestnut_noxwood", SpectrumWoodTypes.CHESTNUT_NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM));
+	
 	public static BlockBehaviour.Properties galaWood(MapColor color) {
 		return settings(color, SoundType.CHERRY_WOOD, 30.0F).instrument(NoteBlockInstrument.BASS).ignitedByLava();
 	}
@@ -940,8 +1028,8 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> WEEPING_GALA_LEAVES = register(singleton(blockWithItem("weeping_gala_leaves", () -> new FlammableLeavesBlock(copyWithMapColor(OAK_LEAVES, MapColor.WARPED_WART_BLOCK))), TexturedModel.LEAVES));
 	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_LOG = register(log(blockWithItem("stripped_weeping_gala_log", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN)))));
 	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_WOOD = register(blockWithItem("stripped_weeping_gala_wood", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_LOG = register(log(blockWithItem("weeping_gala_log", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_WOOD))));
-	public static final DeferredBlock<Block> WEEPING_GALA_WOOD = register(blockWithItem("weeping_gala_wood", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_LOG)));
+	public static final DeferredBlock<Block> WEEPING_GALA_LOG = register(log(blockWithItem("weeping_gala_log", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_LOG))));
+	public static final DeferredBlock<Block> WEEPING_GALA_WOOD = register(blockWithItem("weeping_gala_wood", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_WOOD)));
 	
 	public static final DeferredBlock<Block> WEEPING_GALA_FRONDS = register(cross(block("weeping_gala_fronds", () -> new WeepingGalaFrondsBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission()))));
 	public static final DeferredBlock<WeepingGalaFrondsTipBlock> WEEPING_GALA_FRONDS_PLANT = register(block("weeping_gala_fronds_plant", () -> new WeepingGalaFrondsTipBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission().lightLevel(s -> s.getValue(WeepingGalaFrondsTipBlock.FORM).getLuminance()))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.property(WeepingGalaFrondsTipBlock.FORM)
@@ -968,6 +1056,8 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<WeepingGalaLanternBlock> WEEPING_GALA_LANTERN = register(blockWithItem("weeping_gala_lantern", () -> new WeepingGalaLanternBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 13).noOcclusion().pushReaction(PushReaction.DESTROY))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.property(BlockStateProperties.HANGING).select(false, Variant.variant()).select(true, Variant.variant().with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))).with(PropertyDispatch.properties(DiagonalBlock.DIAGONAL, FlexLanternBlock.TALL).generate((diagonal, tall) -> SpectrumModelHelper.createModelVariant(SpectrumTexturedModelProviders.baseTransLantern(diagonal, tall).createWithSuffix(block, (diagonal ? "_diagonal" : "") + (tall ? "_tall" : "_small"), ctx.modelOutput))))).withItemModel((ctx, item) -> SpectrumModelHelper.registerItemModel(ctx, item, "_item")));
 	public static final DeferredBlock<Block> WEEPING_GALA_LAMP = register(redstoneLamp(blockWithItem("weeping_gala_lamp", () -> new FlammableRedstoneLampBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(LANTERN_LIGHT_PROVIDER)))));
 	public static final DeferredBlock<Block> WEEPING_GALA_LIGHT = register(axisRotated(blockWithItem("weeping_gala_light", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 15).noOcclusion())), SpectrumTexturedModelProviders.BASE_TRANS_LIGHT_CORE));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> WEEPING_GALA_SIGN = registerSign("weeping_gala", SpectrumWoodTypes.WEEPING_GALA, galaWood(MapColor.COLOR_BROWN));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> WEEPING_GALA_HANGING_SIGN = registerHangingSign("weeping_gala", SpectrumWoodTypes.WEEPING_GALA, galaWood(MapColor.COLOR_BROWN));
 	
 	public static BlockBehaviour.Properties basalMarble() {
 		return settings(MapColor.COLOR_GRAY, SoundType.DRIPSTONE_BLOCK, 8.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
@@ -1068,12 +1158,12 @@ public class SpectrumBlocks {
 	
 	// JADE VINES
 	public static BlockBehaviour.Properties jadeVine() {
-		return settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noCollission().noOcclusion();
+		return settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noOcclusion();
 	}
 	
 	public static final DeferredBlock<JadeVineRootsBlock> JADE_VINE_ROOTS = register(block("jade_vine_roots", () -> new JadeVineRootsBlock(jadeVine().randomTicks().lightLevel((state) -> state.getValue(JadeVineRootsBlock.DEAD) ? 0 : 4))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(SpectrumModelHelper.createBooleanModelMap(JadeVineBulbBlock.DEAD, SpectrumModelTemplates.JADE_VINE_ROOTS.createWithSuffix(block, "_dead", SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_RIPE, SpectrumTextures.JADE_VINE_PLANT_RIPE_BREAKING), ctx.modelOutput), SpectrumModelTemplates.JADE_VINE_ROOTS.create(block, SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT, SpectrumTextures.JADE_VINE_PLANT_BREAKING), ctx.modelOutput)))));
-	public static final DeferredBlock<JadeVineBulbBlock> JADE_VINE_BULB = register(block("jade_vine_bulb", () -> new JadeVineBulbBlock(jadeVine().lightLevel((state) -> state.getValue(JadeVineBulbBlock.DEAD) ? 0 : 5))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(SpectrumModelHelper.createBooleanModelMap(JadeVineBulbBlock.DEAD, SpectrumModelTemplates.JADE_VINE_BULB.createWithSuffix(block, "_dead", SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_RIPE_BULB, SpectrumTextures.JADE_VINE_PLANT_RIPE_BREAKING), ctx.modelOutput), SpectrumModelTemplates.JADE_VINE_BULB.create(block, SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_BULB, SpectrumTextures.JADE_VINE_PLANT_BREAKING), ctx.modelOutput)))));
-	public static final DeferredBlock<JadeVinePlantBlock> JADE_VINES = register(block("jade_vines", () -> new JadeVinePlantBlock(jadeVine().lightLevel((state) -> state.getValue(JadeVinePlantBlock.AGE) == 0 ? 0 : 5))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.properties(BlockStateProperties.AGE_7, JadeVinePlantBlock.PART).generate((age, part) -> {
+	public static final DeferredBlock<JadeVineBulbBlock> JADE_VINE_BULB = register(block("jade_vine_bulb", () -> new JadeVineBulbBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVineBulbBlock.DEAD) ? 0 : 5))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(SpectrumModelHelper.createBooleanModelMap(JadeVineBulbBlock.DEAD, SpectrumModelTemplates.JADE_VINE_BULB.createWithSuffix(block, "_dead", SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_RIPE_BULB, SpectrumTextures.JADE_VINE_PLANT_RIPE_BREAKING), ctx.modelOutput), SpectrumModelTemplates.JADE_VINE_BULB.create(block, SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_BULB, SpectrumTextures.JADE_VINE_PLANT_BREAKING), ctx.modelOutput)))));
+	public static final DeferredBlock<JadeVinePlantBlock> JADE_VINES = register(block("jade_vines", () -> new JadeVinePlantBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVinePlantBlock.AGE) == 0 ? 0 : 5))).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block).with(PropertyDispatch.properties(BlockStateProperties.AGE_7, JadeVinePlantBlock.PART).generate((age, part) -> {
 		ModelTemplate model = SpectrumModelTemplates.jadeVines(part);
 		String suffix = "_" + part.getSerializedName() + (age == 0 ? "_dead" : age <= 2 ? "_leaves" : age <= 6 ? "_petals" : "_bloom");
 		if (age == 0) return createModelVariant(model.createWithSuffix(block, suffix, SpectrumTextureMaps.flowerParticle(SpectrumTextures.JADE_VINE_PLANT_RIPE, SpectrumTextures.JADE_VINE_PLANT_RIPE_BREAKING), ctx.modelOutput));
@@ -1146,9 +1236,9 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<AzuriteOreBlock> DEEPSLATE_AZURITE_ORE = register(simpleMirrored(blockWithItem("deepslate_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), deepslateOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, Blocks.DEEPSLATE.defaultBlockState()))));
 	public static final DeferredBlock<AzuriteOreBlock> BLACKSLAG_AZURITE_ORE = register(simpleMirrored(blockWithItem("blackslag_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), blackslagOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, BLACKSLAG.get().defaultBlockState()))));
 	public static final DeferredBlock<Block> PURE_AZURITE_BLOCK = register(defaultUpFacing(blockWithItem("pure_azurite_block", () -> new SpectrumDirectionalBlock(BlockBehaviour.Properties.ofFullCopy(LAPIS_BLOCK).mapColor(MapColor.COLOR_BLUE))), TexturedModel.CUBE_TOP_BOTTOM));
-	public static final DeferredBlock<SpectrumClusterBlock> AZURITE_CLUSTER = register(cluster(blockWithItem("azurite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.SMALL_ONYX_BUD, 2), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_AZURITE_BUD = register(cluster(blockWithItem("large_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.LARGE_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of(Rarity.UNCOMMON)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_AZURITE_BUD = register(cluster(blockWithItem("small_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.ONYX_CLUSTER, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of(Rarity.UNCOMMON)), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
+	public static final DeferredBlock<SpectrumClusterBlock> AZURITE_CLUSTER = register(cluster(blockWithItem("azurite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.SMALL_ONYX_BUD, 2), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of()), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_AZURITE_BUD = register(cluster(blockWithItem("large_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.LARGE_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of()), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_AZURITE_BUD = register(cluster(blockWithItem("small_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.ONYX_CLUSTER, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of()), SpectrumModelTemplates.CRYSTALLARIEUM_FARMABLE));
 	
 	public static final DeferredBlock<Block> MALACHITE_ORE = register(simple(blockWithItem("malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), ore(), SpectrumAdvancements.REVEAL_MALACHITE, STONE.defaultBlockState()), () -> IS.of(Rarity.UNCOMMON))));
 	public static final DeferredBlock<Block> RAW_MALACHITE_BLOCK = register(simple(blockWithItem("raw_malachite_block", () -> new Block(ore().mapColor(MapColor.EMERALD)))));
@@ -1199,7 +1289,7 @@ public class SpectrumBlocks {
 	// TODO: rename to incandescent crystal (including advancements)
 	public static final DeferredBlock<Block> BLAZING_CRYSTAL = register(simple(blockWithItem("blazing_crystal", () -> new CloakedBlock(BlockBehaviour.Properties.ofFullCopy(GLOWSTONE).mapColor(MapColor.COLOR_ORANGE), SpectrumAdvancements.REVEAL_INCANDESCENT_RESOURCES, MAGMA_BLOCK.defaultBlockState()), () -> IS.of().fireResistant())));
 	
-	public static final DeferredBlock<QuitoxicReedsBlock> QUITOXIC_REEDS = register(cross(blockWithItem("quitoxic_reeds", () -> new QuitoxicReedsBlock(settings(MapColor.NONE, SoundType.GRASS, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().lightLevel(state -> state.getValue(QuitoxicReedsBlock.LOGGED).getLuminance())))).withItemModel(SpectrumModelHelper::registerItemModel));
+	public static final DeferredBlock<QuitoxicReedsBlock> QUITOXIC_REEDS = register(cross(blockWithItem("quitoxic_reeds", () -> new QuitoxicReedsBlock(settings(MapColor.NONE, SoundType.GRASS, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(QuitoxicReedsBlock.LOGGED).getLuminance())))).withItemModel(SpectrumModelHelper::registerItemModel));
 	public static final DeferredBlock<MermaidsBrushBlock> MERMAIDS_BRUSH = register(block("mermaids_brush", () -> new MermaidsBrushBlock(settings(MapColor.NONE, SoundType.WET_GRASS, 0.0F).noCollission().randomTicks().lightLevel(state -> state.getValue(MermaidsBrushBlock.LOGGED).getLuminance()))).withBlockModel((ctx, block) -> {
 		ResourceLocation none = SpectrumTexturedModelProviders.cross(b -> b, "_none").createWithSuffix(block, "_none", ctx.modelOutput);
 		ResourceLocation some = SpectrumTexturedModelProviders.cross(b -> b, "_some").createWithSuffix(block, "_some", ctx.modelOutput);
@@ -1365,11 +1455,17 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> POLISHED_ONYX = register(simple(blockWithItem("polished_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)))));
 	public static final DeferredBlock<Block> POLISHED_MOONSTONE = register(simple(blockWithItem("polished_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)))));
 	
-	public static final DeferredBlock<Block> TOPAZ_PILLAR = register(singleton(blockWithItem("topaz_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> AMETHYST_PILLAR = register(singleton(blockWithItem("amethyst_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> CITRINE_PILLAR = register(singleton(blockWithItem("citrine_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> ONYX_PILLAR = register(singleton(blockWithItem("onyx_pillar", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
-	public static final DeferredBlock<Block> MOONSTONE_PILLAR = register(singleton(blockWithItem("moonstone_pillar", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ = register(simple(blockWithItem("chiseled_topaz", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK)))));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST = register(simple(blockWithItem("chiseled_amethyst", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST)))));
+	public static final DeferredBlock<Block> CHISELED_CITRINE = register(simple(blockWithItem("chiseled_citrine", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK)))));
+	public static final DeferredBlock<Block> CHISELED_ONYX = register(simple(blockWithItem("chiseled_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)))));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE = register(simple(blockWithItem("chiseled_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)))));
+	
+	public static final DeferredBlock<Block> TOPAZ_PILLAR = register(singleton(blockWithItem("topaz_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> AMETHYST_PILLAR = register(singleton(blockWithItem("amethyst_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> CITRINE_PILLAR = register(singleton(blockWithItem("citrine_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> ONYX_PILLAR = register(singleton(blockWithItem("onyx_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
+	public static final DeferredBlock<Block> MOONSTONE_PILLAR = register(singleton(blockWithItem("moonstone_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))), TexturedModel.TOP_BOTTOM_WITH_WALL));
 	
 	private static BlockBehaviour.Properties copyWithMapColor(Block baseBlock, MapColor color) {
 		return BlockBehaviour.Properties.ofFullCopy(baseBlock).mapColor(color);
@@ -1393,25 +1489,25 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<FlowerPotBlock> POTTED_VARIA_SPROUT = register(pottedPlantWithCustomTexture(block("potted_varia_sprout", () -> new FlowerPotBlock(VARIA_SPROUT.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))), "_potted"));
 	public static final DeferredBlock<FlowerPotBlock> POTTED_HUMMING_BELL = register(pottedPlant(block("potted_humming_bell", () -> new FlowerPotBlock(HUMMING_BELL.get(), pottedPlant().lightLevel(s -> 9).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))), false));
 	
-	public static DeferredBlock<ColoredSaplingBlock> registerColoredSapling(String name, InkColor color, TreeGrower generator) {
-		return register(simplePlant(blockWithItem(name, () -> new ColoredSaplingBlock(copyWithMapColor(OAK_SAPLING, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color, generator))));
+	public static DeferredBlock<ColoredSaplingBlock> registerColoredSapling(String name, InkColor color, TreeGrower generator, TreeGrower tallGenerator) {
+		return register(simplePlant(blockWithItem(name, () -> new ColoredSaplingBlock(copyWithMapColor(OAK_SAPLING, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color, generator, tallGenerator))));
 	}
-	public static final DeferredBlock<ColoredSaplingBlock> BLACK_SAPLING = registerColoredSapling("black_sapling", InkColors.BLACK, SpectrumTreeGrowers.BLACK_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> BLUE_SAPLING = registerColoredSapling("blue_sapling", InkColors.BLUE, SpectrumTreeGrowers.BLUE_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> BROWN_SAPLING = registerColoredSapling("brown_sapling", InkColors.BROWN, SpectrumTreeGrowers.BROWN_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> CYAN_SAPLING = registerColoredSapling("cyan_sapling", InkColors.CYAN, SpectrumTreeGrowers.CYAN_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> GRAY_SAPLING = registerColoredSapling("gray_sapling", InkColors.GRAY, SpectrumTreeGrowers.GRAY_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> GREEN_SAPLING = registerColoredSapling("green_sapling", InkColors.GREEN, SpectrumTreeGrowers.GREEN_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> LIGHT_BLUE_SAPLING = registerColoredSapling("light_blue_sapling", InkColors.LIGHT_BLUE, SpectrumTreeGrowers.LIGHT_BLUE_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> LIGHT_GRAY_SAPLING = registerColoredSapling("light_gray_sapling", InkColors.LIGHT_GRAY, SpectrumTreeGrowers.LIGHT_GRAY_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> LIME_SAPLING = registerColoredSapling("lime_sapling", InkColors.LIME, SpectrumTreeGrowers.LIME_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> MAGENTA_SAPLING = registerColoredSapling("magenta_sapling", InkColors.MAGENTA, SpectrumTreeGrowers.MAGENTA_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> ORANGE_SAPLING = registerColoredSapling("orange_sapling", InkColors.ORANGE, SpectrumTreeGrowers.ORANGE_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> PINK_SAPLING = registerColoredSapling("pink_sapling", InkColors.PINK, SpectrumTreeGrowers.PINK_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> PURPLE_SAPLING = registerColoredSapling("purple_sapling", InkColors.PURPLE, SpectrumTreeGrowers.PURPLE_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> RED_SAPLING = registerColoredSapling("red_sapling", InkColors.RED, SpectrumTreeGrowers.RED_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> WHITE_SAPLING = registerColoredSapling("white_sapling", InkColors.WHITE, SpectrumTreeGrowers.WHITE_COLORED_SAPLING_GENERATOR);
-	public static final DeferredBlock<ColoredSaplingBlock> YELLOW_SAPLING = registerColoredSapling("yellow_sapling", InkColors.YELLOW, SpectrumTreeGrowers.YELLOW_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> BLACK_SAPLING = registerColoredSapling("black_sapling", InkColors.BLACK, SpectrumTreeGrowers.BLACK_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_BLACK_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> BLUE_SAPLING = registerColoredSapling("blue_sapling", InkColors.BLUE, SpectrumTreeGrowers.BLUE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_BLUE_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> BROWN_SAPLING = registerColoredSapling("brown_sapling", InkColors.BROWN, SpectrumTreeGrowers.BROWN_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_BROWN_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> CYAN_SAPLING = registerColoredSapling("cyan_sapling", InkColors.CYAN, SpectrumTreeGrowers.CYAN_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_CYAN_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> GRAY_SAPLING = registerColoredSapling("gray_sapling", InkColors.GRAY, SpectrumTreeGrowers.GRAY_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_GRAY_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> GREEN_SAPLING = registerColoredSapling("green_sapling", InkColors.GREEN, SpectrumTreeGrowers.GREEN_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_GREEN_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> LIGHT_BLUE_SAPLING = registerColoredSapling("light_blue_sapling", InkColors.LIGHT_BLUE, SpectrumTreeGrowers.LIGHT_BLUE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_LIGHT_BLUE_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> LIGHT_GRAY_SAPLING = registerColoredSapling("light_gray_sapling", InkColors.LIGHT_GRAY, SpectrumTreeGrowers.LIGHT_GRAY_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_LIGHT_GRAY_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> LIME_SAPLING = registerColoredSapling("lime_sapling", InkColors.LIME, SpectrumTreeGrowers.LIME_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_LIME_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> MAGENTA_SAPLING = registerColoredSapling("magenta_sapling", InkColors.MAGENTA, SpectrumTreeGrowers.MAGENTA_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_MAGENTA_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> ORANGE_SAPLING = registerColoredSapling("orange_sapling", InkColors.ORANGE, SpectrumTreeGrowers.ORANGE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_ORANGE_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> PINK_SAPLING = registerColoredSapling("pink_sapling", InkColors.PINK, SpectrumTreeGrowers.PINK_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_PINK_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> PURPLE_SAPLING = registerColoredSapling("purple_sapling", InkColors.PURPLE, SpectrumTreeGrowers.PURPLE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_PURPLE_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> RED_SAPLING = registerColoredSapling("red_sapling", InkColors.RED, SpectrumTreeGrowers.RED_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_RED_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> WHITE_SAPLING = registerColoredSapling("white_sapling", InkColors.WHITE, SpectrumTreeGrowers.WHITE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_WHITE_COLORED_SAPLING_GENERATOR);
+	public static final DeferredBlock<ColoredSaplingBlock> YELLOW_SAPLING = registerColoredSapling("yellow_sapling", InkColors.YELLOW, SpectrumTreeGrowers.YELLOW_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_YELLOW_COLORED_SAPLING_GENERATOR);
 	
 	public static DeferredBlock<PottedColoredSaplingBlock> registerPottedColoredSapling(String name, DeferredBlock<ColoredSaplingBlock> saplingBlock) {
 		return register(pottedPlant(block(name, () -> new PottedColoredSaplingBlock(saplingBlock.get(), pottedPlant(), saplingBlock.get().getColor())), false));
@@ -1434,50 +1530,50 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<PottedColoredSaplingBlock> POTTED_WHITE_SAPLING = registerPottedColoredSapling("potted_white_sapling", WHITE_SAPLING);
 	public static final DeferredBlock<PottedColoredSaplingBlock> POTTED_YELLOW_SAPLING = registerPottedColoredSapling("potted_yellow_sapling", YELLOW_SAPLING);
 	
-	public static DeferredBlock<ColoredStrippedSpectrumLogBlock> registerColoredStrippedLog(String name, InkColor color) {
-		return register(log(blockWithItem(name, () -> new ColoredStrippedSpectrumLogBlock(copyWithMapColor(STRIPPED_OAK_LOG, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color))));
+	public static DeferredBlock<ColoredStrippedLogBlock> registerColoredStrippedLog(String name, InkColor color) {
+		return register(log(blockWithItem(name, () -> new ColoredStrippedLogBlock(copyWithMapColor(STRIPPED_OAK_LOG, color.getMapColor()), color))));
 	}
 	
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_BLACK_LOG = registerColoredStrippedLog("stripped_black_log", InkColors.BLACK);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_BLUE_LOG = registerColoredStrippedLog("stripped_blue_log", InkColors.BLUE);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_BROWN_LOG = registerColoredStrippedLog("stripped_brown_log", InkColors.BROWN);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_CYAN_LOG = registerColoredStrippedLog("stripped_cyan_log", InkColors.CYAN);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_GRAY_LOG = registerColoredStrippedLog("stripped_gray_log", InkColors.GRAY);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_GREEN_LOG = registerColoredStrippedLog("stripped_green_log", InkColors.GREEN);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_LIGHT_BLUE_LOG = registerColoredStrippedLog("stripped_light_blue_log", InkColors.LIGHT_BLUE);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_LIGHT_GRAY_LOG = registerColoredStrippedLog("stripped_light_gray_log", InkColors.LIGHT_GRAY);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_LIME_LOG = registerColoredStrippedLog("stripped_lime_log", InkColors.LIME);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_MAGENTA_LOG = registerColoredStrippedLog("stripped_magenta_log", InkColors.MAGENTA);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_ORANGE_LOG = registerColoredStrippedLog("stripped_orange_log", InkColors.ORANGE);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_PINK_LOG = registerColoredStrippedLog("stripped_pink_log", InkColors.PINK);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_PURPLE_LOG = registerColoredStrippedLog("stripped_purple_log", InkColors.PURPLE);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_RED_LOG = registerColoredStrippedLog("stripped_red_log", InkColors.RED);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_WHITE_LOG = registerColoredStrippedLog("stripped_white_log", InkColors.WHITE);
-	public static final DeferredBlock<ColoredStrippedSpectrumLogBlock> STRIPPED_YELLOW_LOG = registerColoredStrippedLog("stripped_yellow_log", InkColors.YELLOW);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_BLACK_LOG = registerColoredStrippedLog("stripped_black_log", InkColors.BLACK);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_BLUE_LOG = registerColoredStrippedLog("stripped_blue_log", InkColors.BLUE);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_BROWN_LOG = registerColoredStrippedLog("stripped_brown_log", InkColors.BROWN);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_CYAN_LOG = registerColoredStrippedLog("stripped_cyan_log", InkColors.CYAN);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_GRAY_LOG = registerColoredStrippedLog("stripped_gray_log", InkColors.GRAY);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_GREEN_LOG = registerColoredStrippedLog("stripped_green_log", InkColors.GREEN);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_LIGHT_BLUE_LOG = registerColoredStrippedLog("stripped_light_blue_log", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_LIGHT_GRAY_LOG = registerColoredStrippedLog("stripped_light_gray_log", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_LIME_LOG = registerColoredStrippedLog("stripped_lime_log", InkColors.LIME);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_MAGENTA_LOG = registerColoredStrippedLog("stripped_magenta_log", InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_ORANGE_LOG = registerColoredStrippedLog("stripped_orange_log", InkColors.ORANGE);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_PINK_LOG = registerColoredStrippedLog("stripped_pink_log", InkColors.PINK);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_PURPLE_LOG = registerColoredStrippedLog("stripped_purple_log", InkColors.PURPLE);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_RED_LOG = registerColoredStrippedLog("stripped_red_log", InkColors.RED);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_WHITE_LOG = registerColoredStrippedLog("stripped_white_log", InkColors.WHITE);
+	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_YELLOW_LOG = registerColoredStrippedLog("stripped_yellow_log", InkColors.YELLOW);
 	
-	public static DeferredBlock<ColoredStrippedWoodBlockSpectrum> registerColoredStrippedWood(String name, DeferredBlock<ColoredStrippedSpectrumLogBlock> logBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredStrippedWoodBlockSpectrum(copyWithMapColor(STRIPPED_OAK_WOOD, logBlock.get().defaultMapColor()), color)));
+	public static DeferredBlock<ColoredStrippedWoodBlock> registerColoredStrippedWood(String name, DeferredBlock<ColoredStrippedLogBlock> logBlock, InkColor color) {
+		return register(blockWithItem(name, () -> new ColoredStrippedWoodBlock(copyWithMapColor(STRIPPED_OAK_WOOD, logBlock.get().defaultMapColor()), color)));
 	}
 	
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_BLACK_WOOD = registerColoredStrippedWood("stripped_black_wood", STRIPPED_BLACK_LOG, InkColors.BLACK);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_BLUE_WOOD = registerColoredStrippedWood("stripped_blue_wood", STRIPPED_BLUE_LOG, InkColors.BLUE);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_BROWN_WOOD = registerColoredStrippedWood("stripped_brown_wood", STRIPPED_BROWN_LOG, InkColors.BROWN);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_CYAN_WOOD = registerColoredStrippedWood("stripped_cyan_wood", STRIPPED_CYAN_LOG, InkColors.CYAN);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_GRAY_WOOD = registerColoredStrippedWood("stripped_gray_wood", STRIPPED_GRAY_LOG, InkColors.GRAY);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_GREEN_WOOD = registerColoredStrippedWood("stripped_green_wood", STRIPPED_GREEN_LOG, InkColors.GREEN);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_LIGHT_BLUE_WOOD = registerColoredStrippedWood("stripped_light_blue_wood", STRIPPED_LIGHT_BLUE_LOG, InkColors.LIGHT_BLUE);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_LIGHT_GRAY_WOOD = registerColoredStrippedWood("stripped_light_gray_wood", STRIPPED_LIGHT_GRAY_LOG, InkColors.LIGHT_GRAY);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_LIME_WOOD = registerColoredStrippedWood("stripped_lime_wood", STRIPPED_LIME_LOG, InkColors.LIME);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_MAGENTA_WOOD = registerColoredStrippedWood("stripped_magenta_wood", STRIPPED_MAGENTA_LOG, InkColors.MAGENTA);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_ORANGE_WOOD = registerColoredStrippedWood("stripped_orange_wood", STRIPPED_ORANGE_LOG, InkColors.ORANGE);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_PINK_WOOD = registerColoredStrippedWood("stripped_pink_wood", STRIPPED_PINK_LOG, InkColors.PINK);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_PURPLE_WOOD = registerColoredStrippedWood("stripped_purple_wood", STRIPPED_PURPLE_LOG, InkColors.PURPLE);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_RED_WOOD = registerColoredStrippedWood("stripped_red_wood", STRIPPED_RED_LOG, InkColors.RED);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_WHITE_WOOD = registerColoredStrippedWood("stripped_white_wood", STRIPPED_WHITE_LOG, InkColors.WHITE);
-	public static final DeferredBlock<ColoredStrippedWoodBlockSpectrum> STRIPPED_YELLOW_WOOD = registerColoredStrippedWood("stripped_yellow_wood", STRIPPED_YELLOW_LOG, InkColors.YELLOW);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_BLACK_WOOD = registerColoredStrippedWood("stripped_black_wood", STRIPPED_BLACK_LOG, InkColors.BLACK);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_BLUE_WOOD = registerColoredStrippedWood("stripped_blue_wood", STRIPPED_BLUE_LOG, InkColors.BLUE);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_BROWN_WOOD = registerColoredStrippedWood("stripped_brown_wood", STRIPPED_BROWN_LOG, InkColors.BROWN);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_CYAN_WOOD = registerColoredStrippedWood("stripped_cyan_wood", STRIPPED_CYAN_LOG, InkColors.CYAN);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_GRAY_WOOD = registerColoredStrippedWood("stripped_gray_wood", STRIPPED_GRAY_LOG, InkColors.GRAY);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_GREEN_WOOD = registerColoredStrippedWood("stripped_green_wood", STRIPPED_GREEN_LOG, InkColors.GREEN);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_LIGHT_BLUE_WOOD = registerColoredStrippedWood("stripped_light_blue_wood", STRIPPED_LIGHT_BLUE_LOG, InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_LIGHT_GRAY_WOOD = registerColoredStrippedWood("stripped_light_gray_wood", STRIPPED_LIGHT_GRAY_LOG, InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_LIME_WOOD = registerColoredStrippedWood("stripped_lime_wood", STRIPPED_LIME_LOG, InkColors.LIME);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_MAGENTA_WOOD = registerColoredStrippedWood("stripped_magenta_wood", STRIPPED_MAGENTA_LOG, InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_ORANGE_WOOD = registerColoredStrippedWood("stripped_orange_wood", STRIPPED_ORANGE_LOG, InkColors.ORANGE);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_PINK_WOOD = registerColoredStrippedWood("stripped_pink_wood", STRIPPED_PINK_LOG, InkColors.PINK);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_PURPLE_WOOD = registerColoredStrippedWood("stripped_purple_wood", STRIPPED_PURPLE_LOG, InkColors.PURPLE);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_RED_WOOD = registerColoredStrippedWood("stripped_red_wood", STRIPPED_RED_LOG, InkColors.RED);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_WHITE_WOOD = registerColoredStrippedWood("stripped_white_wood", STRIPPED_WHITE_LOG, InkColors.WHITE);
+	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_YELLOW_WOOD = registerColoredStrippedWood("stripped_yellow_wood", STRIPPED_YELLOW_LOG, InkColors.YELLOW);
 	
-	public static DeferredBlock<ColoredLogBlock> registerColoredLog(String name, Supplier<? extends ColoredStrippedSpectrumLogBlock> strippedBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
-		return register(log(blockWithItem(name, () -> new ColoredLogBlock(copyWithMapColor(OAK_LOG, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), strippedBlock, color, strippingLootTableKey))));
+	public static DeferredBlock<ColoredLogBlock> registerColoredLog(String name, Supplier<? extends ColoredStrippedLogBlock> strippedBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
+		return register(log(blockWithItem(name, () -> new ColoredLogBlock(copyWithMapColor(OAK_LOG, color.getMapColor()), strippedBlock, color, strippingLootTableKey))));
 	}
 	
 	public static final DeferredBlock<ColoredLogBlock> BLACK_LOG = registerColoredLog("black_log", STRIPPED_BLACK_LOG, InkColors.BLACK, SpectrumLootTableKeys.BLACK_LOG_STRIPPING);
@@ -1497,7 +1593,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLogBlock> WHITE_LOG = registerColoredLog("white_log", STRIPPED_WHITE_LOG, InkColors.WHITE, SpectrumLootTableKeys.WHITE_LOG_STRIPPING);
 	public static final DeferredBlock<ColoredLogBlock> YELLOW_LOG = registerColoredLog("yellow_log", STRIPPED_YELLOW_LOG, InkColors.YELLOW, SpectrumLootTableKeys.YELLOW_LOG_STRIPPING);
 	
-	public static DeferredBlock<ColoredWoodBlock> registerColoredWood(String name, Supplier<? extends ColoredStrippedWoodBlockSpectrum> strippedBlock, DeferredBlock<ColoredLogBlock> logBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
+	public static DeferredBlock<ColoredWoodBlock> registerColoredWood(String name, Supplier<? extends ColoredStrippedWoodBlock> strippedBlock, DeferredBlock<ColoredLogBlock> logBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
 		return register(blockWithItem(name, () -> new ColoredWoodBlock(copyWithMapColor(OAK_WOOD, logBlock.get().defaultMapColor()), strippedBlock, color, strippingLootTableKey)));
 	}
 	
@@ -1518,8 +1614,84 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredWoodBlock> WHITE_WOOD = registerColoredWood("white_wood", STRIPPED_WHITE_WOOD, WHITE_LOG, InkColors.WHITE, SpectrumLootTableKeys.WHITE_LOG_STRIPPING);
 	public static final DeferredBlock<ColoredWoodBlock> YELLOW_WOOD = registerColoredWood("yellow_wood", STRIPPED_YELLOW_WOOD, YELLOW_LOG, InkColors.YELLOW, SpectrumLootTableKeys.YELLOW_LOG_STRIPPING);
 	
+	public static DeferredBlock<TrapDoorBlock> registerColoredTrapdoor(String name, InkColor color) {
+		return register(blockWithItem(name, () -> new TrapDoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion())));
+	}
+	
+	public static final DeferredBlock<TrapDoorBlock> BLACK_TRAPDOOR = registerColoredTrapdoor("black_trapdoor", InkColors.BLACK);
+	public static final DeferredBlock<TrapDoorBlock> BLUE_TRAPDOOR = registerColoredTrapdoor("blue_trapdoor", InkColors.BLUE);
+	public static final DeferredBlock<TrapDoorBlock> BROWN_TRAPDOOR = registerColoredTrapdoor("brown_trapdoor", InkColors.BROWN);
+	public static final DeferredBlock<TrapDoorBlock> CYAN_TRAPDOOR = registerColoredTrapdoor("cyan_trapdoor", InkColors.CYAN);
+	public static final DeferredBlock<TrapDoorBlock> GRAY_TRAPDOOR = registerColoredTrapdoor("gray_trapdoor", InkColors.GRAY);
+	public static final DeferredBlock<TrapDoorBlock> GREEN_TRAPDOOR = registerColoredTrapdoor("green_trapdoor", InkColors.GREEN);
+	public static final DeferredBlock<TrapDoorBlock> LIGHT_BLUE_TRAPDOOR = registerColoredTrapdoor("light_blue_trapdoor", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<TrapDoorBlock> LIGHT_GRAY_TRAPDOOR = registerColoredTrapdoor("light_gray_trapdoor", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<TrapDoorBlock> LIME_TRAPDOOR = registerColoredTrapdoor("lime_trapdoor", InkColors.LIME);
+	public static final DeferredBlock<TrapDoorBlock> MAGENTA_TRAPDOOR = registerColoredTrapdoor("magenta_trapdoor", InkColors.MAGENTA);
+	public static final DeferredBlock<TrapDoorBlock> ORANGE_TRAPDOOR = registerColoredTrapdoor("orange_trapdoor", InkColors.ORANGE);
+	public static final DeferredBlock<TrapDoorBlock> PINK_TRAPDOOR = registerColoredTrapdoor("pink_trapdoor", InkColors.PINK);
+	public static final DeferredBlock<TrapDoorBlock> PURPLE_TRAPDOOR = registerColoredTrapdoor("purple_trapdoor", InkColors.PURPLE);
+	public static final DeferredBlock<TrapDoorBlock> RED_TRAPDOOR = registerColoredTrapdoor("red_trapdoor", InkColors.RED);
+	public static final DeferredBlock<TrapDoorBlock> WHITE_TRAPDOOR = registerColoredTrapdoor("white_trapdoor", InkColors.WHITE);
+	public static final DeferredBlock<TrapDoorBlock> YELLOW_TRAPDOOR = registerColoredTrapdoor("yellow_trapdoor", InkColors.YELLOW);
+	
+	public static DeferredBlock<DoorBlock> registerColoredDoor(String name, InkColor color) {
+		return register(blockWithItem(name, () -> new DoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion())));
+	}
+	
+	public static final DeferredBlock<DoorBlock> BLACK_DOOR = registerColoredDoor("black_door", InkColors.BLACK);
+	public static final DeferredBlock<DoorBlock> BLUE_DOOR = registerColoredDoor("blue_door", InkColors.BLUE);
+	public static final DeferredBlock<DoorBlock> BROWN_DOOR = registerColoredDoor("brown_door", InkColors.BROWN);
+	public static final DeferredBlock<DoorBlock> CYAN_DOOR = registerColoredDoor("cyan_door", InkColors.CYAN);
+	public static final DeferredBlock<DoorBlock> GRAY_DOOR = registerColoredDoor("gray_door", InkColors.GRAY);
+	public static final DeferredBlock<DoorBlock> GREEN_DOOR = registerColoredDoor("green_door", InkColors.GREEN);
+	public static final DeferredBlock<DoorBlock> LIGHT_BLUE_DOOR = registerColoredDoor("light_blue_door", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<DoorBlock> LIGHT_GRAY_DOOR = registerColoredDoor("light_gray_door", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<DoorBlock> LIME_DOOR = registerColoredDoor("lime_door", InkColors.LIME);
+	public static final DeferredBlock<DoorBlock> MAGENTA_DOOR = registerColoredDoor("magenta_door", InkColors.MAGENTA);
+	public static final DeferredBlock<DoorBlock> ORANGE_DOOR = registerColoredDoor("orange_door", InkColors.ORANGE);
+	public static final DeferredBlock<DoorBlock> PINK_DOOR = registerColoredDoor("pink_door", InkColors.PINK);
+	public static final DeferredBlock<DoorBlock> PURPLE_DOOR = registerColoredDoor("purple_door", InkColors.PURPLE);
+	public static final DeferredBlock<DoorBlock> RED_DOOR = registerColoredDoor("red_door", InkColors.RED);
+	public static final DeferredBlock<DoorBlock> WHITE_DOOR = registerColoredDoor("white_door", InkColors.WHITE);
+	public static final DeferredBlock<DoorBlock> YELLOW_DOOR = registerColoredDoor("yellow_door", InkColors.YELLOW);
+	
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> BLACK_SIGN = registerSign("black", SpectrumWoodTypes.BLACK, copyWithMapColor(OAK_WOOD, InkColors.BLACK.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> BLUE_SIGN = registerSign("blue", SpectrumWoodTypes.BLUE, copyWithMapColor(OAK_WOOD, InkColors.BLUE.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> BROWN_SIGN = registerSign("brown", SpectrumWoodTypes.BROWN, copyWithMapColor(OAK_WOOD, InkColors.BROWN.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> CYAN_SIGN = registerSign("cyan", SpectrumWoodTypes.CYAN, copyWithMapColor(OAK_WOOD, InkColors.CYAN.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> GRAY_SIGN = registerSign("gray", SpectrumWoodTypes.GRAY, copyWithMapColor(OAK_WOOD, InkColors.GRAY.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> GREEN_SIGN = registerSign("green", SpectrumWoodTypes.GREEN, copyWithMapColor(OAK_WOOD, InkColors.GREEN.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> LIGHT_BLUE_SIGN = registerSign("light_blue", SpectrumWoodTypes.LIGHT_BLUE, copyWithMapColor(OAK_WOOD, InkColors.LIGHT_BLUE.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> LIGHT_GRAY_SIGN = registerSign("light_gray", SpectrumWoodTypes.LIGHT_GRAY, copyWithMapColor(OAK_WOOD, InkColors.LIGHT_GRAY.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> LIME_SIGN = registerSign("lime", SpectrumWoodTypes.LIME, copyWithMapColor(OAK_WOOD, InkColors.LIME.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> MAGENTA_SIGN = registerSign("magenta", SpectrumWoodTypes.MAGENTA, copyWithMapColor(OAK_WOOD, InkColors.MAGENTA.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> ORANGE_SIGN = registerSign("orange", SpectrumWoodTypes.ORANGE, copyWithMapColor(OAK_WOOD, InkColors.ORANGE.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> PINK_SIGN = registerSign("pink", SpectrumWoodTypes.PINK, copyWithMapColor(OAK_WOOD, InkColors.PINK.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> PURPLE_SIGN = registerSign("purple", SpectrumWoodTypes.PURPLE, copyWithMapColor(OAK_WOOD, InkColors.PURPLE.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> RED_SIGN = registerSign("red", SpectrumWoodTypes.RED, copyWithMapColor(OAK_WOOD, InkColors.RED.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> WHITE_SIGN = registerSign("white", SpectrumWoodTypes.WHITE, copyWithMapColor(OAK_WOOD, InkColors.WHITE.getMapColor()));
+	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> YELLOW_SIGN = registerSign("yellow", SpectrumWoodTypes.YELLOW, copyWithMapColor(OAK_WOOD, InkColors.YELLOW.getMapColor()));
+	
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> BLACK_HANGING_SIGN = registerHangingSign("black", SpectrumWoodTypes.BLACK, copyWithMapColor(OAK_WOOD, InkColors.BLACK.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> BLUE_HANGING_SIGN = registerHangingSign("blue", SpectrumWoodTypes.BLUE, copyWithMapColor(OAK_WOOD, InkColors.BLUE.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> BROWN_HANGING_SIGN = registerHangingSign("brown", SpectrumWoodTypes.BROWN, copyWithMapColor(OAK_WOOD, InkColors.BROWN.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> CYAN_HANGING_SIGN = registerHangingSign("cyan", SpectrumWoodTypes.CYAN, copyWithMapColor(OAK_WOOD, InkColors.CYAN.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> GRAY_HANGING_SIGN = registerHangingSign("gray", SpectrumWoodTypes.GRAY, copyWithMapColor(OAK_WOOD, InkColors.GRAY.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> GREEN_HANGING_SIGN = registerHangingSign("green", SpectrumWoodTypes.GREEN, copyWithMapColor(OAK_WOOD, InkColors.GREEN.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> LIGHT_BLUE_HANGING_SIGN = registerHangingSign("light_blue", SpectrumWoodTypes.LIGHT_BLUE, copyWithMapColor(OAK_WOOD, InkColors.LIGHT_BLUE.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> LIGHT_GRAY_HANGING_SIGN = registerHangingSign("light_gray", SpectrumWoodTypes.LIGHT_GRAY, copyWithMapColor(OAK_WOOD, InkColors.LIGHT_GRAY.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> LIME_HANGING_SIGN = registerHangingSign("lime", SpectrumWoodTypes.LIME, copyWithMapColor(OAK_WOOD, InkColors.LIME.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> MAGENTA_HANGING_SIGN = registerHangingSign("magenta", SpectrumWoodTypes.MAGENTA, copyWithMapColor(OAK_WOOD, InkColors.MAGENTA.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> ORANGE_HANGING_SIGN = registerHangingSign("orange", SpectrumWoodTypes.ORANGE, copyWithMapColor(OAK_WOOD, InkColors.ORANGE.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> PINK_HANGING_SIGN = registerHangingSign("pink", SpectrumWoodTypes.PINK, copyWithMapColor(OAK_WOOD, InkColors.PINK.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> PURPLE_HANGING_SIGN = registerHangingSign("purple", SpectrumWoodTypes.PURPLE, copyWithMapColor(OAK_WOOD, InkColors.PURPLE.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> RED_HANGING_SIGN = registerHangingSign("red", SpectrumWoodTypes.RED, copyWithMapColor(OAK_WOOD, InkColors.RED.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> WHITE_HANGING_SIGN = registerHangingSign("white", SpectrumWoodTypes.WHITE, copyWithMapColor(OAK_WOOD, InkColors.WHITE.getMapColor()));
+	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> YELLOW_HANGING_SIGN = registerHangingSign("yellow", SpectrumWoodTypes.YELLOW, copyWithMapColor(OAK_WOOD, InkColors.YELLOW.getMapColor()));
+	
 	public static DeferredBlock<ColoredLeavesBlock> registerColoredLeaves(String name, InkColor color) {
-		return register(singleton(blockWithItem(name, () -> new ColoredLeavesBlock(copyWithMapColor(OAK_LEAVES, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color)), TexturedModel.LEAVES));
+		return register(singleton(blockWithItem(name, () -> new ColoredLeavesBlock(copyWithMapColor(OAK_LEAVES, color.getMapColor()), color)), TexturedModel.LEAVES));
 	}
 	
 	public static final DeferredBlock<ColoredLeavesBlock> BLACK_LEAVES = registerColoredLeaves("black_leaves", InkColors.BLACK);
@@ -1539,8 +1711,71 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLeavesBlock> WHITE_LEAVES = registerColoredLeaves("white_leaves", InkColors.WHITE);
 	public static final DeferredBlock<ColoredLeavesBlock> YELLOW_LEAVES = registerColoredLeaves("yellow_leaves", InkColors.YELLOW);
 	
+	public static DeferredBlock<ColoredGrassBlock> registerColoredGrassBlock(String name, InkColor color) {
+		return register(blockWithItem(name, () -> new ColoredGrassBlock(copyWithMapColor(GRASS_BLOCK, color.getMapColor()), color)));
+	}
+	
+	public static final DeferredBlock<ColoredGrassBlock> BLACK_GRASS_BLOCK = registerColoredGrassBlock("black_grass_block", InkColors.BLACK);
+	public static final DeferredBlock<ColoredGrassBlock> BLUE_GRASS_BLOCK = registerColoredGrassBlock("blue_grass_block", InkColors.BLUE);
+	public static final DeferredBlock<ColoredGrassBlock> BROWN_GRASS_BLOCK = registerColoredGrassBlock("brown_grass_block", InkColors.BROWN);
+	public static final DeferredBlock<ColoredGrassBlock> CYAN_GRASS_BLOCK = registerColoredGrassBlock("cyan_grass_block", InkColors.CYAN);
+	public static final DeferredBlock<ColoredGrassBlock> GRAY_GRASS_BLOCK = registerColoredGrassBlock("gray_grass_block", InkColors.GRAY);
+	public static final DeferredBlock<ColoredGrassBlock> GREEN_GRASS_BLOCK = registerColoredGrassBlock("green_grass_block", InkColors.GREEN);
+	public static final DeferredBlock<ColoredGrassBlock> LIGHT_BLUE_GRASS_BLOCK = registerColoredGrassBlock("light_blue_grass_block", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredGrassBlock> LIGHT_GRAY_GRASS_BLOCK = registerColoredGrassBlock("light_gray_grass_block", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredGrassBlock> LIME_GRASS_BLOCK = registerColoredGrassBlock("lime_grass_block", InkColors.LIME);
+	public static final DeferredBlock<ColoredGrassBlock> MAGENTA_GRASS_BLOCK = registerColoredGrassBlock("magenta_grass_block", InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredGrassBlock> ORANGE_GRASS_BLOCK = registerColoredGrassBlock("orange_grass_block", InkColors.ORANGE);
+	public static final DeferredBlock<ColoredGrassBlock> PINK_GRASS_BLOCK = registerColoredGrassBlock("pink_grass_block", InkColors.PINK);
+	public static final DeferredBlock<ColoredGrassBlock> PURPLE_GRASS_BLOCK = registerColoredGrassBlock("purple_grass_block", InkColors.PURPLE);
+	public static final DeferredBlock<ColoredGrassBlock> RED_GRASS_BLOCK = registerColoredGrassBlock("red_grass_block", InkColors.RED);
+	public static final DeferredBlock<ColoredGrassBlock> WHITE_GRASS_BLOCK = registerColoredGrassBlock("white_grass_block", InkColors.WHITE);
+	public static final DeferredBlock<ColoredGrassBlock> YELLOW_GRASS_BLOCK = registerColoredGrassBlock("yellow_grass_block", InkColors.YELLOW);
+	
+	public static DeferredBlock<ColoredShortGrassBlock> registerColoredShortGrass(String name, InkColor color) {
+		return register(blockWithItem(name, () -> new ColoredShortGrassBlock(copyWithMapColor(SHORT_GRASS, color.getMapColor()), color)));
+	}
+	
+	public static final DeferredBlock<ColoredShortGrassBlock> BLACK_SHORT_GRASS = registerColoredShortGrass("black_short_grass", InkColors.BLACK);
+	public static final DeferredBlock<ColoredShortGrassBlock> BLUE_SHORT_GRASS = registerColoredShortGrass("blue_short_grass", InkColors.BLUE);
+	public static final DeferredBlock<ColoredShortGrassBlock> BROWN_SHORT_GRASS = registerColoredShortGrass("brown_short_grass", InkColors.BROWN);
+	public static final DeferredBlock<ColoredShortGrassBlock> CYAN_SHORT_GRASS = registerColoredShortGrass("cyan_short_grass", InkColors.CYAN);
+	public static final DeferredBlock<ColoredShortGrassBlock> GRAY_SHORT_GRASS = registerColoredShortGrass("gray_short_grass", InkColors.GRAY);
+	public static final DeferredBlock<ColoredShortGrassBlock> GREEN_SHORT_GRASS = registerColoredShortGrass("green_short_grass", InkColors.GREEN);
+	public static final DeferredBlock<ColoredShortGrassBlock> LIGHT_BLUE_SHORT_GRASS = registerColoredShortGrass("light_blue_short_grass", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredShortGrassBlock> LIGHT_GRAY_SHORT_GRASS = registerColoredShortGrass("light_gray_short_grass", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredShortGrassBlock> LIME_SHORT_GRASS = registerColoredShortGrass("lime_short_grass", InkColors.LIME);
+	public static final DeferredBlock<ColoredShortGrassBlock> MAGENTA_SHORT_GRASS = registerColoredShortGrass("magenta_short_grass", InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredShortGrassBlock> ORANGE_SHORT_GRASS = registerColoredShortGrass("orange_short_grass", InkColors.ORANGE);
+	public static final DeferredBlock<ColoredShortGrassBlock> PINK_SHORT_GRASS = registerColoredShortGrass("pink_short_grass", InkColors.PINK);
+	public static final DeferredBlock<ColoredShortGrassBlock> PURPLE_SHORT_GRASS = registerColoredShortGrass("purple_short_grass", InkColors.PURPLE);
+	public static final DeferredBlock<ColoredShortGrassBlock> RED_SHORT_GRASS = registerColoredShortGrass("red_short_grass", InkColors.RED);
+	public static final DeferredBlock<ColoredShortGrassBlock> WHITE_SHORT_GRASS = registerColoredShortGrass("white_short_grass", InkColors.WHITE);
+	public static final DeferredBlock<ColoredShortGrassBlock> YELLOW_SHORT_GRASS = registerColoredShortGrass("yellow_short_grass", InkColors.YELLOW);
+	
+	public static DeferredBlock<ColoredTallGrassBlock> registerColoredTallGrass(String name, InkColor color) {
+		return register(blockWithItem(name, () -> new ColoredTallGrassBlock(copyWithMapColor(TALL_GRASS, color.getMapColor()), color)));
+	}
+	
+	public static final DeferredBlock<ColoredTallGrassBlock> BLACK_TALL_GRASS = registerColoredTallGrass("black_tall_grass", InkColors.BLACK);
+	public static final DeferredBlock<ColoredTallGrassBlock> BLUE_TALL_GRASS = registerColoredTallGrass("blue_tall_grass", InkColors.BLUE);
+	public static final DeferredBlock<ColoredTallGrassBlock> BROWN_TALL_GRASS = registerColoredTallGrass("brown_tall_grass", InkColors.BROWN);
+	public static final DeferredBlock<ColoredTallGrassBlock> CYAN_TALL_GRASS = registerColoredTallGrass("cyan_tall_grass", InkColors.CYAN);
+	public static final DeferredBlock<ColoredTallGrassBlock> GRAY_TALL_GRASS = registerColoredTallGrass("gray_tall_grass", InkColors.GRAY);
+	public static final DeferredBlock<ColoredTallGrassBlock> GREEN_TALL_GRASS = registerColoredTallGrass("green_tall_grass", InkColors.GREEN);
+	public static final DeferredBlock<ColoredTallGrassBlock> LIGHT_BLUE_TALL_GRASS = registerColoredTallGrass("light_blue_tall_grass", InkColors.LIGHT_BLUE);
+	public static final DeferredBlock<ColoredTallGrassBlock> LIGHT_GRAY_TALL_GRASS = registerColoredTallGrass("light_gray_tall_grass", InkColors.LIGHT_GRAY);
+	public static final DeferredBlock<ColoredTallGrassBlock> LIME_TALL_GRASS = registerColoredTallGrass("lime_tall_grass", InkColors.LIME);
+	public static final DeferredBlock<ColoredTallGrassBlock> MAGENTA_TALL_GRASS = registerColoredTallGrass("magenta_tall_grass", InkColors.MAGENTA);
+	public static final DeferredBlock<ColoredTallGrassBlock> ORANGE_TALL_GRASS = registerColoredTallGrass("orange_tall_grass", InkColors.ORANGE);
+	public static final DeferredBlock<ColoredTallGrassBlock> PINK_TALL_GRASS = registerColoredTallGrass("pink_tall_grass", InkColors.PINK);
+	public static final DeferredBlock<ColoredTallGrassBlock> PURPLE_TALL_GRASS = registerColoredTallGrass("purple_tall_grass", InkColors.PURPLE);
+	public static final DeferredBlock<ColoredTallGrassBlock> RED_TALL_GRASS = registerColoredTallGrass("red_tall_grass", InkColors.RED);
+	public static final DeferredBlock<ColoredTallGrassBlock> WHITE_TALL_GRASS = registerColoredTallGrass("white_tall_grass", InkColors.WHITE);
+	public static final DeferredBlock<ColoredTallGrassBlock> YELLOW_TALL_GRASS = registerColoredTallGrass("yellow_tall_grass", InkColors.YELLOW);
+	
 	public static DeferredBlock<GlowBlock> registerGlowBlock(String name, InkColor color) {
-		return register(simple(blockWithItem(name, () -> new GlowBlock(settings(color.getDyeColor().orElse(DyeColor.LIME).getMapColor(), SoundType.BASALT, 2.5F).requiresCorrectToolForDrops().lightLevel(state -> 1).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always), color))));
+		return register(simple(blockWithItem(name, () -> new GlowBlock(settings(color.getMapColor(), SoundType.BASALT, 2.5F).requiresCorrectToolForDrops().lightLevel(state -> 1).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always), color))));
 	}
 	
 	public static final DeferredBlock<GlowBlock> BLACK_GLOWBLOCK = registerGlowBlock("black_glowblock", InkColors.BLACK);
@@ -1561,7 +1796,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<GlowBlock> YELLOW_GLOWBLOCK = registerGlowBlock("yellow_glowblock", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredLightBlock> registerColoredLightBlock(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).mapColor(color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color)).withBlockModel((ctx, block) -> {
+		return register(blockWithItem(name, () -> new ColoredLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).mapColor(color.getMapColor()), color)).withBlockModel((ctx, block) -> {
 			ResourceLocation off = TexturedModel.CUBE.create(block, ctx.modelOutput);
 			ResourceLocation on = SpectrumModelTemplates.COLORED_LAMP_ON.createWithSuffix(block, "_on", SpectrumTextureMaps.innerOuter(block, "_on", block, "_outer"), ctx.modelOutput);
 			return MultiVariantGenerator.multiVariant(block).with(SpectrumModelHelper.createBooleanModelMap(BlockStateProperties.LIT, on, off));
@@ -1586,7 +1821,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLightBlock> YELLOW_LAMP = registerColoredLightBlock("yellow_lamp", InkColors.YELLOW);
 	
 	public static DeferredBlock<PigmentBlock> registerPigmentBlock(String name, InkColor color) {
-		return register(simple(blockWithItem(name, () -> new PigmentBlock(settings(color.getDyeColor().orElse(DyeColor.LIME).getMapColor(), SoundType.WOOL, 1.0F), color))));
+		return register(simple(blockWithItem(name, () -> new PigmentBlock(settings(color.getMapColor(), SoundType.WOOL, 1.0F), color))));
 	}
 	
 	public static final DeferredBlock<PigmentBlock> BLACK_BLOCK = registerPigmentBlock("black_block", InkColors.BLACK);
@@ -1607,7 +1842,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<PigmentBlock> YELLOW_BLOCK = registerPigmentBlock("yellow_block", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredSporeBlossomBlock> registerColoredSporeBlossomBlock(String name, InkColor color, ColoredFallingSporeBlossomParticleEffect falling, ColoredSporeBlossomAirParticleEffect air) {
-		return register(singleton(blockWithItem(name, () -> new ColoredSporeBlossomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPORE_BLOSSOM).mapColor(color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color, falling, air)), TexturedModel.createDefault(b -> SpectrumTextureMaps.flowerParticle(b, "", b, ""), SpectrumModelTemplates.SPORE_BLOSSOM)));
+		return register(singleton(blockWithItem(name, () -> new ColoredSporeBlossomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPORE_BLOSSOM).mapColor(color.getMapColor()), color, falling, air)), TexturedModel.createDefault(b -> SpectrumTextureMaps.flowerParticle(b, "", b, ""), SpectrumModelTemplates.SPORE_BLOSSOM)));
 	}
 	
 	public static final DeferredBlock<ColoredSporeBlossomBlock> BLACK_SPORE_BLOSSOM = registerColoredSporeBlossomBlock("black_spore_blossom", InkColors.BLACK, ColoredFallingSporeBlossomParticleEffect.BLACK, ColoredSporeBlossomAirParticleEffect.BLACK);
@@ -1752,33 +1987,28 @@ public class SpectrumBlocks {
 	
 	public static final DeferredBlock<ManxiBlock> MANXI = register(singletonWithSoup(block("manxi", () -> new ManxiBlock(preservationBlock().noOcclusion().noCollission().noLootTable())), b -> SpectrumModelTemplates.MOB_HEAD));
 	
-	// Preservation Actors
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("black_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("brown_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("cyan_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("green_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("light_blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("light_gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("lime_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("magenta_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("orange_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("pink_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("purple_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("red_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("white_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("yellow_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())), TexturedModel.COLUMN_ALT));
+	
+	public static final DeferredBlock<Block> PRESERVATION_GLASS = register(simple(blockWithItem("preservation_glass", () -> new TransparentBlock(preservationBlock().sound(SoundType.GLASS).noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)))));
+	public static final DeferredBlock<Block> TINTED_PRESERVATION_GLASS = register(simple(blockWithItem("tinted_preservation_glass", () -> new TintedGlassBlock(BlockBehaviour.Properties.ofFullCopy(PRESERVATION_GLASS.get()).pushReaction(PushReaction.NORMAL)))));
+	public static final DeferredBlock<Block> PRESERVATION_ROUNDEL = register(singleton(blockWithItem("preservation_roundel", () -> new PreservationRoundelBlock(preservationBlock().noOcclusion().forceSolidOn())), SpectrumTexturedModelProviders.ROUNDEL));
+	public static final DeferredBlock<Block> PRESERVATION_SENSOR = register(simple(blockWithItem("preservation_sensor", () -> new PreservationSensorBlock(preservationBlock()))));
 	public static final DeferredBlock<PreservationBlockDetectorBlock> PRESERVATION_BLOCK_DETECTOR = register(blockWithItem("preservation_block_detector", () -> new PreservationBlockDetectorBlock(preservationBlock())).withBlockModel((ctx, block) -> MultiVariantGenerator.multiVariant(block, SpectrumModelHelper.createModelVariant(SpectrumTexturedModelProviders.complexOrientable(b -> b, "_side", b -> b, "_top", b -> PRESERVATION_STONE.get(), "_top_generic", b -> b, "_front", b -> b, "_back", b -> b, "_side").create(block, ctx.modelOutput))).with(SpectrumModelHelper.createNorthDefaultFacingVariantMap())));
-	public static final DeferredBlock<PreservationRoundelBlock> PRESERVATION_ROUNDEL = register(singleton(blockWithItem("preservation_roundel", () -> new PreservationRoundelBlock(preservationBlock().noOcclusion().forceSolidOn())), SpectrumTexturedModelProviders.ROUNDEL));
-	public static final DeferredBlock<PreservationChestBlock> PRESERVATION_CHEST = register(singletonWithSoup(blockWithItem("preservation_chest", () -> new PreservationChestBlock(preservationBlock())), ModelLocationUtils::getModelLocation));
-	public static final DeferredBlock<PreservationRedstoneDetectorBlock> PRESERVATION_REDSTONE_DETECTOR = register(blockWithItem("preservation_redstone_detector", () -> new PreservationRedstoneDetectorBlock(preservationBlock())));
-	
-	// Preservation Reactors
-	public static final DeferredBlock<PreservationControllerBlock> PRESERVATION_CONTROLLER = register(singletonWithSoup(blockWithItem("preservation_controller", () -> new PreservationControllerBlock(preservationBlock().lightLevel(state -> 1).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))), ModelLocationUtils::getModelLocation).withPredefinedItemModel());
-	public static final DeferredBlock<PreservationRedstoneEmitterBlock> PRESERVATION_REDSTONE_EMITTER = register(blockWithItem("preservation_redstone_emitter", () -> new PreservationRedstoneEmitterBlock(preservationBlock())));
-	
-	
-	public static final DeferredBlock<Block> BLACK_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("black_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> BLUE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("blue_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> BROWN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("brown_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> CYAN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("cyan_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> GRAY_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("gray_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> GREEN_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("green_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> LIGHT_BLUE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("light_blue_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> LIGHT_GRAY_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("light_gray_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> LIME_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("lime_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> MAGENTA_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("magenta_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> ORANGE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("orange_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> PINK_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("pink_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> PURPLE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("purple_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> RED_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("red_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> WHITE_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("white_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
-	public static final DeferredBlock<Block> YELLOW_CHISELED_PRESERVATION_STONE = register(singleton(blockWithItem("yellow_chiseled_preservation_stone", () -> new Block(preservationBlock())), TexturedModel.COLUMN_ALT));
 	
 	private static BlockBehaviour.Properties shootingStar() {
 		return BlockBehaviour.Properties.ofFullCopy(STONE).noOcclusion();
@@ -1911,6 +2141,18 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<Block> MALACHITE_BRICKS = register(simple(blockWithItem("malachite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_MALACHITE_BLOCK.get())))));
 	public static final DeferredBlock<Block> BLOODSTONE_BRICKS = register(simple(blockWithItem("bloodstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_BLOODSTONE_BLOCK.get())))));
 	public static final DeferredBlock<Block> MIXED_REFINED_CRYSTAL_BRICKS = register(simple(blockWithItem("mixed_refined_crystal_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_AZURITE_BLOCK.get())))));
+	
+	private static Supplier<BrushableBlock> suspiciousBlock(Supplier<? extends Block> original) {
+		return () -> new BrushableBlock(original.get(),
+				SoundEvents.BRUSH_SAND, SoundEvents.BRUSH_SAND_COMPLETED,
+				BlockBehaviour.Properties.ofFullCopy(original.get()).strength(0.25F).sound(SoundType.SUSPICIOUS_SAND).pushReaction(PushReaction.DESTROY)
+		);
+	}
+	
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_SLUSH = register(simple(blockWithItem("suspicious_slush", suspiciousBlock(SLUSH))));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_BLACK_SLUDGE = register(simple(blockWithItem("suspicious_black_sludge", suspiciousBlock(BLACK_SLUDGE))));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ASH = register(simple(blockWithItem("suspicious_ash", suspiciousBlock(ASH))));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ROTTEN_GROUND = register(simple(blockWithItem("suspicious_rotten_ground", suspiciousBlock(ROTTEN_GROUND))));
 	
 	static boolean never(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
 		return false;
@@ -2241,6 +2483,11 @@ public class SpectrumBlocks {
 		ItemBlockRenderTypes.setRenderLayer(CITRINE_GLASS_PANE.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(ONYX_GLASS_PANE.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(MOONSTONE_GLASS_PANE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_TOPAZ_GLASS_PANE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_AMETHYST_GLASS_PANE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_CITRINE_GLASS_PANE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_ONYX_GLASS_PANE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_MOONSTONE_GLASS_PANE.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(RADIANT_GLASS_PANE.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(HUMMINGSTONE_GLASS_PANE.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(SMALL_COAL_BUD.get(), RenderType.cutout());
@@ -2314,6 +2561,83 @@ public class SpectrumBlocks {
 		ItemBlockRenderTypes.setRenderLayer(MEDIUM_MOONSTONE_BUD.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(SMALL_MOONSTONE_BUD.get(), RenderType.cutout());
 		
+		ItemBlockRenderTypes.setRenderLayer(BLACK_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(RED_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIME_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_DOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PINK_DOOR.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(BLACK_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(RED_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIME_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_TRAPDOOR.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PINK_TRAPDOOR.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(WHITE_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BLACK_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(RED_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIME_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(PINK_SYMBOLIC_BASALT.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BLACK_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(RED_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIME_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(PINK_SYMBOLIC_CALCITE.get(), RenderType.translucent());
+		
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_POLISHED_CALCITE.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_POLISHED_BASALT.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(ANCIENT_CHISELED_POLISHED_BLACKSLAG.get(), RenderType.cutoutMipped());
+		
+		ItemBlockRenderTypes.setRenderLayer(ONYX_ENGRAVED_BASALT.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(ONYX_ENGRAVED_CALCITE.get(), RenderType.cutoutMipped());
+		
+		ItemBlockRenderTypes.setRenderLayer(MOONSTONE_ENGRAVED_BASALT.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(MOONSTONE_ENGRAVED_CALCITE.get(), RenderType.cutoutMipped());
+		
 		ItemBlockRenderTypes.setRenderLayer(PEDESTAL_BASIC_TOPAZ.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(PEDESTAL_BASIC_AMETHYST.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(PEDESTAL_BASIC_CITRINE.get(), RenderType.cutout());
@@ -2329,6 +2653,7 @@ public class SpectrumBlocks {
 		ItemBlockRenderTypes.setRenderLayer(SPIRIT_INSTILLER.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(CRYSTALLARIEUM.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(COLOR_PICKER.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(VINTAGE_COLOR_PICKER.get(), RenderType.cutout());
 		ItemBlockRenderTypes.setRenderLayer(VEGETAL_BLOCK.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(PYRITE_RIPPER.get(), RenderType.cutoutMipped());
 		ItemBlockRenderTypes.setRenderLayer(SAG_LEAF.get(), RenderType.cutout());
@@ -2352,6 +2677,11 @@ public class SpectrumBlocks {
 		ItemBlockRenderTypes.setRenderLayer(CITRINE_GLASS.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(ONYX_GLASS.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(MOONSTONE_GLASS.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_TOPAZ_GLASS.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_AMETHYST_GLASS.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_CITRINE_GLASS.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_ONYX_GLASS.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(CHISELED_MOONSTONE_GLASS.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(RADIANT_GLASS.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(ETHEREAL_PLATFORM.get(), RenderType.translucent());
 		ItemBlockRenderTypes.setRenderLayer(UNIVERSE_SPYHOLE.get(), RenderType.translucent());
@@ -2601,6 +2931,65 @@ public class SpectrumBlocks {
 		ItemBlockRenderTypes.setRenderLayer(ZOMBIE_IDOL.get(), RenderType.translucent());
 		
 		ItemBlockRenderTypes.setRenderLayer(LIQUID_CRYSTAL_CAULDRON.get(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(TWILL.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BRIGHT_TWILL.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(JADE_TWILL.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(BLACK_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIME_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PINK_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(RED_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_SHORT_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_SHORT_GRASS.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(BLACK_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(LIME_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PINK_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(RED_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_TALL_GRASS.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_TALL_GRASS.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(BLACK_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(BLUE_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(BROWN_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(CYAN_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(GRAY_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(GREEN_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_BLUE_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(LIGHT_GRAY_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(LIME_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(MAGENTA_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(ORANGE_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(PINK_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(PURPLE_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(RED_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(WHITE_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(YELLOW_GRASS_BLOCK.get(), RenderType.cutoutMipped());
+		
+		ItemBlockRenderTypes.setRenderLayer(PRIMORDIAL_CAMPFIRE.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(PRIMORDIAL_BRAZIER.get(), RenderType.cutout());
+		
+		ItemBlockRenderTypes.setRenderLayer(VANTACLAST.get(), RenderType.cutout());
 	}
 	
 }

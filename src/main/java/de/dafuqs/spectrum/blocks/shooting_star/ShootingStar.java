@@ -120,7 +120,7 @@ public interface ShootingStar {
 				}
 				case COLORFUL -> {
 					List<InkColor> target = new ArrayList<>();
-					InkColors.all().iterator().forEachRemaining(target::add);
+					InkColors.ordered().iterator().forEachRemaining(target::add);
 					return target.getFirst().getColorVec();
 				}
 				case FIERY -> {

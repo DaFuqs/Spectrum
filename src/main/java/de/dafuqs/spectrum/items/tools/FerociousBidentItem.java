@@ -25,11 +25,11 @@ public class FerociousBidentItem extends MalachiteBidentItem implements SlotBack
 	public static final int BUILTIN_RIPTIDE_LEVEL = 1;
 	
 	public FerociousBidentItem(Item.Properties settings, double attackSpeed, double damage, float armorPierce, float protPierce) {
-		super(settings, attackSpeed, damage, armorPierce, protPierce, true);
+		super(settings, attackSpeed, damage, 0, armorPierce, protPierce, true);
 	}
 	
 	@Override
-	public List<InkColor> getUsedColors() {
+	public List<InkColor> getUsedColors(ItemStack stack) {
 		return List.of(RIPTIDE_COST.color());
 	}
 	
@@ -75,7 +75,7 @@ public class FerociousBidentItem extends MalachiteBidentItem implements SlotBack
 		tooltip.add(Component.translatable("item.spectrum.ferocious_glass_crest_bident.tooltip").withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("item.spectrum.ferocious_glass_crest_bident.tooltip2").withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("item.spectrum.ferocious_glass_crest_bident.tooltip3").withStyle(ChatFormatting.GRAY));
-		addInkPoweredTooltip(tooltip);
+		addInkPoweredTooltip(stack, tooltip);
 	}
 	
 	@Override

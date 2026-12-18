@@ -22,6 +22,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.*;
@@ -29,6 +30,10 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.fluids.*;
 
 public abstract class MidnightSolutionFluid extends SpectrumFluid {
+	
+	public static boolean canBeTakenOver(Level level, BlockPos relativePos) {
+		return level.getFluidState(relativePos).is(SpectrumFluidTags.MIDNIGHT_SOLUTION_CONVERTED);
+	}
 	
 	@Override
 	public FluidType getFluidType() {
@@ -80,20 +85,27 @@ public abstract class MidnightSolutionFluid extends SpectrumFluid {
 	}
 	
 	@Override
-	public void tick(Level world, BlockPos pos, FluidState state) {
-		super.tick(world, pos, state);
+	public void tick(Level level, BlockPos pos, FluidState state) {
+		super.tick(level, pos, state);
 		
 		if (state.getOwnHeight() < 1.0) {
 			for (Direction direction : Direction.values()) {
-				if (MidnightSolutionFluidBlock.tryConvertNeighbor(world, pos.relative(direction))) {
-					break;
-				}
+				tryConvertNeighbor(level, pos.relative(direction));
 			}
 		}
 		
-		boolean converted = BlackMateriaBlock.spreadBlackMateria(world, pos, world.getRandom(), MidnightSolutionFluidBlock.SPREAD_BLOCKSTATE);
+		boolean converted = BlackMateriaBlock.spreadBlackMateria(level, pos, level.getRandom(), MidnightSolutionFluidBlock.SPREAD_BLOCKSTATE);
 		if (converted) {
-			world.scheduleTick(pos, state.getType(), 400 + world.getRandom().nextInt(800));
+			level.scheduleTick(pos, state.getType(), 400 + level.getRandom().nextInt(800));
+		}
+	}
+	
+	public void tryConvertNeighbor(Level level, BlockPos pos) {
+		FluidState fluidState = level.getFluidState(pos);
+		if (!fluidState.isEmpty() && fluidState.is(SpectrumFluidTags.MIDNIGHT_SOLUTION_CONVERTED) && level.getBlockState(pos).getBlock() instanceof LiquidBlock) {
+			level.setBlockAndUpdate(pos, SpectrumBlocks.MIDNIGHT_SOLUTION.get().defaultBlockState());
+			level.levelEvent(LevelEvent.LAVA_FIZZ, pos, 0);
+			level.scheduleTick(pos, SpectrumFluids.MIDNIGHT_SOLUTION.get(), getTickDelay(level));
 		}
 	}
 	
@@ -119,18 +131,17 @@ public abstract class MidnightSolutionFluid extends SpectrumFluid {
 		
 		if (!world.isClientSide()) {
 			if (entity instanceof LivingEntity livingEntity) {
-				if (!livingEntity.isDeadOrDying() && world.getGameTime() % 20 == 0) {
-					var damageMult = 1F;
-					
-					if (world.getBiome(pos).is(SpectrumBiomeKeys.BLACK_LANGAST))
-						damageMult = 9F;
+				if (!livingEntity.isDeadOrDying()) {
+					float damage = world.getBiome(pos).is(SpectrumBiomeKeys.BLACK_LANGAST) ? 10F : 2F;
 					
 					if (livingEntity.isEyeInFluidType(SpectrumFluids.MIDNIGHT_SOLUTION_TYPE.get())) {
-						livingEntity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
-						livingEntity.hurt(SpectrumDamageTypes.midnightSolution(world), 2 * damageMult);
-					} else {
-						livingEntity.hurt(SpectrumDamageTypes.midnightSolution(world), damageMult);
+						if(world.getGameTime() % 20 == 0) {
+							livingEntity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
+						}
+						damage *= 2;
 					}
+					livingEntity.hurt(SpectrumDamageTypes.midnightSolution(world), damage);
+					
 					if (livingEntity.isDeadOrDying()) {
 						livingEntity.spawnAtLocation(SpectrumItems.MIDNIGHT_CHIP.get().getDefaultInstance());
 					}
@@ -158,7 +169,8 @@ public abstract class MidnightSolutionFluid extends SpectrumFluid {
 		if (!enchantments.isEmpty()) {
 			int randomEnchantmentIndex = world.getRandom().nextInt(enchantments.size());
 			Object2IntMap.Entry<Holder<Enchantment>> entryToRemove = enchantments.entrySet().stream().toList().get(randomEnchantmentIndex);
-			Tuple<ItemStack, Integer> result = SpectrumEnchantmentHelper.removeEnchantments(itemStack, entryToRemove.getKey());
+			// we copy the stack and call `setItem` so the clients get updated
+			Tuple<ItemStack, Integer> result = SpectrumEnchantmentHelper.removeEnchantments(itemStack.copy(), entryToRemove.getKey());
 			
 			if (result.getB() > 0) {
 				spawnXP(world, itemEntity, EnchanterBlockEntity.getEnchantingPrice(itemStack, entryToRemove.getKey(), entryToRemove.getIntValue()));
@@ -178,12 +190,15 @@ public abstract class MidnightSolutionFluid extends SpectrumFluid {
 				spawnXP(world, itemEntity, EnchanterBlockEntity.getEnchantingPrice(boundItem.getDefaultInstance(), entryToRemove.getKey(), entryToRemove.getIntValue()));
 				
 				ItemEnchantments targetEnchants = builder.toImmutable();
+				// we copy the stack and call `setItem` so the clients get updated
+				ItemStack newStack = itemStack.copy();
 				if (targetEnchants.isEmpty()) {
-					itemStack.remove(SpectrumDataComponentTypes.CANVAS_ENCHANTMENTS);
-					itemStack.remove(SpectrumDataComponentTypes.BOUND_ITEM);
+					newStack.remove(SpectrumDataComponentTypes.CANVAS_ENCHANTMENTS);
+					newStack.remove(SpectrumDataComponentTypes.BOUND_ITEM);
 				} else {
-					itemStack.set(SpectrumDataComponentTypes.CANVAS_ENCHANTMENTS, targetEnchants);
+					newStack.set(SpectrumDataComponentTypes.CANVAS_ENCHANTMENTS, targetEnchants);
 				}
+				itemEntity.setItem(newStack);
 				itemEntity.setDefaultPickUpDelay();
 			}
 		}

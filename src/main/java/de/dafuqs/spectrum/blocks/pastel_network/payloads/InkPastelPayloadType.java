@@ -14,6 +14,9 @@ import java.util.*;
 
 public class InkPastelPayloadType extends PastelPayloadType {
 	
+	// runs on the network transfer schedule, so pressure is scaled to keep the per-tick flow rate
+	private static final double PRESSURE_FACTOR = InkTransferHelper.DEFAULT_PRESSURE_FACTOR * ServerPastelNetwork.TRANSFER_INTERVAL_TICKS;
+	
 	public InkPastelPayloadType() {
 		super(SpectrumCommon.locate("ink"), SpectrumPastelPayloads.INK.get());
 	}
@@ -21,11 +24,6 @@ public class InkPastelPayloadType extends PastelPayloadType {
 	@Override
 	public DeferredHolder<PastelPayloadType, ?> getPayloadType() {
 		return SpectrumPastelPayloadTypes.INK;
-	}
-	
-	@Override
-	public boolean runsEveryTick() {
-		return true;
 	}
 	
 	public static @Nullable InkCapability getConnectedInkStorage(PastelNodeBlockEntity pastelNodeBlockEntity) {
@@ -58,7 +56,7 @@ public class InkPastelPayloadType extends PastelPayloadType {
 			return;
 		}
 		
-		InkTransferHelper.equalizeInk(targets);
+		InkTransferHelper.equalizeInk(targets, PRESSURE_FACTOR);
 	}
 	
 }

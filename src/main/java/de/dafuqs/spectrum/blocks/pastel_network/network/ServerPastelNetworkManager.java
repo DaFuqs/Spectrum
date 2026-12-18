@@ -113,6 +113,13 @@ public class ServerPastelNetworkManager extends SavedData implements PastelNetwo
 		}
 	}
 	
+	public void flushSyncs() {
+		//noinspection ForLoopReplaceableByForEach
+		for (int i = 0; i < this.networks.size(); i++) {
+			this.networks.get(i).flushSync();
+		}
+	}
+	
 	private static CompoundTag toTag(Map<PastelTransmission, Integer> transmissions) {
 		var transNbt = new CompoundTag();
 		var list = new ListTag();

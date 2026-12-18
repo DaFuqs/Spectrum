@@ -1,6 +1,5 @@
 {
   "type": "spectrum:potion_workshop_brewing",
-  "group": "malum",
   "ingredient1": "minecraft:nether_wart",
   "ingredient2": "malum:astral_weave",
   "effect": "minecraft:invisibility",

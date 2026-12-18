@@ -22,6 +22,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import org.jspecify.annotations.*;
 
+import java.util.*;
 import java.util.function.*;
 
 public class IncandescentAmalgamBlock extends PlacedItemBlock implements SimpleWaterloggedBlock {
@@ -29,12 +30,20 @@ public class IncandescentAmalgamBlock extends PlacedItemBlock implements SimpleW
 	public static final MapCodec<IncandescentAmalgamBlock> CODEC = simpleCodec(IncandescentAmalgamBlock::new);
 	
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+	public static final DirectionProperty FACING = BlockStateProperties.FACING;
 	
-	protected static final VoxelShape SHAPE = Block.box(4.0D, 0.0D, 4.0D, 12.0D, 9.0D, 12.0D);
+	protected static final Map<Direction, VoxelShape> SHAPES = Map.of(
+			Direction.UP, Block.box(4.0D, 0.0D, 4.0D, 12.0D, 9.0D, 12.0D),
+			Direction.DOWN, Block.box(4.0D, 7.0D, 4.0D, 12.0D, 16.0D, 12.0D),
+			Direction.NORTH, Block.box(4.0D, 4.0D, 7.0D, 12.0D, 12.0D, 16.0D),
+			Direction.SOUTH, Block.box(4.0D, 4.0D, 0.0D, 12.0D, 12.0D, 9.0D),
+			Direction.EAST, Block.box(0.0D, 4.0D, 4.0D, 9.0D, 12.0D, 12.0D),
+			Direction.WEST, Block.box(7.0D, 4.0D, 4.0D, 16.0D, 12.0D, 12.0D)
+	);
 	
 	public IncandescentAmalgamBlock(Properties settings) {
 		super(settings);
-		this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false));
+		this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
 	}
 	
 	@Override
@@ -44,7 +53,7 @@ public class IncandescentAmalgamBlock extends PlacedItemBlock implements SimpleW
 	
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(WATERLOGGED);
+		builder.add(WATERLOGGED, FACING);
 	}
 	
 	@Override
@@ -63,12 +72,22 @@ public class IncandescentAmalgamBlock extends PlacedItemBlock implements SimpleW
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		FluidState fluidState = ctx.getLevel().getFluidState(ctx.getClickedPos());
-		return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+		return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER).setValue(FACING, ctx.getClickedFace());
+	}
+
+	@Override
+	public BlockState rotate(BlockState state, Rotation rotation) {
+		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+	}
+
+	@Override
+	public BlockState mirror(BlockState state, Mirror mirror) {
+		return state.rotate(mirror.getRotation(state.getValue(FACING)));
 	}
 	
 	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-		return SHAPE;
+		return SHAPES.get(state.getValue(FACING));
 	}
 	
 	@Override

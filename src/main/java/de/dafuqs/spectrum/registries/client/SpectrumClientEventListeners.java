@@ -50,6 +50,7 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.*;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
@@ -123,6 +124,42 @@ public class SpectrumClientEventListeners {
 	private static void registerClientTooltipComponentFactoriesEvent(RegisterClientTooltipComponentFactoriesEvent event) {
 		event.register(CraftingTabletTooltipData.class, CraftingTabletTooltipComponent::new);
 		event.register(BottomlessBundleTooltipData.class, BottomlessBundleTooltipComponent::new);
+	}
+
+	@SubscribeEvent
+	private static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+		event.register(SpectrumBlocks.BOTTOMLESS_BUNDLE, (guiGraphics, font, stack, x, y) -> {
+			BottomlessComponent component = stack.get(SpectrumDataComponentTypes.BOTTOMLESS_STACK);
+			if (component == null || component.handler().isEmpty()) {
+				return false;
+			}
+
+			guiGraphics.pose().pushPose();
+			try {
+				guiGraphics.pose().translate(x + 8, y, 200);
+				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
+				guiGraphics.renderItem(component.handler().variant(), 0, 0);
+			} finally {
+				guiGraphics.pose().popPose();
+			}
+			return false;
+		});
+		event.register(SpectrumItems.OMNI_ACCELERATOR, (guiGraphics, font, stack, x, y) -> {
+			var contents = stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+			if (contents.isEmpty()) {
+				return false;
+			}
+
+			guiGraphics.pose().pushPose();
+			try {
+				guiGraphics.pose().translate(x + 8, y, 200);
+				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
+				guiGraphics.renderItem(contents.getItemUnsafe(0), 0, 0);
+			} finally {
+				guiGraphics.pose().popPose();
+			}
+			return false;
+		});
 	}
 	
 	@SubscribeEvent

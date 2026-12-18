@@ -92,7 +92,6 @@
     "client.EnchantmentMixin",
     "client.EntityRenderDispatcherMixin",
     "client.GameRendererMixin",
-    "client.HeadFeatureRendererMixin",
     "client.InGameHudMixin",
     "client.InGameOverlayRendererMixin",
     "client.ItemRendererMixin",

@@ -9,6 +9,9 @@ import de.dafuqs.spectrum.api.ink.*;
 import de.dafuqs.spectrum.api.ink.capability.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.attachment_types.*;
+import de.dafuqs.spectrum.blocks.mob_head.*;
+import de.dafuqs.spectrum.blocks.mob_head.client.*;
+import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.pastel_network.nodes.*;
 import de.dafuqs.spectrum.config.*;
@@ -33,12 +36,14 @@ import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.multiplayer.*;
 import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.client.resources.model.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
+import net.minecraft.resources.*;
 import net.minecraft.server.packs.resources.*;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
@@ -448,6 +453,18 @@ public class SpectrumClientEventListeners {
 		}
 		
 		return false;
+	}
+	
+	/**
+	 * SpectrumSkullBlockEntityRenderer (for rendering skull blocks in-world) handles multiple layers of skull skins (like emissive layers for the warden)
+	 * but we add it to the vanilla head renderer anyway, for when it's worn by an entity (which vanilla force-passes to SkullBlockRenderer
+	 */
+	@SubscribeEvent
+	private static void playerHeartTypeEvent(EntityRenderersEvent.CreateSkullModels event) {
+		for(Map.Entry<SkullBlock.Type, List<Tuple<SpectrumSkullModel, ResourceLocation>>> entry : SpectrumSkullBlockEntityRenderer.MODELS.entrySet()) {
+			event.registerSkullModel(entry.getKey(), entry.getValue().getFirst().getA());
+			SkullBlockRenderer.SKIN_BY_TYPE.put(entry.getKey(), entry.getValue().getFirst().getB());
+		}
 	}
 	
 	@SubscribeEvent

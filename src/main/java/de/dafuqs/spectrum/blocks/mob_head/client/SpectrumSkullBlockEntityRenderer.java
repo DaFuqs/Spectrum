@@ -24,7 +24,7 @@ import java.util.*;
 
 public class SpectrumSkullBlockEntityRenderer implements BlockEntityRenderer<SpectrumSkullBlockEntity> {
 	
-	private static Map<SkullBlock.Type, List<Tuple<SpectrumSkullModel, ResourceLocation>>> MODELS = new HashMap<>();
+	public static Map<SkullBlock.Type, List<Tuple<SpectrumSkullModel, ResourceLocation>>> MODELS = new HashMap<>();
 	
 	public SpectrumSkullBlockEntityRenderer(BlockEntityRendererProvider.Context renderContext) {
 		MODELS = getModels(renderContext.getModelSet());

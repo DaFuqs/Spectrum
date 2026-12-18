@@ -42,7 +42,7 @@ public class DreamGateBlock extends DikeGateBlock {
 				var sleep = SleepMobEffect.getGeneralSleepResistanceIfEntityHasSoporificEffect(livingEntity);
 				if (sleep != -1) {
 					if (entity instanceof ServerPlayer player) {
-						Support.grantAdvancementCriterion(player, "lategame/enter_strange_preservation_ruin", "enter_dream_gate");
+						Support.grantAdvancementCriterion(player, "lategame/enter_dream_gate", "enter_dream_gate");
 					}
 					
 					return Shapes.empty();

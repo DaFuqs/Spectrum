@@ -5,6 +5,7 @@ import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.ink.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.interaction.*;
+import de.dafuqs.spectrum.blocks.structure.puzzle.*;
 import de.dafuqs.spectrum.compat.claims.*;
 import de.dafuqs.spectrum.entity.entity.*;
 import de.dafuqs.spectrum.helpers.*;
@@ -118,6 +119,10 @@ public class PaintbrushItem extends Item implements SignApplicator {
 	
 	@Override
 	public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+		if (context.getPlayer() != null && context.getPlayer().isCreative() && StructureTriggerSender.tryLinkWithPaintbrush(stack, context.getLevel(), context.getClickedPos(), context.getPlayer())) {
+			return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
+		}
+		
 		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
 		if(state.getBlock() instanceof PaintbrushTriggered paintbrushTriggered) {
 			return paintbrushTriggered.checkAndDoPaintbrushTrigger(state, context.getLevel(), context.getClickedPos(), context.getPlayer(), context.getHand()).result();

@@ -9,6 +9,7 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
+import net.minecraft.tags.*;
 import net.minecraft.util.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
@@ -25,6 +26,7 @@ public class ArtisansAtlasState extends MapItemSavedData {
 	private Set<BlockPos> targets;
 	private BlockPos displayedCenter;
 	private @Nullable ResourceLocation targetId;
+	private @Nullable ResourceLocation locatorTagId;
 	private @Nullable Vec3i displayDelta;
 	private @Nullable StructureLocatorAsync locator;
 	
@@ -51,6 +53,11 @@ public class ArtisansAtlasState extends MapItemSavedData {
 			this.targetId = ResourceLocation.parse(nbt.getString("targetId"));
 		} else {
 			this.targetId = null;
+		}
+		if (nbt.contains("locatorTagId", Tag.TAG_STRING)) {
+			this.locatorTagId = ResourceLocation.parse(nbt.getString("locatorTagId"));
+		} else {
+			this.locatorTagId = null;
 		}
 		
 		int xDisplay = nbt.contains("displayX", Tag.TAG_ANY_NUMERIC) ? nbt.getInt("displayX") : this.displayedCenter.getX();
@@ -85,6 +92,8 @@ public class ArtisansAtlasState extends MapItemSavedData {
 		
 		if (this.targetId != null)
 			nbt.putString("targetId", targetId.toString());
+		if (this.locatorTagId != null)
+			nbt.putString("locatorTagId", locatorTagId.toString());
 		
 		CodecHelper.writeNbt(nbt, "targets", BlockPos.CODEC.listOf(), targets.stream().toList());
 		
@@ -234,7 +243,9 @@ public class ArtisansAtlasState extends MapItemSavedData {
 	
 	public void startLocator(ServerLevel world) {
 		if (targetId == null) return;
-		this.locator = new StructureLocatorAsync(world, this.targetId, 5 * 1000);
+		this.locator = locatorTagId == null
+				? new StructureLocatorAsync(world, this.targetId, 5 * 1000)
+				: new StructureLocatorAsync(world, TagKey.create(Registries.STRUCTURE, locatorTagId), 5 * 1000);
 	}
 	
 	public void cancelLocator() {
@@ -257,6 +268,13 @@ public class ArtisansAtlasState extends MapItemSavedData {
 		}
 	}
 	
+	public void setLocatorTagId(@Nullable ResourceLocation locatorTagId) {
+		if (!Objects.equals(this.locatorTagId, locatorTagId)) {
+			this.locatorTagId = locatorTagId;
+			this.setDirty();
+		}
+	}
+
 	public @Nullable ResourceLocation getTargetId() {
 		return this.targetId;
 	}
@@ -288,6 +306,7 @@ public class ArtisansAtlasState extends MapItemSavedData {
 			this.displayDelta = null;
 			this.targets.clear();
 			this.targetId = null;
+			this.locatorTagId = null;
 			this.setDirty();
 		}
 	}

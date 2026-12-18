@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:preservation_ruins/color_mixing/brown",
+        "location": "spectrum:conservatory_remnant/color_mixing/brown",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

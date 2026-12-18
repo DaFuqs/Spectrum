@@ -1,0 +1,38 @@
+{
+  "structures": [
+    {
+      "structure": "spectrum:conservatory_entrance/chains",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/fountain",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/library",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/sewer",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/shaft",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/shrine",
+      "weight": 1
+    },
+    {
+      "structure": "spectrum:conservatory_entrance/green",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 5,
+    "separation": 2,
+    "salt": 1646207470
+  }
+}

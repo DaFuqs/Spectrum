@@ -4,7 +4,7 @@
     "frame": "paginatedadvancements:heart"
   },
   {
-    "advancement": "spectrum:place_moonstone_in_preservation_ruins",
+    "advancement": "spectrum:place_moonstone_in_conservatory_remnants",
     "frame": "paginatedadvancements:heart"
   },
   {
@@ -108,7 +108,7 @@
     "frame": "spectrum:pile_of_poo"
   },
   {
-    "advancement": "spectrum:fail_to_glitch_into_preservation_ruin",
+    "advancement": "spectrum:fail_to_glitch_into_conservatory_remnant",
     "frame": "spectrum:pile_of_poo"
   },
   {
@@ -125,6 +125,10 @@
   },
   {
     "advancement": "spectrum:lategame/get_killed_while_out_of_deeper_down_bounds",
+    "frame": "spectrum:pile_of_poo"
+  },
+  {
+    "advancement": "spectrum:lategame/get_killed_while_out_of_conservatory_bounds",
     "frame": "spectrum:pile_of_poo"
   },
   {
@@ -225,23 +229,23 @@
     "frame": "paginatedadvancements:squircle"
   },
   {
-    "advancement": "spectrum:solve_dike_gate_preservation_ruin",
+    "advancement": "spectrum:solve_dike_gate_conservatory_remnant",
     "frame": "paginatedadvancements:squircle"
   },
   {
-    "advancement": "spectrum:solve_color_mixing_preservation_ruin",
+    "advancement": "spectrum:solve_color_mixing_conservatory_remnant",
     "frame": "paginatedadvancements:squircle"
   },
   {
-    "advancement": "spectrum:solve_wireless_redstone_preservation_ruin",
+    "advancement": "spectrum:solve_wireless_redstone_conservatory_remnant",
     "frame": "paginatedadvancements:squircle"
   },
   {
-    "advancement": "spectrum:find_preservation_ruins",
+    "advancement": "spectrum:enter_conservatory_remnant",
     "frame": "paginatedadvancements:squircle"
   },
   {
-    "advancement": "spectrum:generate_preservation_ruins_loot",
+    "advancement": "spectrum:generate_conservatory_remnants_loot",
     "frame": "paginatedadvancements:squircle"
   },
   {

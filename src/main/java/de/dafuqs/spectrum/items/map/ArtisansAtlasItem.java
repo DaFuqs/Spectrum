@@ -7,6 +7,7 @@ import net.minecraft.core.component.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
@@ -38,7 +39,18 @@ public class ArtisansAtlasItem extends MapItem {
 		ArtisansAtlasState state = new ArtisansAtlasState(centerX, centerZ, (byte) 1, true, true, false, world.dimension());
 		MapId id = world.getFreeMapId();
 		
+		ResourceLocation locatorTagId = null;
+		if (targetId != null) {
+			for (TagKey<Structure> tag : SpectrumStructureTags.LOCATED_BY_TAG) {
+				if (SpectrumStructureTags.isIn(world, targetId, tag)) {
+					locatorTagId = tag.location();
+					break;
+				}
+			}
+		}
+
 		state.setTargetId(targetId);
+		state.setLocatorTagId(locatorTagId);
 		if (targetId != null) {
 			state.startLocator(world);
 			if (target != null) {

@@ -16,7 +16,6 @@ import de.dafuqs.spectrum.recipe.titration_barrel.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.*;
@@ -1725,8 +1724,8 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumItems.SPIRIT_INSTILLER_STRUCTURE_PLACER);
 					entries.accept(SpectrumItems.CINDERHEARTH_STRUCTURE_PLACER);
 					
-					entries.accept(ExchangeStaffItem.getWithStoredBlock(Blocks.AIR));
-					entries.accept(ExchangeStaffItem.getWithStoredBlock(Blocks.STRUCTURE_VOID));
+					entries.accept(BuildingStaffItem.getWithStoredBlock(Blocks.AIR));
+					entries.accept(BuildingStaffItem.getWithStoredBlock(Blocks.STRUCTURE_VOID));
 					
 					entries.accept(SpectrumBlocks.CREATIVE_PARTICLE_SPAWNER);
 					entries.accept(SpectrumItems.CREATIVE_INK_ASSORTMENT);

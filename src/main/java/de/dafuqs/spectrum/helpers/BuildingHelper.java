@@ -8,6 +8,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import oshi.util.tuples.*;
 
@@ -105,7 +106,11 @@ public class BuildingHelper {
 		return connectedPositions;
 	}
 	
-	public static List<BlockPos> calculateBuildingStaffSelection(Level world, BlockPos originPos, Direction direction, long maxCount, int maxRange, boolean sameBlockOnly) {
+	public static List<BlockPos> calculateBuildingStaffSelection(Level world, BlockPos originPos, Direction direction, long maxCount, int maxRange, boolean matchingBlocks, boolean matchingStates) {
+		if (maxCount <= 0) {
+			return List.of();
+		}
+
 		BlockPos offsetPos = originPos.relative(direction);
 		BlockState originState = world.getBlockState(originPos);
 		
@@ -122,8 +127,7 @@ public class BuildingHelper {
 			List<BlockPos> newNeighbors = new ArrayList<>();
 			
 			for (BlockPos neighbor : storedNeighbors) {
-				List<BlockPos> facingNeighbors = getValidNeighbors(world, neighbor, direction, originState,
-						sameBlockOnly);
+				List<BlockPos> facingNeighbors = getValidNeighbors(world, neighbor, direction, originState, matchingBlocks, matchingStates);
 				
 				for (BlockPos facingNeighbor : facingNeighbors) {
 					if (count < maxCount && originPos.closerThan(facingNeighbor, maxRange)) {
@@ -141,8 +145,41 @@ public class BuildingHelper {
 		selectedPositions.addAll(storedNeighbors);
 		return selectedPositions;
 	}
+
+	public static List<BlockPos> calculateBuildingStaffLineSelection(BlockPos originPos, Vec3 playerPosition, long maxCount, int maxRange) {
+		if (maxCount <= 0 || maxRange <= 0) {
+			return List.of();
+		}
+
+		Vec3 start = Vec3.atCenterOf(originPos);
+		Vec3 direction = playerPosition.subtract(start);
+		double distance = direction.length();
+		if (distance <= 0) {
+			return List.of();
+		}
+
+		double lineLength = Math.min(distance, maxRange);
+		int steps = Math.max(1, (int) Math.ceil(lineLength * 4));
+		BlockPos playerBlockPos = BlockPos.containing(playerPosition);
+		LinkedHashSet<BlockPos> selectedPositions = new LinkedHashSet<>();
+		for (int step = 1; step <= steps; step++) {
+			double progress = lineLength / distance * step / steps;
+			BlockPos position = BlockPos.containing(start.add(direction.scale(progress)));
+			if (position.equals(originPos)) {
+				continue;
+			}
+			if (position.equals(playerBlockPos)) {
+				break;
+			}
+			selectedPositions.add(position);
+			if (selectedPositions.size() >= maxCount) {
+				break;
+			}
+		}
+		return new ArrayList<>(selectedPositions);
+	}
 	
-	private static List<BlockPos> getValidNeighbors(Level world, BlockPos startPos, Direction facingDirection, BlockState originState, boolean similarBlockOnly) {
+	private static List<BlockPos> getValidNeighbors(Level world, BlockPos startPos, Direction facingDirection, BlockState originState, boolean matchingBlocks, boolean matchingStates) {
 		List<BlockPos> foundNeighbors = new ArrayList<>();
 		for (Vec3i neighborVectors : getNeighborVectors(facingDirection)) {
 			BlockPos targetPos = startPos.offset(neighborVectors);
@@ -151,7 +188,11 @@ public class BuildingHelper {
 			
 			if ((targetState.canBeReplaced() || !targetState.getFluidState().isEmpty())
 					&& world.isUnobstructed(originState, targetPos, CollisionContext.empty())) {
-				if (similarBlockOnly) {
+				if (matchingStates) {
+					if (facingAgainstState.equals(originState)) {
+						foundNeighbors.add(targetPos);
+					}
+				} else if (matchingBlocks) {
 					if (getSimilarBlocks(facingAgainstState.getBlock()).contains(originState.getBlock())) {
 						foundNeighbors.add(targetPos);
 					}

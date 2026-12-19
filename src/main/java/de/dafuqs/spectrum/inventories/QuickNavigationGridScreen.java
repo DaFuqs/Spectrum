@@ -266,7 +266,7 @@ public class QuickNavigationGridScreen<T extends AbstractContainerMenu> extends 
 		@Override
 		void drawSmallForeground(Screen screen, GuiGraphics drawContext, int startX, int startY) {
 			super.drawSmallForeground(screen, drawContext, startX, startY);
-			drawContext.renderItem(stack, startX + 5, startY + 5);
+			drawContext.renderItem(stack, startX + 6, startY + 6);
 		}
 		
 	}

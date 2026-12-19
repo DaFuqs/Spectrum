@@ -51,7 +51,7 @@ public class BlockFlooderItem extends Item {
 		tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip"));
 		tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip2"));
 		
-		Optional<Block> targetBlock = ExchangeStaffItem.getStoredBlock(stack);
+		Optional<Block> targetBlock = BuildingStaffItem.getSelectedBlock(stack);
 		if(targetBlock.isPresent()) {
 			tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip_target", targetBlock.get().getName()));
 		} else {

@@ -419,7 +419,7 @@ public class SpectrumClientEventListeners {
 					long usableCount = Math.min(itemCountInInventory, inkLimit);
 					List<BlockPos> positions = BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, ConstructorsStaffItem.getRange(player), !sneaking);
 					if (!positions.isEmpty()) {
-						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, item);
+						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, item, true);
 						return true;
 					}
 				}
@@ -469,7 +469,7 @@ public class SpectrumClientEventListeners {
 					} else {
 						long usableCount = Math.min(itemCountInInventory, inkLimit);
 						List<BlockPos> positions = ExchangeStaffItem.getTargetPositions(world, lookingAtPos, usableCount, ExchangeStaffItem.getRange(player), exchangeStaffItemStack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE));
-						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem);
+						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem, false);
 						return true;
 					}
 				}
@@ -479,13 +479,13 @@ public class SpectrumClientEventListeners {
 		return false;
 	}
 	
-	private static void renderMultiBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, Item item) {
+	private static void renderMultiBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, Item item, boolean forceFullShapes) {
 		VoxelShape shape = Shapes.empty();
 		for (BlockPos position : positions) {
 			if (world.getWorldBorder().isWithinBounds(position)) {
 				BlockPos offset = lookingAtPos.subtract(position);
 				BlockState state = world.getBlockState(position);
-				shape = Shapes.or(shape, state.getShape(world, position, CollisionContext.of(camera.getEntity())).move(-offset.getX(), -offset.getY(), -offset.getZ()));
+				shape = Shapes.or(shape, (forceFullShapes ? Shapes.block() : state.getShape(world, position, CollisionContext.of(camera.getEntity()))).move(-offset.getX(), -offset.getY(), -offset.getZ()));
 			}
 		}
 		

@@ -115,27 +115,35 @@ public class BuildingHelper {
 		BlockState originState = world.getBlockState(originPos);
 		
 		List<BlockPos> selectedPositions = new ArrayList<>();
+		Set<BlockPos> discoveredPositions = new HashSet<>();
 		int count = 1;
 		
 		List<BlockPos> storedNeighbors = new ArrayList<>();
 		if (world.isUnobstructed(originState, offsetPos, CollisionContext.empty())) {
 			storedNeighbors.add(offsetPos);
+			discoveredPositions.add(offsetPos);
 		}
+		List<Vec3i> neighborVectors = getNeighborVectors(direction);
 		
 		while (count < maxCount && !storedNeighbors.isEmpty()) {
 			selectedPositions.addAll(storedNeighbors);
 			List<BlockPos> newNeighbors = new ArrayList<>();
 			
 			for (BlockPos neighbor : storedNeighbors) {
-				List<BlockPos> facingNeighbors = getValidNeighbors(world, neighbor, direction, originState, matchingBlocks, matchingStates);
-				
-				for (BlockPos facingNeighbor : facingNeighbors) {
-					if (count < maxCount && originPos.closerThan(facingNeighbor, maxRange)) {
-						if (!selectedPositions.contains(facingNeighbor) && !storedNeighbors.contains(facingNeighbor)
-								&& !newNeighbors.contains(facingNeighbor)) {
-							newNeighbors.add(facingNeighbor);
-							count++;
-						}
+				if (count >= maxCount) {
+					break;
+				}
+				for (Vec3i neighborVector : neighborVectors) {
+					if (count >= maxCount) {
+						break;
+					}
+
+					BlockPos facingNeighbor = neighbor.offset(neighborVector);
+					if (originPos.closerThan(facingNeighbor, maxRange)
+							&& isValidNeighbor(world, facingNeighbor, direction, originState, matchingBlocks, matchingStates)
+							&& discoveredPositions.add(facingNeighbor)) {
+						newNeighbors.add(facingNeighbor);
+						count++;
 					}
 				}
 			}
@@ -146,8 +154,8 @@ public class BuildingHelper {
 		return selectedPositions;
 	}
 
-	public static List<BlockPos> calculateBuildingStaffLineSelection(BlockPos originPos, Vec3 playerPosition, long maxCount, int maxRange) {
-		if (maxCount <= 0 || maxRange <= 0) {
+	public static List<BlockPos> calculateBuildingStaffLineSelection(BlockPos originPos, Vec3 playerPosition, long maxCount) {
+		if (maxCount <= 0) {
 			return List.of();
 		}
 
@@ -158,12 +166,11 @@ public class BuildingHelper {
 			return List.of();
 		}
 
-		double lineLength = Math.min(distance, maxRange);
-		int steps = Math.max(1, (int) Math.ceil(lineLength * 4));
+		int steps = Math.max(1, (int) Math.ceil(distance * 4));
 		BlockPos playerBlockPos = BlockPos.containing(playerPosition);
 		LinkedHashSet<BlockPos> selectedPositions = new LinkedHashSet<>();
 		for (int step = 1; step <= steps; step++) {
-			double progress = lineLength / distance * step / steps;
+			double progress = (double) step / steps;
 			BlockPos position = BlockPos.containing(start.add(direction.scale(progress)));
 			if (position.equals(originPos)) {
 				continue;
@@ -179,32 +186,19 @@ public class BuildingHelper {
 		return new ArrayList<>(selectedPositions);
 	}
 	
-	private static List<BlockPos> getValidNeighbors(Level world, BlockPos startPos, Direction facingDirection, BlockState originState, boolean matchingBlocks, boolean matchingStates) {
-		List<BlockPos> foundNeighbors = new ArrayList<>();
-		for (Vec3i neighborVectors : getNeighborVectors(facingDirection)) {
-			BlockPos targetPos = startPos.offset(neighborVectors);
-			BlockState targetState = world.getBlockState(targetPos);
-			BlockState facingAgainstState = world.getBlockState(targetPos.relative(facingDirection.getOpposite()));
-			
-			if ((targetState.canBeReplaced() || !targetState.getFluidState().isEmpty())
-					&& world.isUnobstructed(originState, targetPos, CollisionContext.empty())) {
-				if (matchingStates) {
-					if (facingAgainstState.equals(originState)) {
-						foundNeighbors.add(targetPos);
-					}
-				} else if (matchingBlocks) {
-					if (getSimilarBlocks(facingAgainstState.getBlock()).contains(originState.getBlock())) {
-						foundNeighbors.add(targetPos);
-					}
-				} else {
-					if (!facingAgainstState.isAir()) {
-						foundNeighbors.add(targetPos);
-					}
-				}
-			}
+	private static boolean isValidNeighbor(Level world, BlockPos targetPos, Direction facingDirection, BlockState originState, boolean matchingBlocks, boolean matchingStates) {
+		BlockState targetState = world.getBlockState(targetPos);
+		if (!(targetState.canBeReplaced() || !targetState.getFluidState().isEmpty()) || !world.isUnobstructed(originState, targetPos, CollisionContext.empty())) {
+			return false;
 		}
-		
-		return foundNeighbors;
+		BlockState facingAgainstState = world.getBlockState(targetPos.relative(facingDirection.getOpposite()));
+		if (matchingStates) {
+			return facingAgainstState.equals(originState);
+		} else if (matchingBlocks) {
+			return getSimilarBlocks(facingAgainstState.getBlock()).contains(originState.getBlock());
+		} else {
+			return !facingAgainstState.isAir();
+		}
 	}
 	
 	private static List<Vec3i> getNeighborVectors(Direction direction) {

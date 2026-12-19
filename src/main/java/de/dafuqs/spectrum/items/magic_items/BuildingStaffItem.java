@@ -7,17 +7,22 @@ import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.registries.*;
+import de.dafuqs.spectrum.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
+import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.item.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.context.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -34,6 +39,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 	public static final int RANGE = 5;
 	public static final int MAX_BLOCKS_PER_USE = 1024;
 	public static final InkColor USED_COLOR = InkColors.CYAN;
+	public static final ResourceLocation LINE_BUILDING_REACH_MODIFIER = SpectrumCommon.locate("constructors_staff_line_building_reach");
 	
 	public static List<BlockPos> getTargetPositions(Level world, BlockPos origin, long maxCount, int range, ExchangeMode mode) {
 		if (maxCount <= 0) {
@@ -154,6 +160,21 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		return RANGE;
 	}
 
+	public static void updateInteractionRange(ItemStack stack) {
+		ItemAttributeModifiers currentModifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+		ItemAttributeModifiers.Builder updatedModifiers = ItemAttributeModifiers.builder();
+		for (ItemAttributeModifiers.Entry entry : currentModifiers.modifiers()) {
+			if (!entry.modifier().is(LINE_BUILDING_REACH_MODIFIER)) {
+				updatedModifiers.add(entry.attribute(), entry.modifier(), entry.slot());
+			}
+		}
+
+		if (stack.getItem() instanceof BuildingStaffItem staff && getBuildingMode(stack) == BuildingMode.LINE_CREATION) {
+			updatedModifiers.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(LINE_BUILDING_REACH_MODIFIER, staff.getRange() * 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+		}
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, updatedModifiers.build());
+	}
+
 	public int getInkCost() {
 		return SpectrumConfig.CONFIG.ConstructorsStaffInkCostPerBlock.get();
 	}
@@ -222,17 +243,15 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		if (stack.has(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE)) {
 			return BuildingMode.BLOCK_EXCHANGING;
 		}
-		return stack.has(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_LINE_BUILDING)
-				? BuildingMode.LINE_CREATION
-				: BuildingMode.FACE_EXTENSION;
+		return BuildingMode.FACE_EXTENSION;
 	}
 
 	public static void setBuildingMode(ItemStack stack, BuildingMode buildingMode) {
 		stack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BUILDING_MODE, buildingMode);
-		stack.remove(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_LINE_BUILDING);
 		if (buildingMode != BuildingMode.BLOCK_EXCHANGING) {
 			stack.remove(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE);
 		}
+		updateInteractionRange(stack);
 	}
 
 	public static void setBlockExchangeMode(ItemStack stack, @Nullable ExchangeMode exchangeMode) {
@@ -481,7 +500,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		int maxRange = getRange();
 		int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : count);
 		List<BlockPos> targetPositions = buildingMode == BuildingMode.LINE_CREATION
-				? BuildingHelper.calculateBuildingStaffLineSelection(pos, player.position(), count, range)
+				? BuildingHelper.calculateBuildingStaffLineSelection(pos, player.position(), count)
 				: BuildingHelper.calculateBuildingStaffSelection(world, pos, side, count, range,
 				getFaceExtensionMode(stack) == FaceExtensionMode.MATCHING_BLOCKS,
 				getFaceExtensionMode(stack) == FaceExtensionMode.MATCHING_STATES);

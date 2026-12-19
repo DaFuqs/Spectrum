@@ -68,6 +68,7 @@ import java.util.*;
 
 @EventBusSubscriber(modid = SpectrumCommon.MOD_ID, value = Dist.CLIENT)
 public class SpectrumClientEventListeners {
+	private static final int MAX_OUTLINE_BLOCKS = 128;
 	
 	private static int lookingAtUniverseSpyholeTicks = 0;
 	private static @Nullable BlockHitResult lookingAtUniverseSpyholeHitResult = null;
@@ -458,7 +459,7 @@ public class SpectrumClientEventListeners {
 					int maxRange = staff.getRange();
 					int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : usableCount);
 					List<BlockPos> positions = buildingMode == BuildingStaffItem.BuildingMode.LINE_CREATION
-							? BuildingHelper.calculateBuildingStaffLineSelection(lookingAtPos, player.position(), usableCount, range)
+							? BuildingHelper.calculateBuildingStaffLineSelection(lookingAtPos, player.position(), usableCount)
 							: BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, range,
 							BuildingStaffItem.getFaceExtensionMode(constructorsStaffStack) == BuildingStaffItem.FaceExtensionMode.MATCHING_BLOCKS,
 							BuildingStaffItem.getFaceExtensionMode(constructorsStaffStack) == BuildingStaffItem.FaceExtensionMode.MATCHING_STATES);
@@ -525,13 +526,29 @@ public class SpectrumClientEventListeners {
 	}
 	
 	private static void renderMultiBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, Item item, boolean forceFullShapes) {
+		List<BlockPos> outlinePositions = positions;
+		if (positions.size() > MAX_OUTLINE_BLOCKS) {
+			outlinePositions = positions.stream()
+					.sorted(Comparator.comparingDouble(position -> position.distSqr(lookingAtPos)))
+					.limit(MAX_OUTLINE_BLOCKS)
+					.toList();
+		}
+
 		VoxelShape shape = Shapes.empty();
-		for (BlockPos position : positions) {
+		for (BlockPos position : outlinePositions) {
 			if (world.getWorldBorder().isWithinBounds(position)) {
 				BlockPos offset = lookingAtPos.subtract(position);
-				BlockState state = world.getBlockState(position);
-				shape = Shapes.or(shape, (forceFullShapes ? Shapes.block() : state.getShape(world, position, CollisionContext.of(camera.getEntity()))).move(-offset.getX(), -offset.getY(), -offset.getZ()));
+				VoxelShape blockShape = forceFullShapes
+						? Shapes.block()
+						: world.getBlockState(position).getShape(world, position, CollisionContext.of(camera.getEntity()));
+				VoxelShape positionedShape = blockShape.move(-offset.getX(), -offset.getY(), -offset.getZ());
+				shape = forceFullShapes
+						? Shapes.joinUnoptimized(shape, positionedShape, BooleanOp.OR)
+						: Shapes.or(shape, positionedShape);
 			}
+		}
+		if (forceFullShapes) {
+			shape = shape.optimize();
 		}
 		
 		HudRenderers.setItemStackToRender(new ItemStack(item), positions.size(), false);

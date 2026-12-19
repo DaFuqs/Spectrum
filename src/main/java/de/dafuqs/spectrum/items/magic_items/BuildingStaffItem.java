@@ -8,7 +8,6 @@ import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.*;
-import net.minecraft.client.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
@@ -151,7 +150,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		super(settings);
 	}
 
-	public int getRange(@Nullable Player playerEntity) {
+	public int getRange() {
 		return RANGE;
 	}
 
@@ -285,7 +284,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 	@OnlyIn(Dist.CLIENT)
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
 		super.appendHoverText(stack, context, tooltip, type);
-		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.range", getRange(Minecraft.getInstance().player)).withStyle(ChatFormatting.GRAY));
+		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.range", getRange()).withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.menu").withStyle(ChatFormatting.GRAY));
 		BuildingMode buildingMode = getBuildingMode(stack);
 		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode", buildingMode.tooltip).withStyle(ChatFormatting.GRAY));
@@ -479,7 +478,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 			return false;
 		}
 
-		int maxRange = getRange(player);
+		int maxRange = getRange();
 		int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : count);
 		List<BlockPos> targetPositions = buildingMode == BuildingMode.LINE_CREATION
 				? BuildingHelper.calculateBuildingStaffLineSelection(pos, player.position(), count, range)
@@ -512,7 +511,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		Item consumedItem = replaceData.getB();
 
 		List<BlockPos> targetPositions = getTargetPositions(world, pos, blocksToReplaceCount,
-				getRange(player), getBlockExchangeMode(stack));
+				getRange(), getBlockExchangeMode(stack));
 		if (targetPositions.isEmpty()) {
 			return false;
 		}

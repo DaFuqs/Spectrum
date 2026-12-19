@@ -1,16 +1,9 @@
 package de.dafuqs.spectrum.items.magic_items;
 
 import de.dafuqs.spectrum.config.*;
-import de.dafuqs.spectrum.inventories.*;
 import net.minecraft.core.*;
-import net.minecraft.network.chat.*;
-import net.minecraft.world.*;
-import net.minecraft.world.entity.player.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.block.state.*;
-import org.jspecify.annotations.*;
 
 public class HigherConstructorsStaffItem extends BuildingStaffItem {
 	
@@ -19,7 +12,7 @@ public class HigherConstructorsStaffItem extends BuildingStaffItem {
 	}
 
 	@Override
-	public int getRange(@Nullable Player playerEntity) {
+	public int getRange() {
 		return 8;
 	}
 	

@@ -455,7 +455,7 @@ public class SpectrumClientEventListeners {
 					HudRenderers.setItemStackToRender(new ItemStack(item), 1, true);
 				} else {
 					long usableCount = Math.min(itemCountInInventory, inkLimit);
-					int maxRange = staff.getRange(player);
+					int maxRange = staff.getRange();
 					int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : usableCount);
 					List<BlockPos> positions = buildingMode == BuildingStaffItem.BuildingMode.LINE_CREATION
 							? BuildingHelper.calculateBuildingStaffLineSelection(lookingAtPos, player.position(), usableCount, range)
@@ -516,7 +516,7 @@ public class SpectrumClientEventListeners {
 		}
 
 		long usableCount = Math.min(itemCountInInventory, inkLimit);
-		List<BlockPos> positions = BuildingStaffItem.getTargetPositions(world, lookingAtPos, usableCount, staff.getRange(player), exchangeMode);
+		List<BlockPos> positions = BuildingStaffItem.getTargetPositions(world, lookingAtPos, usableCount, staff.getRange(), exchangeMode);
 		if (!positions.isEmpty()) {
 			renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem, false);
 			return true;

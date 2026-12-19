@@ -28,15 +28,13 @@ public class ParticleSpawnerParticlesDataLoader extends SimpleJsonResourceReload
 	 * @param supportsColoring  Weather the Particle Spawner enables CMY coloring for this particle (should be true, if grayscale)
 	 * @param unlockIdentifier  The advancement identifier required to being able to select this entry
 	 */
-	public record ParticleSpawnerEntry(ParticleType<?> particleType, ResourceLocation textureIdentifier, boolean supportsColoring, @Nullable ResourceLocation unlockIdentifier) {}
+	public record ParticleSpawnerEntry(ParticleType<?> particleType, ResourceLocation textureIdentifier, boolean supportsColoring, Optional<ResourceLocation> unlockIdentifier) {}
 	
 	public static final Codec<ParticleSpawnerEntry> CODEC = RecordCodecBuilder.create(i -> i.group(
 			BuiltInRegistries.PARTICLE_TYPE.byNameCodec().fieldOf("particle_type").forGetter(ParticleSpawnerEntry::particleType),
 			ResourceLocation.CODEC.fieldOf("gui_texture").forGetter(ParticleSpawnerEntry::textureIdentifier),
 			Codec.BOOL.optionalFieldOf("supports_coloring", false).forGetter(ParticleSpawnerEntry::supportsColoring),
-			ResourceLocation.CODEC.optionalFieldOf("unlock_identifier")
-					.xmap(optional -> optional.orElse(null), Optional::ofNullable)
-					.forGetter(ParticleSpawnerEntry::unlockIdentifier)
+			ResourceLocation.CODEC.optionalFieldOf("unlock_identifier").forGetter(ParticleSpawnerEntry::unlockIdentifier)
 	).apply(i, ParticleSpawnerEntry::new));
 
 	protected static final List<ParticleSpawnerEntry> PARTICLES = new ArrayList<>();
@@ -61,7 +59,7 @@ public class ParticleSpawnerParticlesDataLoader extends SimpleJsonResourceReload
 	public static List<ParticleSpawnerEntry> getAllUnlocked(Player player) {
 		List<ParticleSpawnerEntry> list = new ArrayList<>();
 		for (ParticleSpawnerParticlesDataLoader.ParticleSpawnerEntry entry : PARTICLES) {
-			if (AdvancementHelper.hasAdvancement(player, entry.unlockIdentifier())) {
+			if (entry.unlockIdentifier().isEmpty() || AdvancementHelper.hasAdvancement(player, entry.unlockIdentifier().get())) {
 				list.add(entry);
 			}
 		}

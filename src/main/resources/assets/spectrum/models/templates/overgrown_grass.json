@@ -38,12 +38,12 @@
 		{
 			"name": "fronds",
 			"from": [0.01, 16, 0.01],
-			"to": [15.99, 19.01, 15.99],
+			"to": [15.99, 18.01, 15.99],
 			"faces": {
-				"north": {"uv": [0, 13, 16, 16], "texture": "#2", "cullface": "up"},
-				"east": {"uv": [0, 13, 16, 16], "texture": "#2", "cullface": "up"},
-				"south": {"uv": [0, 13, 16, 16], "texture": "#2", "cullface": "up"},
-				"west": {"uv": [0, 13, 16, 16], "texture": "#2", "cullface": "up"},
+				"north": {"uv": [0, 14, 16, 16], "texture": "#2", "cullface": "up"},
+				"east": {"uv": [0, 14, 16, 16], "texture": "#2", "cullface": "up"},
+				"south": {"uv": [0, 14, 16, 16], "texture": "#2", "cullface": "up"},
+				"west": {"uv": [0, 14, 16, 16], "texture": "#2", "cullface": "up"},
 				"up": {"uv": [0, 0, 16, 16], "texture": "#1", "cullface": "up"},
 				"down": {"uv": [0, 0, 16, 16], "texture": "#1", "cullface": "up"}
 			}

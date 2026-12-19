@@ -106,34 +106,6 @@ public class SpectrumEventListeners {
 	}
 	
 	@SubscribeEvent
-	public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-		BlockPos pos = event.getPos();
-		Level level = event.getLevel();
-		
-		if(event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
-			|| !event.getEntity().canInteractWithBlock(pos, 1.0F)
-			|| pos.getY() > level.getMaxBuildHeight()
-		    || !level.mayInteract(event.getEntity(), pos)) {
-			
-			return;
-		}
-		
-		ItemStack stack = event.getItemStack();
-		if(stack.getItem() instanceof ExchangeStaffItem) {
-			BlockState state = event.getLevel().getBlockState(pos);
-			
-			// storing that block as target
-			if (state.getBlock().asItem() != Items.AIR && level instanceof ServerLevel serverLevel) {
-				ExchangeStaffItem.storeBlockAsTarget(stack, state.getBlock());
-				Direction side = event.getFace();
-				PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(serverLevel, 15, pos, new Vec3(0, 0.025, 0), SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, (p) -> true, side);
-				level.playSound(null, event.getEntity(), SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
-				event.setCanceled(true);
-			}
-		}
-	}
-	
-	@SubscribeEvent
 	public static void registerCauldronFluids(RegisterCauldronFluidContentEvent event) {
 		event.register(SpectrumBlocks.LIQUID_CRYSTAL_CAULDRON.get(), SpectrumFluids.LIQUID_CRYSTAL.get(), FluidType.BUCKET_VOLUME, null);
 		event.register(SpectrumBlocks.DRAGONROT_CAULDRON.get(), SpectrumFluids.DRAGONROT.get(), FluidType.BUCKET_VOLUME, null);
@@ -147,7 +119,7 @@ public class SpectrumEventListeners {
 		Player player = event.getEntity();
 		Direction direction = event.getFace();
 		
-		if (!world.isClientSide() && !player.isSpectator()) {
+		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && !world.isClientSide() && !player.isSpectator()) {
 			
 			ItemStack mainHandStack = player.getMainHandItem();
 			if (mainHandStack.getItem() instanceof ExchangeStaffItem exchangeStaffItem) {
@@ -158,11 +130,13 @@ public class SpectrumEventListeners {
 					if (storedBlock.isPresent()
 							&& storedBlock.get() != targetBlockState.getBlock()
 							&& storedBlock.get().asItem() != Items.AIR
-							&& ExchangeStaffItem.exchange(world, pos, player, storedBlock.get(), player.getMainHandItem(), true, direction)) {
+							&& ExchangeStaffItem.exchange(world, pos, player, storedBlock.get(), mainHandStack, player.isShiftKeyDown(), direction == null ? Direction.NORTH : direction)) {
+						event.setCanceled(true);
 						return InteractionResult.SUCCESS;
 					}
 				}
-				world.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
+				world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
+				event.setCanceled(true);
 				return InteractionResult.FAIL;
 			}
 		}

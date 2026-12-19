@@ -9,7 +9,6 @@ import de.dafuqs.spectrum.api.ink.*;
 import de.dafuqs.spectrum.api.ink.capability.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.attachment_types.*;
-import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.blocks.mob_head.client.*;
 import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
@@ -133,15 +132,7 @@ public class SpectrumClientEventListeners {
 			if (component == null || component.handler().isEmpty()) {
 				return false;
 			}
-
-			guiGraphics.pose().pushPose();
-			try {
-				guiGraphics.pose().translate(x + 8, y, 0);
-				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
-				guiGraphics.renderItem(component.handler().variant(), 0, 0);
-			} finally {
-				guiGraphics.pose().popPose();
-			}
+			renderItemDecoration(guiGraphics, component.handler().variant(), x + 8, y);
 			return false;
 		});
 		event.register(SpectrumItems.OMNI_ACCELERATOR, (guiGraphics, font, stack, x, y) -> {
@@ -149,17 +140,28 @@ public class SpectrumClientEventListeners {
 			if (contents.isEmpty()) {
 				return false;
 			}
-
-			guiGraphics.pose().pushPose();
-			try {
-				guiGraphics.pose().translate(x + 8, y, 0);
-				guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
-				guiGraphics.renderItem(contents.getItemUnsafe(0), 0, 0);
-			} finally {
-				guiGraphics.pose().popPose();
-			}
+			renderItemDecoration(guiGraphics, contents.getItemUnsafe(0), x + 8, y);
 			return false;
 		});
+		event.register(SpectrumItems.EXCHANGING_STAFF, (guiGraphics, font, stack, x, y) -> {
+			Optional<Block> targetBlock = ExchangeStaffItem.getStoredBlock(stack);
+			if (targetBlock.isEmpty() || targetBlock.get().asItem() == Items.AIR) {
+				return false;
+			}
+			renderItemDecoration(guiGraphics, targetBlock.get().asItem().getDefaultInstance(), x + 8, y + 8);
+			return false;
+		});
+	}
+
+	private static void renderItemDecoration(GuiGraphics guiGraphics, ItemStack stack, int x, int y) {
+		guiGraphics.pose().pushPose();
+		try {
+			guiGraphics.pose().translate(x, y, 0);
+			guiGraphics.pose().scale(0.5F, 0.5F, 1.0F);
+			guiGraphics.renderItem(stack, 0, 0);
+		} finally {
+			guiGraphics.pose().popPose();
+		}
 	}
 	
 	@SubscribeEvent
@@ -376,7 +378,7 @@ public class SpectrumClientEventListeners {
 					event.setCanceled(renderPlacementStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), target));
 					return;
 				case ExchangeStaffItem ignored:
-					event.setCanceled(renderExchangeStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), handStack, target));
+					event.setCanceled(renderExtendedBlockOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), handStack, target));
 					return;
 				default:
 					break;
@@ -395,7 +397,6 @@ public class SpectrumClientEventListeners {
 		if (player.getMainHandItem().getItem() instanceof BuildingStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
 			Block lookingAtBlock = lookingAtState.getBlock();
 			Item item = lookingAtBlock.asItem();
-			VoxelShape shape = Shapes.empty();
 			
 			if (item != Items.AIR) {
 				int itemCountInInventory = Integer.MAX_VALUE;
@@ -418,7 +419,7 @@ public class SpectrumClientEventListeners {
 					long usableCount = Math.min(itemCountInInventory, inkLimit);
 					List<BlockPos> positions = BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, ConstructorsStaffItem.getRange(player), !sneaking);
 					if (!positions.isEmpty()) {
-						renderExtendedBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, shape, lookingAtState, item);
+						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, item);
 						return true;
 					}
 				}
@@ -428,20 +429,7 @@ public class SpectrumClientEventListeners {
 		return false;
 	}
 	
-	private static void renderExtendedBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, VoxelShape shape, BlockState lookingAtState, Item item) {
-		for (BlockPos newPosition : positions) {
-			if (world.getWorldBorder().isWithinBounds(newPosition)) {
-				BlockPos testPos = lookingAtPos.subtract(newPosition);
-				shape = Shapes.or(shape, lookingAtState.getShape(world, lookingAtPos, CollisionContext.of(camera.getEntity())).move(-testPos.getX(), -testPos.getY(), -testPos.getZ()));
-			}
-		}
-		
-		HudRenderers.setItemStackToRender(new ItemStack(item), positions.size(), false);
-		VertexConsumer linesBuffer = consumers.getBuffer(RenderType.lines());
-		WorldRendererAccessor.invokeRenderShape(matrices, linesBuffer, shape, (double) lookingAtPos.getX() - d, (double) lookingAtPos.getY() - e, (double) lookingAtPos.getZ() - f, 0.0F, 0.0F, 0.0F, 0.4F);
-	}
-	
-	private static boolean renderExchangeStaffOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack exchangeStaffItemStack, BlockHitResult hitResult) {
+	private static boolean renderExtendedBlockOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack exchangeStaffItemStack, BlockHitResult hitResult) {
 		ClientLevel world = client.level;
 		BlockPos lookingAtPos = hitResult.getBlockPos();
 		BlockState lookingAtState = world.getBlockState(lookingAtPos);
@@ -455,8 +443,7 @@ public class SpectrumClientEventListeners {
 			Optional<Block> exchangeBlock = ExchangeStaffItem.getStoredBlock(exchangeStaffItemStack);
 			if (exchangeBlock.isPresent() && exchangeBlock.get() != lookingAtBlock) {
 				Item exchangeBlockItem = exchangeBlock.get().asItem();
-				VoxelShape shape = Shapes.empty();
-				
+
 				if (exchangeBlockItem != Items.AIR) {
 					int itemCountInInventory = Integer.MAX_VALUE;
 					long inkLimit = Integer.MAX_VALUE;
@@ -481,8 +468,8 @@ public class SpectrumClientEventListeners {
 						HudRenderers.setItemStackToRender(new ItemStack(exchangeBlockItem), 1, true);
 					} else {
 						long usableCount = Math.min(itemCountInInventory, inkLimit);
-						List<BlockPos> positions = BuildingHelper.getConnectedBlocks(world, lookingAtPos, usableCount, ExchangeStaffItem.getRange(player));
-						renderExtendedBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, shape, lookingAtState, exchangeBlockItem);
+						List<BlockPos> positions = ExchangeStaffItem.getTargetPositions(world, lookingAtPos, usableCount, ExchangeStaffItem.getRange(player), exchangeStaffItemStack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE));
+						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem);
 						return true;
 					}
 				}
@@ -490,6 +477,21 @@ public class SpectrumClientEventListeners {
 		}
 		
 		return false;
+	}
+	
+	private static void renderMultiBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, Item item) {
+		VoxelShape shape = Shapes.empty();
+		for (BlockPos position : positions) {
+			if (world.getWorldBorder().isWithinBounds(position)) {
+				BlockPos offset = lookingAtPos.subtract(position);
+				BlockState state = world.getBlockState(position);
+				shape = Shapes.or(shape, state.getShape(world, position, CollisionContext.of(camera.getEntity())).move(-offset.getX(), -offset.getY(), -offset.getZ()));
+			}
+		}
+		
+		HudRenderers.setItemStackToRender(new ItemStack(item), positions.size(), false);
+		VertexConsumer linesBuffer = consumers.getBuffer(RenderType.lines());
+		WorldRendererAccessor.invokeRenderShape(matrices, linesBuffer, shape, (double) lookingAtPos.getX() - d, (double) lookingAtPos.getY() - e, (double) lookingAtPos.getZ() - f, 0.0F, 0.0F, 0.0F, 0.4F);
 	}
 	
 	/**

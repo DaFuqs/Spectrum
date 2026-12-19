@@ -30,14 +30,10 @@ public class ExchangeStaffScreenHandler extends QuickNavigationGridScreenHandler
 	
 	public void onSelectionPacket(int itemId) {
 		switch (itemId) {
-			case 0:
-				exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.VOLUMETRIC);
-			case 1:
-				exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.CONNECTED);
-			case 2:
-				exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.CONNECTED_EXPOSED);
-			default:
-				exchangeStaffStack.remove(SpectrumDataComponentTypes.STORED_BLOCK);
+			case 0 -> exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.VOLUMETRIC);
+			case 1 -> exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.CONNECTED);
+			case 2 -> exchangeStaffStack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.CONNECTED_EXPOSED);
+			case 3 -> exchangeStaffStack.remove(SpectrumDataComponentTypes.STORED_BLOCK);
 		}
 	}
 	

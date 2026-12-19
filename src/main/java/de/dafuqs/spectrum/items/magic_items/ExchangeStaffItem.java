@@ -9,6 +9,8 @@ import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
+import de.dafuqs.spectrum.particle.*;
 import de.dafuqs.spectrum.recipe.pedestal.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.*;
@@ -91,6 +93,71 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		return super.canInteractWith(state, world, pos, player) && state.getDestroySpeed(world, pos) < 20;
 	}
 	
+	public static List<BlockPos> getTargetPositions(Level world, BlockPos origin, long maxCount, int range, ExchangeMode mode) {
+		if (maxCount <= 0) {
+			return List.of();
+		}
+
+		BlockState originState = world.getBlockState(origin);
+		if (originState.isAir()) {
+			return List.of();
+		}
+
+		if (mode == null || mode == ExchangeMode.VOLUMETRIC) {
+			List<BlockPos> positions = new ArrayList<>();
+			positions.add(origin);
+			for (int x = origin.getX() - range; x <= origin.getX() + range; x++) {
+				for (int y = origin.getY() - range; y <= origin.getY() + range; y++) {
+					for (int z = origin.getZ() - range; z <= origin.getZ() + range; z++) {
+						BlockPos candidate = new BlockPos(x, y, z);
+						if (!candidate.equals(origin) && origin.closerThan(candidate, range) && !world.getBlockState(candidate).isAir()) {
+							positions.add(candidate);
+							if (positions.size() >= maxCount) {
+								return positions;
+							}
+						}
+					}
+				}
+			}
+			return positions;
+		}
+
+		Block originBlock = originState.getBlock();
+		List<BlockPos> positions = new ArrayList<>();
+		Queue<BlockPos> positionsToVisit = new ArrayDeque<>();
+		Set<BlockPos> visitedPositions = new HashSet<>();
+		positionsToVisit.add(origin);
+		visitedPositions.add(origin);
+
+		while (!positionsToVisit.isEmpty()) {
+			BlockPos currentPos = positionsToVisit.remove();
+			if (mode == ExchangeMode.CONNECTED || touchesNonSolidBlock(world, currentPos)) {
+				positions.add(currentPos);
+				if (positions.size() >= maxCount) {
+					break;
+				}
+			}
+
+			for (Direction direction : Direction.values()) {
+				BlockPos neighborPos = currentPos.relative(direction);
+				if (origin.closerThan(neighborPos, range) && visitedPositions.add(neighborPos) && world.getBlockState(neighborPos).getBlock() == originBlock) {
+					positionsToVisit.add(neighborPos);
+				}
+			}
+		}
+
+		return positions;
+	}
+
+	private static boolean touchesNonSolidBlock(Level world, BlockPos pos) {
+		for (Direction direction : Direction.values()) {
+			if (!world.getBlockState(pos.relative(direction)).isSolid()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static boolean exchange(Level world, BlockPos pos, Player player, Block targetBlock, ItemStack exchangeStaffItemStack, Direction side) {
 		return exchange(world, pos, player, targetBlock, exchangeStaffItemStack, false, side);
 	}
@@ -106,7 +173,7 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		Item consumedItem = replaceData.getB();
 		
 		int range = getRange(player);
-		List<BlockPos> targetPositions = BuildingHelper.getConnectedBlocks(world, pos, blocksToReplaceCount, range);
+		List<BlockPos> targetPositions = getTargetPositions(world, pos, blocksToReplaceCount, range, exchangeStaffItemStack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE));
 		if (targetPositions.isEmpty()) {
 			return false;
 		}
@@ -207,10 +274,7 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 	@Override
 	public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
 		Player player = context.getPlayer();
-		
-		if (player == null) {
-			return InteractionResult.FAIL;
-		}
+		if (player == null || player.isShiftKeyDown()) return InteractionResult.PASS;
 		
 		Level world = context.getLevel();
 		BlockPos pos = context.getClickedPos();
@@ -222,18 +286,17 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 			return InteractionResult.PASS;
 		}
 		
-		ItemStack staffStack = context.getItemInHand();
-		
-		// exchanging
-		Optional<Block> storedBlock = getStoredBlock(staffStack);
-		if (storedBlock.isPresent()
-				&& storedBlock.get() != targetBlock
-				&& exchange(world, pos, player, storedBlock.get(), staffStack, context.getClickedFace())) {
-			
-			return InteractionResult.sidedSuccess(world.isClientSide());
+		if (targetBlock.asItem() == Items.AIR) {
+			return InteractionResult.PASS;
 		}
 		
-		return InteractionResult.PASS;
+		if (world instanceof ServerLevel serverLevel) {
+			storeBlockAsTarget(stack, targetBlock);
+			player.displayClientMessage(Component.translatable("item.spectrum.exchanging_staff.tooltip.target", targetBlock.getName()), true);
+			PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(serverLevel, 15, pos, new Vec3(0, 0.025, 0), SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, p -> true, context.getClickedFace());
+			world.playSound(null, player, SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+		}
+		return InteractionResult.sidedSuccess(world.isClientSide());
 	}
 	
 	@Override

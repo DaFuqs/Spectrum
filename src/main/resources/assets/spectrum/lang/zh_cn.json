@@ -1563,6 +1563,7 @@
   "block.spectrum.azurite_bricks": "石青砖",
   "block.spectrum.malachite_bricks": "孔雀石砖",
   "block.spectrum.bloodstone_bricks": "蕴血石砖",
+  "block.spectrum.bismuth_bricks": "铋晶砖",
   "block.spectrum.mixed_refined_crystal_bricks": "混合纯化水晶砖",
   "block.spectrum.dragonrot_cauldron": "龙腐脓浆炼药锅",
   "block.spectrum.liquid_crystal_cauldron": "液体水晶炼药锅",
@@ -3437,6 +3438,7 @@
   "config.spectrum.post_process_shaders": "启用后期处理着色器",
   "config.spectrum.dimension_brightness_mod": "维度亮度",
   "config.spectrum.pastel_network_particles": "绘彩网络传输时生成粒子效果",
+  "config.spectrum.pastel_network_ink_sync_ticks": "绘彩网络墨水同步刻数",
   "config.spectrum.repair_anything_recipe_repair_percentage": "使用望舒琼浆修复物品时的修复比例",
   "config.spectrum.charged_creepers_drop_spectrum_mob_heads": "闪电苦力怕击杀生物时，会掉落模组专属生物头颅",
   "config.spectrum.gemstone_durability": "宝石晶工具耐久度",
@@ -4293,7 +4295,7 @@
   "book.spectrum.guidebook.crystal_gardens.page0.text": "这片区域的风貌由[液态水晶](entry://general/liquid_crystal)湖和巨型[晶体结构](entry://dimension/hummingstone)共同构成。",
   "book.spectrum.guidebook.crystal_gardens.page1.text": "地面覆盖着一层薄薄的泥土。不算厚实，却足以让苔藓繁茂生长。\\\n\\\n与大多数生物群系不同，这里繁多的自然光源让植物得以在这里生长，其中有些我在地表世界也能见到。",
 
-  "book.spectrum.guidebook.crystallarieum.page0.text": "参考宝石晶母岩的特性，我设计了一种由墨水驱动的装置，能够将原矿块培育成闪闪发光的晶体。\\\n\\\n培育资源需要满足这些条件:\n- 往顶部投入起始原料\n- 填入所需液体\n- 投入添加剂\n- 特定颜色的[墨水](entry://pastel_network/ink_nodes)",
+  "book.spectrum.guidebook.crystallarieum.page0.text": "受宝石晶母岩的启发，我设计了一台由墨水驱动的装置，它能把一块块原矿培育成晶莹剔透的晶体。\\\n\\\n培育资源的条件:\n- 里面装好对应的流体\n- 往上面丢入晶种\n- 放一份添加剂\n- 特定颜色的[墨水](entry://pastel_network/ink_nodes)",
   "book.spectrum.guidebook.crystallarieum.page1.text": "虽然我无论怎么努力都没法长出[宝石晶碎片](entry://general/shards)。但我很快发现，把其他各类资源放上去，它都能培育。",
   "book.spectrum.guidebook.crystallarieum.page2.title": "添加剂",
   "book.spectrum.guidebook.crystallarieum.page2.text": "不同的添加剂对芽体的生长有着不一样的效果:\n\n- 加快（>>）或减缓（<<）生长耗时\n\n- 减少（--）或增加（++）所需墨水量\n\n- 添加剂消耗速度从极快（E）到永不消耗（NA）不等",
@@ -6621,9 +6623,9 @@
   "lore.spectrum.remembrance_memory.line_1": "2002 - 2025",
   "lore.spectrum.remembrance_memory.line_2": "永不遗忘",
 
-  "lore.spectrum.heartbound_staff.name": "生存模式下你不该看到这个",
+  "lore.spectrum.heartbound_staff.name": "生存模式不该拿到这个",
   "lore.spectrum.heartbound_staff.lore_1": "如果你现在不是创造模式",
-  "lore.spectrum.heartbound_staff.lore_2": "那这就是个bug——你本不该获得到它",
+  "lore.spectrum.heartbound_staff.lore_2": "那就是出bug了，这个物品本来拿不到的",
   "lore.spectrum.heartbound_staff.lore_3": "请提交反馈！",
 
   "spectrum.filled_map.undergrowth_manor_surveillance": "林下庄园地图",

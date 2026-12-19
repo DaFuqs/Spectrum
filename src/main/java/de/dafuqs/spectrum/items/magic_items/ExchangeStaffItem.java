@@ -1,12 +1,14 @@
 package de.dafuqs.spectrum.items.magic_items;
 
+import com.mojang.serialization.*;
+import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.api.ink.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.compat.claims.*;
+import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
-import de.dafuqs.spectrum.networking.s2c_payloads.*;
-import de.dafuqs.spectrum.particle.*;
+import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.recipe.pedestal.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.*;
@@ -36,12 +38,26 @@ import java.util.*;
 public class ExchangeStaffItem extends BuildingStaffItem {
 	
 	public enum ExchangeMode {
-		VOLUME,
-		EXPOSED,
+		VOLUMETRIC(Component.translatable("item.spectrum.exchanging_staff.mode.volumetric")),
+		CONNECTED(Component.translatable("item.spectrum.exchanging_staff.mode.connected")),
+		CONNECTED_EXPOSED(Component.translatable("item.spectrum.exchanging_staff.mode.connected_exposed"));
+		
+		public final MutableComponent tooltip;
+		
+		ExchangeMode(MutableComponent tooltip) {
+			this.tooltip = tooltip;
+		}
 	}
 	
 	public ExchangeStaffItem(Properties settings) {
 		super(settings);
+	}
+	
+	public MenuProvider createScreenHandlerFactory(ItemStack itemStack) {
+		return new SimpleMenuProvider((syncId, inventory, player) ->
+				new ExchangeStaffScreenHandler(syncId, inventory, itemStack),
+				Component.translatable("item.spectrum.exchanging_staff")
+		);
 	}
 	
 	// The range grows with the players' progression
@@ -143,7 +159,7 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		return true;
 	}
 	
-	public void storeBlockAsTarget(ItemStack exchangeStaffItemStack, Block block) {
+	public static void storeBlockAsTarget(ItemStack exchangeStaffItemStack, Block block) {
 		exchangeStaffItemStack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(block));
 	}
 	
@@ -161,10 +177,31 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
 		super.appendHoverText(stack, context, tooltip, type);
 		tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.range", getRange(Minecraft.getInstance().player)).withStyle(ChatFormatting.GRAY));
+		ExchangeMode mode = stack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE);
+		if(mode != null) {
+			tooltip.add(mode.tooltip.withStyle(ChatFormatting.GRAY));
+		}
 		getStoredBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
+		
 		if(SpectrumConfig.CONFIG.ExchangingStaffInkCostPerBlock.get() > 0) {
 			addInkPoweredTooltip(stack, tooltip);
 		}
+	}
+	
+	@Override
+	public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+		return false;
+	}
+	
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+		if (user.isShiftKeyDown()) {
+			if (user instanceof ServerPlayer serverPlayer) {
+				serverPlayer.openMenu(createScreenHandlerFactory(user.getItemInHand(hand)));
+			}
+			return InteractionResultHolder.consume(user.getItemInHand(hand));
+		}
+		return super.use(world, user, hand);
 	}
 	
 	@Override
@@ -182,36 +219,21 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		
 		if (!canInteractWith(targetBlockState, context.getLevel(), context.getClickedPos(), context.getPlayer())) {
 			world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
-			return InteractionResult.FAIL;
+			return InteractionResult.PASS;
 		}
 		
 		ItemStack staffStack = context.getItemInHand();
 		
-		if (player.isShiftKeyDown()) {
-			// storing that block as target
-			if (targetBlock.asItem() != Items.AIR) {
-				if (world instanceof ServerLevel serverWorld) {
-					storeBlockAsTarget(staffStack, targetBlock);
-					Direction side = context.getClickedFace();
-					Vec3 sourcePos = new Vec3(context.getClickLocation().x() + side.getStepX() * 0.1, context.getClickLocation().y() + side.getStepY() * 0.1, context.getClickLocation().z() + side.getStepZ() * 0.1);
-					PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity(serverWorld, sourcePos, SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, 15, Vec3.ZERO, new Vec3(0.25, 0.25, 0.25));
-					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
-				}
-				return InteractionResult.sidedSuccess(world.isClientSide());
-			}
-		} else {
-			// exchanging
-			Optional<Block> storedBlock = getStoredBlock(staffStack);
-			if (storedBlock.isPresent()
-					&& storedBlock.get() != targetBlock
-					&& exchange(world, pos, player, storedBlock.get(), staffStack, context.getClickedFace())) {
-				
-				return InteractionResult.sidedSuccess(world.isClientSide());
-			}
+		// exchanging
+		Optional<Block> storedBlock = getStoredBlock(staffStack);
+		if (storedBlock.isPresent()
+				&& storedBlock.get() != targetBlock
+				&& exchange(world, pos, player, storedBlock.get(), staffStack, context.getClickedFace())) {
+			
+			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
 		
-		world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
-		return InteractionResult.FAIL;
+		return InteractionResult.PASS;
 	}
 	
 	@Override

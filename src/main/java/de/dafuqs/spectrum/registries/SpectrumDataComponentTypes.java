@@ -5,6 +5,8 @@ import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
 import de.dafuqs.spectrum.components.*;
+import de.dafuqs.spectrum.helpers.PacketCodecHelper;
+import de.dafuqs.spectrum.items.magic_items.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
@@ -35,6 +37,7 @@ public class SpectrumDataComponentTypes {
 	public static final Supplier<DataComponentType<BottomlessComponent>> BOTTOMLESS_STACK = register("bottomless_stack", builder -> builder.persistent(BottomlessComponent.CODEC).networkSynchronized(BottomlessComponent.PACKET_CODEC));
 	public static final Supplier<DataComponentType<BlockPos>> BLOCK_LINK_POS = register("block_link_pos", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
 	public static final Supplier<DataComponentType<ResourceLocation>> BOUND_ITEM = register("bound_item", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
+	public static final Supplier<DataComponentType<ExchangeStaffItem.ExchangeMode>> EXCHANGE_STAFF_MODE = register("exchange_staff_mode", builder -> builder.persistent(Codec.STRING.xmap(ExchangeStaffItem.ExchangeMode::valueOf, Enum::name)).networkSynchronized(PacketCodecHelper.enumOf(ExchangeStaffItem.ExchangeMode::values)));
 	public static final Supplier<DataComponentType<ItemEnchantments>> CANVAS_ENCHANTMENTS = register("canvas_enchantments", (builder) -> builder.persistent(ItemEnchantments.CODEC).networkSynchronized(ItemEnchantments.STREAM_CODEC).cacheEncoding()); // TODO: can we use STORED_ENCHANTMENTS instead?
 	public static final Supplier<DataComponentType<PairedFoodComponent>> PAIRED_FOOD_COMPONENT = register("paired_food_component", builder -> builder.persistent(PairedFoodComponent.CODEC).networkSynchronized(PairedFoodComponent.PACKET_CODEC));
 	public static final Supplier<DataComponentType<CustomPotionDataComponent>> CUSTOM_POTION_DATA = register("custom_potion_data", builder -> builder.persistent(CustomPotionDataComponent.CODEC).networkSynchronized(CustomPotionDataComponent.PACKET_CODEC));

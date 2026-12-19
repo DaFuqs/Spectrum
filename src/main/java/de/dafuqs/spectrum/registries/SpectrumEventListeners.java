@@ -36,6 +36,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.network.chat.*;
+import net.minecraft.network.protocol.game.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.*;
 import net.minecraft.server.level.*;
@@ -65,6 +66,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.phys.*;
@@ -101,6 +103,34 @@ public class SpectrumEventListeners {
 	@SubscribeEvent
 	public static void modifyComponents(ModifyDefaultComponentsEvent event) {
 		event.modify(Items.NETHER_STAR, builder -> builder.set(SpectrumDataComponentTypes.DAMAGE_IMMUNE.get(), List.of(DamageTypeTags.IS_EXPLOSION, DamageTypeTags.IS_FIRE)));
+	}
+	
+	@SubscribeEvent
+	public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+		BlockPos pos = event.getPos();
+		Level level = event.getLevel();
+		
+		if(event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
+			|| !event.getEntity().canInteractWithBlock(pos, 1.0F)
+			|| pos.getY() > level.getMaxBuildHeight()
+		    || !level.mayInteract(event.getEntity(), pos)) {
+			
+			return;
+		}
+		
+		ItemStack stack = event.getItemStack();
+		if(stack.getItem() instanceof ExchangeStaffItem) {
+			BlockState state = event.getLevel().getBlockState(pos);
+			
+			// storing that block as target
+			if (state.getBlock().asItem() != Items.AIR && level instanceof ServerLevel serverLevel) {
+				ExchangeStaffItem.storeBlockAsTarget(stack, state.getBlock());
+				Direction side = event.getFace();
+				PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(serverLevel, 15, pos, new Vec3(0, 0.025, 0), SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, (p) -> true, side);
+				level.playSound(null, event.getEntity(), SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+				event.setCanceled(true);
+			}
+		}
 	}
 	
 	@SubscribeEvent

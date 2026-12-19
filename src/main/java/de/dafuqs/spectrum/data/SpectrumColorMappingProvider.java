@@ -9,6 +9,7 @@ import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
+import net.neoforged.neoforge.common.conditions.*;
 
 import java.util.*;
 import java.util.concurrent.*;
@@ -16,6 +17,7 @@ import java.util.concurrent.*;
 public abstract class SpectrumColorMappingProvider<T> implements DataProvider {
 
 	protected record Mapping<T>(String path, Map<InkColor, List<T>> mappings) {}
+	protected record IdMapping(ResourceLocation location, Map<InkColor, List<ResourceLocation>> mappings, String modId) {}
 
 	private final PackOutput.PathProvider pathProvider;
 	private final String name;
@@ -29,6 +31,10 @@ public abstract class SpectrumColorMappingProvider<T> implements DataProvider {
 
 	protected abstract List<Mapping<T>> getMappings();
 
+	protected List<IdMapping> getModCompatMappings() {
+		return List.of();
+	}
+
 	@Override
 	public CompletableFuture<?> run(CachedOutput output) {
 		List<CompletableFuture<?>> writes = new ArrayList<>();
@@ -41,6 +47,18 @@ public abstract class SpectrumColorMappingProvider<T> implements DataProvider {
 			});
 			JsonElement json = ColorMappingDataLoader.CODEC.encodeStart(JsonOps.INSTANCE, resourceIds).getOrThrow();
 			writes.add(DataProvider.saveStable(output, json, pathProvider.json(SpectrumCommon.locate(mapping.path()))));
+		}
+		for (IdMapping mapping : getModCompatMappings()) {
+			Map<ResourceLocation, List<ResourceLocation>> resourceIds = new LinkedHashMap<>();
+			mapping.mappings().forEach((inkColor, values) -> {
+				ResourceLocation inkColorId = Objects.requireNonNull(SpectrumRegistries.INK_COLOR.getKey(inkColor));
+				resourceIds.put(inkColorId, values);
+			});
+			JsonElement encoded = ColorMappingDataLoader.CODEC.encodeStart(JsonOps.INSTANCE, resourceIds).getOrThrow();
+			JsonObject json = encoded.getAsJsonObject();
+			ICondition condition = new SpectrumResourceConditions.IntegrationPackActiveResourceCondition(mapping.modId());
+			ICondition.writeConditions(JsonOps.INSTANCE, json, List.of(condition));
+			writes.add(DataProvider.saveStable(output, json, pathProvider.json(mapping.location())));
 		}
 		return CompletableFuture.allOf(writes.toArray(new CompletableFuture<?>[0]));
 	}

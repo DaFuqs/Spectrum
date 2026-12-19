@@ -1,10 +1,12 @@
 package de.dafuqs.spectrum.data;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 
 import java.util.*;
@@ -55,6 +57,18 @@ public class SpectrumItemColorMappingProvider extends SpectrumColorMappingProvid
 			Map.entry(InkColors.YELLOW, vanillaYellowItems())
 		))
 		);
+	}
+
+	@Override
+	protected List<IdMapping> getModCompatMappings() {
+		return List.of(new IdMapping(SpectrumCommon.locate("item/botania"), Map.of(
+				InkColors.BLACK, List.of(
+						ResourceLocation.parse("botania:black_lotus"),
+						ResourceLocation.parse("botania:blacker_lotus"),
+						ResourceLocation.parse("spectrum:least_black_lotus"),
+						ResourceLocation.parse("spectrum:blackest_lotus")),
+				InkColors.LIME, List.of(ResourceLocation.parse("botania:terrasteel_ingot"))
+		), "botania"));
 	}
 
 	private static List<Item> spectrumBlackItems() {

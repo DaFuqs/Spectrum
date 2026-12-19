@@ -35,6 +35,11 @@ import java.util.*;
 
 public class ExchangeStaffItem extends BuildingStaffItem {
 	
+	public enum ExchangeMode {
+		VOLUME,
+		EXPOSED,
+	}
+	
 	public ExchangeStaffItem(Properties settings) {
 		super(settings);
 	}
@@ -146,9 +151,7 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		ResourceLocation blockId = exchangeStaffItemStack.get(SpectrumDataComponentTypes.STORED_BLOCK);
 		if (blockId != null) {
 			Block targetBlock = BuiltInRegistries.BLOCK.get(blockId);
-			if (targetBlock != Blocks.AIR) {
-				return Optional.of(targetBlock);
-			}
+			return Optional.of(targetBlock);
 		}
 		return Optional.empty();
 	}
@@ -186,21 +189,21 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		
 		if (player.isShiftKeyDown()) {
 			// storing that block as target
-			if (world instanceof ServerLevel serverWorld) {
-				storeBlockAsTarget(staffStack, targetBlock);
-				
-				Direction side = context.getClickedFace();
-				Vec3 sourcePos = new Vec3(context.getClickLocation().x() + side.getStepX() * 0.1, context.getClickLocation().y() + side.getStepY() * 0.1, context.getClickLocation().z() + side.getStepZ() * 0.1);
-				PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity(serverWorld, sourcePos, SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, 15, Vec3.ZERO, new Vec3(0.25, 0.25, 0.25));
-				world.playSound(null, player.blockPosition(), SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+			if (targetBlock.asItem() != Items.AIR) {
+				if (world instanceof ServerLevel serverWorld) {
+					storeBlockAsTarget(staffStack, targetBlock);
+					Direction side = context.getClickedFace();
+					Vec3 sourcePos = new Vec3(context.getClickLocation().x() + side.getStepX() * 0.1, context.getClickLocation().y() + side.getStepY() * 0.1, context.getClickLocation().z() + side.getStepZ() * 0.1);
+					PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity(serverWorld, sourcePos, SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, 15, Vec3.ZERO, new Vec3(0.25, 0.25, 0.25));
+					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+				}
+				return InteractionResult.sidedSuccess(world.isClientSide());
 			}
-			return InteractionResult.sidedSuccess(world.isClientSide());
 		} else {
 			// exchanging
 			Optional<Block> storedBlock = getStoredBlock(staffStack);
 			if (storedBlock.isPresent()
 					&& storedBlock.get() != targetBlock
-					&& storedBlock.get().asItem() != Items.AIR
 					&& exchange(world, pos, player, storedBlock.get(), staffStack, context.getClickedFace())) {
 				
 				return InteractionResult.sidedSuccess(world.isClientSide());
@@ -229,6 +232,12 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 	@Override
 	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
 		return super.supportsEnchantment(stack, enchantment) || enchantment.is(Enchantments.FORTUNE) || enchantment.is(Enchantments.SILK_TOUCH);
+	}
+	
+	public static ItemStack getWithStoredBlock(Block block) {
+		ItemStack stack = SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance();
+		stack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(block));
+		return stack;
 	}
 	
 }

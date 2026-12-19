@@ -3,6 +3,20 @@
   "description": {
     "translate": "enchantment.spectrum.clovers_favor"
   },
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.15,
+          "per_level_above_first": 0.15
+        },
+        "attribute": "spectrum:loot_chance_multiplier",
+        "id": "minecraft:enchantment.clovers_favor",
+        "operation": "add_value"
+      }
+    ]
+  },
   "exclusive_set": "#spectrum:exclusive_set/clovers_favor",
   "max_cost": {
     "base": 50,
@@ -17,20 +31,5 @@
     "mainhand"
   ],
   "supported_items": "#spectrum:enchantable/clovers_favor",
-  "weight": 2,
-
-  "effects": {
-    "minecraft:attributes": [
-      {
-        "amount": {
-          "type": "minecraft:linear",
-          "base": 0.15,
-          "per_level_above_first": 0.15
-        },
-        "attribute": "spectrum:loot_chance_multiplier",
-        "id": "minecraft:enchantment.clovers_favor",
-        "operation": "add_value"
-      }
-    ]
-  }
+  "weight": 2
 }

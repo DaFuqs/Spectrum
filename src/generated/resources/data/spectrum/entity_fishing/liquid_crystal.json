@@ -1,0 +1,27 @@
+{
+  "chance": 0.05,
+  "entities": [
+    {
+      "entity_type": "minecraft:salmon",
+      "weight": 10
+    },
+    {
+      "entity_type": "minecraft:glow_squid",
+      "weight": 4
+    },
+    {
+      "entity_type": "spectrum:koi",
+      "weight": 100
+    },
+    {
+      "entity_type": "spectrum:crawfish"
+    },
+    {
+      "entity_type": "minecraft:allay"
+    }
+  ],
+  "fluids": [
+    "spectrum:liquid_crystal",
+    "spectrum:flowing_liquid_crystal"
+  ]
+}

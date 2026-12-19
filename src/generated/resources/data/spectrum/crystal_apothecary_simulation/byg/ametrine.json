@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "byg"
+    }
+  ],
+  "budding_block": "byg:budding_ametrine_ore",
+  "compensated_loot": {
+    "id": "byg:ametrine_gems"
+  },
+  "valid_neighbor_blocks": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:water"
+  ]
+}

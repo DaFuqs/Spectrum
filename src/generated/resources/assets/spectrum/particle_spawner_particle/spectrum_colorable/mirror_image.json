@@ -1,0 +1,6 @@
+{
+  "gui_texture": "spectrum:mirror_image",
+  "particle_type": "spectrum:mirror_image",
+  "supports_coloring": true,
+  "unlock_identifier": "spectrum:midgame/enter_liquid_crystal"
+}

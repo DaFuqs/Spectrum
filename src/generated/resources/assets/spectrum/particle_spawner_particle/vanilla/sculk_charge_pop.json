@@ -1,0 +1,5 @@
+{
+  "gui_texture": "minecraft:sculk_charge_pop_3",
+  "particle_type": "minecraft:sculk_charge_pop",
+  "unlock_identifier": "spectrum:hidden/collect_vanilla/echo_shard"
+}

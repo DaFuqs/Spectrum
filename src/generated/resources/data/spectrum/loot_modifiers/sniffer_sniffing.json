@@ -1,0 +1,10 @@
+{
+  "type": "spectrum:sniffer_digging_additions",
+  "chance": 0.1,
+  "conditions": [],
+  "count": 1,
+  "replace": true,
+  "targets": [
+    "minecraft:gameplay/sniffer_digging"
+  ]
+}

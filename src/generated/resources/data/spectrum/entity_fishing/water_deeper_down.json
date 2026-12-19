@@ -1,0 +1,45 @@
+{
+  "chance": 0.05,
+  "dimension": "spectrum:deeper_down",
+  "entities": [
+    {
+      "entity_type": "spectrum:crawfish",
+      "weight": 20
+    },
+    {
+      "entity_type": "minecraft:cod",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:salmon",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:pufferfish",
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:tropical_fish",
+      "weight": 3
+    },
+    {
+      "entity_type": "minecraft:glow_squid",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:tadpole"
+    },
+    {
+      "entity_type": "minecraft:axolotl",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:drowned",
+      "weight": 2
+    }
+  ],
+  "fluids": [
+    "minecraft:water",
+    "minecraft:flowing_water"
+  ]
+}

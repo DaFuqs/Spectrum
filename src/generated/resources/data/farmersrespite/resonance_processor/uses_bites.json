@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "farmersrespite"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": [
+      "farmersrespite:coffee_cake",
+      "farmersrespite:rose_hip_pie"
+    ]
+  },
+  "state_properties_to_copy": [
+    "bites"
+  ]
+}

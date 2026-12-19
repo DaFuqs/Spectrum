@@ -1,0 +1,5 @@
+{
+  "gui_texture": "spectrum:primordial_flame",
+  "particle_type": "spectrum:primordial_flame",
+  "unlock_identifier": "spectrum:hidden/interact_with_doombloom"
+}

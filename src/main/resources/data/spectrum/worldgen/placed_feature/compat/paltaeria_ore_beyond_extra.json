@@ -1,9 +1,9 @@
 {
-  "feature": "spectrum:compat/paltaeria_ore_beyond",
+  "feature": "spectrum:paltaeria_ore",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 6
+      "count": 4
     },
     {
       "type": "minecraft:in_square"

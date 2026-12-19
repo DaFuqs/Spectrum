@@ -5,6 +5,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.neoforged.neoforge.common.data.*;
 import net.neoforged.neoforge.data.event.*;
+import net.neoforged.neoforge.registries.*;
 
 public class SpectrumDataGenerator {
 	
@@ -14,7 +15,11 @@ public class SpectrumDataGenerator {
 		ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 		
 		if (event.includeServer()) {
-			event.createDatapackRegistryObjects(new RegistrySetBuilder().add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap));
+			event.createDatapackRegistryObjects(
+					new RegistrySetBuilder()
+							.add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap)
+							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap),
+					SpectrumBiomeModifierBootstrap::addConditions);
 
 			generator.addProvider(true, new SpectrumBlockTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumItemTagProvider(output, event.getLookupProvider(), existingFileHelper));

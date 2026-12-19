@@ -246,7 +246,7 @@ public class ExchangeStaffItem extends BuildingStaffItem {
 		tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.range", getRange(Minecraft.getInstance().player)).withStyle(ChatFormatting.GRAY));
 		ExchangeMode mode = stack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE);
 		if(mode != null) {
-			tooltip.add(mode.tooltip.withStyle(ChatFormatting.GRAY));
+			tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.mode", mode.tooltip).withStyle(ChatFormatting.GRAY));
 		}
 		getStoredBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
 		

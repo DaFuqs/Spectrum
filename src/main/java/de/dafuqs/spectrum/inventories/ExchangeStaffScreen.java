@@ -15,10 +15,10 @@ public class ExchangeStaffScreen extends QuickNavigationGridScreen<ExchangeStaff
 	
 	private static final Grid GRID = new Grid(
 			GridEntry.CLOSE,
-			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/volumetric"), Component.translatable("item.spectrum.exchanging_staff.menu.volumetric"), (screen) -> ExchangeStaffScreen.select(0)),
-			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/exposed"), Component.translatable("item.spectrum.exchanging_staff.menu.connected_exposed"), (screen) -> ExchangeStaffScreen.select(2)),
-			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.exchanging_staff.menu.clear_block"), (screen) -> ExchangeStaffScreen.select(3)),
-			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/connected"), Component.translatable("item.spectrum.exchanging_staff.menu.connected"), (screen) -> ExchangeStaffScreen.select(1))
+			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/volumetric"), Component.translatable("item.spectrum.exchanging_staff.mode.volumetric"), (screen) -> ExchangeStaffScreen.select(0)),
+			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/exposed"), Component.translatable("item.spectrum.exchanging_staff.mode.connected_exposed"), (screen) -> ExchangeStaffScreen.select(2)),
+			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.exchanging_staff.clear_block"), (screen) -> ExchangeStaffScreen.select(3)),
+			GridEntry.sprite(SpectrumCommon.locate("container/exchanging_staff/connected"), Component.translatable("item.spectrum.exchanging_staff.mode.connected"), (screen) -> ExchangeStaffScreen.select(1))
 	);
 	
 	public ExchangeStaffScreen(ExchangeStaffScreenHandler handler, Inventory playerInventory, Component title) {

@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "blockus"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": "blockus:cookie_block"
+  },
+  "state_properties_to_copy": [
+    "bites"
+  ]
+}

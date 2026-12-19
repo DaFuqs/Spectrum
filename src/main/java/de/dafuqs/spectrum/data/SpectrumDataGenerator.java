@@ -28,6 +28,7 @@ public class SpectrumDataGenerator {
 			generator.addProvider(true, new SpectrumInkColorTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumNaturesStaffConversionProvider(output));
 			generator.addProvider(true, new SpectrumCrystalApothecaryProvider(output));
+			generator.addProvider(true, new SpectrumResonanceProcessorProvider(output, event.getLookupProvider()));
 			generator.addProvider(true, new SpectrumEntityFishingProvider(output));
 			generator.addProvider(true, new SpectrumItemColorMappingProvider(output));
 			generator.addProvider(true, new SpectrumFluidColorMappingProvider(output));

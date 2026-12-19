@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "farmersdelight"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": [
+      "farmersdelight:roast_chicken_block",
+      "farmersdelight:stuffed_pumpkin_block",
+      "farmersdelight:honey_glazed_ham_block",
+      "farmersdelight:shepherds_pie_block",
+      "farmersdelight:rice_roll_medley_block"
+    ]
+  },
+  "state_properties_to_copy": [
+    "servings"
+  ]
+}

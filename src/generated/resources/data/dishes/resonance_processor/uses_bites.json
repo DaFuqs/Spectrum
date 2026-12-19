@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "dishes"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": [
+      "dishes:potatoeswithcurdcheese",
+      "dishes:tinypotatoeswithcurdcheese",
+      "dishes:schnitzel",
+      "dishes:spaghetti_bolognese",
+      "dishes:steak",
+      "dishes:hamburger",
+      "dishes:chickenburger",
+      "dishes:cheeseburger",
+      "dishes:spaceburger",
+      "dishes:fishandchips",
+      "dishes:pizzamargherita",
+      "dishes:pizzasalami",
+      "dishes:pizzaham",
+      "dishes:pizzatuna",
+      "dishes:pizzabacon"
+    ]
+  },
+  "state_properties_to_copy": [
+    "bites"
+  ]
+}

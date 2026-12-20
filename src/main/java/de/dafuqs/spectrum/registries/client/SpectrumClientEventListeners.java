@@ -150,21 +150,20 @@ public class SpectrumClientEventListeners {
 
 	private static boolean renderConstructorsStaffDecoration(GuiGraphics guiGraphics, Font font, ItemStack stack, int x, int y) {
 		ConstructorsStaffItem.BuildingMode buildingMode = ConstructorsStaffItem.getBuildingMode(stack);
-		if (buildingMode == ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING) {
-			ConstructorsStaffItem.getSelectedBlock(stack)
+		if (buildingMode.isBlockExchanging()) {
+			ConstructorsStaffItem.getBlockToDisplay(stack, null, null)
 					.filter(block -> block.asItem() != Items.AIR)
 					.ifPresent(block -> renderItemDecoration(guiGraphics, block.asItem().getDefaultInstance(), x + 8, y + 8));
 		} else if (buildingMode == ConstructorsStaffItem.BuildingMode.AIR_BLOCK_PLACING) {
 			renderItemDecoration(guiGraphics, Items.FEATHER.getDefaultInstance(), x + 8, y + 8);
-		} else if (buildingMode == ConstructorsStaffItem.BuildingMode.LINE_CREATION) {
+		} else if (buildingMode.isLineCreation()) {
 			renderItemDecoration(guiGraphics, Items.ARROW.getDefaultInstance(), x + 8, y + 8);
 		} else if (ConstructorsStaffItem.getBlockSelectionMode(stack) == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
 			renderItemDecoration(guiGraphics, Items.DISPENSER.getDefaultInstance(), x + 8, y + 8);
 		} else if (ConstructorsStaffItem.getBlockSelectionMode(stack) == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK) {
 			renderItemDecoration(guiGraphics, Items.TARGET.getDefaultInstance(), x + 8, y + 8);
 		} else {
-			ConstructorsStaffItem.getSelectedBlock(stack)
-					.filter(block -> block.asItem() != Items.AIR)
+			ConstructorsStaffItem.getBlockToDisplay(stack, null, null)
 					.ifPresent(block -> renderItemDecoration(guiGraphics, block.asItem().getDefaultInstance(), x + 8, y + 8));
 		}
 		return false;
@@ -431,7 +430,7 @@ public class SpectrumClientEventListeners {
 		}
 	}
 	
-	private static boolean renderPlacementStaffOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack constructorsStaffStack, BlockHitResult hitResult) {
+	private static boolean renderPlacementStaffOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack staffStack, BlockHitResult hitResult) {
 		ClientLevel world = client.level;
 		Player player = client.player;
 		if (player == null || world == null) return false;
@@ -439,41 +438,32 @@ public class SpectrumClientEventListeners {
 		BlockPos lookingAtPos = hitResult.getBlockPos();
 		BlockState lookingAtState = world.getBlockState(lookingAtPos);
 		
-		if (constructorsStaffStack.getItem() instanceof ConstructorsStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
+		if (staffStack.getItem() instanceof ConstructorsStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
 			Block lookingAtBlock = lookingAtState.getBlock();
-			ConstructorsStaffItem.BuildingMode buildingMode = ConstructorsStaffItem.getBuildingMode(constructorsStaffStack);
-			if (buildingMode == ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING) {
-				ConstructorsStaffItem.ExchangeMode exchangeMode = ConstructorsStaffItem.getBlockExchangeMode(constructorsStaffStack);
-				return exchangeMode != null && renderBlockExchangeOutline(client, matrices, camera, d, e, f, consumers, constructorsStaffStack, staff, hitResult, exchangeMode);
+			ConstructorsStaffItem.BuildingMode buildingMode = ConstructorsStaffItem.getBuildingMode(staffStack);
+			if (buildingMode.isBlockExchanging()) {
+				return renderBlockExchangeOutline(client, matrices, camera, d, e, f, consumers, staffStack, staff, hitResult, buildingMode);
 			}
-			if (buildingMode != ConstructorsStaffItem.BuildingMode.FACE_EXTENSION && buildingMode != ConstructorsStaffItem.BuildingMode.LINE_CREATION) {
+			if (!buildingMode.isFaceExtension() && !buildingMode.isLineCreation()) {
 				return false;
 			}
-			ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(constructorsStaffStack);
-			Item item = Items.AIR;
+			ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(staffStack);
+			Optional<Block> blockToDisplay = ConstructorsStaffItem.getBlockToDisplay(staffStack, player, lookingAtBlock);
+			Item item = blockToDisplay.map(Block::asItem).orElse(Items.AIR);
 			int itemCountInInventory = Integer.MAX_VALUE;
 			long inkLimit = Long.MAX_VALUE;
 			if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
-				List<ConstructorsStaffItem.HotbarBlock> hotbarBlocks = ConstructorsStaffItem.getHotbarBlocks(player);
-				item = hotbarBlocks.isEmpty() ? Items.AIR : hotbarBlocks.getFirst().item();
-				itemCountInInventory = hotbarBlocks.isEmpty() || !player.isCreative() ? ConstructorsStaffItem.getHotbarBlockCount(player) : Integer.MAX_VALUE;
+				itemCountInInventory = blockToDisplay.isEmpty() || !player.isCreative() ? ConstructorsStaffItem.getHotbarBlockCount(player) : Integer.MAX_VALUE;
 			} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
-				Optional<Block> selectedBlock = ConstructorsStaffItem.getSelectedBlock(constructorsStaffStack);
-				if (selectedBlock.isPresent()) {
-					item = selectedBlock.get().asItem();
+				if (blockToDisplay.isPresent()) {
 					if (!player.isCreative()) {
-						itemCountInInventory = ConstructorsStaffItem.countExactBlockItems(player, selectedBlock.get(), Integer.MAX_VALUE).getC();
+						itemCountInInventory = ConstructorsStaffItem.countExactBlockItems(player, blockToDisplay.get(), Integer.MAX_VALUE).getC();
 					}
 				} else {
 					itemCountInInventory = 0;
 				}
-			} else {
-				item = lookingAtBlock.asItem();
-			}
-			if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK && !player.isCreative()) {
-				Triplet<Block, Item, Integer> inventoryItemAndCount = BuildingHelper.getBuildingItemCountInInventoryIncludingSimilars(player, lookingAtBlock, Integer.MAX_VALUE);
-				item = inventoryItemAndCount.getB();
-				itemCountInInventory = inventoryItemAndCount.getC();
+			} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK && !player.isCreative()) {
+				itemCountInInventory = BuildingHelper.getBuildingItemCountInInventoryIncludingSimilars(player, lookingAtBlock, Integer.MAX_VALUE).getC();
 			}
 			int inkCost = staff.getInkCost();
 			if (!player.isCreative() && inkCost > 0) {
@@ -489,11 +479,11 @@ public class SpectrumClientEventListeners {
 					long usableCount = Math.min(itemCountInInventory, inkLimit);
 					int maxRange = staff.getRange();
 					int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : usableCount);
-					List<BlockPos> positions = buildingMode == ConstructorsStaffItem.BuildingMode.LINE_CREATION
-							? BuildingHelper.calculateBuildingStaffLineSelection(lookingAtPos, player.position(), usableCount)
+					List<BlockPos> positions = buildingMode.isLineCreation()
+							? ConstructorsStaffItem.getLineCreationPositions(staffStack, lookingAtPos, hitResult.getDirection(), player.position(), usableCount, maxRange)
 							: BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, range,
-							ConstructorsStaffItem.getFaceExtensionMode(constructorsStaffStack) == ConstructorsStaffItem.FaceExtensionMode.MATCHING_BLOCKS,
-							ConstructorsStaffItem.getFaceExtensionMode(constructorsStaffStack) == ConstructorsStaffItem.FaceExtensionMode.MATCHING_STATES);
+							buildingMode == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION_MATCHING_BLOCKS,
+							buildingMode == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION_MATCHING_STATES);
 					if (!positions.isEmpty()) {
 						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, item, true);
 						return true;
@@ -505,12 +495,12 @@ public class SpectrumClientEventListeners {
 		return false;
 	}
 
-	private static boolean renderBlockExchangeOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack staffStack, ConstructorsStaffItem staff, BlockHitResult hitResult, ConstructorsStaffItem.ExchangeMode exchangeMode) {
+	private static boolean renderBlockExchangeOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack staffStack, ConstructorsStaffItem staff, BlockHitResult hitResult, ConstructorsStaffItem.BuildingMode buildingMode) {
 		ClientLevel world = client.level;
 		Player player = client.player;
 		BlockPos lookingAtPos = hitResult.getBlockPos();
 		Block lookingAtBlock = world.getBlockState(lookingAtPos).getBlock();
-		Optional<Block> exchangeBlock = ConstructorsStaffItem.getSelectedBlock(staffStack);
+		Optional<Block> exchangeBlock = ConstructorsStaffItem.getBlockToDisplay(staffStack, player, lookingAtBlock);
 		if (player == null || exchangeBlock.isEmpty() || exchangeBlock.get() == lookingAtBlock) {
 			return false;
 		}
@@ -548,7 +538,10 @@ public class SpectrumClientEventListeners {
 		}
 
 		long usableCount = Math.min(itemCountInInventory, inkLimit);
-		List<BlockPos> positions = ConstructorsStaffItem.getTargetPositions(world, lookingAtPos, usableCount, staff.getRange(), exchangeMode);
+		if (player.isShiftKeyDown()) {
+			usableCount = Math.min(usableCount, 1);
+		}
+		List<BlockPos> positions = ConstructorsStaffItem.getTargetPositions(world, lookingAtPos, usableCount, staff.getRange(), buildingMode);
 		if (!positions.isEmpty()) {
 			renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem, false);
 			return true;

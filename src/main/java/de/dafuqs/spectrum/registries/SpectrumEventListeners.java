@@ -105,47 +105,23 @@ public class SpectrumEventListeners {
 	}
 	
 	@SubscribeEvent
-	public static InteractionResult exchangeBlock(PlayerInteractEvent.LeftClickBlock event) {
+	public static InteractionResult selectBuildingStaffBlock(PlayerInteractEvent.LeftClickBlock event) {
 		Level world = event.getLevel();
 		BlockPos pos = event.getPos();
 		Player player = event.getEntity();
-		Direction direction = event.getFace();
 		
 		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && !world.isClientSide() && !player.isSpectator()) {
 			
 			ItemStack mainHandStack = player.getMainHandItem();
 			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
-					&& ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING) {
-				ConstructorsStaffItem.ExchangeMode exchangeMode = ConstructorsStaffItem.getBlockExchangeMode(mainHandStack);
-				if (exchangeMode == null) {
-					return InteractionResult.PASS;
-				}
-				BlockState targetBlockState = world.getBlockState(pos);
-				Optional<Block> storedBlock = ConstructorsStaffItem.getSelectedBlock(mainHandStack);
-				boolean exchanged = false;
-				if (constructorsStaffItem.canInteractWith(targetBlockState, world, pos, player)
-						&& targetBlockState.getDestroySpeed(world, pos) < 20
-						&& storedBlock.isPresent()
-						&& storedBlock.get() != targetBlockState.getBlock()
-						&& storedBlock.get().asItem() != Items.AIR) {
-					exchanged = constructorsStaffItem.exchange(mainHandStack, world, pos, player, storedBlock.get(), player.isShiftKeyDown(), direction == null ? Direction.NORTH : direction);
-				}
-				if (!exchanged) {
+					&& (ConstructorsStaffItem.getBuildingMode(mainHandStack).isBlockExchanging()
+					|| ConstructorsStaffItem.getBlockSelectionMode(mainHandStack) == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK)) {
+				boolean selected = constructorsStaffItem.selectBlock(mainHandStack, world, player, pos, world.getBlockState(pos));
+				if (!selected) {
 					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 				}
 				event.setCanceled(true);
-				return exchanged ? InteractionResult.SUCCESS : InteractionResult.FAIL;
-			}
-			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
-					&& (ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION
-					|| ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.LINE_CREATION)
-					&& ConstructorsStaffItem.getBlockSelectionMode(mainHandStack) == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
-				boolean built = constructorsStaffItem.buildFromTarget(mainHandStack, world, player, pos, direction == null ? Direction.NORTH : direction);
-				if (!built) {
-					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
-				}
-				event.setCanceled(true);
-				return built ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+				return selected ? InteractionResult.SUCCESS : InteractionResult.FAIL;
 			}
 		}
 		

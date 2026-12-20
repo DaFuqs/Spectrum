@@ -185,6 +185,18 @@ public class BuildingHelper {
 		}
 		return new ArrayList<>(selectedPositions);
 	}
+
+	public static List<BlockPos> calculateBuildingStaffStraightLineSelection(BlockPos originPos, Direction direction, long maxCount) {
+		if (maxCount <= 0) {
+			return List.of();
+		}
+		int blockCount = (int) Math.min(maxCount, Integer.MAX_VALUE);
+		List<BlockPos> selectedPositions = new ArrayList<>(blockCount);
+		for (long step = 1; step <= blockCount; step++) {
+			selectedPositions.add(originPos.relative(direction, (int) step));
+		}
+		return selectedPositions;
+	}
 	
 	private static boolean isValidNeighbor(Level world, BlockPos targetPos, Direction facingDirection, BlockState originState, boolean matchingBlocks, boolean matchingStates) {
 		BlockState targetState = world.getBlockState(targetPos);

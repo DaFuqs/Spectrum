@@ -15,16 +15,16 @@ public class BuildingStaffScreen extends QuickNavigationGridScreen<BuildingStaff
 
 	private static final Grid BLOCK_SELECTION_GRID = new Grid(
 			GridEntry.BACK,
+			GridEntry.item(Items.DISPENSER, Component.translatable("item.spectrum.constructors_staff.block_selection.random_hotbar"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_RANDOM_HOTBAR)),
 			GridEntry.item(Items.TARGET, Component.translatable("item.spectrum.constructors_staff.block_selection.clicked_block"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_CLICKED_BLOCK)),
 			GridEntry.item(Items.CHEST, Component.translatable("item.spectrum.constructors_staff.block_selection.selected_block"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_SELECTED_BLOCK)),
-			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.constructors_staff.clear_block_target"), (screen) -> select(BuildingStaffScreenHandler.CLEAR_BLOCK_TARGET)),
-			GridEntry.item(Items.DISPENSER, Component.translatable("item.spectrum.constructors_staff.block_selection.random_hotbar"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_RANDOM_HOTBAR))
+			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.constructors_staff.clear_block_target"), (screen) -> select(BuildingStaffScreenHandler.CLEAR_BLOCK_TARGET))
 	);
 	private static final Grid BLOCK_EXCHANGING_GRID = new Grid(
 			GridEntry.BACK,
-			GridEntry.sprite(SpectrumCommon.locate("container/architects_staff/volumetric"), Component.translatable("item.spectrum.architects_staff.mode.volumetric"), (screen) -> select(BuildingStaffScreenHandler.EXCHANGE_MODE_VOLUMETRIC)),
-			GridEntry.sprite(SpectrumCommon.locate("container/architects_staff/exposed"), Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"), (screen) -> select(BuildingStaffScreenHandler.EXCHANGE_MODE_CONNECTED_EXPOSED)),
-			GridEntry.sprite(SpectrumCommon.locate("container/architects_staff/connected"), Component.translatable("item.spectrum.architects_staff.mode.connected"), (screen) -> select(BuildingStaffScreenHandler.EXCHANGE_MODE_CONNECTED)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/volumetric"), Component.translatable("item.spectrum.architects_staff.mode.volumetric"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_VOLUMETRIC)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/exposed"), Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED_EXPOSED)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/connected"), Component.translatable("item.spectrum.architects_staff.mode.connected"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED)),
 			GridEntry.BACK
 	);
 	private static final Grid BLOCK_MATCHING_GRID = new Grid(
@@ -34,20 +34,27 @@ public class BuildingStaffScreen extends QuickNavigationGridScreen<BuildingStaff
 			GridEntry.BACK,
 			GridEntry.item(Items.STONE_BRICK_STAIRS, Component.translatable("item.spectrum.constructors_staff.face_mode.matching_states"), (screen) -> select(BuildingStaffScreenHandler.FACE_EXTENSION_MATCHING_STATES))
 	);
+	private static final Grid LINE_CREATION_GRID = new Grid(
+			GridEntry.BACK,
+			GridEntry.item(Items.RAIL, Component.translatable("item.spectrum.constructors_staff.line_mode.straight"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_STRAIGHT)),
+			GridEntry.BACK,
+			GridEntry.item(Items.LADDER, Component.translatable("item.spectrum.constructors_staff.line_mode.vertical"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_VERTICAL)),
+			GridEntry.item(Items.ARROW, Component.translatable("item.spectrum.constructors_staff.line_mode.direct_to_player"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_DIRECT_TO_PLAYER))
+	);
 	
 	public BuildingStaffScreen(BuildingStaffScreenHandler handler, Inventory playerInventory, Component title) {
 		super(handler, playerInventory, title);
 		
-		boolean showAirBlockPlacing = handler.getConstructorsStaffStack().is(SpectrumItems.ARCHITECTS_STAFF);
+		boolean showAirBlockPlacing = handler.getStaffStack().is(SpectrumItems.ARCHITECTS_STAFF);
 		
 		gridStack.push(new Grid(
 				GridEntry.item(Items.CHEST, Component.translatable("item.spectrum.constructors_staff.menu.block_selection"), (screen) -> screen.selectGrid(BLOCK_SELECTION_GRID)),
-				GridEntry.item(SpectrumItems.CONSTRUCTORS_STAFF.get(), Component.literal("Face extending"), (screen) -> screen.selectGrid(BLOCK_MATCHING_GRID)),
+				GridEntry.item(SpectrumItems.CONSTRUCTORS_STAFF.get(), Component.translatable("item.spectrum.constructors_staff.building_mode.face_extension"), (screen) -> screen.selectGrid(BLOCK_MATCHING_GRID)),
 				GridEntry.item(SpectrumItems.ARCHITECTS_STAFF.get(), Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging"), (screen) -> screen.selectGrid(BLOCK_EXCHANGING_GRID)),
 				showAirBlockPlacing
 						? GridEntry.item(Items.FEATHER, Component.translatable("item.spectrum.constructors_staff.building_mode.air_block_placing"), (screen) -> select(BuildingStaffScreenHandler.BUILDING_MODE_AIR_BLOCK_PLACING))
 						: GridEntry.EMPTY,
-				GridEntry.item(Items.ARROW, Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), (screen) -> select(BuildingStaffScreenHandler.BUILDING_MODE_LINE_CREATION))
+				GridEntry.item(Items.ARROW, Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), (screen) -> screen.selectGrid(LINE_CREATION_GRID))
 		));
 	}
 

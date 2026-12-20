@@ -6,11 +6,13 @@ import de.dafuqs.spectrum.compat.claims.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
+import de.dafuqs.spectrum.networking.s2c_payloads.*;
 import de.dafuqs.spectrum.registries.*;
 import de.dafuqs.spectrum.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
+import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
@@ -41,7 +43,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 	public static final InkColor USED_COLOR = InkColors.CYAN;
 	public static final ResourceLocation LINE_BUILDING_REACH_MODIFIER = SpectrumCommon.locate("constructors_staff_line_building_reach");
 	
-	public static List<BlockPos> getTargetPositions(Level world, BlockPos origin, long maxCount, int range, ExchangeMode mode) {
+	public static List<BlockPos> getTargetPositions(Level world, BlockPos origin, long maxCount, int range, BuildingMode mode) {
 		if (maxCount <= 0) {
 			return List.of();
 		}
@@ -51,7 +53,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 			return List.of();
 		}
 
-		if (mode == null || mode == ExchangeMode.VOLUMETRIC) {
+		if (mode == BuildingMode.BLOCK_EXCHANGING_VOLUMETRIC) {
 			List<BlockPos> positions = new ArrayList<>();
 			positions.add(origin);
 			for (int x = origin.getX() - range; x <= origin.getX() + range; x++) {
@@ -79,7 +81,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 
 		while (!positionsToVisit.isEmpty()) {
 			BlockPos currentPos = positionsToVisit.remove();
-			if (mode == ExchangeMode.CONNECTED || touchesNonSolidBlock(world, currentPos)) {
+			if (mode == BuildingMode.BLOCK_EXCHANGING_CONNECTED || touchesNonSolidBlock(world, currentPos)) {
 				positions.add(currentPos);
 				if (positions.size() >= maxCount) {
 					break;
@@ -112,28 +114,45 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		return stack;
 	}
 
-	public enum FaceExtensionMode {
-		MATCHING_BLOCKS(Component.translatable("item.spectrum.constructors_staff.face_mode.matching_blocks")),
-		ANY_BLOCKS(Component.translatable("item.spectrum.constructors_staff.face_mode.any_block")),
-		MATCHING_STATES(Component.translatable("item.spectrum.constructors_staff.face_mode.matching_states"));
-
-		public final Component tooltip;
-
-		FaceExtensionMode(Component tooltip) {
-			this.tooltip = tooltip;
-		}
-	}
-
 	public enum BuildingMode {
-		FACE_EXTENSION(Component.translatable("item.spectrum.constructors_staff.building_mode.face_extension")),
-		BLOCK_EXCHANGING(Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging")),
-		LINE_CREATION(Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation")),
-		AIR_BLOCK_PLACING(Component.translatable("item.spectrum.constructors_staff.building_mode.air_block_placing"));
+		FACE_EXTENSION_MATCHING_BLOCKS(Component.translatable("item.spectrum.constructors_staff.building_mode.face_extension"), Component.translatable("item.spectrum.constructors_staff.face_mode.matching_blocks")),
+		FACE_EXTENSION_ANY_BLOCKS(Component.translatable("item.spectrum.constructors_staff.building_mode.face_extension"), Component.translatable("item.spectrum.constructors_staff.face_mode.any_block")),
+		FACE_EXTENSION_MATCHING_STATES(Component.translatable("item.spectrum.constructors_staff.building_mode.face_extension"), Component.translatable("item.spectrum.constructors_staff.face_mode.matching_states")),
+		BLOCK_EXCHANGING_VOLUMETRIC(Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging"), Component.translatable("item.spectrum.architects_staff.mode.volumetric")),
+		BLOCK_EXCHANGING_CONNECTED_EXPOSED(Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging"), Component.translatable("item.spectrum.architects_staff.mode.connected_exposed")),
+		BLOCK_EXCHANGING_CONNECTED(Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging"), Component.translatable("item.spectrum.architects_staff.mode.connected")),
+		LINE_CREATION_DIRECT_TO_PLAYER(Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), Component.translatable("item.spectrum.constructors_staff.line_mode.direct_to_player")),
+		LINE_CREATION_STRAIGHT(Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), Component.translatable("item.spectrum.constructors_staff.line_mode.straight")),
+		LINE_CREATION_VERTICAL(Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), Component.translatable("item.spectrum.constructors_staff.line_mode.vertical")),
+		AIR_BLOCK_PLACING(Component.translatable("item.spectrum.constructors_staff.building_mode.air_block_placing"), null);
 
 		public final Component tooltip;
+		public final @Nullable Component modeTooltip;
 
-		BuildingMode(Component tooltip) {
+		BuildingMode(Component tooltip, @Nullable Component modeTooltip) {
 			this.tooltip = tooltip;
+			this.modeTooltip = modeTooltip;
+		}
+
+		public boolean isFaceExtension() {
+			return switch (this) {
+				case FACE_EXTENSION_MATCHING_BLOCKS, FACE_EXTENSION_ANY_BLOCKS, FACE_EXTENSION_MATCHING_STATES -> true;
+				default -> false;
+			};
+		}
+
+		public boolean isLineCreation() {
+			return switch (this) {
+				case LINE_CREATION_DIRECT_TO_PLAYER, LINE_CREATION_STRAIGHT, LINE_CREATION_VERTICAL -> true;
+				default -> false;
+			};
+		}
+
+		public boolean isBlockExchanging() {
+			return switch (this) {
+				case BLOCK_EXCHANGING_VOLUMETRIC, BLOCK_EXCHANGING_CONNECTED_EXPOSED, BLOCK_EXCHANGING_CONNECTED -> true;
+				default -> false;
+			};
 		}
 	}
 
@@ -142,9 +161,9 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		RANDOM_HOTBAR(Component.translatable("item.spectrum.constructors_staff.block_selection.random_hotbar")),
 		SELECTED_BLOCK(Component.translatable("item.spectrum.constructors_staff.block_selection.selected_block"));
 
-		public final Component tooltip;
+		public final MutableComponent tooltip;
 
-		BlockSelectionMode(Component tooltip) {
+		BlockSelectionMode(MutableComponent tooltip) {
 			this.tooltip = tooltip;
 		}
 	}
@@ -169,7 +188,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 			}
 		}
 
-		if (stack.getItem() instanceof ConstructorsStaffItem staff && getBuildingMode(stack) == BuildingMode.LINE_CREATION) {
+		if (stack.getItem() instanceof ConstructorsStaffItem staff && getBuildingMode(stack).isLineCreation()) {
 			updatedModifiers.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(LINE_BUILDING_REACH_MODIFIER, staff.getRange() * 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		}
 		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, updatedModifiers.build());
@@ -206,7 +225,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 			return new Triplet<>(targetBlock, targetBlock.asItem(), single ? 1 : Integer.MAX_VALUE);
 		}
 
-		long blocksToPlace = single ? 1 : 1024; // to not yeet performance out the window
+		long blocksToPlace = single ? 1 : MAX_BLOCKS_PER_USE;
 		int inkCost = getInkCost();
 		if (inkCost > 0) {
 			blocksToPlace = Math.min(blocksToPlace, InkPowered.getAvailableInk(player, USED_COLOR) / inkCost);
@@ -227,47 +246,26 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		return false;
 	}
 
-	public static FaceExtensionMode getFaceExtensionMode(ItemStack stack) {
-		return stack.getOrDefault(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, FaceExtensionMode.MATCHING_BLOCKS);
-	}
-
 	public static BlockSelectionMode getBlockSelectionMode(ItemStack stack) {
 		return stack.getOrDefault(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, BlockSelectionMode.CLICKED_BLOCK);
 	}
 
+	public static List<BlockPos> getLineCreationPositions(ItemStack stack, BlockPos originPos, Direction face, Vec3 playerPosition, long maxCount, int maxRange) {
+		return switch (getBuildingMode(stack)) {
+			case LINE_CREATION_DIRECT_TO_PLAYER -> BuildingHelper.calculateBuildingStaffLineSelection(originPos, playerPosition, maxCount);
+			case LINE_CREATION_STRAIGHT -> BuildingHelper.calculateBuildingStaffStraightLineSelection(originPos, face, Math.min(maxCount, maxRange));
+			case LINE_CREATION_VERTICAL -> BuildingHelper.calculateBuildingStaffStraightLineSelection(originPos, Direction.UP, Math.min(maxCount, maxRange));
+			default -> List.of();
+		};
+	}
+
 	public static BuildingMode getBuildingMode(ItemStack stack) {
-		BuildingMode buildingMode = stack.get(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BUILDING_MODE);
-		if (buildingMode != null) {
-			return buildingMode;
-		}
-		if (stack.has(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE)) {
-			return BuildingMode.BLOCK_EXCHANGING;
-		}
-		return BuildingMode.FACE_EXTENSION;
+		return stack.getOrDefault(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_MODE, BuildingMode.FACE_EXTENSION_MATCHING_BLOCKS);
 	}
 
 	public static void setBuildingMode(ItemStack stack, BuildingMode buildingMode) {
-		stack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BUILDING_MODE, buildingMode);
-		if (buildingMode != BuildingMode.BLOCK_EXCHANGING) {
-			stack.remove(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE);
-		}
+		stack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_MODE, buildingMode);
 		updateInteractionRange(stack);
-	}
-
-	public static void setBlockExchangeMode(ItemStack stack, @Nullable ExchangeMode exchangeMode) {
-		if (exchangeMode == null) {
-			stack.remove(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE);
-			setBuildingMode(stack, BuildingMode.FACE_EXTENSION);
-		} else {
-			stack.set(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, exchangeMode);
-			setBuildingMode(stack, BuildingMode.BLOCK_EXCHANGING);
-		}
-	}
-
-	public static @Nullable ExchangeMode getBlockExchangeMode(ItemStack stack) {
-		return getBuildingMode(stack) == BuildingMode.BLOCK_EXCHANGING
-				? stack.getOrDefault(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeMode.VOLUMETRIC)
-				: null;
 	}
 
 	public static Optional<Block> getSelectedBlock(ItemStack stack) {
@@ -275,8 +273,40 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		return blockId == null ? Optional.empty() : Optional.of(BuiltInRegistries.BLOCK.get(blockId));
 	}
 
+	public static Optional<Block> getBlockToDisplay(ItemStack stack, @Nullable Player player, @Nullable Block clickedBlock) {
+		BuildingMode buildingMode = getBuildingMode(stack);
+		if (buildingMode.isBlockExchanging()) {
+			return getSelectedBlock(stack);
+		}
+		return switch (getBlockSelectionMode(stack)) {
+			case CLICKED_BLOCK -> Optional.ofNullable(clickedBlock);
+			case RANDOM_HOTBAR -> player == null ? Optional.empty() : getHotbarBlocks(player).stream().findFirst().map(HotbarBlock::block);
+			case SELECTED_BLOCK -> getSelectedBlock(stack);
+		};
+	}
+
 	private static void storeSelectedBlock(ItemStack stack, Block block) {
 		stack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(block));
+	}
+
+	public boolean selectBlock(ItemStack stack, Level world, Player player, BlockPos pos, BlockState blockState) {
+		Block block = blockState.getBlock();
+		if (block.asItem() == Items.AIR || !canInteractWith(blockState, world, pos, player)) {
+			return false;
+		}
+		storeSelectedBlock(stack, block);
+		player.displayClientMessage(Component.translatable("item.spectrum.architects_staff.tooltip.target", block.getName()), true);
+		playBlockSelectionEffects(world, player, pos, blockState);
+		return true;
+	}
+
+	private static void playBlockSelectionEffects(Level world, Player player, BlockPos pos, BlockState blockState) {
+		world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+		if (world instanceof ServerLevel serverLevel) {
+			PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity(serverLevel,
+					Vec3.atCenterOf(pos), new BlockParticleOption(ParticleTypes.BLOCK, blockState), 15,
+						new Vec3(0.35, 0.35, 0.35), new Vec3(0.1, 0.1, 0.1));
+		}
 	}
 
 	public static Triplet<Block, Item, Integer> countExactBlockItems(Player player, Block block, long maxCount) {
@@ -305,29 +335,31 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		super.appendHoverText(stack, context, tooltip, type);
 		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.range", getRange()).withStyle(ChatFormatting.GRAY));
 		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.menu").withStyle(ChatFormatting.GRAY));
+
 		BuildingMode buildingMode = getBuildingMode(stack);
-		tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode", buildingMode.tooltip).withStyle(ChatFormatting.GRAY));
-		if (buildingMode == BuildingMode.BLOCK_EXCHANGING) {
-			ExchangeMode blockExchangeMode = getBlockExchangeMode(stack);
-			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging", blockExchangeMode.tooltip).withStyle(ChatFormatting.GRAY));
+		MutableComponent buildingModeTooltip = buildingMode.modeTooltip == null
+				? Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode", buildingMode.tooltip)
+				: Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode_variant", buildingMode.tooltip, buildingMode.modeTooltip);
+		tooltip.add(buildingModeTooltip.withStyle(ChatFormatting.GRAY));
+
+		if (buildingMode.isBlockExchanging()) {
 			getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.architects_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
 			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging_controls").withStyle(ChatFormatting.GRAY));
 		} else {
-			if (buildingMode == BuildingMode.FACE_EXTENSION) {
-				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.face_mode", getFaceExtensionMode(stack).tooltip).withStyle(ChatFormatting.GRAY));
-			}
-			BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
-			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", selectionMode.tooltip).withStyle(ChatFormatting.GRAY));
-			if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
-				getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block", block.getName()).withStyle(ChatFormatting.GRAY)));
-				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block_controls").withStyle(ChatFormatting.GRAY));
-			}
 			if (buildingMode == BuildingMode.AIR_BLOCK_PLACING) {
 				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.front_place").withStyle(ChatFormatting.GRAY));
-			} else if (buildingMode == BuildingMode.LINE_CREATION) {
+			} else if (buildingMode.isLineCreation()) {
 				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.line_building").withStyle(ChatFormatting.GRAY));
 			}
+			BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
+			if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
+				getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", block.getName()).withStyle(ChatFormatting.GRAY)));
+				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block_controls").withStyle(ChatFormatting.GRAY));
+			} else {
+				tooltip.add(selectionMode.tooltip.withStyle(ChatFormatting.GRAY));
+			}
 		}
+
 		if (getInkCost() > 0) {
 			addInkPoweredTooltip(stack, tooltip);
 		}
@@ -379,7 +411,9 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 
 		BlockPos targetPosition = BlockPos.containing(user.getEyePosition().add(user.getLookAngle().scale(4)));
 		Direction side = Direction.getNearest(user.getLookAngle().x, user.getLookAngle().y, user.getLookAngle().z);
-		int placedBlocks = placeBlocksAndDecrementInventory(user, world, blockToPlace, itemToConsume, side, List.of(targetPosition));
+		int placedBlocks = selectionMode == BlockSelectionMode.RANDOM_HOTBAR
+				? placeRandomizedBlocksAndDecrementInventory(user, world, side, List.of(targetPosition))
+				: placeBlocksAndDecrementInventory(user, world, blockToPlace, itemToConsume, side, List.of(targetPosition));
 		return placedBlocks > 0 ? InteractionResultHolder.sidedSuccess(stack, false) : InteractionResultHolder.fail(stack);
 	}
 
@@ -390,51 +424,31 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 	@Override
 	public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
 		Player player = context.getPlayer();
-		if (player == null || player.isShiftKeyDown()) {
+		if (player == null) {
+			return InteractionResult.PASS;
+		}
+		BuildingMode buildingMode = getBuildingMode(stack);
+		if ((player.isShiftKeyDown() && !buildingMode.isBlockExchanging()) || buildingMode == BuildingMode.AIR_BLOCK_PLACING) {
 			return InteractionResult.PASS;
 		}
 		Level world = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		BuildingMode buildingMode = getBuildingMode(stack);
-		BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
-		if (buildingMode == BuildingMode.AIR_BLOCK_PLACING && selectionMode != BlockSelectionMode.SELECTED_BLOCK) {
-			return InteractionResult.PASS;
-		}
 		BlockState targetBlockState = world.getBlockState(pos);
 		
 		if (!this.canInteractWith(targetBlockState, world, pos, player)) {
-			if (player != null) {
-				world.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS,
-						1.0F, 1.0F);
-			}
+			world.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 			return InteractionResult.FAIL;
 		}
 
-		Block clickedBlock = targetBlockState.getBlock();
-		if (buildingMode == BuildingMode.BLOCK_EXCHANGING) {
-			if (clickedBlock.asItem() == Items.AIR) {
-				return InteractionResult.FAIL;
+		if (buildingMode.isBlockExchanging()) {
+			Optional<Block> selectedBlock = getSelectedBlock(stack);
+			boolean exchanged = selectedBlock.isPresent()
+					&& selectedBlock.get().asItem() != Items.AIR
+					&& exchange(stack, world, pos, player, selectedBlock.get(), player.isShiftKeyDown(), context.getClickedFace());
+			if (!exchanged && !world.isClientSide()) {
+				world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
-			if (!world.isClientSide()) {
-				storeSelectedBlock(stack, clickedBlock);
-				player.displayClientMessage(Component.translatable("item.spectrum.architects_staff.tooltip.target", clickedBlock.getName()), true);
-				world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
-			}
-			return InteractionResult.sidedSuccess(world.isClientSide());
-		}
-		if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
-			if (clickedBlock.asItem() == Items.AIR) {
-				return InteractionResult.FAIL;
-			}
-			if (!world.isClientSide()) {
-				storeSelectedBlock(stack, clickedBlock);
-				player.displayClientMessage(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block", clickedBlock.getName()), true);
-				world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
-			}
-			return InteractionResult.sidedSuccess(world.isClientSide());
-		}
-		if (buildingMode == BuildingMode.AIR_BLOCK_PLACING) {
-			return InteractionResult.PASS;
+			return exchanged ? InteractionResult.sidedSuccess(world.isClientSide()) : InteractionResult.FAIL;
 		}
 		return buildFromTarget(stack, world, player, pos, context.getClickedFace())
 				? InteractionResult.sidedSuccess(world.isClientSide())
@@ -443,7 +457,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 
 	public boolean buildFromTarget(ItemStack stack, Level world, Player player, BlockPos pos, Direction side) {
 		BuildingMode buildingMode = getBuildingMode(stack);
-		if (buildingMode != BuildingMode.FACE_EXTENSION && buildingMode != BuildingMode.LINE_CREATION) {
+		if (!buildingMode.isFaceExtension() && !buildingMode.isLineCreation()) {
 			return false;
 		}
 		BlockState targetBlockState = world.getBlockState(pos);
@@ -499,11 +513,11 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 
 		int maxRange = getRange();
 		int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : count);
-		List<BlockPos> targetPositions = buildingMode == BuildingMode.LINE_CREATION
-				? BuildingHelper.calculateBuildingStaffLineSelection(pos, player.position(), count)
+		List<BlockPos> targetPositions = buildingMode.isLineCreation()
+				? getLineCreationPositions(stack, pos, side, player.position(), count, maxRange)
 				: BuildingHelper.calculateBuildingStaffSelection(world, pos, side, count, range,
-				getFaceExtensionMode(stack) == FaceExtensionMode.MATCHING_BLOCKS,
-				getFaceExtensionMode(stack) == FaceExtensionMode.MATCHING_STATES);
+				buildingMode == BuildingMode.FACE_EXTENSION_MATCHING_BLOCKS,
+				buildingMode == BuildingMode.FACE_EXTENSION_MATCHING_STATES);
 		if (targetPositions.isEmpty()) {
 			return false;
 		}
@@ -518,7 +532,8 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 	}
 
 	public boolean exchange(ItemStack stack, Level world, BlockPos pos, Player player, Block targetBlock, boolean single, Direction side) {
-		if (getBuildingMode(stack) != BuildingMode.BLOCK_EXCHANGING || getBlockExchangeMode(stack) == null) {
+		BuildingMode buildingMode = getBuildingMode(stack);
+		if (!buildingMode.isBlockExchanging()) {
 			return false;
 		}
 		Triplet<Block, Item, Integer> replaceData = countSuitableReplacementItems(player, targetBlock, single);
@@ -529,8 +544,7 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		targetBlock = replaceData.getA();
 		Item consumedItem = replaceData.getB();
 
-		List<BlockPos> targetPositions = getTargetPositions(world, pos, blocksToReplaceCount,
-				getRange(), getBlockExchangeMode(stack));
+		List<BlockPos> targetPositions = getTargetPositions(world, pos, blocksToReplaceCount, getRange(), buildingMode);
 		if (targetPositions.isEmpty()) {
 			return false;
 		}
@@ -678,15 +692,4 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 
 	}
 	
-	public enum ExchangeMode {
-		VOLUMETRIC(Component.translatable("item.spectrum.architects_staff.mode.volumetric")),
-		CONNECTED(Component.translatable("item.spectrum.architects_staff.mode.connected")),
-		CONNECTED_EXPOSED(Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"));
-	
-		public final MutableComponent tooltip;
-	
-		ExchangeMode(MutableComponent tooltip) {
-			this.tooltip = tooltip;
-		}
-	}
 }

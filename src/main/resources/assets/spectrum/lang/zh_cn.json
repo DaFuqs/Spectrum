@@ -4251,8 +4251,8 @@
   "book.spectrum.guidebook.pastel_upgrades.redstone.pure_quartz.text": "对传输流进行精细控制还是挺有用的。使用纯化石英可以让节点**仅在被红石脉冲触发时激活**，每次只发送一个数据包。\\\n\\\n*循序渐进*",
   "book.spectrum.guidebook.pastel_upgrades.redstone.pure_glowstone.text": "让节点发光很不错，但如果我想当床头灯，就得能关掉。纯化荧石可以实现这一点——**接上红石供电就可以关闭了**。\\\n\\\n*性价比略低*",
 
-  "book.spectrum.guidebook.constructors_staff.page0.text": "放置方块又累又花时间，甚至差点以为这就是我存在的主要意义。但摆放大量的方块实在太枯燥了。\\\n\\\n或者说: **曾经**也很枯燥。",
-  "book.spectrum.guidebook.constructors_staff.page1.text": "在潜行时，会以**所有方块**为基础扩展范围，而不只是相同方块。",
+  "book.spectrum.guidebook.constructors_staff.about.text": "放置方块又累又花时间，甚至差点以为这就是我存在的主要意义。但摆放大量的方块实在太枯燥了。\\\n\\\n或者说: **曾经**也很枯燥。",
+  "book.spectrum.guidebook.constructors_staff.recipe.text": "在潜行时，会以**所有方块**为基础扩展范围，而不只是相同方块。",
 
   "book.spectrum.guidebook.cotton_cloud_boots.page0.text": "能像鸟儿一样飞翔一直是很多人的梦想，我也不例外。\\\n\\\n于是我设计了这双靴子来实现这个梦想。这份自由感简直难以言喻！ (*只不过没能做到完美无缺，但也没办法了。*)",
   "book.spectrum.guidebook.cotton_cloud_boots.page1.text": "一旦开始疾跑，脚下就会生出小小的云朵。虽然云朵太软没法站上去，但足以让我安全悬在空中。\\\n\\\n只有一点要注意:\\\n**在高处千万别停下疾跑。**",
@@ -4353,11 +4353,11 @@
   "book.spectrum.guidebook.excavation_sites.page0.text": "*一处工地?*",
   "book.spectrum.guidebook.excavation_sites.page1.text": "在地下深处——确切地说，是在[深域石](entry://dimension/downstone)层之间的最深处，我发现了一座外形怪异、充满机械感的结构。",
 
-  "book.spectrum.guidebook.architects_staff.page0.text": "给那些住在[#](bb00bb)火柴盒[#]()里，或者连家都没有的人（不包括我）说一句:\\\n替换法杖能在眨眼间互换一整片相连的方块，用来重新装修简直绝了！",
-  "book.spectrum.guidebook.architects_staff.page1.text": "*挖矿也从此变得有趣多了*",
-  "book.spectrum.guidebook.architects_staff.page2.text": "转换矿石时会掉落更多矿物，效果类似挖掘工具上的时运附魔。",
+  "book.spectrum.guidebook.architects_staff.about.text": "给那些住在[#](bb00bb)火柴盒[#]()里，或者连家都没有的人（不包括我）说一句:\\\n替换法杖能在眨眼间互换一整片相连的方块，用来重新装修简直绝了！",
+  "book.spectrum.guidebook.architects_staff.recipe.text": "*挖矿也从此变得有趣多了*",
+  "book.spectrum.guidebook.architects_staff.fortune_silk_touch.text": "转换矿石时会掉落更多矿物，效果类似挖掘工具上的时运附魔。",
   "book.spectrum.guidebook.architects_staff.page3.text": "能原样获取世界中的方块，而不会破坏诸如玻璃和矿石这样的方块。",
-  "book.spectrum.guidebook.architects_staff.page4.text": "这使其能完整地采集某些特殊的方块。",
+  "book.spectrum.guidebook.architects_staff.resonance.text": "这使其能完整地采集某些特殊的方块。",
 
   "book.spectrum.guidebook.draconic_twinsword.page0.text": "我这番琢磨所造出的堪称一件全能杰作。\\\n这把双剑平衡性极佳，能打出范围广阔、威力强劲的横扫攻击。武器由精致的[蕴血石](entry://creating_life/bloodstone)打造，既坚固又锋利，无论砍多少次都不会卷刃。\\\n\\\n一把令人望而生畏，却又无比迷人的武器。",
   "book.spectrum.guidebook.draconic_twinsword.page1.text": "剑中流淌的[#](f0af15)黄色墨水[#]()可以让我在将其向上抛出后再挥击它，剑就嗖的一下投掷出去了，就像打羽毛球一样。右键即可接住——只是要小心反弹。\\\n\\\n*我可得小心别被它弄死自己。*",

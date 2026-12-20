@@ -3174,6 +3174,12 @@ public class SpectrumItemTagProvider extends SpectrumTagsProvider<Item> {
 		addTag(Tags.Items.GEMS, false, appender -> {
 			appender.addTag(SpectrumItemTags.GEMSTONE_SHARDS);
 		});
+		addTag(tag("c:gems/citrine"), false, appender -> {
+			appender.add(SpectrumItems.CITRINE_SHARD.getKey());
+		});
+		addTag(tag("c:gems/topaz"), false, appender -> {
+			appender.add(SpectrumItems.TOPAZ_SHARD.getKey());
+		});
 		addTag(Tags.Items.GLASS_BLOCKS, false, appender -> {
 			appender.addTag(SpectrumItemTags.GEMSTONE_GLASS);
 			appender.addTag(SpectrumItemTags.SEMI_PERMEABLE_GLASS);

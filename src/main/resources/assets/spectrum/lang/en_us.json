@@ -4892,7 +4892,7 @@
   "item.spectrum.glow_phantom_frame": "Glow Phantom Frame",
   "item.spectrum.glow_vision_goggles": "Glow Vision Goggles",
   "item.spectrum.glow_vision_goggles.tooltip": "§7Powered by §bGlow Ink Sacs",
-  "item.spectrum.glow_vision_goggles.tooltip_with_ink": "§7Powered by %s or §bGlow Ink Sacs§r",
+  "item.spectrum.glow_vision_goggles.tooltip_with_ink": "§7Powered by %s§7 or §bGlow Ink Sacs§r",
   "item.spectrum.golden_bristle_tea": "Golden Bristle Tea",
   "item.spectrum.gray_pigment": "Gray Pigment",
   "item.spectrum.greater_potion_pendant": "Greater Potion Pendant",

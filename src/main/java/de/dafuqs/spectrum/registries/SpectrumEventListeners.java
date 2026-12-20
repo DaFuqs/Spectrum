@@ -8,11 +8,9 @@ import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
-import de.dafuqs.spectrum.blocks.end_portal.*;
 import de.dafuqs.spectrum.blocks.idols.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.portal.*;
-import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.dimensions.*;
@@ -36,7 +34,6 @@ import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.particles.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.network.protocol.game.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.*;
 import net.minecraft.server.level.*;
@@ -60,13 +57,10 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
-import net.minecraft.world.item.context.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.phys.*;
@@ -89,8 +83,6 @@ import net.neoforged.neoforge.items.*;
 import net.neoforged.neoforge.items.wrapper.*;
 import net.neoforged.neoforgespi.locating.*;
 import org.jspecify.annotations.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.*;
 import top.theillusivec4.curios.api.*;
 import top.theillusivec4.curios.api.type.capability.*;
 
@@ -122,21 +114,21 @@ public class SpectrumEventListeners {
 		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && !world.isClientSide() && !player.isSpectator()) {
 			
 			ItemStack mainHandStack = player.getMainHandItem();
-			if (mainHandStack.getItem() instanceof BuildingStaffItem buildingStaffItem
-					&& BuildingStaffItem.getBuildingMode(mainHandStack) == BuildingStaffItem.BuildingMode.BLOCK_EXCHANGING) {
-				ExchangeMode exchangeMode = BuildingStaffItem.getBlockExchangeMode(mainHandStack);
+			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
+					&& ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING) {
+				ConstructorsStaffItem.ExchangeMode exchangeMode = ConstructorsStaffItem.getBlockExchangeMode(mainHandStack);
 				if (exchangeMode == null) {
 					return InteractionResult.PASS;
 				}
 				BlockState targetBlockState = world.getBlockState(pos);
-				Optional<Block> storedBlock = BuildingStaffItem.getSelectedBlock(mainHandStack);
+				Optional<Block> storedBlock = ConstructorsStaffItem.getSelectedBlock(mainHandStack);
 				boolean exchanged = false;
-				if (buildingStaffItem.canInteractWith(targetBlockState, world, pos, player)
+				if (constructorsStaffItem.canInteractWith(targetBlockState, world, pos, player)
 						&& targetBlockState.getDestroySpeed(world, pos) < 20
 						&& storedBlock.isPresent()
 						&& storedBlock.get() != targetBlockState.getBlock()
 						&& storedBlock.get().asItem() != Items.AIR) {
-					exchanged = buildingStaffItem.exchange(mainHandStack, world, pos, player, storedBlock.get(), player.isShiftKeyDown(), direction == null ? Direction.NORTH : direction);
+					exchanged = constructorsStaffItem.exchange(mainHandStack, world, pos, player, storedBlock.get(), player.isShiftKeyDown(), direction == null ? Direction.NORTH : direction);
 				}
 				if (!exchanged) {
 					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -144,11 +136,11 @@ public class SpectrumEventListeners {
 				event.setCanceled(true);
 				return exchanged ? InteractionResult.SUCCESS : InteractionResult.FAIL;
 			}
-			if (mainHandStack.getItem() instanceof BuildingStaffItem buildingStaffItem
-					&& (BuildingStaffItem.getBuildingMode(mainHandStack) == BuildingStaffItem.BuildingMode.FACE_EXTENSION
-					|| BuildingStaffItem.getBuildingMode(mainHandStack) == BuildingStaffItem.BuildingMode.LINE_CREATION)
-					&& BuildingStaffItem.getBlockSelectionMode(mainHandStack) == BuildingStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
-				boolean built = buildingStaffItem.buildFromTarget(mainHandStack, world, player, pos, direction == null ? Direction.NORTH : direction);
+			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
+					&& (ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION
+					|| ConstructorsStaffItem.getBuildingMode(mainHandStack) == ConstructorsStaffItem.BuildingMode.LINE_CREATION)
+					&& ConstructorsStaffItem.getBlockSelectionMode(mainHandStack) == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
+				boolean built = constructorsStaffItem.buildFromTarget(mainHandStack, world, player, pos, direction == null ? Direction.NORTH : direction);
 				if (!built) {
 					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 				}

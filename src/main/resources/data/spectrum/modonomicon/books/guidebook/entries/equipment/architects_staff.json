@@ -1,11 +1,11 @@
 {
-  "name": "item.spectrum.exchanging_staff",
+  "name": "item.spectrum.architects_staff",
   "condition": {
     "type": "modonomicon:advancement",
-    "advancement_id": "spectrum:unlocks/items/exchanging_staff"
+    "advancement_id": "spectrum:unlocks/items/architects_staff"
   },
   "icon": {
-    "item": "spectrum:exchanging_staff"
+    "item": "spectrum:architects_staff"
   },
   "category": "spectrum:equipment",
   "hide_while_locked": true,
@@ -17,14 +17,14 @@
   "pages": [
     {
       "type": "modonomicon:text",
-      "text": "book.spectrum.guidebook.exchanging_staff.page0.text",
-      "title": "item.spectrum.exchanging_staff"
+      "text": "book.spectrum.guidebook.architects_staff.page0.text",
+      "title": "item.spectrum.architects_staff"
     },
     {
       "type": "spectrum:pedestal_crafting",
-      "text": "book.spectrum.guidebook.exchanging_staff.page1.text",
+      "text": "book.spectrum.guidebook.architects_staff.page1.text",
       "title": "container.spectrum.rei.pedestal_recipe",
-      "recipe_id": "spectrum:pedestal/tier4/exchanging_staff"
+      "recipe_id": "spectrum:pedestal/tier4/architects_staff"
     },
     {
       "type": "modonomicon:spotlight",
@@ -34,14 +34,14 @@
       },
       "title": "enchantment.minecraft.fortune",
       "item": {
-        "item": "spectrum:exchanging_staff",
+        "item": "spectrum:architects_staff",
         "components": {
           "minecraft:enchantments": {
             "minecraft:fortune": 3
           }
         }
       },
-      "text": "book.spectrum.guidebook.exchanging_staff.page2.text"
+      "text": "book.spectrum.guidebook.architects_staff.page2.text"
     },
     {
       "type": "modonomicon:spotlight",
@@ -51,14 +51,14 @@
       },
       "title": "enchantment.minecraft.silk_touch",
       "item": {
-        "item": "spectrum:exchanging_staff",
+        "item": "spectrum:architects_staff",
         "components": {
           "minecraft:enchantments": {
             "spectrum:silk_touch": 1
           }
         }
       },
-      "text": "book.spectrum.guidebook.exchanging_staff.page3.text"
+      "text": "book.spectrum.guidebook.architects_staff.page3.text"
     },
     {
       "type": "modonomicon:spotlight",
@@ -68,14 +68,14 @@
       },
       "title": "enchantment.spectrum.resonance",
       "item": {
-        "item": "spectrum:exchanging_staff",
+        "item": "spectrum:architects_staff",
         "components": {
           "minecraft:enchantments": {
             "spectrum:resonance": 1
           }
         }
       },
-      "text": "book.spectrum.guidebook.exchanging_staff.page4.text"
+      "text": "book.spectrum.guidebook.architects_staff.page4.text"
     }
   ]
 }

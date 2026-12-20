@@ -1,14 +1,9 @@
 package de.dafuqs.spectrum.items.magic_items;
 
-import de.dafuqs.spectrum.api.block.*;
-import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
 import de.dafuqs.spectrum.entity.entity.*;
 import de.dafuqs.spectrum.registries.*;
-import net.minecraft.*;
-import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.*;
 import net.minecraft.sounds.*;
 import net.minecraft.stats.*;
 import net.minecraft.world.*;
@@ -51,7 +46,7 @@ public class BlockFlooderItem extends Item {
 		tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip"));
 		tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip2"));
 		
-		Optional<Block> targetBlock = BuildingStaffItem.getSelectedBlock(stack);
+		Optional<Block> targetBlock = ConstructorsStaffItem.getSelectedBlock(stack);
 		if(targetBlock.isPresent()) {
 			tooltip.add(Component.translatable("item.spectrum.block_flooder.tooltip_target", targetBlock.get().getName()));
 		} else {

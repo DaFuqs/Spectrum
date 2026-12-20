@@ -1,5 +1,11 @@
 {
   "criteria": {
+    "unlocked_constructors_staff": {
+      "trigger": "revelationary:advancement_gotten",
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/items/constructors_staff"
+      }
+    },
     "collected_paltaeria": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
@@ -16,12 +22,6 @@
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_moonstone"
-      }
-    },
-    "unlocked_ink": {
-      "trigger": "revelationary:advancement_gotten",
-      "conditions": {
-        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       }
     }
   }

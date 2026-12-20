@@ -20,8 +20,8 @@
     "G": "spectrum:paltaeria_fragments"
   },
   "result": {
-    "id": "spectrum:exchanging_staff",
+    "id": "spectrum:architects_staff",
     "count": 1
   },
-  "required_advancement": "spectrum:unlocks/items/exchanging_staff"
+  "required_advancement": "spectrum:unlocks/items/architects_staff"
 }

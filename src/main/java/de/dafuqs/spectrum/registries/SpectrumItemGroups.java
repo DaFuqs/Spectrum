@@ -189,10 +189,10 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumEnchantmentHelper.getEnchantedStack(lookup, SpectrumItems.NATURES_STAFF.get(), Map.of(Enchantments.EFFICIENCY, 5)));
 					entries.accept(SpectrumItems.STAFF_OF_REMEMBRANCE);
 					entries.accept(SpectrumItems.CONSTRUCTORS_STAFF);
-					entries.accept(SpectrumItems.EXCHANGING_STAFF);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), Enchantments.FORTUNE, 3, true, true).ifPresent(entries::accept);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), Enchantments.SILK_TOUCH, 1, true, true).ifPresent(entries::accept);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), SpectrumEnchantmentKeys.RESONANCE, 1, true, true).ifPresent(entries::accept);
+					entries.accept(SpectrumItems.ARCHITECTS_STAFF);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), Enchantments.FORTUNE, 3, true, true).ifPresent(entries::accept);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), Enchantments.SILK_TOUCH, 1, true, true).ifPresent(entries::accept);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), SpectrumEnchantmentKeys.RESONANCE, 1, true, true).ifPresent(entries::accept);
 					entries.accept(SpectrumItems.BLOCK_FLOODER);
 					entries.accept(SpectrumItems.ENDER_SPLICE);
 					entries.accept(SpectrumEnchantmentHelper.getEnchantedStack(lookup, SpectrumItems.ENDER_SPLICE.get(), Map.of(SpectrumEnchantmentKeys.RESONANCE, 1, SpectrumEnchantmentKeys.INDESTRUCTIBLE, 1)));
@@ -1724,8 +1724,8 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumItems.SPIRIT_INSTILLER_STRUCTURE_PLACER);
 					entries.accept(SpectrumItems.CINDERHEARTH_STRUCTURE_PLACER);
 					
-					entries.accept(BuildingStaffItem.getWithStoredBlock(Blocks.AIR));
-					entries.accept(BuildingStaffItem.getWithStoredBlock(Blocks.STRUCTURE_VOID));
+					entries.accept(ConstructorsStaffItem.getWithStoredBlock(Blocks.AIR));
+					entries.accept(ConstructorsStaffItem.getWithStoredBlock(Blocks.STRUCTURE_VOID));
 					
 					entries.accept(SpectrumBlocks.CREATIVE_PARTICLE_SPAWNER);
 					entries.accept(SpectrumItems.CREATIVE_INK_ASSORTMENT);

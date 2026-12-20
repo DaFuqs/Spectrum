@@ -42,31 +42,31 @@ public class BuildingStaffScreenHandler extends QuickNavigationGridScreenHandler
 	}
 
 	public void onSelectionPacket(int itemId) {
-		if (!(constructorsStaffStack.getItem() instanceof BuildingStaffItem)) {
+		if (!(constructorsStaffStack.getItem() instanceof ConstructorsStaffItem)) {
 			return;
 		}
 		switch (itemId) {
 			case FACE_EXTENSION_ANY_BLOCKS -> {
-				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, BuildingStaffItem.FaceExtensionMode.ANY_BLOCKS);
-				BuildingStaffItem.setBuildingMode(constructorsStaffStack, BuildingStaffItem.BuildingMode.FACE_EXTENSION);
+				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, ConstructorsStaffItem.FaceExtensionMode.ANY_BLOCKS);
+				ConstructorsStaffItem.setBuildingMode(constructorsStaffStack, ConstructorsStaffItem.BuildingMode.FACE_EXTENSION);
 			}
 			case FACE_EXTENSION_MATCHING_BLOCKS -> {
-				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, BuildingStaffItem.FaceExtensionMode.MATCHING_BLOCKS);
-				BuildingStaffItem.setBuildingMode(constructorsStaffStack, BuildingStaffItem.BuildingMode.FACE_EXTENSION);
+				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, ConstructorsStaffItem.FaceExtensionMode.MATCHING_BLOCKS);
+				ConstructorsStaffItem.setBuildingMode(constructorsStaffStack, ConstructorsStaffItem.BuildingMode.FACE_EXTENSION);
 			}
 			case FACE_EXTENSION_MATCHING_STATES -> {
-				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, BuildingStaffItem.FaceExtensionMode.MATCHING_STATES);
-				BuildingStaffItem.setBuildingMode(constructorsStaffStack, BuildingStaffItem.BuildingMode.FACE_EXTENSION);
+				constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_FACE_EXTENSION_MODE, ConstructorsStaffItem.FaceExtensionMode.MATCHING_STATES);
+				ConstructorsStaffItem.setBuildingMode(constructorsStaffStack, ConstructorsStaffItem.BuildingMode.FACE_EXTENSION);
 			}
-			case BLOCK_SELECTION_CLICKED_BLOCK -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, BuildingStaffItem.BlockSelectionMode.CLICKED_BLOCK);
-			case BLOCK_SELECTION_SELECTED_BLOCK -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, BuildingStaffItem.BlockSelectionMode.SELECTED_BLOCK);
-			case BLOCK_SELECTION_RANDOM_HOTBAR -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, BuildingStaffItem.BlockSelectionMode.RANDOM_HOTBAR);
-			case EXCHANGE_MODE_VOLUMETRIC -> BuildingStaffItem.setBlockExchangeMode(constructorsStaffStack, ExchangeMode.VOLUMETRIC);
-			case EXCHANGE_MODE_CONNECTED_EXPOSED -> BuildingStaffItem.setBlockExchangeMode(constructorsStaffStack, ExchangeMode.CONNECTED_EXPOSED);
-			case EXCHANGE_MODE_CONNECTED -> BuildingStaffItem.setBlockExchangeMode(constructorsStaffStack, ExchangeMode.CONNECTED);
+			case BLOCK_SELECTION_CLICKED_BLOCK -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK);
+			case BLOCK_SELECTION_SELECTED_BLOCK -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK);
+			case BLOCK_SELECTION_RANDOM_HOTBAR -> constructorsStaffStack.set(SpectrumDataComponentTypes.CONSTRUCTORS_STAFF_BLOCK_SELECTION_MODE, ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR);
+			case EXCHANGE_MODE_VOLUMETRIC -> ConstructorsStaffItem.setBlockExchangeMode(constructorsStaffStack, ConstructorsStaffItem.ExchangeMode.VOLUMETRIC);
+			case EXCHANGE_MODE_CONNECTED_EXPOSED -> ConstructorsStaffItem.setBlockExchangeMode(constructorsStaffStack, ConstructorsStaffItem.ExchangeMode.CONNECTED_EXPOSED);
+			case EXCHANGE_MODE_CONNECTED -> ConstructorsStaffItem.setBlockExchangeMode(constructorsStaffStack, ConstructorsStaffItem.ExchangeMode.CONNECTED);
 			case CLEAR_BLOCK_TARGET -> constructorsStaffStack.remove(SpectrumDataComponentTypes.STORED_BLOCK);
-			case BUILDING_MODE_AIR_BLOCK_PLACING -> BuildingStaffItem.setBuildingMode(constructorsStaffStack, BuildingStaffItem.BuildingMode.AIR_BLOCK_PLACING);
-			case BUILDING_MODE_LINE_CREATION -> BuildingStaffItem.setBuildingMode(constructorsStaffStack, BuildingStaffItem.BuildingMode.LINE_CREATION);
+			case BUILDING_MODE_AIR_BLOCK_PLACING -> ConstructorsStaffItem.setBuildingMode(constructorsStaffStack, ConstructorsStaffItem.BuildingMode.AIR_BLOCK_PLACING);
+			case BUILDING_MODE_LINE_CREATION -> ConstructorsStaffItem.setBuildingMode(constructorsStaffStack, ConstructorsStaffItem.BuildingMode.LINE_CREATION);
 		}
 	}
 

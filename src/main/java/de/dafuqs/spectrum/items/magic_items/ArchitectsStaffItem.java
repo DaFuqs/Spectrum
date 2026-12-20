@@ -5,9 +5,9 @@ import net.minecraft.core.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.*;
 
-public class HigherConstructorsStaffItem extends BuildingStaffItem {
+public class ArchitectsStaffItem extends ConstructorsStaffItem {
 	
-	public HigherConstructorsStaffItem(Properties settings) {
+	public ArchitectsStaffItem(Properties settings) {
 		super(settings);
 	}
 
@@ -23,7 +23,7 @@ public class HigherConstructorsStaffItem extends BuildingStaffItem {
 	
 	@Override
 	public int getInkCost() {
-		return SpectrumConfig.CONFIG.ExchangingStaffInkCostPerBlock.get();
+		return SpectrumConfig.CONFIG.ArchitectsStaffInkCostPerBlock.get();
 	}
 	
 	@Override

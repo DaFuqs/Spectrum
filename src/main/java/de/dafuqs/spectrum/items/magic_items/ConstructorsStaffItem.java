@@ -34,7 +34,7 @@ import oshi.util.tuples.*;
 
 import java.util.*;
 
-public class BuildingStaffItem extends Item implements InkPowered {
+public class ConstructorsStaffItem extends Item implements InkPowered {
 	
 	public static final int RANGE = 5;
 	public static final int MAX_BLOCKS_PER_USE = 1024;
@@ -107,7 +107,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 	}
 
 	public static ItemStack getWithStoredBlock(Block block) {
-		ItemStack stack = SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance();
+		ItemStack stack = SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance();
 		stack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(block));
 		return stack;
 	}
@@ -152,7 +152,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 	public record HotbarBlock(int slot, Block block, Item item, int count) {
 	}
 
-	public BuildingStaffItem(Properties settings) {
+	public ConstructorsStaffItem(Properties settings) {
 		super(settings);
 	}
 
@@ -169,7 +169,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 			}
 		}
 
-		if (stack.getItem() instanceof BuildingStaffItem staff && getBuildingMode(stack) == BuildingMode.LINE_CREATION) {
+		if (stack.getItem() instanceof ConstructorsStaffItem staff && getBuildingMode(stack) == BuildingMode.LINE_CREATION) {
 			updatedModifiers.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(LINE_BUILDING_REACH_MODIFIER, staff.getRange() * 2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		}
 		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, updatedModifiers.build());
@@ -310,7 +310,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		if (buildingMode == BuildingMode.BLOCK_EXCHANGING) {
 			ExchangeMode blockExchangeMode = getBlockExchangeMode(stack);
 			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging", blockExchangeMode.tooltip).withStyle(ChatFormatting.GRAY));
-			getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.exchanging_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
+			getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.architects_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
 			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging_controls").withStyle(ChatFormatting.GRAY));
 		} else {
 			if (buildingMode == BuildingMode.FACE_EXTENSION) {
@@ -417,8 +417,8 @@ public class BuildingStaffItem extends Item implements InkPowered {
 			}
 			if (!world.isClientSide()) {
 				storeSelectedBlock(stack, clickedBlock);
-				player.displayClientMessage(Component.translatable("item.spectrum.exchanging_staff.tooltip.target", clickedBlock.getName()), true);
-				world.playSound(null, player, SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+				player.displayClientMessage(Component.translatable("item.spectrum.architects_staff.tooltip.target", clickedBlock.getName()), true);
+				world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
 			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
@@ -429,7 +429,7 @@ public class BuildingStaffItem extends Item implements InkPowered {
 			if (!world.isClientSide()) {
 				storeSelectedBlock(stack, clickedBlock);
 				player.displayClientMessage(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block", clickedBlock.getName()), true);
-				world.playSound(null, player, SpectrumSoundEvents.EXCHANGING_STAFF_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+				world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
 			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
@@ -677,5 +677,16 @@ public class BuildingStaffItem extends Item implements InkPowered {
 		}
 
 	}
-
+	
+	public enum ExchangeMode {
+		VOLUMETRIC(Component.translatable("item.spectrum.architects_staff.mode.volumetric")),
+		CONNECTED(Component.translatable("item.spectrum.architects_staff.mode.connected")),
+		CONNECTED_EXPOSED(Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"));
+	
+		public final MutableComponent tooltip;
+	
+		ExchangeMode(MutableComponent tooltip) {
+			this.tooltip = tooltip;
+		}
+	}
 }

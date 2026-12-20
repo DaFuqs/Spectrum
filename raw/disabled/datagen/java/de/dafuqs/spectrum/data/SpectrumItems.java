@@ -414,7 +414,7 @@ public class SpectrumItems {
 	public static final DeferredItem<NaturesStaffItem> NATURES_STAFF = register(item("natures_staff", () -> new NaturesStaffItem(IS.of(1, Rarity.UNCOMMON)), InkColors.LIME));
 	public static final DeferredItem<Item> STAFF_OF_REMEMBRANCE = register(item("staff_of_remembrance", () -> new StaffOfRemembranceItem(IS.of(1, Rarity.UNCOMMON)), InkColors.LIME));
 	public static final DeferredItem<Item> CONSTRUCTORS_STAFF = register(handheld(item("constructors_staff", () -> new ConstructorsStaffItem(IS.of(1, Rarity.UNCOMMON)), InkColors.LIGHT_GRAY)));
-	public static final DeferredItem<Item> EXCHANGING_STAFF = register(handheld(item("exchanging_staff", () -> new ExchangeStaffItem(IS.of(1, Rarity.UNCOMMON)), InkColors.LIGHT_GRAY)));
+	public static final DeferredItem<Item> ARCHITECTS_STAFF = register(handheld(item("architects_staff", () -> new ExchangeStaffItem(IS.of(1, Rarity.UNCOMMON)), InkColors.LIGHT_GRAY)));
 	public static final DeferredItem<Item> BLOCK_FLOODER = register(simple(item("block_flooder", () -> new BlockFlooderItem(IS.of(Rarity.UNCOMMON)), InkColors.LIGHT_GRAY)));
 	public static final DeferredItem<Item> PIPE_BOMB = register(item("pipe_bomb", () -> new PipeBombItem(IS.of(1)), InkColors.ORANGE));
 	public static final DeferredItem<EnderSpliceItem> ENDER_SPLICE = register(item("ender_splice", () -> new EnderSpliceItem(IS.of(16, Rarity.UNCOMMON)), InkColors.PURPLE));

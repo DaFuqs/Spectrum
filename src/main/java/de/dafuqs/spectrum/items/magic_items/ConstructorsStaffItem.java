@@ -7,12 +7,12 @@ import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.inventories.*;
 import de.dafuqs.spectrum.networking.s2c_payloads.*;
+import de.dafuqs.spectrum.particle.*;
 import de.dafuqs.spectrum.registries.*;
 import de.dafuqs.spectrum.*;
 import net.minecraft.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.*;
-import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
@@ -289,26 +289,18 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		stack.set(SpectrumDataComponentTypes.STORED_BLOCK, BuiltInRegistries.BLOCK.getKey(block));
 	}
 
-	public boolean selectBlock(ItemStack stack, Level world, Player player, BlockPos pos, BlockState blockState) {
+	public boolean selectBlock(ItemStack stack, ServerLevel level, Player player, BlockPos pos, BlockState blockState, Direction hitDirection) {
 		Block block = blockState.getBlock();
-		if (block.asItem() == Items.AIR || !canInteractWith(blockState, world, pos, player)) {
+		if (block.asItem() == Items.AIR || !canInteractWith(blockState, level, pos, player)) {
 			return false;
 		}
 		storeSelectedBlock(stack, block);
 		player.displayClientMessage(Component.translatable("item.spectrum.architects_staff.tooltip.target", block.getName()), true);
-		playBlockSelectionEffects(world, player, pos, blockState);
+		level.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
+		PlayParticleAroundBlockSidesPayload.playParticleAroundBlockSides(level, 15, pos, new Vec3(0, 0.025, 0), SpectrumParticleTypes.SHIMMERSTONE_SPARKLE_SMALL, p -> true, hitDirection);
 		return true;
 	}
-
-	private static void playBlockSelectionEffects(Level world, Player player, BlockPos pos, BlockState blockState) {
-		world.playSound(null, player, SpectrumSoundEvents.BLOCK_SELECT, SoundSource.PLAYERS, 1.0F, 1.0F);
-		if (world instanceof ServerLevel serverLevel) {
-			PlayParticleWithRandomOffsetAndVelocityPayload.playParticleWithRandomOffsetAndVelocity(serverLevel,
-					Vec3.atCenterOf(pos), new BlockParticleOption(ParticleTypes.BLOCK, blockState), 15,
-						new Vec3(0.35, 0.35, 0.35), new Vec3(0.1, 0.1, 0.1));
-		}
-	}
-
+	
 	public static Triplet<Block, Item, Integer> countExactBlockItems(Player player, Block block, long maxCount) {
 		Triplet<Block, Item, Integer> blockData = BuildingHelper.getBuildingItemCountInInventoryIncludingSimilars(player, block, maxCount);
 		return blockData.getA() == block ? blockData : new Triplet<>(block, block.asItem(), 0);
@@ -353,8 +345,8 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 			}
 			BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
 			if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
-				getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", block.getName()).withStyle(ChatFormatting.GRAY)));
 				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block_controls").withStyle(ChatFormatting.GRAY));
+				getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", block.getName()).withStyle(ChatFormatting.GRAY)));
 			} else {
 				tooltip.add(selectionMode.tooltip.withStyle(ChatFormatting.GRAY));
 			}

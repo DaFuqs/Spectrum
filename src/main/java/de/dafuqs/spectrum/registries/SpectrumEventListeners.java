@@ -106,19 +106,18 @@ public class SpectrumEventListeners {
 	
 	@SubscribeEvent
 	public static InteractionResult selectBuildingStaffBlock(PlayerInteractEvent.LeftClickBlock event) {
-		Level world = event.getLevel();
+		Level level = event.getLevel();
 		BlockPos pos = event.getPos();
 		Player player = event.getEntity();
 		
-		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && !world.isClientSide() && !player.isSpectator()) {
-			
+		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && level instanceof ServerLevel serverLevel && !player.isSpectator()) {
 			ItemStack mainHandStack = player.getMainHandItem();
 			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
 					&& (ConstructorsStaffItem.getBuildingMode(mainHandStack).isBlockExchanging()
 					|| ConstructorsStaffItem.getBlockSelectionMode(mainHandStack) == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK)) {
-				boolean selected = constructorsStaffItem.selectBlock(mainHandStack, world, player, pos, world.getBlockState(pos));
+				boolean selected = constructorsStaffItem.selectBlock(mainHandStack, serverLevel, player, pos, level.getBlockState(pos), event.getFace());
 				if (!selected) {
-					world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
+					level.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 				}
 				event.setCanceled(true);
 				return selected ? InteractionResult.SUCCESS : InteractionResult.FAIL;

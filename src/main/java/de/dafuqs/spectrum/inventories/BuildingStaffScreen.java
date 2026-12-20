@@ -16,15 +16,15 @@ public class BuildingStaffScreen extends QuickNavigationGridScreen<BuildingStaff
 	private static final Grid BLOCK_SELECTION_GRID = new Grid(
 			GridEntry.BACK,
 			GridEntry.item(Items.DISPENSER, Component.translatable("item.spectrum.constructors_staff.block_selection.random_hotbar"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_RANDOM_HOTBAR)),
+			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.constructors_staff.clear_block_target"), (screen) -> select(BuildingStaffScreenHandler.CLEAR_BLOCK_TARGET)),
 			GridEntry.item(Items.TARGET, Component.translatable("item.spectrum.constructors_staff.block_selection.clicked_block"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_CLICKED_BLOCK)),
-			GridEntry.item(Items.CHEST, Component.translatable("item.spectrum.constructors_staff.block_selection.selected_block"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_SELECTED_BLOCK)),
-			GridEntry.item(Items.STRUCTURE_VOID, Component.translatable("item.spectrum.constructors_staff.clear_block_target"), (screen) -> select(BuildingStaffScreenHandler.CLEAR_BLOCK_TARGET))
+			GridEntry.item(Items.CHEST, Component.translatable("item.spectrum.constructors_staff.block_selection.selected_block"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_SELECTION_SELECTED_BLOCK))
 	);
 	private static final Grid BLOCK_EXCHANGING_GRID = new Grid(
 			GridEntry.BACK,
-			GridEntry.sprite(SpectrumCommon.locate("container/building/volumetric"), Component.translatable("item.spectrum.architects_staff.mode.volumetric"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_VOLUMETRIC)),
-			GridEntry.sprite(SpectrumCommon.locate("container/building/exposed"), Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED_EXPOSED)),
-			GridEntry.sprite(SpectrumCommon.locate("container/building/connected"), Component.translatable("item.spectrum.architects_staff.mode.connected"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/exchanging_volumetric"), Component.translatable("item.spectrum.architects_staff.mode.volumetric"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_VOLUMETRIC)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/exchanging_exposed"), Component.translatable("item.spectrum.architects_staff.mode.connected_exposed"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED_EXPOSED)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/exchanging_connected"), Component.translatable("item.spectrum.architects_staff.mode.connected"), (screen) -> select(BuildingStaffScreenHandler.BLOCK_EXCHANGING_CONNECTED)),
 			GridEntry.BACK
 	);
 	private static final Grid BLOCK_MATCHING_GRID = new Grid(
@@ -36,10 +36,10 @@ public class BuildingStaffScreen extends QuickNavigationGridScreen<BuildingStaff
 	);
 	private static final Grid LINE_CREATION_GRID = new Grid(
 			GridEntry.BACK,
-			GridEntry.item(Items.RAIL, Component.translatable("item.spectrum.constructors_staff.line_mode.straight"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_STRAIGHT)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/line_straight"), Component.translatable("item.spectrum.constructors_staff.line_mode.straight"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_STRAIGHT)),
 			GridEntry.BACK,
-			GridEntry.item(Items.LADDER, Component.translatable("item.spectrum.constructors_staff.line_mode.vertical"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_VERTICAL)),
-			GridEntry.item(Items.ARROW, Component.translatable("item.spectrum.constructors_staff.line_mode.direct_to_player"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_DIRECT_TO_PLAYER))
+			GridEntry.sprite(SpectrumCommon.locate("container/building/line_vertical"), Component.translatable("item.spectrum.constructors_staff.line_mode.vertical"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_VERTICAL)),
+			GridEntry.sprite(SpectrumCommon.locate("container/building/line_direct"), Component.translatable("item.spectrum.constructors_staff.line_mode.direct_to_player"), (screen) -> select(BuildingStaffScreenHandler.LINE_CREATION_DIRECT_TO_PLAYER))
 	);
 	
 	public BuildingStaffScreen(BuildingStaffScreenHandler handler, Inventory playerInventory, Component title) {

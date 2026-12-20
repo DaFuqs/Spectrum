@@ -149,22 +149,15 @@ public class SpectrumClientEventListeners {
 	}
 
 	private static boolean renderConstructorsStaffDecoration(GuiGraphics guiGraphics, Font font, ItemStack stack, int x, int y) {
-		ConstructorsStaffItem.BuildingMode buildingMode = ConstructorsStaffItem.getBuildingMode(stack);
-		if (buildingMode.isBlockExchanging()) {
+		ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(stack);
+		if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
 			ConstructorsStaffItem.getBlockToDisplay(stack, null, null)
 					.filter(block -> block.asItem() != Items.AIR)
 					.ifPresent(block -> renderItemDecoration(guiGraphics, block.asItem().getDefaultInstance(), x + 8, y + 8));
-		} else if (buildingMode == ConstructorsStaffItem.BuildingMode.AIR_BLOCK_PLACING) {
-			renderItemDecoration(guiGraphics, Items.FEATHER.getDefaultInstance(), x + 8, y + 8);
-		} else if (buildingMode.isLineCreation()) {
-			renderItemDecoration(guiGraphics, Items.ARROW.getDefaultInstance(), x + 8, y + 8);
-		} else if (ConstructorsStaffItem.getBlockSelectionMode(stack) == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
+		} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
 			renderItemDecoration(guiGraphics, Items.DISPENSER.getDefaultInstance(), x + 8, y + 8);
-		} else if (ConstructorsStaffItem.getBlockSelectionMode(stack) == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK) {
+		} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK) {
 			renderItemDecoration(guiGraphics, Items.TARGET.getDefaultInstance(), x + 8, y + 8);
-		} else {
-			ConstructorsStaffItem.getBlockToDisplay(stack, null, null)
-					.ifPresent(block -> renderItemDecoration(guiGraphics, block.asItem().getDefaultInstance(), x + 8, y + 8));
 		}
 		return false;
 	}

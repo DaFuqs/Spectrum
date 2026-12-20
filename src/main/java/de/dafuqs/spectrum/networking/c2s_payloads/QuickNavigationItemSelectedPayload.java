@@ -27,7 +27,7 @@ public record QuickNavigationItemSelectedPayload(int itemId) implements CustomPa
 			if (player.containerMenu instanceof WorkstaffScreenHandler screenHandler) {
 				screenHandler.onSelectionPacket(payload.itemId);
 			}
-			if (player.containerMenu instanceof ExchangeStaffScreenHandler screenHandler) {
+			if (player.containerMenu instanceof BuildingStaffScreenHandler screenHandler) {
 				screenHandler.onSelectionPacket(payload.itemId);
 			}
 		};

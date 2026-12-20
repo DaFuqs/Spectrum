@@ -421,7 +421,7 @@ public class SpectrumItems {
 	public static final DeferredItem<NaturesStaffItem> NATURES_STAFF = register("natures_staff", () -> new NaturesStaffItem(IS.of(1, Rarity.UNCOMMON)));
 	public static final DeferredItem<Item> STAFF_OF_REMEMBRANCE = register("staff_of_remembrance", () -> new StaffOfRemembranceItem(IS.of(1, Rarity.UNCOMMON)));
 	public static final DeferredItem<Item> CONSTRUCTORS_STAFF = register("constructors_staff", () -> new ConstructorsStaffItem(IS.of(1, Rarity.UNCOMMON)));
-	public static final DeferredItem<Item> EXCHANGING_STAFF = register("exchanging_staff", () -> new ExchangeStaffItem(IS.of(1, Rarity.UNCOMMON).component(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE, ExchangeStaffItem.ExchangeMode.VOLUMETRIC)));
+	public static final DeferredItem<Item> ARCHITECTS_STAFF = register("architects_staff", () -> new ArchitectsStaffItem(IS.of(1, Rarity.UNCOMMON)));
 	public static final DeferredItem<Item> BLOCK_FLOODER = register("block_flooder", () -> new BlockFlooderItem(IS.of(Rarity.UNCOMMON)));
 	public static final DeferredItem<Item> PIPE_BOMB = register("pipe_bomb", () -> new PipeBombItem(IS.of(1)));
 	public static final DeferredItem<EnderSpliceItem> ENDER_SPLICE = register("ender_splice", () -> new EnderSpliceItem(IS.of(16, Rarity.UNCOMMON)));

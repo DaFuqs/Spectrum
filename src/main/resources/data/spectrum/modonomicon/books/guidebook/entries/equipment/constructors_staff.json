@@ -17,14 +17,14 @@
   "pages": [
     {
       "type": "modonomicon:text",
-      "text": "book.spectrum.guidebook.constructors_staff.page0.text",
-      "title": "item.spectrum.constructors_staff"
+      "title": "item.spectrum.constructors_staff",
+      "text": "book.spectrum.guidebook.constructors_staff.about.text"
     },
     {
       "type": "spectrum:pedestal_crafting",
-      "text": "book.spectrum.guidebook.constructors_staff.page1.text",
       "title": "container.spectrum.rei.pedestal_recipe",
-      "recipe_id": "spectrum:pedestal/tier2/constructors_staff"
+      "recipe_id": "spectrum:pedestal/tier2/constructors_staff",
+      "text": "book.spectrum.guidebook.constructors_staff.recipe.text"
     }
   ]
 }

@@ -68,6 +68,7 @@ import java.util.*;
 
 @EventBusSubscriber(modid = SpectrumCommon.MOD_ID, value = Dist.CLIENT)
 public class SpectrumClientEventListeners {
+	private static final int MAX_OUTLINE_BLOCKS = 128;
 	
 	private static int lookingAtUniverseSpyholeTicks = 0;
 	private static @Nullable BlockHitResult lookingAtUniverseSpyholeHitResult = null;
@@ -143,14 +144,22 @@ public class SpectrumClientEventListeners {
 			renderItemDecoration(guiGraphics, contents.getItemUnsafe(0), x + 8, y);
 			return false;
 		});
-		event.register(SpectrumItems.EXCHANGING_STAFF, (guiGraphics, font, stack, x, y) -> {
-			Optional<Block> targetBlock = ExchangeStaffItem.getStoredBlock(stack);
-			if (targetBlock.isEmpty() || targetBlock.get().asItem() == Items.AIR) {
-				return false;
-			}
-			renderItemDecoration(guiGraphics, targetBlock.get().asItem().getDefaultInstance(), x + 8, y + 8);
-			return false;
-		});
+		event.register(SpectrumItems.ARCHITECTS_STAFF, SpectrumClientEventListeners::renderConstructorsStaffDecoration);
+		event.register(SpectrumItems.CONSTRUCTORS_STAFF, SpectrumClientEventListeners::renderConstructorsStaffDecoration);
+	}
+
+	private static boolean renderConstructorsStaffDecoration(GuiGraphics guiGraphics, Font font, ItemStack stack, int x, int y) {
+		ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(stack);
+		if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
+			ConstructorsStaffItem.getBlockToDisplay(stack, null, null)
+					.filter(block -> block.asItem() != Items.AIR)
+					.ifPresent(block -> renderItemDecoration(guiGraphics, block.asItem().getDefaultInstance(), x + 8, y + 8));
+		} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
+			renderItemDecoration(guiGraphics, Items.DISPENSER.getDefaultInstance(), x + 8, y + 8);
+		} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK) {
+			renderItemDecoration(guiGraphics, Items.TARGET.getDefaultInstance(), x + 8, y + 8);
+		}
+		return false;
 	}
 
 	private static void renderItemDecoration(GuiGraphics guiGraphics, ItemStack stack, int x, int y) {
@@ -324,6 +333,8 @@ public class SpectrumClientEventListeners {
 		if (stage == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
 			((ExtendedParticleManager) minecraft.particleEngine).renderAfterEntities(event.getPoseStack(), bufferSource, event.getCamera(), event.getPartialTick().getGameTimeDeltaTicks());
 		} else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+			renderAirPlacementOutline(event, minecraft, bufferSource);
+
 			Entity focusedEntity = event.getCamera().getEntity();
 			
 			if (focusedEntity instanceof LivingEntity livingEntity) {
@@ -334,6 +345,35 @@ public class SpectrumClientEventListeners {
 			if (minecraft.level != null && focusedEntity instanceof Player player && (player.isCreative() | player.isSpectator()) && player.getItemInHand(InteractionHand.MAIN_HAND).is(SpectrumItems.PAINTBRUSH)) {
 				StructureDebugRenderer.render(minecraft.level, event.getPoseStack(), bufferSource, event.getCamera());
 			}
+		}
+	}
+
+	private static void renderAirPlacementOutline(RenderLevelStageEvent event, Minecraft client, MultiBufferSource consumers) {
+		Player player = client.player;
+		ClientLevel world = client.level;
+		if (player == null || world == null) {
+			return;
+		}
+
+		for (ItemStack handStack : player.getHandSlots()) {
+			if (!(handStack.getItem() instanceof ConstructorsStaffItem)
+					|| ConstructorsStaffItem.getBuildingMode(handStack) != ConstructorsStaffItem.BuildingMode.AIR_BLOCK_PLACING) {
+				continue;
+			}
+
+			BlockPos targetPosition = BlockPos.containing(player.getEyePosition().add(player.getLookAngle().scale(4)));
+			if (!world.getWorldBorder().isWithinBounds(targetPosition)
+					|| targetPosition.getY() < world.getMinBuildHeight() || targetPosition.getY() >= world.getMaxBuildHeight()) {
+				return;
+			}
+
+			Camera camera = event.getCamera();
+			Vec3 cameraPosition = camera.getPosition();
+			VertexConsumer linesBuffer = consumers.getBuffer(RenderType.lines());
+			WorldRendererAccessor.invokeRenderShape(event.getPoseStack(), linesBuffer, Shapes.block(),
+					targetPosition.getX() - cameraPosition.x, targetPosition.getY() - cameraPosition.y, targetPosition.getZ() - cameraPosition.z,
+					0.0F, 0.0F, 0.0F, 0.4F);
+			return;
 		}
 	}
 	
@@ -375,10 +415,7 @@ public class SpectrumClientEventListeners {
 					}
 					return;
 				case ConstructorsStaffItem ignored:
-					event.setCanceled(renderPlacementStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), target));
-					return;
-				case ExchangeStaffItem ignored:
-					event.setCanceled(renderExtendedBlockOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), handStack, target));
+					event.setCanceled(renderPlacementStaffOutline(client, event.getPoseStack(), camera, camera.getPosition().x, camera.getPosition().y, camera.getPosition().z, event.getMultiBufferSource(), handStack, target));
 					return;
 				default:
 					break;
@@ -386,7 +423,7 @@ public class SpectrumClientEventListeners {
 		}
 	}
 	
-	private static boolean renderPlacementStaffOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, BlockHitResult hitResult) {
+	private static boolean renderPlacementStaffOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack staffStack, BlockHitResult hitResult) {
 		ClientLevel world = client.level;
 		Player player = client.player;
 		if (player == null || world == null) return false;
@@ -394,30 +431,52 @@ public class SpectrumClientEventListeners {
 		BlockPos lookingAtPos = hitResult.getBlockPos();
 		BlockState lookingAtState = world.getBlockState(lookingAtPos);
 		
-		if (player.getMainHandItem().getItem() instanceof BuildingStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
+		if (staffStack.getItem() instanceof ConstructorsStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
 			Block lookingAtBlock = lookingAtState.getBlock();
-			Item item = lookingAtBlock.asItem();
-			
-			if (item != Items.AIR) {
-				int itemCountInInventory = Integer.MAX_VALUE;
-				long inkLimit = Long.MAX_VALUE;
-				if (!player.isCreative()) {
-					Triplet<Block, Item, Integer> inventoryItemAndCount = BuildingHelper.getBuildingItemCountInInventoryIncludingSimilars(player, lookingAtBlock, Integer.MAX_VALUE);
-					item = inventoryItemAndCount.getB();
-					itemCountInInventory = inventoryItemAndCount.getC();
-					if(SpectrumConfig.CONFIG.ConstructorsStaffInkCostPerBlock.get() > 0) {
-						inkLimit = InkPowered.getAvailableInk(player, ConstructorsStaffItem.USED_COLOR) / SpectrumConfig.CONFIG.ConstructorsStaffInkCostPerBlock.get();
+			ConstructorsStaffItem.BuildingMode buildingMode = ConstructorsStaffItem.getBuildingMode(staffStack);
+			if (buildingMode.isBlockExchanging()) {
+				return renderBlockExchangeOutline(client, matrices, camera, d, e, f, consumers, staffStack, staff, hitResult, buildingMode);
+			}
+			if (!buildingMode.isFaceExtension() && !buildingMode.isLineCreation()) {
+				return false;
+			}
+			ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(staffStack);
+			Optional<Block> blockToDisplay = ConstructorsStaffItem.getBlockToDisplay(staffStack, player, lookingAtBlock);
+			Item item = blockToDisplay.map(Block::asItem).orElse(Items.AIR);
+			int itemCountInInventory = Integer.MAX_VALUE;
+			long inkLimit = Long.MAX_VALUE;
+			if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
+				itemCountInInventory = blockToDisplay.isEmpty() || !player.isCreative() ? ConstructorsStaffItem.getHotbarBlockCount(player) : Integer.MAX_VALUE;
+			} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
+				if (blockToDisplay.isPresent()) {
+					if (!player.isCreative()) {
+						itemCountInInventory = ConstructorsStaffItem.countExactBlockItems(player, blockToDisplay.get(), Integer.MAX_VALUE).getC();
 					}
+				} else {
+					itemCountInInventory = 0;
 				}
-				
-				boolean sneaking = player.isShiftKeyDown();
+			} else if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.CLICKED_BLOCK && !player.isCreative()) {
+				itemCountInInventory = BuildingHelper.getBuildingItemCountInInventoryIncludingSimilars(player, lookingAtBlock, Integer.MAX_VALUE).getC();
+			}
+			int inkCost = staff.getInkCost();
+			if (!player.isCreative() && inkCost > 0) {
+				inkLimit = InkPowered.getAvailableInk(player, ConstructorsStaffItem.USED_COLOR) / inkCost;
+			}
+
+			if (item != Items.AIR) {
 				if (itemCountInInventory == 0) {
 					HudRenderers.setItemStackToRender(new ItemStack(item), 0, false);
 				} else if (inkLimit == 0) {
 					HudRenderers.setItemStackToRender(new ItemStack(item), 1, true);
 				} else {
 					long usableCount = Math.min(itemCountInInventory, inkLimit);
-					List<BlockPos> positions = BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, ConstructorsStaffItem.getRange(player), !sneaking);
+					int maxRange = staff.getRange();
+					int range = (int) Math.min(maxRange, player.isCreative() ? maxRange : usableCount);
+					List<BlockPos> positions = buildingMode.isLineCreation()
+							? ConstructorsStaffItem.getLineCreationPositions(staffStack, lookingAtPos, hitResult.getDirection(), player.position(), usableCount, maxRange)
+							: BuildingHelper.calculateBuildingStaffSelection(world, lookingAtPos, hitResult.getDirection(), usableCount, range,
+							buildingMode == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION_MATCHING_BLOCKS,
+							buildingMode == ConstructorsStaffItem.BuildingMode.FACE_EXTENSION_MATCHING_STATES);
 					if (!positions.isEmpty()) {
 						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, item, true);
 						return true;
@@ -428,65 +487,91 @@ public class SpectrumClientEventListeners {
 		
 		return false;
 	}
-	
-	private static boolean renderExtendedBlockOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack exchangeStaffItemStack, BlockHitResult hitResult) {
-		ClientLevel world = client.level;
-		BlockPos lookingAtPos = hitResult.getBlockPos();
-		BlockState lookingAtState = world.getBlockState(lookingAtPos);
-		
-		Player player = client.player;
-		
-		if (player == null) return false;
-		
-		if (player.getMainHandItem().getItem() instanceof BuildingStaffItem staff && (player.isCreative() || staff.canInteractWith(lookingAtState, world, lookingAtPos, player))) {
-			Block lookingAtBlock = lookingAtState.getBlock();
-			Optional<Block> exchangeBlock = ExchangeStaffItem.getStoredBlock(exchangeStaffItemStack);
-			if (exchangeBlock.isPresent() && exchangeBlock.get() != lookingAtBlock) {
-				Item exchangeBlockItem = exchangeBlock.get().asItem();
 
-				if (exchangeBlockItem != Items.AIR) {
-					int itemCountInInventory = Integer.MAX_VALUE;
-					long inkLimit = Integer.MAX_VALUE;
-					if (!player.isCreative()) {
-						Inventory playerInventory = player.getInventory();
-						itemCountInInventory = playerInventory.countItem(exchangeBlockItem);
-						for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-							var currentStack = playerInventory.getItem(i);
-							ItemProvider itemProvider = ItemProviderRegistry.getProvider(currentStack);
-							if (itemProvider != null) {
-								itemCountInInventory += itemProvider.getItemCount(player, currentStack, exchangeBlockItem);
-							}
-						}
-						if(SpectrumConfig.CONFIG.ExchangingStaffInkCostPerBlock.get() > 0) {
-							inkLimit = InkPowered.getAvailableInk(player, ExchangeStaffItem.USED_COLOR) / SpectrumConfig.CONFIG.ExchangingStaffInkCostPerBlock.get();
-						}
-					}
-					
-					if (itemCountInInventory == 0) {
-						HudRenderers.setItemStackToRender(new ItemStack(exchangeBlockItem), 0, false);
-					} else if (inkLimit == 0) {
-						HudRenderers.setItemStackToRender(new ItemStack(exchangeBlockItem), 1, true);
-					} else {
-						long usableCount = Math.min(itemCountInInventory, inkLimit);
-						List<BlockPos> positions = ExchangeStaffItem.getTargetPositions(world, lookingAtPos, usableCount, ExchangeStaffItem.getRange(player), exchangeStaffItemStack.get(SpectrumDataComponentTypes.EXCHANGE_STAFF_MODE));
-						renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem, false);
-						return true;
+	private static boolean renderBlockExchangeOutline(Minecraft client, PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, ItemStack staffStack, ConstructorsStaffItem staff, BlockHitResult hitResult, ConstructorsStaffItem.BuildingMode buildingMode) {
+		ClientLevel world = client.level;
+		Player player = client.player;
+		BlockPos lookingAtPos = hitResult.getBlockPos();
+		Block lookingAtBlock = world.getBlockState(lookingAtPos).getBlock();
+		ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(staffStack);
+		Optional<Block> exchangeBlock = ConstructorsStaffItem.getBlockToDisplay(staffStack, player, lookingAtBlock);
+		if (player == null || exchangeBlock.isEmpty()
+				|| (exchangeBlock.get() == lookingAtBlock && buildingMode != ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING_VOLUMETRIC)) {
+			return false;
+		}
+
+		Item exchangeBlockItem = exchangeBlock.get().asItem();
+		if (exchangeBlockItem == Items.AIR) {
+			return false;
+		}
+
+		int itemCountInInventory = Integer.MAX_VALUE;
+		long inkLimit = Integer.MAX_VALUE;
+		if (!player.isCreative()) {
+			if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
+				itemCountInInventory = ConstructorsStaffItem.getHotbarBlockCount(player);
+			} else {
+				Inventory playerInventory = player.getInventory();
+				itemCountInInventory = playerInventory.countItem(exchangeBlockItem);
+				for (int i = 0; i < playerInventory.getContainerSize(); i++) {
+					ItemStack currentStack = playerInventory.getItem(i);
+					ItemProvider itemProvider = ItemProviderRegistry.getProvider(currentStack);
+					if (itemProvider != null) {
+						itemCountInInventory += itemProvider.getItemCount(player, currentStack, exchangeBlockItem);
 					}
 				}
 			}
+			int inkCost = staff.getInkCost();
+			if (inkCost > 0) {
+				inkLimit = InkPowered.getAvailableInk(player, ConstructorsStaffItem.USED_COLOR) / inkCost;
+			}
 		}
-		
+
+		if (itemCountInInventory == 0) {
+			HudRenderers.setItemStackToRender(new ItemStack(exchangeBlockItem), 0, false);
+			return false;
+		}
+		if (inkLimit == 0) {
+			HudRenderers.setItemStackToRender(new ItemStack(exchangeBlockItem), 1, true);
+			return false;
+		}
+
+		long usableCount = Math.min(itemCountInInventory, inkLimit);
+		if (player.isShiftKeyDown()) {
+			usableCount = Math.min(usableCount, 1);
+		}
+		List<BlockPos> positions = ConstructorsStaffItem.getTargetPositions(world, lookingAtPos, usableCount, staff.getRange(), buildingMode);
+		if (!positions.isEmpty()) {
+			renderMultiBlockOutline(matrices, camera, d, e, f, consumers, positions, world, lookingAtPos, exchangeBlockItem, false);
+			return true;
+		}
 		return false;
 	}
 	
 	private static void renderMultiBlockOutline(PoseStack matrices, Camera camera, double d, double e, double f, MultiBufferSource consumers, List<BlockPos> positions, ClientLevel world, BlockPos lookingAtPos, Item item, boolean forceFullShapes) {
+		List<BlockPos> outlinePositions = positions;
+		if (positions.size() > MAX_OUTLINE_BLOCKS) {
+			outlinePositions = positions.stream()
+					.sorted(Comparator.comparingDouble(position -> position.distSqr(lookingAtPos)))
+					.limit(MAX_OUTLINE_BLOCKS)
+					.toList();
+		}
+
 		VoxelShape shape = Shapes.empty();
-		for (BlockPos position : positions) {
+		for (BlockPos position : outlinePositions) {
 			if (world.getWorldBorder().isWithinBounds(position)) {
 				BlockPos offset = lookingAtPos.subtract(position);
-				BlockState state = world.getBlockState(position);
-				shape = Shapes.or(shape, (forceFullShapes ? Shapes.block() : state.getShape(world, position, CollisionContext.of(camera.getEntity()))).move(-offset.getX(), -offset.getY(), -offset.getZ()));
+				VoxelShape blockShape = forceFullShapes
+						? Shapes.block()
+						: world.getBlockState(position).getShape(world, position, CollisionContext.of(camera.getEntity()));
+				VoxelShape positionedShape = blockShape.move(-offset.getX(), -offset.getY(), -offset.getZ());
+				shape = forceFullShapes
+						? Shapes.joinUnoptimized(shape, positionedShape, BooleanOp.OR)
+						: Shapes.or(shape, positionedShape);
 			}
+		}
+		if (forceFullShapes) {
+			shape = shape.optimize();
 		}
 		
 		HudRenderers.setItemStackToRender(new ItemStack(item), positions.size(), false);

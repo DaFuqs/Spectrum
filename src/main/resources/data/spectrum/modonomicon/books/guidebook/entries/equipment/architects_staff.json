@@ -1,0 +1,74 @@
+{
+  "name": "item.spectrum.architects_staff",
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "spectrum:unlocks/items/architects_staff"
+  },
+  "icon": {
+    "item": "spectrum:architects_staff"
+  },
+  "category": "spectrum:equipment",
+  "hide_while_locked": true,
+  "parents": [
+    {
+      "entry": "spectrum:equipment/constructors_staff"
+    }
+  ],
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "x": 11,
+  "y": 8,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "item.spectrum.architects_staff",
+      "text": "book.spectrum.guidebook.architects_staff.about.text"
+    },
+    {
+      "type": "spectrum:fusion_shrine_crafting",
+      "title": "container.spectrum.rei.fusion_recipe",
+      "recipe_id": "spectrum:fusion_shrine/architects_staff",
+      "text": "spectrum.recipe.fusion_shrine.explanation.architects_staff"
+    },
+    {
+      "type": "spectrum:collection",
+      "title": "book.spectrum.guidebook.category.enchanting.name",
+      "items": [
+        {
+          "id": "spectrum:architects_staff",
+          "components": {
+            "minecraft:enchantments": {
+              "minecraft:fortune": 3
+            }
+          }
+        },
+        {
+          "id": "spectrum:architects_staff",
+          "components": {
+            "minecraft:enchantments": {
+              "minecraft:silk_touch": 3
+            }
+          }
+        }
+      ],
+      "text": "book.spectrum.guidebook.architects_staff.fortune_silk_touch.text"
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:unlocks/enchantments/resonance_usage"
+      },
+      "title": "enchantment.spectrum.resonance",
+      "item": {
+        "item": "spectrum:architects_staff",
+        "components": {
+          "minecraft:enchantments": {
+            "spectrum:resonance": 1
+          }
+        }
+      },
+      "text": "book.spectrum.guidebook.architects_staff.resonance.text"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ public class BuildingStaffScreenHandler extends QuickNavigationGridScreenHandler
 	private final ItemStack constructorsStaffStack;
 
 	public BuildingStaffScreenHandler(int syncId, Inventory playerInventory) {
-		this(syncId, playerInventory, ItemStack.EMPTY);
+		this(syncId, playerInventory, playerInventory.player.getMainHandItem().getItem() instanceof ConstructorsStaffItem ? playerInventory.player.getMainHandItem() : playerInventory.player.getOffhandItem());
 	}
 
 	public BuildingStaffScreenHandler(int syncId, Inventory playerInventory, ItemStack constructorsStaffStack) {
@@ -39,6 +39,10 @@ public class BuildingStaffScreenHandler extends QuickNavigationGridScreenHandler
 			}
 		}
 		return false;
+	}
+	
+	public ItemStack getConstructorsStaffStack() {
+		return constructorsStaffStack;
 	}
 
 	public void onSelectionPacket(int itemId) {

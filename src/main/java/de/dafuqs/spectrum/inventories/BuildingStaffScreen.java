@@ -1,6 +1,7 @@
 package de.dafuqs.spectrum.inventories;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.items.magic_items.*;
 import de.dafuqs.spectrum.networking.c2s_payloads.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.client.*;
@@ -33,20 +34,21 @@ public class BuildingStaffScreen extends QuickNavigationGridScreen<BuildingStaff
 			GridEntry.BACK,
 			GridEntry.item(Items.STONE_BRICK_STAIRS, Component.translatable("item.spectrum.constructors_staff.face_mode.matching_states"), (screen) -> select(BuildingStaffScreenHandler.FACE_EXTENSION_MATCHING_STATES))
 	);
-
-	private static Grid createRootGrid() {
-		return new Grid(
+	
+	public BuildingStaffScreen(BuildingStaffScreenHandler handler, Inventory playerInventory, Component title) {
+		super(handler, playerInventory, title);
+		
+		boolean showAirBlockPlacing = handler.getConstructorsStaffStack().is(SpectrumItems.ARCHITECTS_STAFF);
+		
+		gridStack.push(new Grid(
 				GridEntry.item(Items.CHEST, Component.translatable("item.spectrum.constructors_staff.menu.block_selection"), (screen) -> screen.selectGrid(BLOCK_SELECTION_GRID)),
 				GridEntry.item(SpectrumItems.CONSTRUCTORS_STAFF.get(), Component.literal("Face extending"), (screen) -> screen.selectGrid(BLOCK_MATCHING_GRID)),
 				GridEntry.item(SpectrumItems.ARCHITECTS_STAFF.get(), Component.translatable("item.spectrum.constructors_staff.menu.block_exchanging"), (screen) -> screen.selectGrid(BLOCK_EXCHANGING_GRID)),
-				GridEntry.item(Items.FEATHER, Component.translatable("item.spectrum.constructors_staff.building_mode.air_block_placing"), (screen) -> select(BuildingStaffScreenHandler.BUILDING_MODE_AIR_BLOCK_PLACING)),
+				showAirBlockPlacing
+						? GridEntry.item(Items.FEATHER, Component.translatable("item.spectrum.constructors_staff.building_mode.air_block_placing"), (screen) -> select(BuildingStaffScreenHandler.BUILDING_MODE_AIR_BLOCK_PLACING))
+						: GridEntry.EMPTY,
 				GridEntry.item(Items.ARROW, Component.translatable("item.spectrum.constructors_staff.building_mode.line_creation"), (screen) -> select(BuildingStaffScreenHandler.BUILDING_MODE_LINE_CREATION))
-		);
-	}
-
-	public BuildingStaffScreen(BuildingStaffScreenHandler handler, Inventory playerInventory, Component title) {
-		super(handler, playerInventory, title);
-		gridStack.push(createRootGrid());
+		));
 	}
 
 	protected static void select(int id) {

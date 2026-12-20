@@ -341,6 +341,8 @@ public class SpectrumClientEventListeners {
 		if (stage == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
 			((ExtendedParticleManager) minecraft.particleEngine).renderAfterEntities(event.getPoseStack(), bufferSource, event.getCamera(), event.getPartialTick().getGameTimeDeltaTicks());
 		} else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+			renderAirPlacementOutline(event, minecraft, bufferSource);
+
 			Entity focusedEntity = event.getCamera().getEntity();
 			
 			if (focusedEntity instanceof LivingEntity livingEntity) {
@@ -351,6 +353,35 @@ public class SpectrumClientEventListeners {
 			if (minecraft.level != null && focusedEntity instanceof Player player && (player.isCreative() | player.isSpectator()) && player.getItemInHand(InteractionHand.MAIN_HAND).is(SpectrumItems.PAINTBRUSH)) {
 				StructureDebugRenderer.render(minecraft.level, event.getPoseStack(), bufferSource, event.getCamera());
 			}
+		}
+	}
+
+	private static void renderAirPlacementOutline(RenderLevelStageEvent event, Minecraft client, MultiBufferSource consumers) {
+		Player player = client.player;
+		ClientLevel world = client.level;
+		if (player == null || world == null) {
+			return;
+		}
+
+		for (ItemStack handStack : player.getHandSlots()) {
+			if (!(handStack.getItem() instanceof ConstructorsStaffItem)
+					|| ConstructorsStaffItem.getBuildingMode(handStack) != ConstructorsStaffItem.BuildingMode.AIR_BLOCK_PLACING) {
+				continue;
+			}
+
+			BlockPos targetPosition = BlockPos.containing(player.getEyePosition().add(player.getLookAngle().scale(4)));
+			if (!world.getWorldBorder().isWithinBounds(targetPosition)
+					|| targetPosition.getY() < world.getMinBuildHeight() || targetPosition.getY() >= world.getMaxBuildHeight()) {
+				return;
+			}
+
+			Camera camera = event.getCamera();
+			Vec3 cameraPosition = camera.getPosition();
+			VertexConsumer linesBuffer = consumers.getBuffer(RenderType.lines());
+			WorldRendererAccessor.invokeRenderShape(event.getPoseStack(), linesBuffer, Shapes.block(),
+					targetPosition.getX() - cameraPosition.x, targetPosition.getY() - cameraPosition.y, targetPosition.getZ() - cameraPosition.z,
+					0.0F, 0.0F, 0.0F, 0.4F);
+			return;
 		}
 	}
 	

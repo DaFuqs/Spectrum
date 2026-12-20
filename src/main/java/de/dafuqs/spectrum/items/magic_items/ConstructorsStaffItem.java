@@ -274,10 +274,6 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 	}
 
 	public static Optional<Block> getBlockToDisplay(ItemStack stack, @Nullable Player player, @Nullable Block clickedBlock) {
-		BuildingMode buildingMode = getBuildingMode(stack);
-		if (buildingMode.isBlockExchanging()) {
-			return getSelectedBlock(stack);
-		}
 		return switch (getBlockSelectionMode(stack)) {
 			case CLICKED_BLOCK -> Optional.ofNullable(clickedBlock);
 			case RANDOM_HOTBAR -> player == null ? Optional.empty() : getHotbarBlocks(player).stream().findFirst().map(HotbarBlock::block);
@@ -333,23 +329,23 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 				? Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode", buildingMode.tooltip)
 				: Component.translatable("item.spectrum.constructors_staff.tooltip.building_mode_variant", buildingMode.tooltip, buildingMode.modeTooltip);
 		tooltip.add(buildingModeTooltip.withStyle(ChatFormatting.GRAY));
-
-		if (buildingMode.isBlockExchanging()) {
-			getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.architects_staff.tooltip.target", block.getName()).withStyle(ChatFormatting.GRAY)));
-			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging_controls").withStyle(ChatFormatting.GRAY));
+		BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
+		
+		if (buildingMode == BuildingMode.AIR_BLOCK_PLACING) {
+			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.front_place").withStyle(ChatFormatting.GRAY));
+		} else if (buildingMode.isBlockExchanging()) {
+			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_exchanging").withStyle(ChatFormatting.GRAY));
+		} else if (buildingMode.isLineCreation()) {
+			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.line_building").withStyle(ChatFormatting.GRAY));
+		} if (buildingMode.isFaceExtension()) {
+			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.face_extension").withStyle(ChatFormatting.GRAY));
+		}
+		
+		if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
+			tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block_controls").withStyle(ChatFormatting.GRAY));
+			getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", block.getName()).withStyle(ChatFormatting.GRAY)));
 		} else {
-			if (buildingMode == BuildingMode.AIR_BLOCK_PLACING) {
-				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.front_place").withStyle(ChatFormatting.GRAY));
-			} else if (buildingMode.isLineCreation()) {
-				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.line_building").withStyle(ChatFormatting.GRAY));
-			}
-			BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
-			if (selectionMode == BlockSelectionMode.SELECTED_BLOCK) {
-				tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.selected_block_controls").withStyle(ChatFormatting.GRAY));
-				getSelectedBlock(stack).ifPresent(block -> tooltip.add(Component.translatable("item.spectrum.constructors_staff.tooltip.block_selection", block.getName()).withStyle(ChatFormatting.GRAY)));
-			} else {
-				tooltip.add(selectionMode.tooltip.withStyle(ChatFormatting.GRAY));
-			}
+			tooltip.add(selectionMode.tooltip.withStyle(ChatFormatting.GRAY));
 		}
 
 		if (getInkCost() > 0) {
@@ -433,10 +429,13 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		}
 
 		if (buildingMode.isBlockExchanging()) {
-			Optional<Block> selectedBlock = getSelectedBlock(stack);
-			boolean exchanged = selectedBlock.isPresent()
-					&& selectedBlock.get().asItem() != Items.AIR
-					&& exchange(stack, world, pos, player, selectedBlock.get(), player.isShiftKeyDown(), context.getClickedFace());
+			BlockSelectionMode selectionMode = getBlockSelectionMode(stack);
+			Block targetBlock = switch (selectionMode) {
+				case CLICKED_BLOCK -> targetBlockState.getBlock();
+				case RANDOM_HOTBAR -> null;
+				case SELECTED_BLOCK -> getSelectedBlock(stack).orElse(null);
+			};
+			boolean exchanged = exchange(stack, world, pos, player, targetBlock, player.isShiftKeyDown(), context.getClickedFace());
 			if (!exchanged && !world.isClientSide()) {
 				world.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 			}
@@ -523,66 +522,153 @@ public class ConstructorsStaffItem extends Item implements InkPowered {
 		return true;
 	}
 
-	public boolean exchange(ItemStack stack, Level world, BlockPos pos, Player player, Block targetBlock, boolean single, Direction side) {
+	public boolean exchange(ItemStack stack, Level world, BlockPos pos, Player player, @Nullable Block targetBlock, boolean single, Direction side) {
 		BuildingMode buildingMode = getBuildingMode(stack);
 		if (!buildingMode.isBlockExchanging()) {
 			return false;
 		}
-		Triplet<Block, Item, Integer> replaceData = countSuitableReplacementItems(player, targetBlock, single);
-		long blocksToReplaceCount = replaceData.getC();
-		if (blocksToReplaceCount == 0) {
+
+		boolean randomHotbar = getBlockSelectionMode(stack) == BlockSelectionMode.RANDOM_HOTBAR;
+		List<HotbarBlock> hotbarBlocks = randomHotbar ? getHotbarBlocks(player) : List.of();
+		if (randomHotbar && hotbarBlocks.isEmpty()) {
 			return false;
 		}
-		targetBlock = replaceData.getA();
-		Item consumedItem = replaceData.getB();
+
+		Item consumedItem = null;
+		long blocksToReplaceCount;
+		int inkCost = getInkCost();
+		Block originBlock = world.getBlockState(pos).getBlock();
+		boolean replacementSourceMatchesOrigin = randomHotbar
+				? hotbarBlocks.stream().allMatch(hotbarBlock -> hotbarBlock.block() == originBlock)
+				: targetBlock == originBlock;
+		if (randomHotbar) {
+			blocksToReplaceCount = player.isCreative() ? Integer.MAX_VALUE : Math.min(MAX_BLOCKS_PER_USE, getHotbarBlockCount(player));
+			if (!player.isCreative() && inkCost > 0) {
+				blocksToReplaceCount = Math.min(blocksToReplaceCount, InkPowered.getAvailableInk(player, USED_COLOR) / inkCost);
+			}
+			if (single) {
+				blocksToReplaceCount = Math.min(blocksToReplaceCount, 1);
+			}
+		} else {
+			if (targetBlock == null || targetBlock.asItem() == Items.AIR) {
+				return false;
+			}
+			Triplet<Block, Item, Integer> replaceData = countSuitableReplacementItems(player, targetBlock, single);
+			blocksToReplaceCount = replaceData.getC();
+			targetBlock = replaceData.getA();
+			consumedItem = replaceData.getB();
+		}
+		if (blocksToReplaceCount <= 0) {
+			if (replacementSourceMatchesOrigin) {
+				grantSelfReplacementAdvancement(player);
+				return true;
+			}
+			return false;
+		}
 
 		List<BlockPos> targetPositions = getTargetPositions(world, pos, blocksToReplaceCount, getRange(), buildingMode);
 		if (targetPositions.isEmpty()) {
 			return false;
 		}
 
+		if (world.isClientSide()) {
+			return true;
+		}
+
+		Map<Integer, Integer> remainingInSlots = new HashMap<>();
+		for (HotbarBlock hotbarBlock : hotbarBlocks) {
+			remainingInSlots.put(hotbarBlock.slot(), hotbarBlock.count());
+		}
+		List<HotbarBlock> replacementBlocks = randomHotbar
+				? hotbarBlocks
+				: List.of(new HotbarBlock(-1, targetBlock, consumedItem, Integer.MAX_VALUE));
+		Map<Item, Integer> consumedItems = new HashMap<>();
+		List<ItemStack> drops = new ArrayList<>();
+		ServerLevel serverLevel = (ServerLevel) world;
 		int blocksReplaced = 0;
-		if (!world.isClientSide()) {
-			List<ItemStack> stacks = new ArrayList<>();
-			for (BlockPos targetPosition : targetPositions) {
-				if (!GenericClaimModsCompat.canModify(world, pos, player)) {
+		boolean selfReplacementAttempted = false;
+		for (BlockPos targetPosition : targetPositions) {
+			if (!GenericClaimModsCompat.canModify(world, pos, player) || world.getBlockEntity(targetPosition) != null) {
+				continue;
+			}
+
+			List<HotbarBlock> availableBlocks = new ArrayList<>();
+			for (HotbarBlock replacementBlock : replacementBlocks) {
+				if (!randomHotbar || player.isCreative() || remainingInSlots.getOrDefault(replacementBlock.slot(), 0) > 0) {
+					availableBlocks.add(replacementBlock);
+				}
+			}
+			if (availableBlocks.isEmpty()) {
+				break;
+			}
+
+			BlockState originalState = world.getBlockState(targetPosition);
+			if (randomHotbar) {
+				boolean hasDifferentBlock = availableBlocks.stream().anyMatch(replacementBlock -> replacementBlock.block() != originalState.getBlock());
+				if (!hasDifferentBlock) {
+					grantSelfReplacementAdvancement(player);
+					selfReplacementAttempted = true;
+					continue;
+				}
+				availableBlocks.removeIf(replacementBlock -> replacementBlock.block() == originalState.getBlock());
+			} else if (availableBlocks.getFirst().block() == originalState.getBlock()) {
+				grantSelfReplacementAdvancement(player);
+				selfReplacementAttempted = true;
+				continue;
+			}
+
+			List<ItemStack> targetDrops = player.isCreative() ? List.of() : Block.getDrops(originalState, serverLevel, targetPosition,
+					world.getBlockEntity(targetPosition), player, stack);
+			if (!world.setBlockAndUpdate(targetPosition, Blocks.AIR.defaultBlockState())) {
+				continue;
+			}
+
+			boolean replaced = false;
+			while (!availableBlocks.isEmpty()) {
+				HotbarBlock replacementBlock = randomHotbar
+						? availableBlocks.remove(world.getRandom().nextInt(availableBlocks.size()))
+						: availableBlocks.removeFirst();
+				BlockState stateToPlace = replacementBlock.block().getStateForPlacement(new BuildingStaffPlacementContext(world, player,
+						new BlockHitResult(Vec3.atBottomCenterOf(targetPosition), side, targetPosition, false)));
+				if (stateToPlace == null || !stateToPlace.canSurvive(world, targetPosition)
+						|| !world.setBlockAndUpdate(targetPosition, stateToPlace)) {
 					continue;
 				}
 
-				if (!player.isCreative()) {
-					BlockState droppedState = world.getBlockState(targetPosition);
-					stacks.addAll(Block.getDrops(droppedState, (ServerLevel) world, targetPosition,
-							world.getBlockEntity(targetPosition), player, stack));
+				if (blocksReplaced == 0) {
+					playPlaceSound(player, world, stateToPlace);
 				}
-				world.setBlockAndUpdate(targetPosition, Blocks.AIR.defaultBlockState());
-
-				BlockState stateToPlace = targetBlock.getStateForPlacement(new BuildingStaffPlacementContext(world, player,
-						new BlockHitResult(Vec3.atBottomCenterOf(targetPosition), side, targetPosition, false)));
-				if (stateToPlace != null && stateToPlace.canSurvive(world, targetPosition)) {
-					if (blocksReplaced == 0) {
-						world.playSound(null, player.blockPosition(), stateToPlace.getSoundType().getPlaceSound(), SoundSource.PLAYERS,
-								stateToPlace.getSoundType().getVolume(), stateToPlace.getSoundType().getPitch());
+				if (!player.isCreative()) {
+					if (randomHotbar) {
+						remainingInSlots.compute(replacementBlock.slot(), (slot, count) -> count - 1);
 					}
-
-					if (!world.setBlockAndUpdate(targetPosition, stateToPlace)) {
-						ItemEntity itemEntity = new ItemEntity(world, targetPosition.getX(), targetPosition.getY(), targetPosition.getZ(), new ItemStack(consumedItem));
-						itemEntity.setTarget(player.getUUID());
-						itemEntity.setNoPickUpDelay();
-						world.addFreshEntity(itemEntity);
-					}
+					consumedItems.merge(replacementBlock.item(), 1, Integer::sum);
+					drops.addAll(targetDrops);
 				}
 				blocksReplaced++;
+				replaced = true;
+				break;
 			}
 
-			if (!player.isCreative()) {
-				InventoryHelper.decrementInPlayerInventory(player, new ItemStack(consumedItem, targetPositions.size()));
-				for (ItemStack dropStack : stacks) {
-					player.getInventory().placeItemBackInInventory(dropStack);
-				}
-				InkPowered.tryDrainEnergy(player, USED_COLOR, (long) targetPositions.size() * getInkCost());
+			if (!replaced) {
+				world.setBlockAndUpdate(targetPosition, originalState);
 			}
 		}
-		return true;
+
+		if (!player.isCreative() && blocksReplaced > 0) {
+			consumedItems.forEach((item, count) -> InventoryHelper.decrementInPlayerInventory(player, new ItemStack(item, count)));
+			for (ItemStack dropStack : drops) {
+				player.getInventory().placeItemBackInInventory(dropStack);
+			}
+			InkPowered.tryDrainEnergy(player, USED_COLOR, (long) blocksReplaced * inkCost);
+		}
+		return blocksReplaced > 0 || selfReplacementAttempted;
+	}
+
+	private static void grantSelfReplacementAdvancement(Player player) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			Support.grantAdvancementCriterion(serverPlayer, SpectrumAdvancements.REPLACE_BLOCK_WITH_ITSELF, "code_triggered");
+		}
 	}
 
 	protected int placeBlocksAndDecrementInventory(Player player, Level world, Block blockToPlace, Item itemToConsume, Direction side, List<BlockPos> targetPositions) {

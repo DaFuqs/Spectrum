@@ -112,9 +112,8 @@ public class SpectrumEventListeners {
 		
 		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && level instanceof ServerLevel serverLevel && !player.isSpectator()) {
 			ItemStack mainHandStack = player.getMainHandItem();
-			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem
-					&& (ConstructorsStaffItem.getBuildingMode(mainHandStack).isBlockExchanging()
-					|| ConstructorsStaffItem.getBlockSelectionMode(mainHandStack) == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK)) {
+			ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(mainHandStack);
+			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem && selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
 				boolean selected = constructorsStaffItem.selectBlock(mainHandStack, serverLevel, player, pos, level.getBlockState(pos), event.getFace());
 				if (!selected) {
 					level.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);

@@ -493,8 +493,10 @@ public class SpectrumClientEventListeners {
 		Player player = client.player;
 		BlockPos lookingAtPos = hitResult.getBlockPos();
 		Block lookingAtBlock = world.getBlockState(lookingAtPos).getBlock();
+		ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(staffStack);
 		Optional<Block> exchangeBlock = ConstructorsStaffItem.getBlockToDisplay(staffStack, player, lookingAtBlock);
-		if (player == null || exchangeBlock.isEmpty() || exchangeBlock.get() == lookingAtBlock) {
+		if (player == null || exchangeBlock.isEmpty()
+				|| (exchangeBlock.get() == lookingAtBlock && buildingMode != ConstructorsStaffItem.BuildingMode.BLOCK_EXCHANGING_VOLUMETRIC)) {
 			return false;
 		}
 
@@ -506,13 +508,17 @@ public class SpectrumClientEventListeners {
 		int itemCountInInventory = Integer.MAX_VALUE;
 		long inkLimit = Integer.MAX_VALUE;
 		if (!player.isCreative()) {
-			Inventory playerInventory = player.getInventory();
-			itemCountInInventory = playerInventory.countItem(exchangeBlockItem);
-			for (int i = 0; i < playerInventory.getContainerSize(); i++) {
-				ItemStack currentStack = playerInventory.getItem(i);
-				ItemProvider itemProvider = ItemProviderRegistry.getProvider(currentStack);
-				if (itemProvider != null) {
-					itemCountInInventory += itemProvider.getItemCount(player, currentStack, exchangeBlockItem);
+			if (selectionMode == ConstructorsStaffItem.BlockSelectionMode.RANDOM_HOTBAR) {
+				itemCountInInventory = ConstructorsStaffItem.getHotbarBlockCount(player);
+			} else {
+				Inventory playerInventory = player.getInventory();
+				itemCountInInventory = playerInventory.countItem(exchangeBlockItem);
+				for (int i = 0; i < playerInventory.getContainerSize(); i++) {
+					ItemStack currentStack = playerInventory.getItem(i);
+					ItemProvider itemProvider = ItemProviderRegistry.getProvider(currentStack);
+					if (itemProvider != null) {
+						itemCountInInventory += itemProvider.getItemCount(player, currentStack, exchangeBlockItem);
+					}
 				}
 			}
 			int inkCost = staff.getInkCost();

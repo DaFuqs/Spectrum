@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T16:12:18.6676046	Tags for minecraft:item mod id spectrum
+// 1.21.1	2026-12-20T18:08:25.2095245	Tags for minecraft:item mod id spectrum
 d18346e907fd9cc71e7d575dc72e0c57b6904abb data/ad_astra/tags/item/destroyed_in_space.json
 03fc2e9535817c714c11740d9c5d36f84388610b data/curios/tags/item/belt.json
 ccfe78c5852eb6948fb6137bc8e4437931b7a84d data/curios/tags/item/face.json
@@ -32,6 +32,8 @@ dfac925814388472c4f43f4dfe5dd1a6a52b3740 data/c/tags/item/foods/fruit.json
 3401640b4e9a10989a9c66b60a589f8801657e24 data/c/tags/item/foods/trifle.json
 727a4768a8c3a7c6cb2bcfab85ea2525071e9fd7 data/c/tags/item/foods/vegetable.json
 a9ed514fe3a026701be5ca3e711e621eb8a9e704 data/c/tags/item/gems.json
+ad3a97d4c821e0faaabb925e9e1967d266cdb682 data/c/tags/item/gems/citrine.json
+d2a5481a5cfe1f670c18ba29e37708fb28892b5b data/c/tags/item/gems/topaz.json
 69b71fd3f9ff1250bf89f42fd33fe1b977b2f5e2 data/c/tags/item/glass_blocks.json
 7abb985bcf4c1c3d7a1cbcb7cc036a21e48f6c84 data/c/tags/item/glass_panes.json
 9f2634ea09c2f64af48d74ba550d2744a805369e data/c/tags/item/grains.json

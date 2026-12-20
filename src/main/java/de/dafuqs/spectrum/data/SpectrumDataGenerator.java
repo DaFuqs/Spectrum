@@ -17,6 +17,7 @@ public class SpectrumDataGenerator {
 		if (event.includeServer()) {
 			event.createDatapackRegistryObjects(
 					new RegistrySetBuilder()
+							.add(Registries.DAMAGE_TYPE, SpectrumDamageTypeBootstrap::bootstrap)
 							.add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap)
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap),
 					SpectrumBiomeModifierBootstrap::addConditions);

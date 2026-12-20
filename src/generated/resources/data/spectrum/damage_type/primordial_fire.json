@@ -1,6 +1,6 @@
 {
+  "effects": "burning",
   "exhaustion": 0.0,
   "message_id": "spectrum_primordial_fire",
-  "scaling": "never",
-  "effects": "burning"
+  "scaling": "never"
 }

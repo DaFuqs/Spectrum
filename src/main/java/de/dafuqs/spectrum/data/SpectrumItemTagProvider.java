@@ -1351,7 +1351,7 @@ public class SpectrumItemTagProvider extends SpectrumTagsProvider<Item> {
 		addTag(SpectrumItemTags.ENCHANTABLE_RESONANCE, false, appender -> {
 			appender.addTag(ItemTags.MINING_ENCHANTABLE);
 			appender.add(SpectrumItems.ENDER_SPLICE.getKey());
-			appender.add(SpectrumItems.EXCHANGING_STAFF.getKey());
+			appender.add(SpectrumItems.ARCHITECTS_STAFF.getKey());
 			appender.add(SpectrumItems.OMNI_ACCELERATOR.getKey());
 		});
 		addTag(SpectrumItemTags.ENCHANTABLE_SERENDIPITY_REEL, false, appender -> {

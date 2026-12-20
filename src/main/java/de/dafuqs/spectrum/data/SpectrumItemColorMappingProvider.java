@@ -841,7 +841,7 @@ public class SpectrumItemColorMappingProvider extends SpectrumColorMappingProvid
 			SpectrumItems.ASH_FLAKES.get(),
 			SpectrumItems.MILKY_RESIN.get(),
 			SpectrumItems.CONSTRUCTORS_STAFF.get(),
-			SpectrumItems.EXCHANGING_STAFF.get(),
+			SpectrumItems.ARCHITECTS_STAFF.get(),
 			SpectrumItems.BLOCK_FLOODER.get()
 		);
 	}

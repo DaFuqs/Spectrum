@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T21:06:05.8662109	Tags for minecraft:item mod id spectrum
+// 1.21.1	2026-12-20T16:12:18.6676046	Tags for minecraft:item mod id spectrum
 d18346e907fd9cc71e7d575dc72e0c57b6904abb data/ad_astra/tags/item/destroyed_in_space.json
 03fc2e9535817c714c11740d9c5d36f84388610b data/curios/tags/item/belt.json
 ccfe78c5852eb6948fb6137bc8e4437931b7a84d data/curios/tags/item/face.json
@@ -227,7 +227,7 @@ b49142baf846ee014fc5466432d39badf17a1d51 data/spectrum/tags/item/enchantable/ind
 52a5e38c4c9a317948c7e5eb66a9ab2ca85f025f data/spectrum/tags/item/enchantable/inventory_insertion.json
 528161b06a78bbeb3467ea30b8cfd9196b8c9cdf data/spectrum/tags/item/enchantable/pest_control.json
 528161b06a78bbeb3467ea30b8cfd9196b8c9cdf data/spectrum/tags/item/enchantable/razing.json
-11c2a5bf1bbc7da3550958ba519489324107f607 data/spectrum/tags/item/enchantable/resonance.json
+4608c30260843f24524ff511c9d9c2c70f8a56f6 data/spectrum/tags/item/enchantable/resonance.json
 ed88d920184bf6ae96c019a36cf9901c1b31eecd data/spectrum/tags/item/enchantable/serendipity_reel.json
 8c325af8a2572f7742a7b516b37487d5c8f34401 data/spectrum/tags/item/enchantable/sniping.json
 ef33fe47867ddf73ea085a4d492efc6fa340a225 data/spectrum/tags/item/enchantable/steadfast.json

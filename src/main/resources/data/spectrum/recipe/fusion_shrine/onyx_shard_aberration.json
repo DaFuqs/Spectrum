@@ -7,7 +7,7 @@
   },
   "ingredients": [
     {
-      "item": "spectrum:topaz_shard",
+      "tag": "c:gems/topaz",
       "count": 4
     },
     {
@@ -15,7 +15,7 @@
       "count": 4
     },
     {
-      "item": "spectrum:citrine_shard",
+      "tag": "c:gems/citrine",
       "count": 4
     },
     "spectrum:midnight_aberration"

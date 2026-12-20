@@ -11,7 +11,7 @@
     "SSS"
   ],
   "key": {
-    "C": "spectrum:citrine_shard",
+    "C": "#c:gems/citrine",
     "R": "minecraft:redstone",
     "T": "minecraft:redstone_torch",
     "S": "minecraft:stone"

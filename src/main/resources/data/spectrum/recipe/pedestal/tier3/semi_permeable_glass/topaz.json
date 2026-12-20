@@ -13,7 +13,7 @@
     "GPG"
   ],
   "key": {
-    "S": "spectrum:topaz_shard",
+    "S": "#c:gems/topaz",
     "P": "spectrum:purple_pigment",
     "G": "minecraft:glass"
   },

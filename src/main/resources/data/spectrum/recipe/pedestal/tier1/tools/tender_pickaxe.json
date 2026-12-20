@@ -13,7 +13,7 @@
   ],
   "key": {
     "S": "minecraft:smooth_basalt",
-    "T": "spectrum:topaz_shard",
+    "T": "#c:gems/topaz",
     "M": "spectrum:mermaids_gem"
   },
   "result": {

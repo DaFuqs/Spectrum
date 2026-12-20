@@ -5,9 +5,9 @@
   "colors": {},
   "experience": 4.0,
   "ingredients": [
-    "spectrum:topaz_shard",
+    "#c:gems/topaz",
     "minecraft:amethyst_shard",
-    "spectrum:citrine_shard"
+    "#c:gems/citrine"
   ],
   "result": {
     "id": "spectrum:pedestal_all_basic",

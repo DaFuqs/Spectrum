@@ -13,7 +13,7 @@
   ],
   "key": {
     "B": "minecraft:glass",
-    "C": "spectrum:citrine_shard",
+    "C": "#c:gems/citrine",
     "Q": "#c:gems/quartz",
     "S": "#minecraft:wooden_slabs"
   },

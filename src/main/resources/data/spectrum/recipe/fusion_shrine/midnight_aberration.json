@@ -6,9 +6,9 @@
     "fluid": "spectrum:liquid_crystal"
   },
   "ingredients": [
-    "spectrum:topaz_shard",
+    "#c:gems/topaz",
     "minecraft:amethyst_shard",
-    "spectrum:citrine_shard",
+    "#c:gems/citrine",
     "spectrum:onyx_shard",
     "spectrum:neolith"
   ],

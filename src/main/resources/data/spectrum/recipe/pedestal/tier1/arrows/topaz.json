@@ -11,7 +11,7 @@
     " F "
   ],
   "key": {
-    "T": "spectrum:topaz_shard",
+    "T": "#c:gems/topaz",
     "M": "spectrum:raw_malachite",
     "S": "minecraft:stick",
     "F": "#spectrum:resplendent_feathers"

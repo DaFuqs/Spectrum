@@ -14,9 +14,9 @@
     "C C"
   ],
   "key": {
-    "T": "spectrum:topaz_shard",
+    "T": "#c:gems/topaz",
     "A": "minecraft:amethyst_shard",
-    "C": "spectrum:citrine_shard",
+    "C": "#c:gems/citrine",
     "P": "minecraft:ghast_tear"
   },
   "result": {

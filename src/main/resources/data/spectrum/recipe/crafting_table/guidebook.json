@@ -12,10 +12,10 @@
         "item": "minecraft:amethyst_shard"
       },
       {
-        "item": "spectrum:citrine_shard"
+        "tag": "c:gems/citrine"
       },
       {
-        "item": "spectrum:topaz_shard"
+        "tag": "c:gems/topaz"
       }
     ],
     "B": [

@@ -3,7 +3,7 @@
   "time": 40,
   "experience": 0.1,
   "ingredient1": "#minecraft:leaves",
-  "ingredient2": "spectrum:topaz_shard",
+  "ingredient2": "#c:gems/topaz",
   "center_ingredient": {
     "item": "spectrum:vegetal",
     "count": 1

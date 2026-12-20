@@ -13,7 +13,7 @@
   ],
   "key": {
     "S": "minecraft:smooth_basalt",
-    "C": "spectrum:citrine_shard",
+    "C": "#c:gems/citrine",
     "G": "spectrum:shimmerstone_gem"
   },
   "result": {

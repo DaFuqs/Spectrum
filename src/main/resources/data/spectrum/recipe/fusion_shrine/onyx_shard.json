@@ -6,9 +6,9 @@
     "fluid": "minecraft:lava"
   },
   "ingredients": [
-    "spectrum:topaz_shard",
+    "#c:gems/topaz",
     "minecraft:amethyst_shard",
-    "spectrum:citrine_shard"
+    "#c:gems/citrine"
   ],
   "result": {
     "id": "spectrum:onyx_shard"

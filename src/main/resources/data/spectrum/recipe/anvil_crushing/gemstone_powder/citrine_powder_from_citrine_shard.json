@@ -2,7 +2,7 @@
   "type": "spectrum:anvil_crushing",
   "ingredient": [
     {
-      "item": "spectrum:citrine_shard"
+      "tag": "c:gems/citrine"
     }
   ],
   "crushedItemsPerPointOfDamage": 0.6,

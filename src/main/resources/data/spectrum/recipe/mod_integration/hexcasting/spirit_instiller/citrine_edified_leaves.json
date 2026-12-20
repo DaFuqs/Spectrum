@@ -3,7 +3,7 @@
   "time": 40,
   "experience": 0.1,
   "ingredient1": "#minecraft:leaves",
-  "ingredient2": "spectrum:citrine_shard",
+  "ingredient2": "#c:gems/citrine",
   "center_ingredient": {
     "item": "spectrum:vegetal",
     "count": 1

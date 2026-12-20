@@ -1,7 +1,7 @@
 {
   "type": "neepmeat:grinding",
   "input": {
-    "resource": "spectrum:citrine_shard",
+    "tag": "c:gems/citrine",
     "amount": 1
   },
   "output": {

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_stratine_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_stratine_gem"
+    ]
+  ]
+}

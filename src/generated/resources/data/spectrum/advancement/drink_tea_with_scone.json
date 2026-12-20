@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:collect_amaranth_bushel",
+  "criteria": {
+    "drank_any_tea_with_scone": {
+      "trigger": "spectrum:consumed_paired_food"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth_bushel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.drink_tea_with_scone.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:scone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.drink_tea_with_scone.title"
+    }
+  },
+  "requirements": [
+    [
+      "drank_any_tea_with_scone"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

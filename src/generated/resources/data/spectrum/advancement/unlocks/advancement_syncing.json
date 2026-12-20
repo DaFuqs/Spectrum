@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "built_fusion_shrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_fusion_shrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_shimmerstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_fusion_shrine"
+    ],
+    [
+      "collected_shimmerstone"
+    ],
+    [
+      "collected_four_leaf_clover"
+    ]
+  ]
+}

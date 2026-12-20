@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "collected_stratine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_stratine"
+    ]
+  ]
+}

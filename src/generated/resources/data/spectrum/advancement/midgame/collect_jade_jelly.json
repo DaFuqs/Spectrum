@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/plant_jade_vines",
+  "criteria": {
+    "collected_jade_jelly": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:jade_jelly"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_jade_jelly.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:jade_jelly"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_jade_jelly.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_jade_jelly"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

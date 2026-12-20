@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "built_basic_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_basic_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_basic_pedestal_structure"
+    ]
+  ]
+}

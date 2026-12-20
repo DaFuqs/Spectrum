@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:midgame/apply_divinity",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/apply_divinity"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "have_half_a_heart_with_divinity_active": {
+      "conditions": {
+        "health": {
+          "max": 1.0
+        },
+        "is_alive": true
+      },
+      "trigger": "spectrum:divinity_tick"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.have_half_a_heart_with_divinity.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:divination_heart"
+    },
+    "title": {
+      "translate": "advancements.spectrum.have_half_a_heart_with_divinity.title"
+    }
+  },
+  "requirements": [
+    [
+      "have_half_a_heart_with_divinity_active"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "loot": [
+      "spectrum:advancement_reward/adv_have_half_a_heart_with_divinity"
+    ]
+  }
+}

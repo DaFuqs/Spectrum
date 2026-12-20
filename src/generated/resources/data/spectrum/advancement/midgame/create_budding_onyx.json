@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/harvest_moonstruck_nectar",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "instilled_budding_onyx": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:budding_onyx"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_spirit_instiller"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_budding_onyx.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:budding_onyx"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_budding_onyx.title"
+    }
+  },
+  "requirements": [
+    [
+      "instilled_budding_onyx"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "gotten_radiating_ender": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_radiating_ender"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "obtain_center_ingredient": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:unlocks_bag_of_holding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "placed_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:place_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "placed_pedestal"
+    ],
+    [
+      "obtain_center_ingredient"
+    ],
+    [
+      "gotten_radiating_ender"
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "parent": "spectrum:lategame/collect_paltaeria",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "used": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "minecraft:end_portal_frame",
+                  "spectrum:cracked_end_portal_frame"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "spectrum:perturbed_eye"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.use_perturbed_eye.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:perturbed_eye"
+    },
+    "title": {
+      "translate": "advancements.spectrum.use_perturbed_eye.title"
+    }
+  },
+  "requirements": [
+    [
+      "used"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

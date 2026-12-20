@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_mob_head_using_treasure_hunter",
+  "criteria": {
+    "create_huge_slime": {
+      "conditions": {
+        "size": {
+          "min": 8
+        }
+      },
+      "trigger": "spectrum:slime_sizing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_mob_head_using_treasure_hunter"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_huge_slime.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:slime_block"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_huge_slime.title"
+    }
+  },
+  "requirements": [
+    [
+      "create_huge_slime"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

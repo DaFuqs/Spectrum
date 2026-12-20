@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_gemstone_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_shimmerstone_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_gemstone_shard"
+    ],
+    [
+      "collected_shimmerstone_gem"
+    ]
+  ]
+}

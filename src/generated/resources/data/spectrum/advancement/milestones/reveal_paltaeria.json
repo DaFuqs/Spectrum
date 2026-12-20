@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_complex_pedestal_structure"
+    ]
+  ]
+}

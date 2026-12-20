@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:craft_bottle_of_fading",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_bottle_of_fading"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_vegetal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:vegetal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_vegetal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:vegetal"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_vegetal.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_vegetal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

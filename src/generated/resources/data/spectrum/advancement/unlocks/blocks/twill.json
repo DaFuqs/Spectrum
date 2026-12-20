@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "filled_ink_container": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/fill_ink_container"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_ink": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_ink"
+    ],
+    [
+      "collected_four_leaf_clover"
+    ],
+    [
+      "filled_ink_container"
+    ]
+  ]
+}

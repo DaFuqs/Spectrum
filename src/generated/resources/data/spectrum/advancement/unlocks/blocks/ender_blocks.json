@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "built_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_basic_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_radiating_ender": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_radiating_ender"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure"
+    ],
+    [
+      "gotten_radiating_ender"
+    ],
+    [
+      "collected_pigment"
+    ]
+  ]
+}

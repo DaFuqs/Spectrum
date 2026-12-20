@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_storm_stone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_head_fusion": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/head_fusion/basic_recipes"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_head_fusion"
+    ],
+    [
+      "collected_storm_stone"
+    ]
+  ]
+}

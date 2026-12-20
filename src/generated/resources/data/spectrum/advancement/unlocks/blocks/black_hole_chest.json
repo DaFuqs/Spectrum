@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_stratine_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "reached_midgame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_stratine_gem"
+    ],
+    [
+      "reached_midgame"
+    ]
+  ]
+}

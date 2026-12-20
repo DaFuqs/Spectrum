@@ -1,0 +1,53 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_poisonous_vodka": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:infused_beverage",
+            "predicates": {
+              "spectrum:infused_beverage": {
+                "variant": "poisonous_vodka"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_poisonous_vodka.description"
+    },
+    "hidden": true,
+    "icon": {
+      "components": {
+        "spectrum:infused_beverage": {
+          "color": 14938088,
+          "variant": "poisonous_vodka"
+        }
+      },
+      "count": 1,
+      "id": "spectrum:infused_beverage"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_poisonous_vodka.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_poisonous_vodka"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

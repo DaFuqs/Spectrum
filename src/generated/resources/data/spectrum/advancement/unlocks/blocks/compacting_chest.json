@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "placed_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:place_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "placed_pedestal"
+    ],
+    [
+      "collected_shard"
+    ]
+  ]
+}

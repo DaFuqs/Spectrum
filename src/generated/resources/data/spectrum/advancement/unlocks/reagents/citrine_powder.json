@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_citrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_complex_reagents"
+    ],
+    [
+      "collected_citrine"
+    ]
+  ]
+}

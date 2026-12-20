@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_dragonbone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_gray_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/gray"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_light_gray_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/light_gray"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_gray_pigment"
+    ],
+    [
+      "collected_light_gray_pigment"
+    ],
+    [
+      "collected_dragonbone"
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_suspicious_brew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:suspicious_brew"
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_suspicious_brew.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:suspicious_brew"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_suspicious_brew.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_suspicious_brew"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

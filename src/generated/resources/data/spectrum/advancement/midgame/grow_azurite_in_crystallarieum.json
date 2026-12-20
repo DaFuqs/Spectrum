@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "grew_azurite_in_crystallarieum": {
+      "conditions": {
+        "grown_block": {
+          "blocks": "spectrum:azurite_cluster"
+        }
+      },
+      "trigger": "spectrum:crystallarieum_growing"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.grow_azurite_in_crystallarieum.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_azurite"
+    },
+    "title": {
+      "translate": "advancements.spectrum.grow_azurite_in_crystallarieum.title"
+    }
+  },
+  "requirements": [
+    [
+      "grew_azurite_in_crystallarieum"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "collected_myceylon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_myceylon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_prickly_bayleaf": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_prickly_bayleaf"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "confirmed_drinking_age": {
+      "conditions": {
+        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_titration_barrel"
+    ],
+    [
+      "collected_myceylon"
+    ],
+    [
+      "collected_prickly_bayleaf"
+    ],
+    [
+      "confirmed_drinking_age"
+    ]
+  ]
+}

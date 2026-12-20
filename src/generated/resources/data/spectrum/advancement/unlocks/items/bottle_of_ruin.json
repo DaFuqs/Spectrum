@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_azurite_advancement": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midnight_chip_advancement": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midnight_chip_advancement"
+    ],
+    [
+      "has_azurite_advancement"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "broken_spawner_with_resonance_tool": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/break_spawner_with_resonance_tool"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "broken_spawner_with_resonance_tool"
+    ]
+  ]
+}

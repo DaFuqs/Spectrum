@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_blood_orchid_petal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_resonant_lily": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_resonant_lily"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_spirit_instiller": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_resonant_lily"
+    ],
+    [
+      "collected_blood_orchid_petal"
+    ],
+    [
+      "unlocked_spirit_instiller"
+    ]
+  ]
+}

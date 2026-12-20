@@ -1,0 +1,55 @@
+{
+  "criteria": {
+    "apply_eternal_slumber": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/eternal_slumber"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_nectardew": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_night_salts": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:night_salts"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "built_complex_pedestal_structure"
+    ],
+    [
+      "collected_nectardew"
+    ],
+    [
+      "collected_pure_resource"
+    ],
+    [
+      "apply_eternal_slumber"
+    ],
+    [
+      "has_night_salts"
+    ]
+  ]
+}

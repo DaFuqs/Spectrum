@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "collected_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "created_onyx_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "eat_sprout": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:nightdew_sprout"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "unlocked_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_complex_reagents"
+    ],
+    [
+      "collected_neolith"
+    ],
+    [
+      "created_onyx_shard"
+    ],
+    [
+      "eat_sprout"
+    ]
+  ]
+}

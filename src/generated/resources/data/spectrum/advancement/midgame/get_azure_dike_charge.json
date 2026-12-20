@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "max_azure_dike_charge": {
+      "trigger": "spectrum:azure_dike_charge_change"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_azure_dike_charge.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:azure_dike_ring"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_azure_dike_charge.title"
+    }
+  },
+  "requirements": [
+    [
+      "max_azure_dike_charge"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "collected_radiating_ender": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_radiating_ender"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_radiating_ender"
+    ]
+  ]
+}

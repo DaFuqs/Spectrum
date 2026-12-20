@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/enter_liquid_crystal",
+  "criteria": {
+    "dipped_something_into_liquid_crystal": {
+      "conditions": {
+        "fluid": {
+          "fluids": "#spectrum:liquid_crystal"
+        }
+      },
+      "trigger": "spectrum:fluid_dipping"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.dip_something_into_liquid_crystal.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:liquid_crystal_bucket"
+    },
+    "title": {
+      "translate": "advancements.spectrum.dip_something_into_liquid_crystal.title"
+    }
+  },
+  "requirements": [
+    [
+      "dipped_something_into_liquid_crystal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

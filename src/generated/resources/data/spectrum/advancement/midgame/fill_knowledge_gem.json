@@ -1,0 +1,53 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "filled": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:knowledge_gem",
+            "predicates": {
+              "spectrum:stored_experience": {
+                "min": 10000
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fill_knowledge_gem.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "components": {
+        "spectrum:stored_experience": 10000
+      },
+      "count": 1,
+      "id": "spectrum:knowledge_gem"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fill_knowledge_gem.title"
+    }
+  },
+  "requirements": [
+    [
+      "filled"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 1
+  }
+}

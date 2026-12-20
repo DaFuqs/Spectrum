@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "built_advanced_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_stratine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_advanced_structure"
+    ],
+    [
+      "collected_stratine"
+    ]
+  ]
+}

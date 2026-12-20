@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "built_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_dragonbone_chunk": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_dragonbone_chunk"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_gray_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/gray"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_bottle_of_ruin": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/craft_bottle_of_ruin"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_enchanting_structure"
+    ],
+    [
+      "collected_gray_pigment"
+    ],
+    [
+      "crafted_bottle_of_ruin"
+    ],
+    [
+      "collected_dragonbone_chunk"
+    ]
+  ]
+}

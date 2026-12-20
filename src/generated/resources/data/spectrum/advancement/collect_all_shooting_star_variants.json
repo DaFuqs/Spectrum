@@ -1,0 +1,94 @@
+{
+  "parent": "spectrum:collect_star_fragment",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_star_fragment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_colorful_shooting_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:colorful_shooting_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_fiery_shooting_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:fiery_shooting_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_gemstone_shooting_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:gemstone_shooting_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_glistering_shooting_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:glistering_shooting_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pristine_shooting_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pristine_shooting_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_all_shooting_star_variants.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:gemstone_shooting_star"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_all_shooting_star_variants.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_glistering_shooting_star"
+    ],
+    [
+      "has_fiery_shooting_star"
+    ],
+    [
+      "has_colorful_shooting_star"
+    ],
+    [
+      "has_pristine_shooting_star"
+    ],
+    [
+      "has_gemstone_shooting_star"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

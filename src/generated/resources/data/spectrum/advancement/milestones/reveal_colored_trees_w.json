@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_colored_sapling": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_colored_sapling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_colored_sapling"
+    ],
+    [
+      "build_complex_pedestal_structure"
+    ]
+  ]
+}

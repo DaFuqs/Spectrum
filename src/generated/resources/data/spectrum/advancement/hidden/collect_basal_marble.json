@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_basal_marble": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:basal_marbles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_basal_marble"
+    ]
+  ]
+}

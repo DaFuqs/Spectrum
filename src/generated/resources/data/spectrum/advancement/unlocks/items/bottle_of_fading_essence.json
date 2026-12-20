@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "collected_incandescent_essence": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_incandescent_essence"
+    ]
+  ]
+}

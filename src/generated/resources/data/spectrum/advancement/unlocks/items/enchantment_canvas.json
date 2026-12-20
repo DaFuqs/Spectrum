@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_phantom_membrane": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_purple_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_purple_pigment"
+    ],
+    [
+      "collected_phantom_membrane"
+    ]
+  ]
+}

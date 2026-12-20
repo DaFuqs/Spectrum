@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_dragonbone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pyrite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pyrite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_pyrite"
+    ],
+    [
+      "collected_dragonbone"
+    ]
+  ]
+}

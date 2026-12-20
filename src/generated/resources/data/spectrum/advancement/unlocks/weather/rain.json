@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "built_fusion_shrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_fusion_shrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_fusion_shrine"
+    ],
+    [
+      "collected_mermaids_gem"
+    ]
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "criteria": {
+    "apply_calming": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/calming"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_nectardew": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_purple_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_star_fragment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_star_fragment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_ink": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_complex_pedestal_structure"
+    ],
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_purple_pigment"
+    ],
+    [
+      "collected_nectardew"
+    ],
+    [
+      "collected_pure_resource"
+    ],
+    [
+      "collected_star_fragment"
+    ],
+    [
+      "apply_calming"
+    ],
+    [
+      "unlocked_ink"
+    ]
+  ]
+}

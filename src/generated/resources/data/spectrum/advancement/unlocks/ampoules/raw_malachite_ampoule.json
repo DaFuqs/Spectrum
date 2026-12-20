@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_malachite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_malachite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_paltaeria": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "struck_up_hummingstone_hymn": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/strike_up_hummingstone_hymn"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_complex_pedestal_structure"
+    ],
+    [
+      "collected_malachite"
+    ],
+    [
+      "collected_paltaeria"
+    ],
+    [
+      "struck_up_hummingstone_hymn"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "broken_cracked_dragonbone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_memories": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/memories"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_memories"
+    ],
+    [
+      "broken_cracked_dragonbone"
+    ]
+  ]
+}

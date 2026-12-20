@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "crafted_using_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_using_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_using_pedestal"
+    ]
+  ]
+}

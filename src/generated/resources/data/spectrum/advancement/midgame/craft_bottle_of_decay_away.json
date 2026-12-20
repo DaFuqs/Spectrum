@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bottle_of_decay_away"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_bottle_of_decay_away.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bottle_of_decay_away"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_bottle_of_decay_away.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

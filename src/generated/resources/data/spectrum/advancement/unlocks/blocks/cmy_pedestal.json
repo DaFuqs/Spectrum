@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_all_basic_shards": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_shards"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_using_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_using_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_all_basic_shards"
+    ],
+    [
+      "crafted_using_pedestal"
+    ]
+  ]
+}

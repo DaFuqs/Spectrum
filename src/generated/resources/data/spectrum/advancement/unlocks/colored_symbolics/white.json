@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_white_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/white"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_white_pigment"
+    ]
+  ]
+}

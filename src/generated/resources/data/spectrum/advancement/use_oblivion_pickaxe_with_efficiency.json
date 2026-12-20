@@ -1,0 +1,53 @@
+{
+  "parent": "spectrum:collect_quitoxic_reeds",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "used_oblivion_pickaxe_with_efficiency": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:oblivion_pickaxe",
+          "predicates": {
+            "minecraft:enchantments": [
+              {
+                "enchantments": "minecraft:efficiency"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:item_durability_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.use_oblivion_pickaxe_with_efficiency.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:efficiency": 1
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:oblivion_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.spectrum.use_oblivion_pickaxe_with_efficiency.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_oblivion_pickaxe_with_efficiency"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "spectrum:lategame/enter_dream_gate",
+  "criteria": {
+    "found_poisoners_handbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/poisoners_handbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/enter_dream_gate"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_poisoners_handbook.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:poisoners_handbook"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_poisoners_handbook.title"
+    }
+  },
+  "requirements": [
+    [
+      "found_poisoners_handbook"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

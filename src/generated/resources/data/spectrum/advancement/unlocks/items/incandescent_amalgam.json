@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "collected_incandescent_essence": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_midnight_solution": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/midnight_solution"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_titration_barrel"
+    ],
+    [
+      "collected_quitoxic_reeds"
+    ],
+    [
+      "collected_incandescent_essence"
+    ],
+    [
+      "unlocked_midnight_solution"
+    ]
+  ]
+}

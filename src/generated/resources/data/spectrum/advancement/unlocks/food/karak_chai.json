@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collect_milky_resin": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_milky_resin"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collect_nightdew": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_nightdew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collect_nightdew"
+    ],
+    [
+      "collect_milky_resin"
+    ],
+    [
+      "unlocked_potion_workshop"
+    ]
+  ]
+}

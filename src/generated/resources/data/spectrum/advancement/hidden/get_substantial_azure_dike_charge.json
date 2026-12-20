@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/get_azure_dike_charge"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "max_azure_dike_charge": {
+      "trigger": "spectrum:azure_dike_charge_change"
+    }
+  },
+  "requirements": [
+    [
+      "max_azure_dike_charge"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

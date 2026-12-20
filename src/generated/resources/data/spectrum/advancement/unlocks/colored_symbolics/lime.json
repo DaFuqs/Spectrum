@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_lime_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/lime"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lime_pigment"
+    ]
+  ]
+}

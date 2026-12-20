@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_malachite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_malachite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "plucked_resplendent_feather": {
+      "conditions": {
+        "advancement_identifier": "spectrum:pluck_resplendent_feather"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_malachite"
+    ],
+    [
+      "plucked_resplendent_feather"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "built_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_advanced_pedestal_structure"
+    ],
+    [
+      "collected_moonstone"
+    ]
+  ]
+}

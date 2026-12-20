@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "collected_onyx": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pigment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:brown_pigment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_onyx"
+    ],
+    [
+      "has_pigment"
+    ]
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "parent": "spectrum:midgame/fill_ink_container",
+  "criteria": {
+    "built_cinderhearth_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:cinderhearth"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "built_cinderhearth_structure_without_lava": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:cinderhearth_without_lava_structure"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/fill_ink_container"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_cinderhearth_structure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:cinderhearth"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_cinderhearth_structure.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_cinderhearth_structure",
+      "built_cinderhearth_structure_without_lava"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

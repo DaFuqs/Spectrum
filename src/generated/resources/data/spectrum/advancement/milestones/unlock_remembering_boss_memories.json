@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "reached_endgame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:__wip"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_memories": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/memories"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_memories"
+    ],
+    [
+      "reached_endgame"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_topaz": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_complex_reagents"
+    ],
+    [
+      "collected_topaz"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "immunity": {
+      "conditions": {
+        "effects": {
+          "spectrum:immunity": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "immunity"
+    ]
+  ]
+}

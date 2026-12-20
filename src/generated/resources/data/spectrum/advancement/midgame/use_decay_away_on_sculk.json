@@ -1,0 +1,59 @@
+{
+  "parent": "spectrum:midgame/craft_bottle_of_decay_away",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/craft_bottle_of_decay_away"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "used_decay_away_on_sculk": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "minecraft:sculk",
+                  "minecraft:sculk_vein",
+                  "minecraft:sculk_catalyst",
+                  "minecraft:sculk_shrieker",
+                  "minecraft:sculk_sensor"
+                ]
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "spectrum:bottle_of_decay_away"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.use_decay_away_on_sculk.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:sculk_sensor"
+    },
+    "title": {
+      "translate": "advancements.spectrum.use_decay_away_on_sculk.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_decay_away_on_sculk"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

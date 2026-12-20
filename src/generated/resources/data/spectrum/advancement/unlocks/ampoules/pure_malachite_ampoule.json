@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_paltaeria_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_malachite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "grew_malachite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/grow_malachite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_raw_malachite_ampoule": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/ampoules/raw_malachite_ampoule"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_raw_malachite_ampoule"
+    ],
+    [
+      "collected_paltaeria_gem"
+    ],
+    [
+      "grew_malachite_in_crystallarieum"
+    ]
+  ]
+}

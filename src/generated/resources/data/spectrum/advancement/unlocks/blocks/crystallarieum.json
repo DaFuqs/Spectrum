@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_bismuth_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_ink": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_bismuth_crystal"
+    ],
+    [
+      "built_complex_pedestal_structure"
+    ],
+    [
+      "collected_pigment"
+    ],
+    [
+      "unlocked_ink"
+    ]
+  ]
+}

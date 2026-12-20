@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_bismuth_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_nether_star": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/nether_star"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_glass_crest_tools": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/malachite/glass_crest_tools"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_glass_crest_tools"
+    ],
+    [
+      "collected_nether_star"
+    ],
+    [
+      "collected_bismuth_crystal"
+    ]
+  ]
+}

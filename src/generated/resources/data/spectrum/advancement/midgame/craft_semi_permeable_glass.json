@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "crafted_semi_permeable_glass": {
+      "conditions": {
+        "item": {
+          "items": "#spectrum:semi_permeable_glass"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_semi_permeable_glass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:topaz_semi_permeable_glass"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_semi_permeable_glass.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_semi_permeable_glass"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

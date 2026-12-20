@@ -1,0 +1,87 @@
+{
+  "criteria": {
+    "found_conservatory_remnant": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_amethyst_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_citrine_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_mermaids_gem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:mermaids_gem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_nightdew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:nightdew_sprout"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_radiating_ender": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:radiating_ender"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_topaz_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "background": "spectrum:textures/gui/advancement_background.png",
+    "description": {
+      "translate": "advancements.spectrum.spectrum.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_basic_amethyst"
+    },
+    "title": {
+      "translate": "advancements.spectrum.spectrum.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_amethyst_shard",
+      "has_citrine_shard",
+      "has_topaz_shard",
+      "has_nightdew",
+      "has_mermaids_gem",
+      "has_radiating_ender",
+      "found_conservatory_remnant"
+    ]
+  ],
+  "rewards": {
+    "loot": [
+      "spectrum:advancement_reward/adv_spectrum"
+    ]
+  }
+}

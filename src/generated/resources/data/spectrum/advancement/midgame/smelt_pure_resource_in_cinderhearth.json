@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/build_cinderhearth_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_cinderhearth_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "smelted_pure_resource_in_cinderhearth": {
+      "conditions": {
+        "input": {
+          "items": "#spectrum:pure_resources"
+        }
+      },
+      "trigger": "spectrum:cinderhearth_smelting"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.smelt_pure_resource_in_cinderhearth.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_iron"
+    },
+    "title": {
+      "translate": "advancements.spectrum.smelt_pure_resource_in_cinderhearth.title"
+    }
+  },
+  "requirements": [
+    [
+      "smelted_pure_resource_in_cinderhearth"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

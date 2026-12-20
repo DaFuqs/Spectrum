@@ -1,0 +1,36 @@
+{
+  "parent": "spectrum:lategame/collect_nectardew",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "survived_fatal_slumber": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.survive_fatal_slumber.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:evernectar"
+    },
+    "title": {
+      "translate": "advancements.spectrum.survive_fatal_slumber.title"
+    }
+  },
+  "requirements": [
+    [
+      "survived_fatal_slumber"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

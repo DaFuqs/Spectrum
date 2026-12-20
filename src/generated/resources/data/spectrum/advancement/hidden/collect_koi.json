@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "has_koi": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:koi",
+              "spectrum:bucket_of_koi"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "interacted_with_koi": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/entity_interact/koi"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "interacted_with_koi",
+      "has_koi"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "collected_blazing_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_blazing_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_frostbite_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_blazing_crystal",
+      "collected_frostbite_crystal"
+    ]
+  ]
+}

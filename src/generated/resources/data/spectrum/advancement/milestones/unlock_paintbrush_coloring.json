@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "collected_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_pigment"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:midgame/manifest_memory",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/manifest_memory"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "hatch_egg_laying_wooly_pig": {
+      "conditions": {
+        "manifested_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spectrum:egg_laying_wooly_pig"
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:memory_manifesting"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.remember_egg_laying_wooly_pig.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:egg_laying_wooly_pig_head"
+    },
+    "title": {
+      "translate": "advancements.spectrum.remember_egg_laying_wooly_pig.title"
+    }
+  },
+  "requirements": [
+    [
+      "hatch_egg_laying_wooly_pig"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

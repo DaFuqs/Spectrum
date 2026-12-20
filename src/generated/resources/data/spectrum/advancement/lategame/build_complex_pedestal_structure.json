@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/craft_moonstone_pedestal",
+  "criteria": {
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:pedestal_complex"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/craft_moonstone_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_complex_pedestal_structure.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:chiseled_polished_basalt"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_complex_pedestal_structure.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

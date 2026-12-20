@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_rock_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:rock_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_rock_crystal"
+    ]
+  ]
+}

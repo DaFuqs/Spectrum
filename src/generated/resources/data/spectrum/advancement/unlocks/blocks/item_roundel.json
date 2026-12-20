@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_shimmerstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "entered_color_mixing_conservatory_remnant": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_color_mixing_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_shimmerstone"
+    ],
+    [
+      "entered_color_mixing_conservatory_remnant"
+    ]
+  ]
+}

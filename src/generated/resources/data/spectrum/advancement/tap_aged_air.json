@@ -1,0 +1,43 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_titration_barrel": {
+      "conditions": {
+        "age_ingame_days": {
+          "min": 64
+        },
+        "ingredient_count": {
+          "max": 0
+        }
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_aged_air.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:titration_barrel"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_aged_air.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_titration_barrel"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

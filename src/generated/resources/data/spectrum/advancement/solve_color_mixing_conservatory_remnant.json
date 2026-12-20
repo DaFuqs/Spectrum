@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:enter_color_mixing_conservatory_remnant",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_color_mixing_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "opened_color_mixing_preservation_chest": {
+      "conditions": {
+        "loot_table": "spectrum:chests/color_combinations_cmy",
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {}
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_generates_container_loot"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.solve_color_mixing_conservatory_remnant.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:preservation_chest"
+    },
+    "title": {
+      "translate": "advancements.spectrum.solve_color_mixing_conservatory_remnant.title"
+    }
+  },
+  "requirements": [
+    [
+      "opened_color_mixing_preservation_chest"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

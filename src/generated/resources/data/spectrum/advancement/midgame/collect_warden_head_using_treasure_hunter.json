@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_mob_head_using_treasure_hunter",
+  "criteria": {
+    "dropped_warden_head": {
+      "conditions": {
+        "tags": [
+          "spectrum:warden_head"
+        ]
+      },
+      "trigger": "spectrum:loot_function_trigger"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_mob_head_using_treasure_hunter"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_warden_head_using_treasure_hunter.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:warden_head"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_warden_head_using_treasure_hunter.title"
+    }
+  },
+  "requirements": [
+    [
+      "dropped_warden_head"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

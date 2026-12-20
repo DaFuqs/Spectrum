@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "collected_azurite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_paltaeria_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_white_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/white"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_paltaeria_gem"
+    ],
+    [
+      "collected_white_pigment"
+    ],
+    [
+      "collected_azurite"
+    ]
+  ]
+}

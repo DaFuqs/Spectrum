@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:collect_amaranth_bushel",
+  "criteria": {
+    "crafted_star_candy_variant": {
+      "conditions": {
+        "item": {
+          "items": [
+            "spectrum:sugary_star_candy",
+            "spectrum:gleaming_star_candy",
+            "spectrum:enchanted_star_candy",
+            "spectrum:magnificent_star_candy"
+          ]
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth_bushel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_star_candy_variant.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:gleaming_star_candy"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_star_candy_variant.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_star_candy_variant"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

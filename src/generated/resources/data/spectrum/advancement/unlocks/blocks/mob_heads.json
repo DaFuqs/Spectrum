@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "unlocked_memory_to_head_recipe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/memory_to_head"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_treasure_hunter": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/enchantments/treasure_hunter"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_treasure_hunter",
+      "unlocked_memory_to_head_recipe"
+    ]
+  ]
+}

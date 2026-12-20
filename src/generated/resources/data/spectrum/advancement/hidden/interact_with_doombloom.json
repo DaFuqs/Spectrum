@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_doombloom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:doombloom_seed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "interacted_with_doombloom": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:doombloom"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "requirements": [
+    [
+      "interacted_with_doombloom",
+      "has_doombloom"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

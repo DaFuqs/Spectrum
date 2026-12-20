@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "confirmed_drinking_age": {
+      "conditions": {
+        "confirmation": "confirm_drinking_age"
+      },
+      "trigger": "spectrum:confirmation_button_pressed"
+    }
+  },
+  "requirements": [
+    [
+      "confirmed_drinking_age"
+    ]
+  ]
+}

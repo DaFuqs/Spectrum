@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "built_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_light_gray_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/light_gray"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_paltaeria": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_enchanting_structure"
+    ],
+    [
+      "collected_light_gray_pigment"
+    ],
+    [
+      "collected_paltaeria"
+    ]
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "parent": "spectrum:craft_magnificent_star_candy",
+  "criteria": {
+    "enchanted_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:enchanted_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "gleaming_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:gleaming_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_star_candy_variant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "magnificent_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:magnificent_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "mellow_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:mellow_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "sugary_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:sugary_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.consume_all_star_candy_variants.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:enchanted_star_candy"
+    },
+    "title": {
+      "translate": "advancements.spectrum.consume_all_star_candy_variants.title"
+    }
+  },
+  "requirements": [
+    [
+      "sugary_star_candy"
+    ],
+    [
+      "mellow_star_candy"
+    ],
+    [
+      "gleaming_star_candy"
+    ],
+    [
+      "enchanted_star_candy"
+    ],
+    [
+      "magnificent_star_candy"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

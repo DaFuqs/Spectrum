@@ -1,0 +1,53 @@
+{
+  "parent": "spectrum:midgame/collect_blood_orchid_petal",
+  "criteria": {
+    "apply_dinivity": {
+      "conditions": {
+        "effects": {
+          "spectrum:divinity": {}
+        },
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:midgame/collect_blood_orchid_petal": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:effects_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.apply_divinity.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:freigeist"
+    },
+    "title": {
+      "translate": "advancements.spectrum.apply_divinity.title"
+    }
+  },
+  "requirements": [
+    [
+      "apply_dinivity"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

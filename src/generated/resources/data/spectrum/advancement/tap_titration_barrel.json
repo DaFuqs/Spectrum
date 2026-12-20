@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:collect_pigment",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_titration_barrel": {
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_titration_barrel.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:titration_barrel"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_titration_barrel.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_titration_barrel"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

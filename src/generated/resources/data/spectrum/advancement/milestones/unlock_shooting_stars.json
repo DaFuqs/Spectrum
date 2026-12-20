@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "crafted_something_brown": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_something_brown"
+    ]
+  ]
+}

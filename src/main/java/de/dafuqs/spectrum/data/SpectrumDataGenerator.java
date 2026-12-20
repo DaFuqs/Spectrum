@@ -22,6 +22,7 @@ public class SpectrumDataGenerator {
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap),
 					SpectrumBiomeModifierBootstrap::addConditions);
 
+			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumBlockTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumItemTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumEntityTypeTagProvider(output, event.getLookupProvider(), existingFileHelper));

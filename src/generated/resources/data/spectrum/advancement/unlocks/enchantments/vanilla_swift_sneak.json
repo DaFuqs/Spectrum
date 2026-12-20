@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "built_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_enchanting_structure"
+    ],
+    [
+      "collected_neolith"
+    ]
+  ]
+}

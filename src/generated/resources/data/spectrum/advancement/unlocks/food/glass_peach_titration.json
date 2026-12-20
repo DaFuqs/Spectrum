@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_glass_peach": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_glass_peach"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "confirmed_drinking_age": {
+      "conditions": {
+        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_titration_barrel"
+    ],
+    [
+      "confirmed_drinking_age"
+    ],
+    [
+      "collected_glass_peach"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "spectrum:solve_dike_gate_conservatory_remnant",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_dike_gate_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "placed_moonstone_in_conservatory_remnants": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.place_moonstone_in_conservatory_remnants.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:moonstone_block"
+    },
+    "title": {
+      "translate": "advancements.spectrum.place_moonstone_in_conservatory_remnants.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_moonstone_in_conservatory_remnants"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

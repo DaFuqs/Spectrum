@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:midgame/fill_ink_container",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/fill_ink_container"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "killed_entity_with_ink_projectile": {
+      "trigger": "spectrum:ink_projectile_killing"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.kill_entity_with_ink_projectile.description"
+    },
+    "icon": {
+      "components": {
+        "spectrum:ink_color": "spectrum:red"
+      },
+      "count": 1,
+      "id": "spectrum:paintbrush"
+    },
+    "title": {
+      "translate": "advancements.spectrum.kill_entity_with_ink_projectile.title"
+    }
+  },
+  "requirements": [
+    [
+      "killed_entity_with_ink_projectile"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

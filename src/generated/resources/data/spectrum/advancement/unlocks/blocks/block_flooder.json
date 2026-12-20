@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_cyan_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_green_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/green"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_cyan_pigment"
+    ],
+    [
+      "collected_green_pigment"
+    ],
+    [
+      "collected_mermaids_gem"
+    ]
+  ]
+}

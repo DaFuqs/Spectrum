@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_cyan_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_glowblocks": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/glowblocks/any_glowblock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_glowblocks"
+    ],
+    [
+      "has_cyan_pigment"
+    ]
+  ]
+}

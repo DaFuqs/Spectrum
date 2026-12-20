@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:collect_radiating_ender",
+  "criteria": {
+    "enter_ender_glass": {
+      "conditions": {
+        "block": "spectrum:ender_glass"
+      },
+      "trigger": "minecraft:enter_block"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_radiating_ender"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enter_ender_glass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:ender_glass"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enter_ender_glass.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_ender_glass"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

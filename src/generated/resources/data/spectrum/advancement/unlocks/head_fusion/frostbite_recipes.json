@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_frostbite_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_head_fusion": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/head_fusion/basic_recipes"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_head_fusion"
+    ],
+    [
+      "collected_frostbite_resource"
+    ]
+  ]
+}

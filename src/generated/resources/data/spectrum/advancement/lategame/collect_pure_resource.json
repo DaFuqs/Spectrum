@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pure_resource": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:pure_resources"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_pure_resource.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_iron"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_pure_resource.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_pure_resource"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

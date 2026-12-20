@@ -1,0 +1,49 @@
+{
+  "parent": "spectrum:midgame/plant_jade_vines",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "used_bottle_on_grown_jade_vines": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:jade_vines",
+                "state": {
+                  "age": "7"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.harvest_moonstruck_nectar.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:moonstruck_nectar"
+    },
+    "title": {
+      "translate": "advancements.spectrum.harvest_moonstruck_nectar.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_bottle_on_grown_jade_vines"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

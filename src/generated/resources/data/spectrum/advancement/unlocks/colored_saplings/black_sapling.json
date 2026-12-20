@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_onyx_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_vegetal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_vegetal"
+    ],
+    [
+      "collected_onyx_shard"
+    ]
+  ]
+}

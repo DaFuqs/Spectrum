@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "divinity": {
+      "conditions": {
+        "effects": {
+          "spectrum:divinity": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "divinity"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "collected_brown_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/brown"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_phantom_membrane": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_stardust": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stardust"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_stardust"
+    ],
+    [
+      "collected_phantom_membrane"
+    ],
+    [
+      "collected_brown_pigment"
+    ]
+  ]
+}

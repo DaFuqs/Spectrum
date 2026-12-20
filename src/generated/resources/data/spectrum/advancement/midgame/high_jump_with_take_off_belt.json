@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:midgame/collect_storm_stone",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "high_jump": {
+      "conditions": {
+        "charges": 8
+      },
+      "trigger": "spectrum:take_off_belt_jump"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.high_jump_with_take_off_belt.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:take_off_belt"
+    },
+    "title": {
+      "translate": "advancements.spectrum.high_jump_with_take_off_belt.title"
+    }
+  },
+  "requirements": [
+    [
+      "high_jump"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

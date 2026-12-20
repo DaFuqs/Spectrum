@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_any_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_shimmerstone_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_shimmerstone_gem"
+    ],
+    [
+      "has_any_pigment"
+    ]
+  ]
+}

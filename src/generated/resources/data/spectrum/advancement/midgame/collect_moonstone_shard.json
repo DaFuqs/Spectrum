@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "backwards_compat_proxy": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "backwards_compat_proxy"
+    ]
+  ]
+}

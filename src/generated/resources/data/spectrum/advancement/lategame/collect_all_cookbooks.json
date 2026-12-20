@@ -1,0 +1,77 @@
+{
+  "parent": "spectrum:lategame/collect_one_cookbook",
+  "criteria": {
+    "collected_brewers_handbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/brewers_handbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_imbrifer_cookbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/imbrifer_cookbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_imperial_cookbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/imperial_cookbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_melochites_cookbook_vol_1": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_melochites_cookbook_vol_2": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_one_cookbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_all_cookbooks.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:imbrifer_cookbook"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_all_cookbooks.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_brewers_handbook"
+    ],
+    [
+      "collected_imbrifer_cookbook"
+    ],
+    [
+      "collected_imperial_cookbook"
+    ],
+    [
+      "collected_melochites_cookbook_vol_1"
+    ],
+    [
+      "collected_melochites_cookbook_vol_2"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

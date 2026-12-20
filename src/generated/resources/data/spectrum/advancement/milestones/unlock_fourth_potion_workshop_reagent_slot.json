@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "reached_potion_mastery": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/potion_mastery"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "reached_potion_mastery"
+    ]
+  ]
+}

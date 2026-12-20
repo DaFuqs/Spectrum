@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_imbrifer_cookbook": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:imbrifer_cookbook"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_imbrifer_cookbook"
+    ]
+  ]
+}

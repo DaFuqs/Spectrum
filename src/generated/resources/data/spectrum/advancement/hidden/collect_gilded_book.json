@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "gotten_gilded_book": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:gilded_book"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "gotten_gilded_book"
+    ]
+  ]
+}

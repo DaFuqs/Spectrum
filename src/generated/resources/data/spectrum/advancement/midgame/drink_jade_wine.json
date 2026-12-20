@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/plant_jade_vines",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_fermentation_barrel": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:jade_wine"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.drink_jade_wine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:jade_wine"
+    },
+    "title": {
+      "translate": "advancements.spectrum.drink_jade_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_fermentation_barrel"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

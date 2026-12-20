@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent",
+  "criteria": {
+    "brewed_level_four_potion_in_potion_workshop": {
+      "conditions": {
+        "highest_amplifier": {
+          "min": 3
+        },
+        "item": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        },
+        "reagent": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.brew_powerful_potion_in_potion_workshop.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:potion_contents": {
+          "custom_color": 16776960
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "translate": "advancements.spectrum.brew_powerful_potion_in_potion_workshop.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_level_four_potion_in_potion_workshop"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

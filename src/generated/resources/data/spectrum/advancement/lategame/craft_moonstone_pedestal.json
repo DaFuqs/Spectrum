@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:lategame/collect_moonstone",
+  "criteria": {
+    "crafted_moonstone_pedestal": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:pedestal_moonstone"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "interact_with_existing_pedestal": {
+      "conditions": {
+        "location": [
+          {
+            "block": "spectrum:pedestal_moonstone",
+            "condition": "minecraft:block_state_property"
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {}
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_moonstone_pedestal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_moonstone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_moonstone_pedestal.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_moonstone_pedestal",
+      "interact_with_existing_pedestal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

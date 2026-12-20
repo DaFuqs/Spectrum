@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_phantom_membrane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:phantom_membrane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_phantom_membrane"
+    ]
+  ]
+}

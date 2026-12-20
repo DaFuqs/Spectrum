@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "grown_azurite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/grow_azurite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_pastel_network": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/pastel_network/base"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_pastel_network"
+    ],
+    [
+      "grown_azurite_in_crystallarieum"
+    ]
+  ]
+}

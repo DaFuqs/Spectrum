@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "obtained_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_complex_reagents"
+    ],
+    [
+      "obtained_neolith"
+    ]
+  ]
+}

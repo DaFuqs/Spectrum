@@ -1,0 +1,50 @@
+{
+  "parent": "spectrum:midgame/spectrum_midgame",
+  "criteria": {
+    "brewed_potion": {
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        },
+        "reagent": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/spectrum_midgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.brew_potion_in_potion_workshop_using_complex_reagent.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:potion_workshop"
+    },
+    "title": {
+      "translate": "advancements.spectrum.brew_potion_in_potion_workshop_using_complex_reagent.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_potion"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

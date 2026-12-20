@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:remember_kindling",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:remember_kindling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "snipped_resplendent_feather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:resplendent_feathers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.pluck_resplendent_feather.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:resplendent_feather"
+    },
+    "title": {
+      "translate": "advancements.spectrum.pluck_resplendent_feather.title"
+    }
+  },
+  "requirements": [
+    [
+      "snipped_resplendent_feather"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_blackslag": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_blackslag"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_shimmerstone_lights": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/shimmerstone_lights"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_shimmerstone_lights"
+    ],
+    [
+      "collected_blackslag"
+    ]
+  ]
+}

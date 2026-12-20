@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_stratine",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "killed_entity_with_jeopardant_and_half_a_heart": {
+      "conditions": {
+        "health": {
+          "max": 1
+        }
+      },
+      "trigger": "spectrum:jeopardant_kill"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.kill_entity_with_jeopardant_and_half_a_heart.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:jeopardant"
+    },
+    "title": {
+      "translate": "advancements.spectrum.kill_entity_with_jeopardant_and_half_a_heart.title"
+    }
+  },
+  "requirements": [
+    [
+      "killed_entity_with_jeopardant_and_half_a_heart"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

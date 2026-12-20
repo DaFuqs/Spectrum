@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_rock_candy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:rock_candy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_rock_candy"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "built_basic_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_basic_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_ender_eye": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/ender_eye"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_ghast_tear": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/ghast_tear"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_nautilus_shell": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/nautilus_shell"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_phantom_membrane": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_basic_structure"
+    ],
+    [
+      "collected_nautilus_shell",
+      "collected_phantom_membrane",
+      "collected_ender_eye",
+      "collected_ghast_tear"
+    ]
+  ]
+}

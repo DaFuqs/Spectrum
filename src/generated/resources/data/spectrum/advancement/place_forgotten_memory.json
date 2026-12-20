@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:spectrum",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:spectrum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "place_forgotten_memory": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.place_forgotten_memory.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:memory"
+    },
+    "title": {
+      "translate": "advancements.spectrum.place_forgotten_memory.title"
+    }
+  },
+  "requirements": [
+    [
+      "place_forgotten_memory"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

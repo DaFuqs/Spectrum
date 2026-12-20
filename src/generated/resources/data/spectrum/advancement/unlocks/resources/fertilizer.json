@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_ash_flakes": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_ash"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_fissure_plum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_fissure_plum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_milky_resin": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_milky_resin"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_milky_resin"
+    ],
+    [
+      "collected_ash_flakes"
+    ],
+    [
+      "collected_fissure_plum"
+    ]
+  ]
+}

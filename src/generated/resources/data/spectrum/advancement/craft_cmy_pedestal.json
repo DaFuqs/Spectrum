@@ -1,0 +1,71 @@
+{
+  "parent": "spectrum:craft_using_pedestal",
+  "criteria": {
+    "craft_pedestal": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:pedestal_all_basic"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_using_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "interact_with_existing_pedestal": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:craft_using_pedestal": true
+                }
+              }
+            }
+          },
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "spectrum:pedestal_all_basic",
+                  "spectrum:pedestal_onyx",
+                  "spectrum:pedestal_moonstone"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_cmy_pedestal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_all_basic"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_cmy_pedestal.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft_pedestal",
+      "interact_with_existing_pedestal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

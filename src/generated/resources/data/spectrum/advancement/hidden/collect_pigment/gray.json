@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "collected_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pigment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:gray_pigment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_moonstone"
+    ],
+    [
+      "has_pigment"
+    ]
+  ]
+}

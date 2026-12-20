@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "built_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_frostbite_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pyrite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pyrite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_ink": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "built_complex_pedestal_structure"
+    ],
+    [
+      "collected_pyrite"
+    ],
+    [
+      "collected_quitoxic_reeds"
+    ],
+    [
+      "collected_frostbite_resource"
+    ],
+    [
+      "collected_pure_resource"
+    ],
+    [
+      "unlocked_ink"
+    ]
+  ]
+}

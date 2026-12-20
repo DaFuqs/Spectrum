@@ -1,0 +1,74 @@
+{
+  "parent": "spectrum:create_onyx_shard",
+  "criteria": {
+    "craft_pedestal": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:pedestal_onyx"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "interact_with_existing_pedestal": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "spectrum:pedestal_onyx",
+                  "spectrum:pedestal_moonstone"
+                ]
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:create_onyx_shard": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.spectrum.craft_onyx_pedestal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_onyx"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.spectrum.craft_onyx_pedestal.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft_pedestal",
+      "interact_with_existing_pedestal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

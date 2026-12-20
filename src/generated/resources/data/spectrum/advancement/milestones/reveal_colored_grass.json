@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "colored_grass": {
+      "conditions": {
+        "advancement_identifier": "spectrum:color_grass"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "colored_grass"
+    ]
+  ]
+}

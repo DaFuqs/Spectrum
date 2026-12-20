@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "todo": {
+      "conditions": {
+        "advancement_identifier": "spectrum:__wip"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "todo"
+    ]
+  ]
+}

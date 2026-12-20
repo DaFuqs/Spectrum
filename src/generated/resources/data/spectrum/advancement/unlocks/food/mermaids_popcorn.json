@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_cinderhearth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/cinderhearth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_cinderhearth"
+    ],
+    [
+      "collected_mermaids_gem"
+    ]
+  ]
+}

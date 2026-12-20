@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:build_fusion_shrine",
+  "criteria": {
+    "created_onyx": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:onyx_shard"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_fusion_shrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_onyx_shard.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:onyx_shard"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_onyx_shard.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_onyx"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

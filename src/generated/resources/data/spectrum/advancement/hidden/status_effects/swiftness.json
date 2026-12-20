@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "swiftness": {
+      "conditions": {
+        "effects": {
+          "spectrum:swiftness": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "swiftness"
+    ]
+  ]
+}

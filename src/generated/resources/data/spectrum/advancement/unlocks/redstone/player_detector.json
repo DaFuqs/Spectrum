@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_corresponding_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_using_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_quartz": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/quartz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_using_pedestal"
+    ],
+    [
+      "has_quartz"
+    ],
+    [
+      "collected_corresponding_shard"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_refined_pastel_network": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/pastel_network/base_refined"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_refined_pastel_network"
+    ],
+    [
+      "collected_mermaids_gem"
+    ]
+  ]
+}

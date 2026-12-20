@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "collected_shale_clay": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:shale_clays"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_shale_clay"
+    ]
+  ]
+}

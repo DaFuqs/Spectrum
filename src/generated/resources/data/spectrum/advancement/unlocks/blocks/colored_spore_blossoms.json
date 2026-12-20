@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "colored_spore_blossom": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#spectrum:colored_spore_blossoms"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_colored"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:spectrum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "colored_spore_blossom"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

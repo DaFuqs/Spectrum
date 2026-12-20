@@ -1,0 +1,47 @@
+{
+  "parent": "spectrum:midgame/break_decayed_bedrock",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "open_deeper_down_portal_in_nether": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:deeper_down_portal_opening"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.open_deeper_down_portal_in_nether.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:netherite_upgrade_smithing_template"
+    },
+    "title": {
+      "translate": "advancements.spectrum.open_deeper_down_portal_in_nether.title"
+    }
+  },
+  "requirements": [
+    [
+      "open_deeper_down_portal_in_nether"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

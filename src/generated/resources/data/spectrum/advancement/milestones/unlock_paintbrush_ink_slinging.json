@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "filled_ink_container": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/fill_ink_container"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "filled_ink_container"
+    ]
+  ]
+}

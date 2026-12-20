@@ -1,0 +1,120 @@
+{
+  "parent": "spectrum:lategame/collect_pure_resource",
+  "criteria": {
+    "collected_draconic_twinsword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:draconic_twinsword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "collected_dreamflayer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:dreamflayer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "collected_nectar_lance": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:nectar_lance"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "collected_nightfalls_blade": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:nightfalls_blade"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_draconic_twinsword": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/draconic_twinsword"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_dreamflayer": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/dreamflayer"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_nectar_lance": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/nectar_lance"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_nightfalls_blade": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/nightfalls_blade"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_all_legendary_weapons.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:dragon_talon"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_all_legendary_weapons.title"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_draconic_twinsword"
+    ],
+    [
+      "unlocked_nectar_lance"
+    ],
+    [
+      "unlocked_nightfalls_blade"
+    ],
+    [
+      "unlocked_dreamflayer"
+    ],
+    [
+      "collected_draconic_twinsword"
+    ],
+    [
+      "collected_nectar_lance"
+    ],
+    [
+      "collected_nightfalls_blade"
+    ],
+    [
+      "collected_dreamflayer"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

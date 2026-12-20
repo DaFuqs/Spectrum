@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:craft_colored_sapling",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_colored_sapling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_any_pigment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:pigments"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_pigment.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:orange_pigment"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_pigment.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_any_pigment"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

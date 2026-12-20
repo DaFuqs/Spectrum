@@ -67,7 +67,7 @@ public class BlockFlooderProjectile extends ThrowableItemProjectile {
 						blockFlooderBlockEntity.setOwnerUUID(owner.getUUID());
 						blockFlooderBlockEntity.setSourcePos(landingPos);
 						
-						Optional<Block> targetBlock = ExchangeStaffItem.getStoredBlock(getItem());
+						Optional<Block> targetBlock = ConstructorsStaffItem.getSelectedBlock(getItem());
 						if(targetBlock.isPresent()) {
 							Block b = BlockFlooderBlock.removeFromPlayerInventory(owner, targetBlock.get());
 							if(b != null) {

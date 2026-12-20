@@ -190,15 +190,18 @@ public class HudRenderers {
 				poseStack.scale(0.5F, 0.5F, 1F);
 				
 				var textRenderer = client.font;
-				drawContext.renderItem(itemStackToRender, (x + 8) * 2, (y + 8) * 2); // TODO: make this render 2x the size, so it spans all 2 rows of text
+				poseStack.pushPose();
 				poseStack.scale(2F, 2F, 1F);
-				drawContext.drawString(textRenderer, itemStackToRender.getHoverName(), x + 18, y + 8, 0xFFFFFF, false);
+				drawContext.renderItem(itemStackToRender, x + 8, y + 8);
+				poseStack.popPose();
+				poseStack.scale(2F, 2F, 1F);
+				drawContext.drawString(textRenderer, itemStackToRender.getHoverName(), x + 26, y + 8, 0xFFFFFF, false);
 				if (amount == 0) {
-					drawContext.drawString(textRenderer, NONE_TEXT, x + 18, y + 19, 0xDDDDDD, false);
+					drawContext.drawString(textRenderer, NONE_TEXT, x + 26, y + 19, 0xDDDDDD, false);
 				} else if (missingInk) {
-					drawContext.drawString(textRenderer, MISSING_INK_TEXT, x + 18, y + 19, 0xDDDDDD, false);
+					drawContext.drawString(textRenderer, MISSING_INK_TEXT, x + 26, y + 19, 0xDDDDDD, false);
 				} else {
-					drawContext.drawString(textRenderer, amount + "x", x + 18, y + 19, 0xDDDDDD, false);
+					drawContext.drawString(textRenderer, amount + "x", x + 26, y + 19, 0xDDDDDD, false);
 				}
 				poseStack.popPose();
 			}

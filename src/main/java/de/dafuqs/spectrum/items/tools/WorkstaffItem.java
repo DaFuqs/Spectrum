@@ -28,20 +28,22 @@ public class WorkstaffItem extends MultiToolItem implements AoEBreakingTool, Pre
 	protected static final InkAmount BASE_COST_PER_AOE_MINING_RANGE_INCREMENT = new InkAmount(InkColors.WHITE, 3); // TODO: make pricier once ink networking is in
 	
 	public enum GUIToggle {
-		SELECT_SILK_TOUCH("item.spectrum.workstaff.message.silk_touch"),
-		SELECT_FORTUNE("item.spectrum.workstaff.message.fortune"),
-		SELECT_RESONANCE("item.spectrum.workstaff.message.resonance"),
-		SELECT_1x1("item.spectrum.workstaff.message.1x1"),
-		SELECT_3x3("item.spectrum.workstaff.message.3x3"),
-		SELECT_5x5("item.spectrum.workstaff.message.5x5"),
-		ENABLE_RIGHT_CLICK_ACTIONS("item.spectrum.workstaff.message.enabled_right_click_actions"),
-		DISABLE_RIGHT_CLICK_ACTIONS("item.spectrum.workstaff.message.disabled_right_click_actions"),
-		ENABLE_PROJECTILES("item.spectrum.workstaff.message.enabled_projectiles"),
-		DISABLE_PROJECTILES("item.spectrum.workstaff.message.disabled_projectiles");
+		SELECT_SILK_TOUCH(0, "item.spectrum.workstaff.message.silk_touch"),
+		SELECT_FORTUNE(1, "item.spectrum.workstaff.message.fortune"),
+		SELECT_RESONANCE(2, "item.spectrum.workstaff.message.resonance"),
+		SELECT_1x1(3, "item.spectrum.workstaff.message.1x1"),
+		SELECT_3x3(4, "item.spectrum.workstaff.message.3x3"),
+		SELECT_5x5(5, "item.spectrum.workstaff.message.5x5"),
+		ENABLE_RIGHT_CLICK_ACTIONS(6, "item.spectrum.workstaff.message.enabled_right_click_actions"),
+		DISABLE_RIGHT_CLICK_ACTIONS(7, "item.spectrum.workstaff.message.disabled_right_click_actions"),
+		ENABLE_PROJECTILES(8, "item.spectrum.workstaff.message.enabled_projectiles"),
+		DISABLE_PROJECTILES(9, "item.spectrum.workstaff.message.disabled_projectiles");
 		
+		private final int id;
 		private final String triggerText;
 		
-		GUIToggle(String triggerText) {
+		GUIToggle(int id, String triggerText) {
+			this.id = id;
 			this.triggerText = triggerText;
 		}
 		
@@ -49,6 +51,24 @@ public class WorkstaffItem extends MultiToolItem implements AoEBreakingTool, Pre
 			return Component.translatable(triggerText);
 		}
 		
+		public static GUIToggle byId(int id) {
+			return switch (id) {
+				case 0 -> SELECT_SILK_TOUCH;
+				case 1 -> SELECT_FORTUNE;
+				case 2 -> SELECT_RESONANCE;
+				case 3 -> SELECT_1x1;
+				case 4 -> SELECT_3x3;
+				case 5 -> SELECT_5x5;
+				case 6 -> ENABLE_RIGHT_CLICK_ACTIONS;
+				case 7 -> DISABLE_RIGHT_CLICK_ACTIONS;
+				case 8 -> ENABLE_PROJECTILES;
+				default -> DISABLE_PROJECTILES;
+			};
+		}
+		
+		public int getId() {
+			return id;
+		}
 	}
 	
 	public WorkstaffItem(Tier material, int attackDamage, float attackSpeed, Properties settings) {

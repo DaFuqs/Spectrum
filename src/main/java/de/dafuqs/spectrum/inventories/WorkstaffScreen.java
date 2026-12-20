@@ -72,7 +72,7 @@ public class WorkstaffScreen extends QuickNavigationGridScreen<WorkstaffScreenHa
 	}
 	
 	protected static void select(WorkstaffItem.GUIToggle toggle) {
-		PacketDistributor.sendToServer(new WorkstaffToggleSelectedPayload(toggle.ordinal()));
+		PacketDistributor.sendToServer(new QuickNavigationItemSelectedPayload(toggle.getId()));
 		Minecraft client = Minecraft.getInstance();
 		client.level.playSound(null, client.player.blockPosition(), SpectrumSoundEvents.PAINTBRUSH_SELECT, SoundSource.NEUTRAL, 0.6F, 1.0F);
 		client.player.closeContainer();

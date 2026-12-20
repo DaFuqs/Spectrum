@@ -885,10 +885,10 @@
       "spectrum:fusion_shrine_crafting_aborted"
     ]
   },
-  "exchanging_staff_select": {
-    "subtitle": "spectrum.subtitles.exchanging_staff.select",
+  "block_select": {
+    "subtitle": "spectrum.subtitles.block_select",
     "sounds": [
-      "spectrum:exchanging_staff_select"
+      "spectrum:block_select"
     ]
   },
   "pedestal_crafting_finished_generic": {

@@ -8,11 +8,9 @@ import de.dafuqs.spectrum.api.block.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.attachment_types.*;
-import de.dafuqs.spectrum.blocks.end_portal.*;
 import de.dafuqs.spectrum.blocks.idols.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.portal.*;
-import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.dimensions.*;
@@ -59,11 +57,9 @@ import net.minecraft.world.entity.player.*;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
-import net.minecraft.world.item.context.*;
 import net.minecraft.world.item.enchantment.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.gameevent.*;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -87,8 +83,6 @@ import net.neoforged.neoforge.items.*;
 import net.neoforged.neoforge.items.wrapper.*;
 import net.neoforged.neoforgespi.locating.*;
 import org.jspecify.annotations.*;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.*;
 import top.theillusivec4.curios.api.*;
 import top.theillusivec4.curios.api.type.capability.*;
 
@@ -111,29 +105,21 @@ public class SpectrumEventListeners {
 	}
 	
 	@SubscribeEvent
-	public static InteractionResult exchangeBlock(PlayerInteractEvent.LeftClickBlock event) {
-		Level world = event.getLevel();
+	public static InteractionResult selectBuildingStaffBlock(PlayerInteractEvent.LeftClickBlock event) {
+		Level level = event.getLevel();
 		BlockPos pos = event.getPos();
 		Player player = event.getEntity();
-		Direction direction = event.getFace();
 		
-		if (!world.isClientSide() && !player.isSpectator()) {
-			
+		if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START && !event.isCanceled() && level instanceof ServerLevel serverLevel && !player.isSpectator()) {
 			ItemStack mainHandStack = player.getMainHandItem();
-			if (mainHandStack.getItem() instanceof ExchangeStaffItem exchangeStaffItem) {
-				BlockState targetBlockState = world.getBlockState(pos);
-				if (exchangeStaffItem.canInteractWith(targetBlockState, world, pos, player)) {
-					Optional<Block> storedBlock = ExchangeStaffItem.getStoredBlock(player.getMainHandItem());
-					
-					if (storedBlock.isPresent()
-							&& storedBlock.get() != targetBlockState.getBlock()
-							&& storedBlock.get().asItem() != Items.AIR
-							&& ExchangeStaffItem.exchange(world, pos, player, storedBlock.get(), player.getMainHandItem(), true, direction)) {
-						return InteractionResult.SUCCESS;
-					}
+			ConstructorsStaffItem.BlockSelectionMode selectionMode = ConstructorsStaffItem.getBlockSelectionMode(mainHandStack);
+			if (mainHandStack.getItem() instanceof ConstructorsStaffItem constructorsStaffItem && selectionMode == ConstructorsStaffItem.BlockSelectionMode.SELECTED_BLOCK) {
+				boolean selected = constructorsStaffItem.selectBlock(mainHandStack, serverLevel, player, pos, level.getBlockState(pos), event.getFace());
+				if (!selected) {
+					level.playSound(null, player.blockPosition(), SpectrumSoundEvents.USE_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
 				}
-				world.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 1.0F, 1.0F);
-				return InteractionResult.FAIL;
+				event.setCanceled(true);
+				return selected ? InteractionResult.SUCCESS : InteractionResult.FAIL;
 			}
 		}
 		

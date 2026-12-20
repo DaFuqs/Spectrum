@@ -115,6 +115,7 @@ public class SpectrumAdvancements {
 	
 	// Misc
 	public static final ResourceLocation KILLED_MONSTROSITY = SpectrumCommon.locate("lategame/killed_monstrosity");
+	public static final ResourceLocation REPLACE_BLOCK_WITH_ITSELF = SpectrumCommon.locate("midgame/replace_block_with_itself");
 	public static final ResourceLocation ASCEND_KINDLING = SpectrumCommon.locate("ascend_kindling");
 	public static final ResourceLocation BREAK_CRACKED_DRAGONBONE = SpectrumCommon.locate("break_cracked_dragonbone");
 	public static final ResourceLocation COLLECT_HIBERNATING_JADE_VINE_BULB = SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb");

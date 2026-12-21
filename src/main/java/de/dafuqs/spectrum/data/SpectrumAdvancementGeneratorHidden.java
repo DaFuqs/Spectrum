@@ -2,14 +2,22 @@ package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.BlockBrokenCriterion;
 import de.dafuqs.spectrum.progression.advancement.CompletedMultiblockCriterion;
+import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
+import de.dafuqs.spectrum.progression.advancement.AzureDikeChargeCriterion;
+import de.dafuqs.spectrum.progression.advancement.ModUpdatedCriterion;
+import de.dafuqs.spectrum.progression.advancement.*;
 
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -437,7 +445,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumCommon.locate("hidden/instilled_germinated_jade_vine_bulb"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("interacted_with_doombloom", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"spectrum:doombloom\"}}}]}}"));
+		builder.addCriterion("interacted_with_doombloom", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.DOOMBLOOM.get()))).build())))));
 		builder.addCriterion("has_doombloom", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.DOOMBLOOM_SEED.get()).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("interacted_with_doombloom", "has_doombloom"), List.of("gotten_previous"))));

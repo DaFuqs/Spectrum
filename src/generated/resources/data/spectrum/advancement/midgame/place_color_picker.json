@@ -11,17 +11,15 @@
       "conditions": {
         "location": [
           {
-            "condition": "minecraft:any_of",
-            "terms": [
-              {
-                "block": "spectrum:color_picker",
-                "condition": "minecraft:block_state_property"
-              },
-              {
-                "block": "spectrum:vintage_color_picker",
-                "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "spectrum:color_picker",
+                  "spectrum:vintage_color_picker"
+                ]
               }
-            ]
+            }
           }
         ]
       },

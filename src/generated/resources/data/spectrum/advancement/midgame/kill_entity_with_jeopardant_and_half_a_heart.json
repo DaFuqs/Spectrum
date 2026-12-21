@@ -11,7 +11,8 @@
       "conditions": {
         "health": {
           "max": 1
-        }
+        },
+        "killed_entity": []
       },
       "trigger": "spectrum:jeopardant_kill"
     }

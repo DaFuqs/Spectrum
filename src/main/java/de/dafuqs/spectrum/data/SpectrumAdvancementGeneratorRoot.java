@@ -8,9 +8,11 @@ import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.predicate.item.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Blocks;
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.progression.advancement.*;
+import de.dafuqs.spectrum.recipe.potion_workshop.PotionMod;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
@@ -18,6 +20,9 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.advancements.*;
 import net.minecraft.resources.*;
+import net.minecraft.tags.*;
+import de.dafuqs.spectrum.blocks.decoration.PersistentLightBlock;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -530,8 +535,11 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("interact_with_existing_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type_specific\":{\"type\":\"player\",\"advancements\":{\"spectrum:craft_using_pedestal\":true}}}},{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":[\"spectrum:pedestal_all_basic\",\"spectrum:pedestal_onyx\",\"spectrum:pedestal_moonstone\"]}}}]}}"));
-		builder.addCriterion("craft_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:pedestal_all_basic\"}}}"));
+		builder.addCriterion("interact_with_existing_pedestal", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumCommon.locate("craft_using_pedestal"), true).build()).build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_ALL_BASIC.get(), SpectrumBlocks.PEDESTAL_ONYX.get(), SpectrumBlocks.PEDESTAL_MOONSTONE.get()))).build()))
+		)));
+		builder.addCriterion("craft_pedestal", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.PEDESTAL_ALL_BASIC.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_using_pedestal")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("craft_pedestal", "interact_with_existing_pedestal"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("craft_cmy_pedestal"), helper);
@@ -580,8 +588,11 @@ public class SpectrumAdvancementGeneratorRoot {
 			false,
 			false
 		);
-		builder.addCriterion("interact_with_existing_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type_specific\":{\"type\":\"player\",\"advancements\":{\"spectrum:create_onyx_shard\":true}}}}],\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":[\"spectrum:pedestal_onyx\",\"spectrum:pedestal_moonstone\"]}}}]}}"));
-		builder.addCriterion("craft_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:pedestal_onyx\"}}}"));
+		builder.addCriterion("interact_with_existing_pedestal", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumCommon.locate("create_onyx_shard"), true).build()).build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_ONYX.get(), SpectrumBlocks.PEDESTAL_MOONSTONE.get()))).build()))
+		)));
+		builder.addCriterion("craft_pedestal", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.PEDESTAL_ONYX.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("create_onyx_shard")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("craft_pedestal", "interact_with_existing_pedestal"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("craft_onyx_pedestal"), helper);
@@ -679,7 +690,7 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("toggled_light", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"item\":{\"items\":[\"spectrum:radiance_staff\"]},\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":[\"spectrum:persistent_light\"],\"state\":{\"level\":\"1\"}}}}]}}"));
+		builder.addCriterion("toggled_light", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PERSISTENT_LIGHT.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PersistentLightBlock.LEVEL, 1)))).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("build_basic_pedestal_structure")));
 		builder.save(consumer, SpectrumCommon.locate("dark_radiance_staff"), helper);
 		
@@ -777,7 +788,7 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("enter_ender_glass", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:enter_block\",\"conditions\":{\"block\":\"spectrum:ender_glass\"}}"));
+		builder.addCriterion("enter_ender_glass", CriteriaTriggers.ENTER_BLOCK.createCriterion(new EnterBlockTrigger.TriggerInstance(Optional.empty(), Optional.of(SpectrumBlocks.ENDER_GLASS.get().builtInRegistryHolder()), Optional.empty())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_radiating_ender")));
 		builder.save(consumer, SpectrumCommon.locate("enter_ender_glass"), helper);
 		
@@ -1008,7 +1019,7 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			true
 		);
-		builder.addCriterion("placed_incandescent_amalgam", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:incandescent_amalgam\"}]}}"));
+		builder.addCriterion("placed_incandescent_amalgam", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.INCANDESCENT_AMALGAM.get()))).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("tap_titration_barrel")));
 		builder.save(consumer, SpectrumCommon.locate("place_incandescent_amalgam"), helper);
 		
@@ -1040,13 +1051,16 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("interacted_with_existing_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type_specific\":{\"type\":\"player\",\"advancements\":{\"spectrum:create_onyx_shard\":true}}}}],\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"#spectrum:pedestals\"}}}]}}"));
-		builder.addCriterion("used_pedestal1", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_basic_topaz\"}]}}"));
-		builder.addCriterion("used_pedestal2", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_basic_amethyst\"}]}}"));
-		builder.addCriterion("used_pedestal3", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_basic_citrine\"}]}}"));
-		builder.addCriterion("used_pedestal4", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_all_basic\"}]}}"));
-		builder.addCriterion("used_pedestal5", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_onyx\"}]}}"));
-		builder.addCriterion("used_pedestal6", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_moonstone\"}]}}"));
+		builder.addCriterion("interacted_with_existing_pedestal", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumCommon.locate("create_onyx_shard"), true).build()).build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlockTags.PEDESTALS))).build()))
+		)));
+		builder.addCriterion("used_pedestal1", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ.get()))).build())))));
+		builder.addCriterion("used_pedestal2", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST.get()))).build())))));
+		builder.addCriterion("used_pedestal3", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_BASIC_CITRINE.get()))).build())))));
+		builder.addCriterion("used_pedestal4", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_ALL_BASIC.get()))).build())))));
+		builder.addCriterion("used_pedestal5", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_ONYX.get()))).build())))));
+		builder.addCriterion("used_pedestal6", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_MOONSTONE.get()))).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_any_basic_shard")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("interacted_with_existing_pedestal", "used_pedestal1", "used_pedestal2", "used_pedestal3", "used_pedestal4", "used_pedestal5", "used_pedestal6"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("place_pedestal"), helper);

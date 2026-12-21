@@ -8,6 +8,9 @@ import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.predicate.item.*;
+import de.dafuqs.spectrum.blocks.decay.DecayBlock;
+import de.dafuqs.spectrum.components.WithMilkComponent;
+import de.dafuqs.spectrum.recipe.potion_workshop.PotionMod;
 
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.progression.advancement.*;
@@ -17,8 +20,18 @@ import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.advancements.*;
+import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
+import net.minecraft.tags.*;
+import net.minecraft.core.component.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
+import de.dafuqs.spectrum.blocks.jade_vines.JadeVinePlantBlock;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -770,7 +783,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("craft", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:bottle_of_failing\"}}}"));
+		builder.addCriterion("craft", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumItems.BOTTLE_OF_FAILING.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_stratine")));
 		builder.save(consumer, SpectrumCommon.locate("midgame/craft_bottle_of_failing"), helper);
 		
@@ -978,7 +991,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			true
 		);
-		builder.addCriterion("drank_tea_with_milk", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":[\"spectrum:restoration_tea\",\"spectrum:glistering_jelly_tea\",\"spectrum:demon_tea\",\"spectrum:golden_bristle_tea\"],\"components\":{\"spectrum:with_milk\":{}}}}}"));
+		builder.addCriterion("drank_tea_with_milk", ConsumeItemTrigger.TriggerInstance.usedItem(ItemPredicate.Builder.item().of(SpectrumItems.RESTORATION_TEA.get(), SpectrumItems.GLISTERING_JELLY_TEA.get(), SpectrumItems.DEMON_TEA.get(), SpectrumItems.GOLDEN_BRISTLE_TEA.get()).hasComponents(DataComponentPredicate.builder().expect(SpectrumDataComponentTypes.WITH_MILK.get(), new WithMilkComponent()).build())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_stratine")));
 		builder.save(consumer, SpectrumCommon.locate("midgame/drink_tea_with_milk"), helper);
 		
@@ -1457,7 +1470,10 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("used_jade_vines_on_fence", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:placed_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:jade_vine_roots\"}],\"item\":{\"items\":[\"spectrum:germinated_jade_vine_bulb\"]}}}"));
+		builder.addCriterion("used_jade_vines_on_fence", CriteriaTriggers.PLACED_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(AllOfCondition.allOf(
+			LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.JADE_VINE_ROOTS.get()))),
+			MatchTool.toolMatches(ItemPredicate.Builder.item().of(SpectrumItems.GERMINATED_JADE_VINE_BULB.get()))
+		).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/build_spirit_instiller_structure")));
 		builder.save(consumer, SpectrumCommon.locate("midgame/plant_jade_vines"), helper);
 		
@@ -1698,7 +1714,10 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			true
 		);
-		builder.addCriterion("used_decay_away_on_sculk", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":[\"minecraft:sculk\",\"minecraft:sculk_vein\",\"minecraft:sculk_catalyst\",\"minecraft:sculk_shrieker\",\"minecraft:sculk_sensor\"]}}},{\"condition\":\"minecraft:match_tool\",\"predicate\":{\"items\":[\"spectrum:bottle_of_decay_away\"]}}]}}"));
+		builder.addCriterion("used_decay_away_on_sculk", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(AllOfCondition.allOf(
+			LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(Blocks.SCULK, Blocks.SCULK_VEIN, Blocks.SCULK_CATALYST, Blocks.SCULK_SHRIEKER, Blocks.SCULK_SENSOR))),
+			MatchTool.toolMatches(ItemPredicate.Builder.item().of(SpectrumItems.BOTTLE_OF_DECAY_AWAY.get()))
+		).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/craft_bottle_of_decay_away")));
 		builder.save(consumer, SpectrumCommon.locate("midgame/use_decay_away_on_sculk"), helper);
 		

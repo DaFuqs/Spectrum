@@ -23,7 +23,7 @@
           }
         ]
       },
-      "trigger": "minecraft:item_used_on_block"
+      "trigger": "minecraft:placed_block"
     }
   },
   "display": {

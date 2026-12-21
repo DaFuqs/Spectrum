@@ -2,12 +2,27 @@
   "parent": "spectrum:midgame/upgrade_pastel_node",
   "criteria": {
     "applied_pure_bloodstone": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_bloodstone"
+        }
+      },
       "trigger": "spectrum:pastel_node_upgrade"
     },
     "applied_pure_malachite": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_malachite"
+        }
+      },
       "trigger": "spectrum:pastel_node_upgrade"
     },
     "applied_resonance_shard": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:resonance_shard"
+        }
+      },
       "trigger": "spectrum:pastel_node_upgrade"
     },
     "gotten_previous": {

@@ -11,8 +11,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:incandescent_amalgam",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:incandescent_amalgam"
+              }
+            }
           }
         ]
       },

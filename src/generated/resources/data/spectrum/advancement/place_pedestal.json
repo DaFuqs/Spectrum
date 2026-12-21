@@ -40,8 +40,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_basic_topaz",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_basic_topaz"
+              }
+            }
           }
         ]
       },
@@ -51,8 +55,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_basic_amethyst",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_basic_amethyst"
+              }
+            }
           }
         ]
       },
@@ -62,8 +70,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_basic_citrine",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_basic_citrine"
+              }
+            }
           }
         ]
       },
@@ -73,8 +85,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_all_basic",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_all_basic"
+              }
+            }
           }
         ]
       },
@@ -84,8 +100,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_onyx",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_onyx"
+              }
+            }
           }
         ]
       },
@@ -95,8 +115,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_moonstone",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_moonstone"
+              }
+            }
           }
         ]
       },

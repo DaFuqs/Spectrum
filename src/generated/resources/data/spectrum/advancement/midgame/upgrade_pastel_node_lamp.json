@@ -2,6 +2,11 @@
   "parent": "spectrum:midgame/upgrade_pastel_node",
   "criteria": {
     "applied_resonance_shard": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_glowstone"
+        }
+      },
       "trigger": "spectrum:pastel_node_upgrade"
     },
     "gotten_previous": {

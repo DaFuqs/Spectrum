@@ -11,8 +11,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:glistering_melon_stem",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:glistering_melon_stem"
+              }
+            }
           }
         ]
       },

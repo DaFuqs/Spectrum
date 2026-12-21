@@ -19,15 +19,12 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:pedestal_moonstone",
-            "condition": "minecraft:block_state_property"
-          }
-        ],
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {}
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:pedestal_moonstone"
+              }
+            }
           }
         ]
       },

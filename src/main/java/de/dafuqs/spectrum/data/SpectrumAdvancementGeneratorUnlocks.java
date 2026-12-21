@@ -4,6 +4,7 @@ import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.progression.advancement.*;
 import de.dafuqs.revelationary.advancement_criteria.AdvancementCountCriterion;
+import de.dafuqs.revelationary.api.advancements.AdvancementCriteria;
 import net.minecraft.world.item.*;
 import net.minecraft.advancements.critereon.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
@@ -1607,7 +1608,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("unlocked_pastel_network", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/pastel_network/base")));
-		builder.addCriterion("has_any_advanced_pastel_network_advancement", new AdvancementCountCriterion().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("midgame/create_big_pastel_network"), SpectrumCommon.locate("midgame/create_pastel_network_using_every_node_type"), SpectrumCommon.locate("midgame/upgrade_pastel_node_throughput")), MinMaxBounds.Ints.atLeast(1))));
+		builder.addCriterion("has_any_advanced_pastel_network_advancement", AdvancementCriteria.ADVANCEMENT_COUNT.get().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("midgame/create_big_pastel_network"), SpectrumCommon.locate("midgame/create_pastel_network_using_every_node_type"), SpectrumCommon.locate("midgame/upgrade_pastel_node_throughput")), MinMaxBounds.Ints.atLeast(1))));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/pastel_network/unlock_pastel_node_coloring"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -2111,7 +2112,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.addCriterion("unlocked_liquid_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/blocks/liquid_crystal")));
 		builder.addCriterion("collected_azurite", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_azurite")));
 		builder.addCriterion("unlocked_basic_ink_storage_items", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/items/basic_ink_storage_items")));
-		builder.addCriterion("equipped_three_trinkets", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:trinket_change\",\"conditions\":{\"spectrum_count\":{\"min\":3}}}"));
+		builder.addCriterion("equipped_three_trinkets", SpectrumAdvancementCriteria.TRINKET_CHANGE.createCriterion(new TrinketChangeCriterion.Conditions(Optional.empty(), List.of(), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.atLeast(3))));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/trinkets/pigment_palette"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();

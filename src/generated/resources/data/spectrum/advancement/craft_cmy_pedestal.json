@@ -19,18 +19,6 @@
       "conditions": {
         "location": [
           {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type_specific": {
-                "type": "minecraft:player",
-                "advancements": {
-                  "spectrum:craft_using_pedestal": true
-                }
-              }
-            }
-          },
-          {
             "condition": "minecraft:location_check",
             "predicate": {
               "block": {
@@ -39,6 +27,20 @@
                   "spectrum:pedestal_onyx",
                   "spectrum:pedestal_moonstone"
                 ]
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:craft_using_pedestal": true
+                }
               }
             }
           }

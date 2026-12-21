@@ -11,15 +11,26 @@
       "conditions": {
         "location": [
           {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": "spectrum:jade_vines",
-                "state": {
-                  "age": "7"
+            "condition": "minecraft:all_of",
+            "terms": [
+              {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "spectrum:jade_vines",
+                    "state": {
+                      "age": "7"
+                    }
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "minecraft:glass_bottle"
                 }
               }
-            }
+            ]
           }
         ]
       },

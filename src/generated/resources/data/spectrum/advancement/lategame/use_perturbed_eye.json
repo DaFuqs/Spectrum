@@ -11,21 +11,26 @@
       "conditions": {
         "location": [
           {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "minecraft:end_portal_frame",
-                  "spectrum:cracked_end_portal_frame"
-                ]
+            "condition": "minecraft:all_of",
+            "terms": [
+              {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": [
+                      "minecraft:end_portal_frame",
+                      "spectrum:cracked_end_portal_frame"
+                    ]
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "spectrum:perturbed_eye"
+                }
               }
-            }
-          },
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": "spectrum:perturbed_eye"
-            }
+            ]
           }
         ]
       },

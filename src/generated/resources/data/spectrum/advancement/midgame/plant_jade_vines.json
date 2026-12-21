@@ -11,8 +11,23 @@
       "conditions": {
         "location": [
           {
-            "block": "spectrum:jade_vine_roots",
-            "condition": "minecraft:block_state_property"
+            "condition": "minecraft:all_of",
+            "terms": [
+              {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "spectrum:jade_vine_roots"
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "spectrum:germinated_jade_vine_bulb"
+                }
+              }
+            ]
           }
         ]
       },

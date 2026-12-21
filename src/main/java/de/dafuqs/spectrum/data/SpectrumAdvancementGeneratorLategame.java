@@ -9,15 +9,25 @@ import net.minecraft.world.item.Rarity;
 
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.BlockBrokenCriterion;
 import de.dafuqs.spectrum.progression.advancement.CompletedMultiblockCriterion;
 import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
+import de.dafuqs.spectrum.progression.advancement.*;
+import de.dafuqs.revelationary.advancement_criteria.*;
+import de.dafuqs.revelationary.api.advancements.AdvancementCriteria;
 
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.*;
+import net.minecraft.resources.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -328,7 +338,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("has_collected_enough_hints", new AdvancementCountCriterion().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("break_cracked_dragonbone"), SpectrumCommon.locate("lategame/visit_all_deeper_down_biomes"), SpectrumCommon.locate("lategame/revive_black_sludge_plant"), SpectrumCommon.locate("lategame/find_excavation_site"), SpectrumCommon.locate("lategame/find_forgotten_city"), SpectrumCommon.locate("lategame/reached_dd_floor"), SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn"), SpectrumCommon.locate("lategame/collect_moonstone")), MinMaxBounds.Ints.atLeast(5))));
+		builder.addCriterion("has_collected_enough_hints", AdvancementCriteria.ADVANCEMENT_COUNT.get().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("break_cracked_dragonbone"), SpectrumCommon.locate("lategame/visit_all_deeper_down_biomes"), SpectrumCommon.locate("lategame/revive_black_sludge_plant"), SpectrumCommon.locate("lategame/find_excavation_site"), SpectrumCommon.locate("lategame/find_forgotten_city"), SpectrumCommon.locate("lategame/reached_dd_floor"), SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn"), SpectrumCommon.locate("lategame/collect_moonstone")), MinMaxBounds.Ints.atLeast(5))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/find_forgotten_city")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/collect_enough_hints"), helper);
 		

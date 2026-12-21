@@ -1,6 +1,7 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.api.ink.color.*;
+import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullType;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,7 +60,11 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		registerModelGroup37();
 		registerModelGroup38();
 		registerModelGroup39();
+		registerHandheldModels();
 		registerColorModels();
+		registerClusterModels();
+		registerMediumBudModels();
+		registerSkullModels();
 	}
 
 	private void registerColorModels() {
@@ -101,6 +106,94 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			withExistingParent(modLoc("stripped_" + colorName + "_log").toString(), modLoc("block/stripped_" + colorName + "_log"));
 			withExistingParent(modLoc("stripped_" + colorName + "_wood").toString(), modLoc("block/stripped_" + colorName + "_wood"));
 		}
+	}
+
+	private void registerSkullModels() {
+		for (SpectrumSkullType type : SpectrumSkullType.values()) {
+			withExistingParent(modLoc(type.getSerializedName() + "_head").toString(), mcLoc("item/template_skull"));
+		}
+	}
+
+	private void registerHandheldModels() {
+		handheldItem(SpectrumItems.ARCHITECTS_STAFF.get());
+		handheldItem(SpectrumItems.BEDROCK_AXE.get());
+		handheldItem(SpectrumItems.BEDROCK_HOE.get());
+		handheldItem(SpectrumItems.BEDROCK_PICKAXE.get());
+		handheldItem(SpectrumItems.BEDROCK_SHOVEL.get());
+		handheldItem(SpectrumItems.BEDROCK_SWORD.get());
+		withExistingParent(modLoc("bedrock_fishing_rod").toString(), mcLoc("item/handheld_rod")).texture("layer0", "item/bedrock_fishing_rod");
+		getBuilder("bedrock_fishing_rod").override()
+				.predicate(ResourceLocation.parse("minecraft:cast"), 1.0F)
+				.model(getExistingFile(modLoc("item/bedrock_fishing_rod_cast"))).end();
+		handheldItem(SpectrumItems.CONSTRUCTORS_STAFF.get());
+		withExistingParent(modLoc("draconic_twinsword_phantom").toString(), mcLoc("item/handheld")).texture("layer0", "item/draconic_twinsword_phantom");
+		withExistingParent(modLoc("dragon_talon_phantom").toString(), mcLoc("item/handheld")).texture("layer0", "item/dragon_talon_phantom");
+		handheldItem(SpectrumItems.DRAGONRENDING_PICKAXE.get());
+		withExistingParent(modLoc("lagoon_rod").toString(), mcLoc("item/handheld_rod")).texture("layer0", "item/lagoon_rod");
+		getBuilder("lagoon_rod").override()
+				.predicate(ResourceLocation.parse("minecraft:cast"), 1.0F)
+				.model(getExistingFile(modLoc("item/lagoon_rod_cast"))).end();
+		handheldItem(SpectrumItems.LUCKY_PICKAXE.get());
+		withExistingParent(modLoc("molten_rod").toString(), mcLoc("item/handheld_rod")).texture("layer0", "item/molten_rod");
+		getBuilder("molten_rod").override()
+				.predicate(ResourceLocation.parse("minecraft:cast"), 1.0F)
+				.model(getExistingFile(modLoc("item/molten_rod_cast"))).end();
+		handheldItem(SpectrumItems.MULTITOOL.get());
+		handheldItem(SpectrumItems.NATURES_STAFF.get());
+		withExistingParent(modLoc("natures_staff_use").toString(), mcLoc("item/handheld")).texture("layer0", "item/natures_staff");
+		getBuilder("natures_staff").override()
+				.predicate(ResourceLocation.parse("minecraft:in_use"), 1.0F)
+				.model(getBuilder("natures_staff_use")).end();
+		handheldItem(SpectrumItems.NIGHTFALLS_BLADE.get());
+		handheldItem(SpectrumItems.OBLIVION_PICKAXE.get());
+		handheldItem(SpectrumItems.PAINTBRUSH.get());
+		withExistingParent(modLoc("paintbrush_tinted").toString(), mcLoc("item/handheld"))
+				.texture("layer0", "item/paintbrush")
+				.texture("layer1", "item/paintbrush_tint");
+		getBuilder("paintbrush").override()
+				.predicate(ResourceLocation.parse("minecraft:has_ink_color"), 1.0F)
+				.model(getBuilder("paintbrush_tinted")).end();
+		handheldItem(SpectrumItems.PIPE_BOMB.get());
+		handheldItem(modLoc("pipe_bomb_armed"));
+		getBuilder("pipe_bomb").override()
+				.predicate(ResourceLocation.parse("minecraft:armed"), 1.0F)
+				.model(getBuilder("pipe_bomb_armed")).end();
+		handheldItem(SpectrumItems.RADIANCE_STAFF.get());
+		withExistingParent(modLoc("radiance_staff_use").toString(), mcLoc("item/handheld")).texture("layer0", "item/radiance_staff");
+		getBuilder("radiance_staff").override()
+				.predicate(ResourceLocation.parse("minecraft:in_use"), 1.0F)
+				.model(getBuilder("radiance_staff_use")).end();
+		handheldItem(SpectrumItems.RAZOR_FALCHION.get());
+		handheldItem(SpectrumItems.RESONANT_PICKAXE.get());
+		handheldItem(SpectrumItems.STAFF_OF_REMEMBRANCE.get());
+		handheldItem(modLoc("staff_of_remembrance_use"));
+		getBuilder("staff_of_remembrance").override()
+				.predicate(ResourceLocation.parse("minecraft:in_use"), 1.0F)
+				.model(getBuilder("staff_of_remembrance_use")).end();
+		handheldItem(SpectrumItems.TENDER_PICKAXE.get());
+	}
+
+	private void registerClusterModels() {
+		for (String gemstone : List.of(
+				"azurite", "bismuth", "bloodstone", "certus_quartz", "citrine", "coal", "copper", "diamond", "echo", "emerald", "fluix", "globette",
+				"globette_end", "globette_nether", "glowstone", "gold", "iron", "lapis", "malachite", "moonstone", "netherite_scrap", "onyx", "prismarine",
+				"quartz", "redstone", "topaz", "zinc"
+		)) {
+			registerClusterModel("small_" + gemstone + "_bud", "small_bud");
+			registerClusterModel("large_" + gemstone + "_bud", "large_bud");
+			registerClusterModel(gemstone + "_cluster", "cluster");
+		}
+	}
+
+	private void registerMediumBudModels() {
+		for (String gemstone : List.of("citrine", "moonstone", "onyx", "topaz")) {
+			registerClusterModel("medium_" + gemstone + "_bud", "medium_bud");
+		}
+	}
+
+	private void registerClusterModel(String name, String template) {
+		withExistingParent(modLoc(name).toString(), modLoc("templates_item/" + template))
+				.texture("layer0", "block/" + name);
 	}
 
 	private void registerModelGroup00() {

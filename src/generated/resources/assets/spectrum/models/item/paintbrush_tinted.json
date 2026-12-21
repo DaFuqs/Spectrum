@@ -1,5 +1,5 @@
 {
-  "parent": "item/handheld",
+  "parent": "minecraft:item/handheld",
   "textures": {
     "layer0": "spectrum:item/paintbrush",
     "layer1": "spectrum:item/paintbrush_tint"

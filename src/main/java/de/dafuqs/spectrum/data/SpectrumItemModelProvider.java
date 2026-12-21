@@ -60,6 +60,8 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		registerModelGroup37();
 		registerModelGroup38();
 		registerModelGroup39();
+		registerSpawnEggModels();
+		registerBannerPatternModels();
 		registerHandheldModels();
 		registerColorModels();
 		registerClusterModels();
@@ -77,34 +79,64 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		}
 		for (InkColor color : colors) {
 			String colorName = color.getID().getPath();
-			withExistingParent(modLoc(colorName + "_block").toString(), modLoc("block/" + colorName + "_block"));
+			simpleBlockItem(modLoc(colorName + "_block"));
 			withExistingParent(modLoc(colorName + "_button").toString(), modLoc("block/" + colorName + "_button_inventory"));
-			withExistingParent(modLoc(colorName + "_chiseled_preservation_stone").toString(), modLoc("block/" + colorName + "_chiseled_preservation_stone"));
+			simpleBlockItem(modLoc(colorName + "_chiseled_preservation_stone"));
 			basicItem(BuiltInRegistries.ITEM.get(modLoc(colorName + "_door")));
 			withExistingParent(modLoc(colorName + "_fence").toString(), modLoc("block/" + colorName + "_fence_inventory"));
-			withExistingParent(modLoc(colorName + "_fence_gate").toString(), modLoc("block/" + colorName + "_fence_gate"));
-			withExistingParent(modLoc(colorName + "_glowblock").toString(), modLoc("block/" + colorName + "_glowblock"));
-			withExistingParent(modLoc(colorName + "_grass_block").toString(), modLoc("block/" + colorName + "_grass_block"));
+			simpleBlockItem(modLoc(colorName + "_fence_gate"));
+			simpleBlockItem(modLoc(colorName + "_glowblock"));
+			simpleBlockItem(modLoc(colorName + "_grass_block"));
 			withExistingParent(modLoc(colorName + "_hanging_sign").toString(), mcLoc("item/generated")).texture("layer0", "item/" + colorName + "_hanging_sign");
-			withExistingParent(modLoc(colorName + "_lamp").toString(), modLoc("block/" + colorName + "_lamp"));
-			withExistingParent(modLoc(colorName + "_leaves").toString(), modLoc("block/" + colorName + "_leaves"));
-			withExistingParent(modLoc(colorName + "_log").toString(), modLoc("block/" + colorName + "_log"));
+			simpleBlockItem(modLoc(colorName + "_lamp"));
+			simpleBlockItem(modLoc(colorName + "_leaves"));
+			simpleBlockItem(modLoc(colorName + "_log"));
 			basicItem(BuiltInRegistries.ITEM.get(modLoc(colorName + "_pigment")));
-			withExistingParent(modLoc(colorName + "_planks").toString(), modLoc("block/" + colorName + "_planks"));
-			withExistingParent(modLoc(colorName + "_pressure_plate").toString(), modLoc("block/" + colorName + "_pressure_plate"));
+			simpleBlockItem(modLoc(colorName + "_planks"));
+			simpleBlockItem(modLoc(colorName + "_pressure_plate"));
 			withExistingParent(modLoc(colorName + "_sapling").toString(), mcLoc("item/generated")).texture("layer0", "block/" + colorName + "_sapling");
 			withExistingParent(modLoc(colorName + "_short_grass").toString(), mcLoc("item/generated")).texture("layer0", "block/" + colorName + "_short_grass");
 			withExistingParent(modLoc(colorName + "_sign").toString(), mcLoc("item/generated")).texture("layer0", "item/" + colorName + "_sign");
-			withExistingParent(modLoc(colorName + "_slab").toString(), modLoc("block/" + colorName + "_slab"));
-			withExistingParent(modLoc(colorName + "_spore_blossom").toString(), modLoc("block/" + colorName + "_spore_blossom"));
-			withExistingParent(modLoc(colorName + "_stairs").toString(), modLoc("block/" + colorName + "_stairs"));
+			simpleBlockItem(modLoc(colorName + "_slab"));
+			simpleBlockItem(modLoc(colorName + "_spore_blossom"));
+			simpleBlockItem(modLoc(colorName + "_stairs"));
 			withExistingParent(modLoc(colorName + "_symbolic_basalt").toString(), modLoc("block/" + colorName + "_symbolic_basalt_1"));
 			withExistingParent(modLoc(colorName + "_symbolic_calcite").toString(), modLoc("block/" + colorName + "_symbolic_calcite_1"));
 			withExistingParent(modLoc(colorName + "_tall_grass").toString(), mcLoc("item/generated")).texture("layer0", "block/" + colorName + "_tall_grass_top");
 			withExistingParent(modLoc(colorName + "_trapdoor").toString(), modLoc("block/" + colorName + "_trapdoor_bottom"));
-			withExistingParent(modLoc(colorName + "_wood").toString(), modLoc("block/" + colorName + "_wood"));
-			withExistingParent(modLoc("stripped_" + colorName + "_log").toString(), modLoc("block/stripped_" + colorName + "_log"));
-			withExistingParent(modLoc("stripped_" + colorName + "_wood").toString(), modLoc("block/stripped_" + colorName + "_wood"));
+			simpleBlockItem(modLoc(colorName + "_wood"));
+			simpleBlockItem(modLoc("stripped_" + colorName + "_log"));
+			simpleBlockItem(modLoc("stripped_" + colorName + "_wood"));
+		}
+	}
+
+	private void registerSpawnEggModels() {
+		for (var item : List.of(
+				SpectrumItems.EGG_LAYING_WOOLY_PIG_SPAWN_EGG,
+				SpectrumItems.PRESERVATION_TURRET_SPAWN_EGG,
+				SpectrumItems.KINDLING_SPAWN_EGG,
+				SpectrumItems.LIZARD_SPAWN_EGG,
+				SpectrumItems.ERASER_SPAWN_EGG,
+				SpectrumItems.MARROW_SPAWN_EGG,
+				SpectrumItems.SPLINTERSPAWN_SPAWN_EGG,
+				SpectrumItems.KOI_SPAWN_EGG,
+				SpectrumItems.CRAWFISH_SPAWN_EGG
+		)) {
+			spawnEggItem(item.get());
+		}
+	}
+
+	private void registerBannerPatternModels() {
+		for (var item : List.of(
+				SpectrumItems.LOGO_BANNER_PATTERN,
+				SpectrumItems.AMETHYST_SHARD_BANNER_PATTERN,
+				SpectrumItems.AMETHYST_CLUSTER_BANNER_PATTERN,
+				SpectrumItems.ASTROLOGER_BANNER_PATTERN,
+				SpectrumItems.VELVET_ASTROLOGER_BANNER_PATTERN,
+				SpectrumItems.POISONBLOOM_BANNER_PATTERN,
+				SpectrumItems.DEEP_LIGHT_BANNER_PATTERN
+		)) {
+			withExistingParent(item.getId().toString(), mcLoc("item/creeper_banner_pattern"));
 		}
 	}
 
@@ -202,33 +234,33 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.ALOE_LEAF.get());
 		basicItem(SpectrumBlocks.AMARANTH_BUSHEL.get().asItem());
 		basicItem(SpectrumItems.AMARANTH_GRAINS.get());
-		withExistingParent(SpectrumBlocks.AMETHYST_BASALT_LIGHT.getId().toString(), modLoc("block/amethyst_basalt_light"));
-		withExistingParent(SpectrumBlocks.AMETHYST_BRICKS.getId().toString(), modLoc("block/amethyst_bricks"));
-		withExistingParent(SpectrumBlocks.AMETHYST_CALCITE_LIGHT.getId().toString(), modLoc("block/amethyst_calcite_light"));
-		withExistingParent(SpectrumBlocks.AMETHYST_CHIME.getId().toString(), modLoc("block/amethyst_chime"));
-		withExistingParent(SpectrumBlocks.AMETHYST_CHISELED_BASALT.getId().toString(), modLoc("block/amethyst_chiseled_basalt"));
-		withExistingParent(SpectrumBlocks.AMETHYST_CHISELED_CALCITE.getId().toString(), modLoc("block/amethyst_chiseled_calcite"));
-		withExistingParent(SpectrumBlocks.AMETHYST_GLASS.getId().toString(), modLoc("block/amethyst_glass"));
+		simpleBlockItem(SpectrumBlocks.AMETHYST_BASALT_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_CALCITE_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_CHIME.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_CHISELED_BASALT.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_CHISELED_CALCITE.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_GLASS.getId());
 		basicItem(SpectrumItems.AMETHYST_GLASS_ARROW.get());
 		withExistingParent(SpectrumBlocks.AMETHYST_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/amethyst_glass");
-		withExistingParent(SpectrumBlocks.AMETHYST_ORE.getId().toString(), modLoc("block/amethyst_ore"));
-		withExistingParent(SpectrumBlocks.AMETHYST_PILLAR.getId().toString(), modLoc("block/amethyst_pillar"));
+		simpleBlockItem(SpectrumBlocks.AMETHYST_ORE.getId());
+		simpleBlockItem(SpectrumBlocks.AMETHYST_PILLAR.getId());
 		basicItem(SpectrumItems.AMETHYST_POWDER.get());
-		withExistingParent(SpectrumBlocks.AMETHYST_POWDER_BLOCK.getId().toString(), modLoc("block/amethyst_powder_block"));
+		simpleBlockItem(SpectrumBlocks.AMETHYST_POWDER_BLOCK.getId());
 		withExistingParent(SpectrumBlocks.AMETHYST_PYLON.getId().toString(), modLoc("block/amethyst_pylon_head"));
 		basicItem(SpectrumItems.AMETHYST_ROCK_CANDY.get());
 		withExistingParent(SpectrumBlocks.AMETHYST_SEMI_PERMEABLE_GLASS.getId().toString(), modLoc("block/amethyst_glass"));
 		basicItem(SpectrumItems.AMETHYST_SUGAR_STICK.get());
-		withExistingParent(SpectrumBlocks.ANCIENT_CHISELED_POLISHED_BLACKSLAG.getId().toString(), modLoc("block/ancient_chiseled_polished_blackslag"));
-		withExistingParent(SpectrumBlocks.ANDESITE_SHIMMERSTONE_LIGHT.getId().toString(), modLoc("block/andesite_shimmerstone_light"));
+		simpleBlockItem(SpectrumBlocks.ANCIENT_CHISELED_POLISHED_BLACKSLAG.getId());
+		simpleBlockItem(SpectrumBlocks.ANDESITE_SHIMMERSTONE_LIGHT.getId());
 		withExistingParent(SpectrumBlocks.APRICOTTI.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/apricotti");
 		basicItem(SpectrumItems.AQUA_REGIA.get());
 		basicItem(SpectrumItems.ARTISANS_ATLAS.get());
 		basicItem(SpectrumItems.ARTISTS_PALETTE.get());
-		withExistingParent(SpectrumBlocks.ASH.getId().toString(), modLoc("block/ash"));
+		simpleBlockItem(SpectrumBlocks.ASH.getId());
 		basicItem(SpectrumItems.ASH_FLAKES.get());
 		withExistingParent(SpectrumBlocks.ASH_PILE.getId().toString(), modLoc("block/ash_pile_height2"));
-		withExistingParent(SpectrumBlocks.ASHEN_BLACKSLAG.getId().toString(), modLoc("block/ashen_blackslag"));
+		simpleBlockItem(SpectrumBlocks.ASHEN_BLACKSLAG.getId());
 		basicItem(SpectrumItems.ASHEN_CIRCLET.get());
 		withExistingParent("ashen_circlet_cooldown", mcLoc("item/generated")).texture("layer0", "item/ashen_circlet_cooldown");
 		getBuilder("ashen_circlet").override()
@@ -240,35 +272,35 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.AZURE_DIKE_BELT.get());
 		basicItem(SpectrumItems.AZURE_DIKE_RING.get());
 		basicItem(SpectrumItems.AZURESQUE_DIKE_CORE.get());
-		withExistingParent(SpectrumBlocks.AZURITE_BRICKS.getId().toString(), modLoc("block/azurite_bricks"));
+		simpleBlockItem(SpectrumBlocks.AZURITE_BRICKS.getId());
 		basicItem(SpectrumItems.AZURITE_GLASS_AMPOULE.get());
-		withExistingParent(SpectrumBlocks.AZURITE_ORE.getId().toString(), modLoc("block/azurite_ore"));
+		simpleBlockItem(SpectrumBlocks.AZURITE_ORE.getId());
 		basicItem(SpectrumItems.BAG_OF_HOLDING.get());
 		basicItem(SpectrumItems.BAGNUN.get());
 		basicItem(SpectrumItems.BANYASH.get());
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE.getId().toString(), modLoc("block/basal_marble"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_BRICK_SLAB.getId().toString(), modLoc("block/basal_marble_brick_slab"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_BRICK_STAIRS.getId().toString(), modLoc("block/basal_marble_brick_stairs"));
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_BRICK_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BASAL_MARBLE_BRICK_WALL.getId().toString(), modLoc("block/basal_marble_brick_wall_inventory"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_BRICKS.getId().toString(), modLoc("block/basal_marble_bricks"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_PILLAR.getId().toString(), modLoc("block/basal_marble_pillar"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_SLAB.getId().toString(), modLoc("block/basal_marble_slab"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_STAIRS.getId().toString(), modLoc("block/basal_marble_stairs"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_TILE_SLAB.getId().toString(), modLoc("block/basal_marble_tile_slab"));
-		withExistingParent(SpectrumBlocks.BASAL_MARBLE_TILE_STAIRS.getId().toString(), modLoc("block/basal_marble_tile_stairs"));
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BASAL_MARBLE_TILE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BASAL_MARBLE_TILE_WALL.getId().toString(), modLoc("block/basal_marble_tile_wall_inventory"));
 		withExistingParent(SpectrumBlocks.BASAL_MARBLE_TILES.getId().toString(), modLoc("block/basal_marble_tiles"));
 		withExistingParent(SpectrumBlocks.BASAL_MARBLE_WALL.getId().toString(), modLoc("block/basal_marble_wall_inventory"));
-		withExistingParent(SpectrumBlocks.BASALT_BRICK_SLAB.getId().toString(), modLoc("block/basalt_brick_slab"));
+		simpleBlockItem(SpectrumBlocks.BASALT_BRICK_SLAB.getId());
 	}
 
 	private void registerModelGroup01() {
-		withExistingParent(SpectrumBlocks.BASALT_BRICK_STAIRS.getId().toString(), modLoc("block/basalt_brick_stairs"));
+		simpleBlockItem(SpectrumBlocks.BASALT_BRICK_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BASALT_BRICK_WALL.getId().toString(), modLoc("block/basalt_brick_wall_inventory"));
-		withExistingParent(SpectrumBlocks.BASALT_BRICKS.getId().toString(), modLoc("block/basalt_bricks"));
-		withExistingParent(SpectrumBlocks.BASALT_SHIMMERSTONE_LIGHT.getId().toString(), modLoc("block/basalt_shimmerstone_light"));
-		withExistingParent(SpectrumBlocks.BASALT_TILE_SLAB.getId().toString(), modLoc("block/basalt_tile_slab"));
-		withExistingParent(SpectrumBlocks.BASALT_TILE_STAIRS.getId().toString(), modLoc("block/basalt_tile_stairs"));
+		simpleBlockItem(SpectrumBlocks.BASALT_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.BASALT_SHIMMERSTONE_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.BASALT_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BASALT_TILE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BASALT_TILE_WALL.getId().toString(), modLoc("block/basalt_tile_wall_inventory"));
 		withExistingParent(SpectrumBlocks.BASALT_TILES.getId().toString(), modLoc("block/basalt_tiles"));
 		withExistingParent(SpectrumBlocks.BAT_IDOL.getId().toString(), modLoc("block/mob_block"));
@@ -276,25 +308,25 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.BEDROCK_BOOTS.get());
 		basicItem(SpectrumItems.BEDROCK_CHESTPLATE.get());
 		basicItem(SpectrumItems.BEDROCK_DUST.get());
-		withExistingParent(SpectrumBlocks.BEDROCK_DUST_BLOCK.getId().toString(), modLoc("block/bedrock_dust_block"));
+		simpleBlockItem(SpectrumBlocks.BEDROCK_DUST_BLOCK.getId());
 		basicItem(SpectrumItems.BEDROCK_HELMET.get());
 		basicItem(SpectrumItems.BEDROCK_LEGGINGS.get());
 		basicItem(SpectrumItems.BEDROCK_SHEARS.get());
 		withExistingParent(SpectrumBlocks.BEE_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.BERLINER.get());
-		withExistingParent(SpectrumBlocks.BISMUTH_BLOCK.getId().toString(), modLoc("block/bismuth_block"));
-		withExistingParent(SpectrumBlocks.BISMUTH_BRICKS.getId().toString(), modLoc("block/bismuth_bricks"));
+		simpleBlockItem(SpectrumBlocks.BISMUTH_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.BISMUTH_BRICKS.getId());
 		basicItem(SpectrumItems.BISMUTH_CRYSTAL.get());
 		basicItem(SpectrumItems.BISMUTH_FLAKE.get());
-		withExistingParent(SpectrumBlocks.BLACK_HOLE_CHEST.getId().toString(), modLoc("block/black_hole_chest"));
-		withExistingParent(SpectrumBlocks.BLACK_MATERIA.getId().toString(), modLoc("block/black_materia"));
-		withExistingParent(SpectrumBlocks.BLACK_SLUDGE.getId().toString(), modLoc("block/black_sludge"));
+		simpleBlockItem(SpectrumBlocks.BLACK_HOLE_CHEST.getId());
+		simpleBlockItem(SpectrumBlocks.BLACK_MATERIA.getId());
+		simpleBlockItem(SpectrumBlocks.BLACK_SLUDGE.getId());
 		withExistingParent("blackest_lotus", mcLoc("item/generated")).texture("layer0", "item/blackest_lotus");
-		withExistingParent(SpectrumBlocks.BLACKSLAG.getId().toString(), modLoc("block/blackslag"));
-		withExistingParent(SpectrumBlocks.BLACKSLAG_AMETHYST_ORE.getId().toString(), modLoc("block/blackslag_amethyst_ore"));
-		withExistingParent(SpectrumBlocks.BLACKSLAG_AZURITE_ORE.getId().toString(), modLoc("block/blackslag_azurite_ore"));
-		withExistingParent(SpectrumBlocks.BLACKSLAG_BRICK_SLAB.getId().toString(), modLoc("block/blackslag_brick_slab"));
-		withExistingParent(SpectrumBlocks.BLACKSLAG_BRICK_STAIRS.getId().toString(), modLoc("block/blackslag_brick_stairs"));
+		simpleBlockItem(SpectrumBlocks.BLACKSLAG.getId());
+		simpleBlockItem(SpectrumBlocks.BLACKSLAG_AMETHYST_ORE.getId());
+		simpleBlockItem(SpectrumBlocks.BLACKSLAG_AZURITE_ORE.getId());
+		simpleBlockItem(SpectrumBlocks.BLACKSLAG_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BLACKSLAG_BRICK_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BLACKSLAG_BRICK_WALL.getId().toString(), modLoc("block/blackslag_brick_wall_inventory"));
 	}
 
@@ -338,15 +370,15 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 	private void registerModelGroup03() {
 		basicItem(SpectrumItems.BODACIOUS_BERRY_BAR.get());
 		basicItem(SpectrumItems.BONE_ASH.get());
-		withExistingParent(SpectrumBlocks.BONE_ASH_BRICK_SLAB.getId().toString(), modLoc("block/bone_ash_brick_slab"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_BRICK_STAIRS.getId().toString(), modLoc("block/bone_ash_brick_stairs"));
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_BRICK_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BONE_ASH_BRICK_WALL.getId().toString(), modLoc("block/bone_ash_brick_wall_inventory"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_BRICKS.getId().toString(), modLoc("block/bone_ash_bricks"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_SHINGLES.getId().toString(), modLoc("block/bone_ash_shingles"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_TILE_SLAB.getId().toString(), modLoc("block/bone_ash_tile_slab"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_TILE_STAIRS.getId().toString(), modLoc("block/bone_ash_tile_stairs"));
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_SHINGLES.getId());
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_TILE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.BONE_ASH_TILE_WALL.getId().toString(), modLoc("block/bone_ash_tile_wall_inventory"));
-		withExistingParent(SpectrumBlocks.BONE_ASH_TILES.getId().toString(), modLoc("block/bone_ash_tiles"));
+		simpleBlockItem(SpectrumBlocks.BONE_ASH_TILES.getId());
 		basicItem(SpectrumItems.BOTTLE_OF_DECAY_AWAY.get());
 		basicItem(SpectrumItems.BOTTLE_OF_FADING.get());
 		basicItem(SpectrumItems.BOTTLE_OF_FAILING.get());
@@ -373,78 +405,77 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.BRISTLE_SPROUTS.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/bristle_sprouts_1");
 		basicItem(SpectrumItems.BUCKET_OF_ERASER.get());
 		basicItem(SpectrumItems.BUCKET_OF_KOI.get());
-		withExistingParent(SpectrumBlocks.BUDDING_CITRINE.getId().toString(), modLoc("block/budding_citrine"));
-		withExistingParent(SpectrumBlocks.BUDDING_MOONSTONE.getId().toString(), modLoc("block/budding_moonstone"));
-		withExistingParent(SpectrumBlocks.BUDDING_ONYX.getId().toString(), modLoc("block/budding_onyx"));
-		withExistingParent(SpectrumBlocks.BUDDING_TOPAZ.getId().toString(), modLoc("block/budding_topaz"));
-		withExistingParent(SpectrumBlocks.CALCITE_BRICK_SLAB.getId().toString(), modLoc("block/calcite_brick_slab"));
-		withExistingParent(SpectrumBlocks.CALCITE_BRICK_STAIRS.getId().toString(), modLoc("block/calcite_brick_stairs"));
+		simpleBlockItem(SpectrumBlocks.BUDDING_CITRINE.getId());
+		simpleBlockItem(SpectrumBlocks.BUDDING_MOONSTONE.getId());
+		simpleBlockItem(SpectrumBlocks.BUDDING_ONYX.getId());
+		simpleBlockItem(SpectrumBlocks.BUDDING_TOPAZ.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_BRICK_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.CALCITE_BRICK_WALL.getId().toString(), modLoc("block/calcite_brick_wall_inventory"));
-		withExistingParent(SpectrumBlocks.CALCITE_BRICKS.getId().toString(), modLoc("block/calcite_bricks"));
-		withExistingParent(SpectrumBlocks.CALCITE_SHIMMERSTONE_LIGHT.getId().toString(), modLoc("block/calcite_shimmerstone_light"));
+		simpleBlockItem(SpectrumBlocks.CALCITE_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_SHIMMERSTONE_LIGHT.getId());
 	}
 
 	private void registerModelGroup04() {
-		withExistingParent(SpectrumBlocks.CALCITE_SLAB.getId().toString(), modLoc("block/calcite_slab"));
-		withExistingParent(SpectrumBlocks.CALCITE_STAIRS.getId().toString(), modLoc("block/calcite_stairs"));
-		withExistingParent(SpectrumBlocks.CALCITE_TILE_SLAB.getId().toString(), modLoc("block/calcite_tile_slab"));
-		withExistingParent(SpectrumBlocks.CALCITE_TILE_STAIRS.getId().toString(), modLoc("block/calcite_tile_stairs"));
-		withExistingParent(SpectrumBlocks.CALCITE_TILE_WALL.getId().toString(), modLoc("block/calcite_tile_wall_inventory"));
-		withExistingParent(SpectrumBlocks.CALCITE_TILES.getId().toString(), modLoc("block/calcite_tiles"));
+		simpleBlockItem(SpectrumBlocks.CALCITE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_TILE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.CALCITE_TILES.getId());
 		withExistingParent(SpectrumBlocks.CALCITE_WALL.getId().toString(), modLoc("block/calcite_wall_inventory"));
 		withExistingParent(SpectrumBlocks.CAT_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.CHAUVE_SOURIS_AU_VIN.get());
 		basicItem(SpectrumItems.CHEONG.get());
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXCAP_BLOCK.getId().toString(), modLoc("block/chestnut_noxcap_block"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXCAP_GILLS.getId().toString(), modLoc("block/chestnut_noxcap_gills"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXCAP_HYPHAE.getId().toString(), modLoc("block/chestnut_noxcap_hyphae"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXCAP_STEM.getId().toString(), modLoc("block/chestnut_noxcap_stem"));
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXCAP_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXCAP_GILLS.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXCAP_HYPHAE.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXCAP_STEM.getId());
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXSHROOM.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chestnut_noxshroom_type_1");
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_AMPHORA.getId().toString(), modLoc("block/chestnut_noxwood_amphora"));
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_AMPHORA.getId());
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_BUTTON.getId().toString(), modLoc("block/chestnut_noxwood_button_inventory"));
 		basicItem(SpectrumBlocks.CHESTNUT_NOXWOOD_DOOR.get().asItem());
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_FENCE.getId().toString(), modLoc("block/chestnut_noxwood_fence_inventory"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_FENCE_GATE.getId().toString(), modLoc("block/chestnut_noxwood_fence_gate"));
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_FENCE_GATE.getId());
 		withExistingParent("chestnut_noxwood_hanging_sign", mcLoc("item/generated")).texture("layer0", "item/chestnut_noxwood_hanging_sign");
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_LAMP.getId().toString(), modLoc("block/chestnut_noxwood_lamp_off"));
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_LANTERN.getId().toString(), mcLoc("item/generated")).texture("layer0", "item/chestnut_noxwood_lantern_item");
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_LIGHT.getId().toString(), modLoc("block/chestnut_noxwood_light"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_PILLAR.getId().toString(), modLoc("block/chestnut_noxwood_pillar"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_PLANKS.getId().toString(), modLoc("block/chestnut_noxwood_planks"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_PRESSURE_PLATE.getId().toString(), modLoc("block/chestnut_noxwood_pressure_plate"));
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_PLANKS.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_PRESSURE_PLATE.getId());
 		withExistingParent("chestnut_noxwood_sign", mcLoc("item/generated")).texture("layer0", "item/chestnut_noxwood_sign");
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_SLAB.getId().toString(), modLoc("block/chestnut_noxwood_slab"));
-		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_STAIRS.getId().toString(), modLoc("block/chestnut_noxwood_stairs"));
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.CHESTNUT_NOXWOOD_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.CHESTNUT_NOXWOOD_TRAPDOOR.getId().toString(), modLoc("block/chestnut_noxwood_trapdoor_bottom"));
 		withExistingParent(SpectrumBlocks.CHICKEN_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.CHISELED_AMETHYST.getId().toString(), modLoc("block/chiseled_amethyst"));
-		withExistingParent(SpectrumBlocks.CHISELED_AMETHYST_GLASS.getId().toString(), modLoc("block/chiseled_amethyst_glass"));
+		simpleBlockItem(SpectrumBlocks.CHISELED_AMETHYST.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_AMETHYST_GLASS.getId());
 		withExistingParent(SpectrumBlocks.CHISELED_AMETHYST_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chiseled_amethyst_glass");
-		withExistingParent(SpectrumBlocks.CHISELED_CITRINE.getId().toString(), modLoc("block/chiseled_citrine"));
-		withExistingParent(SpectrumBlocks.CHISELED_CITRINE_GLASS.getId().toString(), modLoc("block/chiseled_citrine_glass"));
+		simpleBlockItem(SpectrumBlocks.CHISELED_CITRINE.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_CITRINE_GLASS.getId());
 		withExistingParent(SpectrumBlocks.CHISELED_CITRINE_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chiseled_citrine_glass");
-		withExistingParent(SpectrumBlocks.CHISELED_MOONSTONE.getId().toString(), modLoc("block/chiseled_moonstone"));
-		withExistingParent(SpectrumBlocks.CHISELED_MOONSTONE_GLASS.getId().toString(), modLoc("block/chiseled_moonstone_glass"));
+		simpleBlockItem(SpectrumBlocks.CHISELED_MOONSTONE.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_MOONSTONE_GLASS.getId());
 		withExistingParent(SpectrumBlocks.CHISELED_MOONSTONE_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chiseled_moonstone_glass");
-		withExistingParent(SpectrumBlocks.CHISELED_ONYX.getId().toString(), modLoc("block/chiseled_onyx"));
-		withExistingParent(SpectrumBlocks.CHISELED_ONYX_GLASS.getId().toString(), modLoc("block/chiseled_onyx_glass"));
+		simpleBlockItem(SpectrumBlocks.CHISELED_ONYX.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_ONYX_GLASS.getId());
 		withExistingParent(SpectrumBlocks.CHISELED_ONYX_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chiseled_onyx_glass");
-		withExistingParent(SpectrumBlocks.CHISELED_POLISHED_BASALT.getId().toString(), modLoc("block/chiseled_polished_basalt"));
-		withExistingParent(SpectrumBlocks.CHISELED_POLISHED_BLACKSLAG.getId().toString(), modLoc("block/chiseled_polished_blackslag"));
-		withExistingParent(SpectrumBlocks.CHISELED_POLISHED_CALCITE.getId().toString(), modLoc("block/chiseled_polished_calcite"));
-		withExistingParent(SpectrumBlocks.CHISELED_TOPAZ.getId().toString(), modLoc("block/chiseled_topaz"));
-		withExistingParent(SpectrumBlocks.CHISELED_TOPAZ_GLASS.getId().toString(), modLoc("block/chiseled_topaz_glass"));
+		simpleBlockItem(SpectrumBlocks.CHISELED_POLISHED_BASALT.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_POLISHED_BLACKSLAG.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_POLISHED_CALCITE.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_TOPAZ.getId());
+		simpleBlockItem(SpectrumBlocks.CHISELED_TOPAZ_GLASS.getId());
 		withExistingParent(SpectrumBlocks.CHISELED_TOPAZ_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/chiseled_topaz_glass");
 		basicItem(SpectrumItems.CHRYSOCOLLA.get());
-		withExistingParent(SpectrumBlocks.CINDERHEARTH.getId().toString(), modLoc("block/cinderhearth"));
+		simpleBlockItem(SpectrumBlocks.CINDERHEARTH.getId());
 		basicItem(SpectrumItems.CINDERHEARTH_STRUCTURE_PLACER.get());
 		basicItem(SpectrumItems.CIRCLET_OF_ARROGANCE.get());
-		withExistingParent(SpectrumBlocks.CITRINE_BASALT_LIGHT.getId().toString(), modLoc("block/citrine_basalt_light"));
-		withExistingParent(SpectrumBlocks.CITRINE_BLOCK.getId().toString(), modLoc("block/citrine_block"));
-		withExistingParent(SpectrumBlocks.CITRINE_BRICKS.getId().toString(), modLoc("block/citrine_bricks"));
-		withExistingParent(SpectrumBlocks.CITRINE_CALCITE_LIGHT.getId().toString(), modLoc("block/citrine_calcite_light"));
-		withExistingParent(SpectrumBlocks.CITRINE_CHIME.getId().toString(), modLoc("block/citrine_chime"));
-		withExistingParent(SpectrumBlocks.CITRINE_CHISELED_BASALT.getId().toString(), modLoc("block/citrine_chiseled_basalt"));
+		simpleBlockItem(SpectrumBlocks.CITRINE_BASALT_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.CITRINE_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.CITRINE_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.CITRINE_CALCITE_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.CITRINE_CHIME.getId());
+		simpleBlockItem(SpectrumBlocks.CITRINE_CHISELED_BASALT.getId());
 	}
 
 	private void registerModelGroup05() {
@@ -529,31 +560,31 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.DRAGONBONE_BROTH.get());
 		basicItem(SpectrumItems.DRAGONBONE_CHUNK.get());
 		basicItem(SpectrumItems.DRAGONROT_BUCKET.get());
-		withExistingParent(SpectrumBlocks.DREAM_CHISELED_PRESERVATION_STONE.getId().toString(), modLoc("block/dream_chiseled_preservation_stone"));
-		withExistingParent(SpectrumBlocks.DREAM_GATE.getId().toString(), modLoc("block/dream_gate"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXCAP_BLOCK.getId().toString(), modLoc("block/ebony_noxcap_block"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXCAP_GILLS.getId().toString(), modLoc("block/ebony_noxcap_gills"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXCAP_HYPHAE.getId().toString(), modLoc("block/ebony_noxcap_hyphae"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXCAP_STEM.getId().toString(), modLoc("block/ebony_noxcap_stem"));
+		simpleBlockItem(SpectrumBlocks.DREAM_CHISELED_PRESERVATION_STONE.getId());
+		simpleBlockItem(SpectrumBlocks.DREAM_GATE.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXCAP_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXCAP_GILLS.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXCAP_HYPHAE.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXCAP_STEM.getId());
 		withExistingParent(SpectrumBlocks.EBONY_NOXSHROOM.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/ebony_noxshroom_type_1");
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_AMPHORA.getId().toString(), modLoc("block/ebony_noxwood_amphora"));
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_AMPHORA.getId());
 	}
 
 	private void registerModelGroup07() {
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_BUTTON.getId().toString(), modLoc("block/ebony_noxwood_button_inventory"));
 		basicItem(SpectrumBlocks.EBONY_NOXWOOD_DOOR.get().asItem());
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_FENCE.getId().toString(), modLoc("block/ebony_noxwood_fence_inventory"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_FENCE_GATE.getId().toString(), modLoc("block/ebony_noxwood_fence_gate"));
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_FENCE_GATE.getId());
 		withExistingParent("ebony_noxwood_hanging_sign", mcLoc("item/generated")).texture("layer0", "item/ebony_noxwood_hanging_sign");
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_LAMP.getId().toString(), modLoc("block/ebony_noxwood_lamp_off"));
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_LANTERN.getId().toString(), mcLoc("item/generated")).texture("layer0", "item/ebony_noxwood_lantern_item");
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_LIGHT.getId().toString(), modLoc("block/ebony_noxwood_light"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_PILLAR.getId().toString(), modLoc("block/ebony_noxwood_pillar"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_PLANKS.getId().toString(), modLoc("block/ebony_noxwood_planks"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_PRESSURE_PLATE.getId().toString(), modLoc("block/ebony_noxwood_pressure_plate"));
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_PLANKS.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_PRESSURE_PLATE.getId());
 		withExistingParent("ebony_noxwood_sign", mcLoc("item/generated")).texture("layer0", "item/ebony_noxwood_sign");
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_SLAB.getId().toString(), modLoc("block/ebony_noxwood_slab"));
-		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_STAIRS.getId().toString(), modLoc("block/ebony_noxwood_stairs"));
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.EBONY_NOXWOOD_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.EBONY_NOXWOOD_TRAPDOOR.getId().toString(), modLoc("block/ebony_noxwood_trapdoor_bottom"));
 		basicItem(SpectrumItems.ENCHANTED_STAR_CANDY.get());
 		withExistingParent(SpectrumBlocks.ENCHANTER.getId().toString(), modLoc("block/enchanter"));
@@ -564,7 +595,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 				.predicate(ResourceLocation.parse("minecraft:bound"), 1.0F)
 				.model(getExistingFile(ResourceLocation.parse("spectrum:item/enchantment_canvas_bound"))).end();
 		withExistingParent(SpectrumBlocks.ENDER_DRAGON_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.ENDER_DROPPER.getId().toString(), modLoc("block/ender_dropper"));
+		simpleBlockItem(SpectrumBlocks.ENDER_DROPPER.getId());
 		withExistingParent(SpectrumBlocks.ENDER_GLASS.getId().toString(), modLoc("block/ender_glass_solid"));
 		basicItem(SpectrumBlocks.ENDER_HOPPER.get().asItem());
 		withExistingParent(SpectrumBlocks.ENDERMAN_IDOL.getId().toString(), modLoc("block/mob_block"));
@@ -573,15 +604,15 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.EVERNECTAR.get());
 		basicItem(SpectrumItems.EVERPROMISE_RIBBON.get());
 		withExistingParent(SpectrumBlocks.EVOKER_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY.getId().toString(), modLoc("block/exposed_polished_shale_clay"));
-		withExistingParent(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY_SLAB.getId().toString(), modLoc("block/exposed_polished_shale_clay_slab"));
-		withExistingParent(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY_STAIRS.getId().toString(), modLoc("block/exposed_polished_shale_clay_stairs"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICK_SLAB.getId().toString(), modLoc("block/exposed_shale_clay_brick_slab"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICK_STAIRS.getId().toString(), modLoc("block/exposed_shale_clay_brick_stairs"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICKS.getId().toString(), modLoc("block/exposed_shale_clay_bricks"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILE_SLAB.getId().toString(), modLoc("block/exposed_shale_clay_tile_slab"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILE_STAIRS.getId().toString(), modLoc("block/exposed_shale_clay_tile_stairs"));
-		withExistingParent(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILES.getId().toString(), modLoc("block/exposed_shale_clay_tiles"));
+		simpleBlockItem(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_POLISHED_SHALE_CLAY_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICK_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.EXPOSED_SHALE_CLAY_TILES.getId());
 		basicItem(SpectrumItems.FADED_KOI.get());
 		basicItem(SpectrumItems.FANCIFUL_BELT.get());
 		basicItem(SpectrumItems.FANCIFUL_BISMUTH_RING.get());
@@ -591,7 +622,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.FANCIFUL_TUFF_RING.get());
 		basicItem(SpectrumItems.FEROCIOUS_CHESTPLATE.get());
 		basicItem(SpectrumItems.FETCHLING_HELMET.get());
-		withExistingParent(SpectrumBlocks.FIERY_SHOOTING_STAR.getId().toString(), modLoc("block/fiery_shooting_star"));
+		simpleBlockItem(SpectrumBlocks.FIERY_SHOOTING_STAR.getId());
 		withExistingParent(SpectrumBlocks.FISH_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.FISHCAKE.get());
 		basicItem(SpectrumItems.FISSURE_PLUM.get());
@@ -614,26 +645,26 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.FOX_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.FREIGEIST.get());
 		basicItem(SpectrumItems.FRESH_CHOCOLATE.get());
-		withExistingParent(SpectrumBlocks.FROSTBITE_CRYSTAL.getId().toString(), modLoc("block/frostbite_crystal"));
+		simpleBlockItem(SpectrumBlocks.FROSTBITE_CRYSTAL.getId());
 		basicItem(SpectrumItems.FROSTBITE_ESSENCE.get());
-		withExistingParent(SpectrumBlocks.FUSION_SHRINE_BASALT.getId().toString(), modLoc("block/fusion_shrine_basalt"));
-		withExistingParent(SpectrumBlocks.FUSION_SHRINE_CALCITE.getId().toString(), modLoc("block/fusion_shrine_calcite"));
+		simpleBlockItem(SpectrumBlocks.FUSION_SHRINE_BASALT.getId());
+		simpleBlockItem(SpectrumBlocks.FUSION_SHRINE_CALCITE.getId());
 		basicItem(SpectrumItems.FUSION_SHRINE_STRUCTURE_PLACER.get());
-		withExistingParent(SpectrumBlocks.GEMSTONE_SHOOTING_STAR.getId().toString(), modLoc("block/gemstone_shooting_star"));
+		simpleBlockItem(SpectrumBlocks.GEMSTONE_SHOOTING_STAR.getId());
 		basicItem(SpectrumItems.GERMINATED_JADE_VINE_BULB.get());
 		withExistingParent(SpectrumBlocks.GHAST_IDOL.getId().toString(), modLoc("block/mob_block"));
 	}
 
 	private void registerModelGroup13() {
-		withExistingParent(SpectrumBlocks.GIANT_MOSS_BALL.getId().toString(), modLoc("block/giant_moss_ball"));
+		simpleBlockItem(SpectrumBlocks.GIANT_MOSS_BALL.getId());
 		basicItem(SpectrumItems.GILDED_BOOK.get());
 		basicItem(SpectrumItems.GLASS_PEACH.get());
 		basicItem(SpectrumItems.GLEAMING_PIN.get());
 		basicItem(SpectrumItems.GLEAMING_STAR_CANDY.get());
 		basicItem(SpectrumItems.GLISTERING_JELLY_TEA.get());
-		withExistingParent(SpectrumBlocks.GLISTERING_MELON.getId().toString(), modLoc("block/glistering_melon"));
+		simpleBlockItem(SpectrumBlocks.GLISTERING_MELON.getId());
 		basicItem(SpectrumItems.GLISTERING_MELON_SEEDS.get());
-		withExistingParent(SpectrumBlocks.GLISTERING_SHOOTING_STAR.getId().toString(), modLoc("block/glistering_shooting_star"));
+		simpleBlockItem(SpectrumBlocks.GLISTERING_SHOOTING_STAR.getId());
 		basicItem(SpectrumItems.GLOVES_OF_DAWNS_GRASP.get());
 		basicItem(SpectrumItems.GLOW_PHANTOM_FRAME.get());
 		withExistingParent(SpectrumBlocks.GLOW_SQUID_IDOL.getId().toString(), modLoc("block/mob_block"));
@@ -735,7 +766,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.KIMCHI.get());
 		basicItem(SpectrumItems.KOI.get());
 		basicItem(SpectrumItems.LAURELS_OF_SERENITY.get());
-		withExistingParent(SpectrumBlocks.LAVA_SPONGE.getId().toString(), modLoc("block/lava_sponge"));
+		simpleBlockItem(SpectrumBlocks.LAVA_SPONGE.getId());
 		basicItem(SpectrumItems.LE_FISHE_AU_CHOCOLAT.get());
 		withExistingParent("least_black_lotus", mcLoc("item/generated")).texture("layer0", "item/least_black_lotus");
 		var model445 = withExistingParent("lesser_potion_pendant", ResourceLocation.parse("minecraft:item/generated"));
@@ -744,21 +775,21 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 	}
 
 	private void registerModelGroup16() {
-		withExistingParent(SpectrumBlocks.LIGHT_LEVEL_DETECTOR.getId().toString(), modLoc("block/light_level_detector"));
+		simpleBlockItem(SpectrumBlocks.LIGHT_LEVEL_DETECTOR.getId());
 		basicItem(SpectrumItems.LIQUID_CRYSTAL_BUCKET.get());
 		basicItem(SpectrumItems.LIZARD_MEAT.get());
-		withExistingParent(SpectrumBlocks.LONGING_CHIMERA.getId().toString(), modLoc("block/longing_chimera"));
+		simpleBlockItem(SpectrumBlocks.LONGING_CHIMERA.getId());
 	}
 
 	private void registerModelGroup17() {
 		basicItem(SpectrumItems.LUCKY_ROLL.get());
 		basicItem(SpectrumItems.MAGNIFICENT_STAR_CANDY.get());
-		withExistingParent(SpectrumBlocks.MALACHITE_BRICKS.getId().toString(), modLoc("block/malachite_bricks"));
+		simpleBlockItem(SpectrumBlocks.MALACHITE_BRICKS.getId());
 		var model537 = withExistingParent("malachite_glass_ampoule", ResourceLocation.parse("minecraft:item/generated"));
 		model537.texture("layer0", ResourceLocation.parse("spectrum:item/malachite_glass_ampoule_base"));
 		model537.texture("layer1", ResourceLocation.parse("spectrum:item/malachite_glass_ampoule_overlay"));
 		basicItem(SpectrumItems.MALACHITE_GLASS_ARROW.get());
-		withExistingParent(SpectrumBlocks.MALACHITE_ORE.getId().toString(), modLoc("block/malachite_ore"));
+		simpleBlockItem(SpectrumBlocks.MALACHITE_ORE.getId());
 		basicItem(SpectrumItems.MEATLOAF.get());
 		basicItem(SpectrumItems.MEATLOAF_SANDWICH.get());
 		basicItem(SpectrumItems.MELLOW_SHALLOT_SOUP.get());
@@ -776,27 +807,27 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.MIDNIGHT_CHIP.get());
 		basicItem(SpectrumItems.MIDNIGHT_SOLUTION_BUCKET.get());
 		basicItem(SpectrumItems.MILKY_RESIN.get());
-		withExistingParent(SpectrumBlocks.MIXED_GEMSTONE_BRICKS.getId().toString(), modLoc("block/mixed_gemstone_bricks"));
-		withExistingParent(SpectrumBlocks.MIXED_REFINED_CRYSTAL_BRICKS.getId().toString(), modLoc("block/mixed_refined_crystal_bricks"));
+		simpleBlockItem(SpectrumBlocks.MIXED_GEMSTONE_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.MIXED_REFINED_CRYSTAL_BRICKS.getId());
 		basicItem(SpectrumItems.MONSTER_TRIFLE.get());
-		withExistingParent(SpectrumBlocks.MOONSTONE_BASALT_LIGHT.getId().toString(), modLoc("block/moonstone_basalt_light"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_BLOCK.getId().toString(), modLoc("block/moonstone_block"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_BRICKS.getId().toString(), modLoc("block/moonstone_bricks"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_CALCITE_LIGHT.getId().toString(), modLoc("block/moonstone_calcite_light"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_CHIME.getId().toString(), modLoc("block/moonstone_chime"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_CHISELED_BASALT.getId().toString(), modLoc("block/moonstone_chiseled_basalt"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_CHISELED_CALCITE.getId().toString(), modLoc("block/moonstone_chiseled_calcite"));
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_BASALT_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_CALCITE_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_CHIME.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_CHISELED_BASALT.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_CHISELED_CALCITE.getId());
 		basicItem(SpectrumItems.MOONSTONE_CORE.get());
-		withExistingParent(SpectrumBlocks.MOONSTONE_GLASS.getId().toString(), modLoc("block/moonstone_glass"));
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_GLASS.getId());
 		basicItem(SpectrumItems.MOONSTONE_GLASS_ARROW.get());
 		withExistingParent(SpectrumBlocks.MOONSTONE_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/moonstone_glass");
 	}
 
 	private void registerModelGroup18() {
-		withExistingParent(SpectrumBlocks.MOONSTONE_ORE.getId().toString(), modLoc("block/moonstone_ore"));
-		withExistingParent(SpectrumBlocks.MOONSTONE_PILLAR.getId().toString(), modLoc("block/moonstone_pillar"));
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_ORE.getId());
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_PILLAR.getId());
 		basicItem(SpectrumItems.MOONSTONE_POWDER.get());
-		withExistingParent(SpectrumBlocks.MOONSTONE_POWDER_BLOCK.getId().toString(), modLoc("block/moonstone_powder_block"));
+		simpleBlockItem(SpectrumBlocks.MOONSTONE_POWDER_BLOCK.getId());
 		withExistingParent(SpectrumBlocks.MOONSTONE_PYLON.getId().toString(), modLoc("block/moonstone_pylon_head"));
 		basicItem(SpectrumItems.MOONSTONE_ROCK_CANDY.get());
 		withExistingParent(SpectrumBlocks.MOONSTONE_SEMI_PERMEABLE_GLASS.getId().toString(), modLoc("block/moonstone_glass"));
@@ -804,7 +835,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.MOONSTONE_SUGAR_STICK.get());
 		basicItem(SpectrumItems.MOONSTRUCK_NECTAR.get());
 		basicItem(SpectrumItems.MORCHELLA.get());
-		withExistingParent(SpectrumBlocks.MOSS_BALL.getId().toString(), modLoc("block/moss_ball"));
+		simpleBlockItem(SpectrumBlocks.MOSS_BALL.getId());
 		basicItem(SpectrumItems.MUSIC_DISC_ALRIGHT.get());
 		basicItem(SpectrumItems.MUSIC_DISC_CREDITS.get());
 		basicItem(SpectrumItems.MUSIC_DISC_DISCOVERY.get());
@@ -929,52 +960,52 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.PLAYER_DETECTOR.getId().toString(), modLoc("block/player_detector"));
 		basicItem(SpectrumItems.POISONERS_HANDBOOK.get());
 		withExistingParent(SpectrumBlocks.POLAR_BEAR_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.POLISHED_AMETHYST.getId().toString(), modLoc("block/polished_amethyst"));
-		var model647 = withExistingParent("polished_amethyst_block", modLoc("block/amethyst_pillar"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASAL_MARBLE.getId().toString(), modLoc("block/polished_basal_marble"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASAL_MARBLE_SLAB.getId().toString(), modLoc("block/polished_basal_marble_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASAL_MARBLE_STAIRS.getId().toString(), modLoc("block/polished_basal_marble_stairs"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_AMETHYST.getId());
+		withExistingParent("polished_amethyst_block", modLoc("block/amethyst_pillar"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASAL_MARBLE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASAL_MARBLE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASAL_MARBLE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BASAL_MARBLE_WALL.getId().toString(), modLoc("block/polished_basal_marble_wall_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT.getId().toString(), modLoc("block/polished_basalt"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BASALT_BUTTON.getId().toString(), modLoc("block/polished_basalt_button_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT_CREST.getId().toString(), modLoc("block/polished_basalt_crest"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT_PILLAR.getId().toString(), modLoc("block/polished_basalt_pillar"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT_PRESSURE_PLATE.getId().toString(), modLoc("block/polished_basalt_pressure_plate"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT_SLAB.getId().toString(), modLoc("block/polished_basalt_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_BASALT_STAIRS.getId().toString(), modLoc("block/polished_basalt_stairs"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT_CREST.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT_PRESSURE_PLATE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BASALT_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BASALT_WALL.getId().toString(), modLoc("block/polished_basalt_wall_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG.getId().toString(), modLoc("block/polished_blackslag"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BLACKSLAG.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_BUTTON.getId().toString(), modLoc("block/polished_blackslag_button_inventory"));
 	}
 
 	private void registerModelGroup25() {
-		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_PILLAR.getId().toString(), modLoc("block/polished_blackslag_pillar"));
-		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_PRESSURE_PLATE.getId().toString(), modLoc("block/polished_blackslag_pressure_plate"));
-		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_SLAB.getId().toString(), modLoc("block/polished_blackslag_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_STAIRS.getId().toString(), modLoc("block/polished_blackslag_stairs"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BLACKSLAG_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BLACKSLAG_PRESSURE_PLATE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BLACKSLAG_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BLACKSLAG_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BLACKSLAG_WALL.getId().toString(), modLoc("block/polished_blackslag_wall_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_BONE_ASH.getId().toString(), modLoc("block/polished_bone_ash"));
-		withExistingParent(SpectrumBlocks.POLISHED_BONE_ASH_PILLAR.getId().toString(), modLoc("block/polished_bone_ash_pillar"));
-		withExistingParent(SpectrumBlocks.POLISHED_BONE_ASH_SLAB.getId().toString(), modLoc("block/polished_bone_ash_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_BONE_ASH_STAIRS.getId().toString(), modLoc("block/polished_bone_ash_stairs"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_BONE_ASH.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BONE_ASH_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BONE_ASH_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_BONE_ASH_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_BONE_ASH_WALL.getId().toString(), modLoc("block/polished_bone_ash_wall_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE.getId().toString(), modLoc("block/polished_calcite"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_BUTTON.getId().toString(), modLoc("block/polished_calcite_button_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_CREST.getId().toString(), modLoc("block/polished_calcite_crest"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_PILLAR.getId().toString(), modLoc("block/polished_calcite_pillar"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_PRESSURE_PLATE.getId().toString(), modLoc("block/polished_calcite_pressure_plate"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_SLAB.getId().toString(), modLoc("block/polished_calcite_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_STAIRS.getId().toString(), modLoc("block/polished_calcite_stairs"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE_CREST.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE_PRESSURE_PLATE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_CALCITE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.POLISHED_CALCITE_WALL.getId().toString(), modLoc("block/polished_calcite_wall_inventory"));
-		withExistingParent(SpectrumBlocks.POLISHED_CITRINE.getId().toString(), modLoc("block/polished_citrine"));
-		withExistingParent(SpectrumBlocks.POLISHED_MOONSTONE.getId().toString(), modLoc("block/polished_moonstone"));
-		withExistingParent(SpectrumBlocks.POLISHED_ONYX.getId().toString(), modLoc("block/polished_onyx"));
-		withExistingParent(SpectrumBlocks.POLISHED_SHALE_CLAY.getId().toString(), modLoc("block/polished_shale_clay"));
-		withExistingParent(SpectrumBlocks.POLISHED_SHALE_CLAY_SLAB.getId().toString(), modLoc("block/polished_shale_clay_slab"));
-		withExistingParent(SpectrumBlocks.POLISHED_SHALE_CLAY_STAIRS.getId().toString(), modLoc("block/polished_shale_clay_stairs"));
-		withExistingParent(SpectrumBlocks.POLISHED_TOPAZ.getId().toString(), modLoc("block/polished_topaz"));
-		withExistingParent(SpectrumBlocks.POTION_WORKSHOP.getId().toString(), modLoc("block/potion_workshop"));
-		withExistingParent(SpectrumBlocks.POWDER_CHISELED_PRESERVATION_STONE.getId().toString(), modLoc("block/powder_chiseled_preservation_stone"));
+		simpleBlockItem(SpectrumBlocks.POLISHED_CITRINE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_MOONSTONE.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_ONYX.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_SHALE_CLAY.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_SHALE_CLAY_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_SHALE_CLAY_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.POLISHED_TOPAZ.getId());
+		simpleBlockItem(SpectrumBlocks.POTION_WORKSHOP.getId());
+		simpleBlockItem(SpectrumBlocks.POWDER_CHISELED_PRESERVATION_STONE.getId());
 		withExistingParent(SpectrumBlocks.PRESENT.getId().toString(), modLoc("block/present_red"));
 		getBuilder("present").override()
 				.predicate(ResourceLocation.parse("minecraft:variant"), 0.1F)
@@ -1003,18 +1034,18 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		getBuilder("present").override()
 				.predicate(ResourceLocation.parse("minecraft:variant"), 0.9F)
 				.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_pride"))).end();
-		withExistingParent(SpectrumBlocks.PRESERVATION_BLOCK_DETECTOR.getId().toString(), modLoc("block/preservation_block_detector"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_BRICKS.getId().toString(), modLoc("block/preservation_bricks"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_CHEST.getId().toString(), modLoc("block/preservation_chest"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_GLASS.getId().toString(), modLoc("block/preservation_glass"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_ITEM_BOWL.getId().toString(), modLoc("block/preservation_item_bowl"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR.getId().toString(), modLoc("block/preservation_redstone_detector"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER.getId().toString(), modLoc("block/preservation_redstone_emitter"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_ROUNDEL.getId().toString(), modLoc("block/preservation_roundel"));
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_BLOCK_DETECTOR.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_CHEST.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_GLASS.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_ITEM_BOWL.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_ROUNDEL.getId());
 		var model698 = withExistingParent("preservation_sensor", modLoc("block/preservation_sensor"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_SLAB.getId().toString(), modLoc("block/preservation_slab"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_STAIRS.getId().toString(), modLoc("block/preservation_stairs"));
-		withExistingParent(SpectrumBlocks.PRESERVATION_STONE.getId().toString(), modLoc("block/preservation_stone"));
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.PRESERVATION_STONE.getId());
 		withExistingParent(SpectrumBlocks.PRESERVATION_WALL.getId().toString(), modLoc("block/preservation_wall_inventory"));
 		basicItem(SpectrumItems.PRICKLY_BAYLEAF.get());
 		basicItem(SpectrumBlocks.PRIMORDIAL_BRAZIER.get().asItem());
@@ -1022,7 +1053,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.PRIMORDIAL_LIGHTER.get());
 		basicItem(SpectrumBlocks.PRIMORDIAL_TORCH.get().asItem());
 		basicItem(SpectrumItems.PRISM_SCALE.get());
-		withExistingParent(SpectrumBlocks.PRISTINE_SHOOTING_STAR.getId().toString(), modLoc("block/pristine_shooting_star"));
+		simpleBlockItem(SpectrumBlocks.PRISTINE_SHOOTING_STAR.getId());
 	}
 
 	private void registerModelGroup26() {
@@ -1031,21 +1062,21 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.PUFFERFISH_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.PURE_ALCOHOL.get());
 		basicItem(SpectrumItems.PURE_AZURITE.get());
-		withExistingParent(SpectrumBlocks.PURE_AZURITE_BLOCK.getId().toString(), modLoc("block/pure_azurite_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_AZURITE_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_BLOODSTONE.get());
-		withExistingParent(SpectrumBlocks.PURE_BLOODSTONE_BLOCK.getId().toString(), modLoc("block/pure_bloodstone_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_BLOODSTONE_BLOCK.getId());
 		withExistingParent("pure_certus_quartz", mcLoc("item/generated")).texture("layer0", "item/pure_certus_quartz");
 		var model708 = withExistingParent("pure_certus_quartz_block", modLoc("block/pure_certus_quartz_block"));
 		basicItem(SpectrumItems.PURE_COAL.get());
-		withExistingParent(SpectrumBlocks.PURE_COAL_BLOCK.getId().toString(), modLoc("block/pure_coal_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_COAL_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_COPPER.get());
-		withExistingParent(SpectrumBlocks.PURE_COPPER_BLOCK.getId().toString(), modLoc("block/pure_copper_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_COPPER_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_DIAMOND.get());
-		withExistingParent(SpectrumBlocks.PURE_DIAMOND_BLOCK.getId().toString(), modLoc("block/pure_diamond_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_DIAMOND_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_ECHO.get());
-		withExistingParent(SpectrumBlocks.PURE_ECHO_BLOCK.getId().toString(), modLoc("block/pure_echo_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_ECHO_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_EMERALD.get());
-		withExistingParent(SpectrumBlocks.PURE_EMERALD_BLOCK.getId().toString(), modLoc("block/pure_emerald_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_EMERALD_BLOCK.getId());
 		withExistingParent("pure_fluix", mcLoc("item/generated")).texture("layer0", "item/pure_fluix");
 		var model714 = withExistingParent("pure_fluix_block", modLoc("block/pure_fluix_block"));
 		withExistingParent("pure_globette", mcLoc("item/generated")).texture("layer0", "item/pure_globette");
@@ -1055,45 +1086,45 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent("pure_globette_nether", mcLoc("item/generated")).texture("layer0", "item/pure_globette_nether");
 		var model717 = withExistingParent("pure_globette_nether_block", modLoc("block/pure_globette_nether_block"));
 		basicItem(SpectrumItems.PURE_GLOWSTONE.get());
-		withExistingParent(SpectrumBlocks.PURE_GLOWSTONE_BLOCK.getId().toString(), modLoc("block/pure_glowstone_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_GLOWSTONE_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_GOLD.get());
-		withExistingParent(SpectrumBlocks.PURE_GOLD_BLOCK.getId().toString(), modLoc("block/pure_gold_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_GOLD_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_IRON.get());
-		withExistingParent(SpectrumBlocks.PURE_IRON_BLOCK.getId().toString(), modLoc("block/pure_iron_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_IRON_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_LAPIS.get());
-		withExistingParent(SpectrumBlocks.PURE_LAPIS_BLOCK.getId().toString(), modLoc("block/pure_lapis_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_LAPIS_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_MALACHITE.get());
 	}
 
 	private void registerModelGroup27() {
-		withExistingParent(SpectrumBlocks.PURE_MALACHITE_BLOCK.getId().toString(), modLoc("block/pure_malachite_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_MALACHITE_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_NETHERITE_SCRAP.get());
-		withExistingParent(SpectrumBlocks.PURE_NETHERITE_SCRAP_BLOCK.getId().toString(), modLoc("block/pure_netherite_scrap_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_NETHERITE_SCRAP_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_PRISMARINE.get());
-		withExistingParent(SpectrumBlocks.PURE_PRISMARINE_BLOCK.getId().toString(), modLoc("block/pure_prismarine_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_PRISMARINE_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_QUARTZ.get());
-		withExistingParent(SpectrumBlocks.PURE_QUARTZ_BLOCK.getId().toString(), modLoc("block/pure_quartz_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_QUARTZ_BLOCK.getId());
 		basicItem(SpectrumItems.PURE_REDSTONE.get());
-		withExistingParent(SpectrumBlocks.PURE_REDSTONE_BLOCK.getId().toString(), modLoc("block/pure_redstone_block"));
+		simpleBlockItem(SpectrumBlocks.PURE_REDSTONE_BLOCK.getId());
 		withExistingParent("pure_zinc", mcLoc("item/generated")).texture("layer0", "item/pure_zinc");
 		var model727 = withExistingParent("pure_zinc_block", modLoc("block/pure_zinc_block"));
-		withExistingParent(SpectrumBlocks.PYRITE.getId().toString(), modLoc("block/pyrite"));
+		simpleBlockItem(SpectrumBlocks.PYRITE.getId());
 		basicItem(SpectrumItems.PYRITE_CHUNK.get());
-		withExistingParent(SpectrumBlocks.PYRITE_PANELING.getId().toString(), modLoc("block/pyrite_paneling"));
-		withExistingParent(SpectrumBlocks.PYRITE_PILE.getId().toString(), modLoc("block/pyrite_pile"));
-		withExistingParent(SpectrumBlocks.PYRITE_PLATING.getId().toString(), modLoc("block/pyrite_plating"));
-		withExistingParent(SpectrumBlocks.PYRITE_PROJECTOR.getId().toString(), modLoc("block/pyrite_projector"));
-		withExistingParent(SpectrumBlocks.PYRITE_RELIEF.getId().toString(), modLoc("block/pyrite_relief"));
-		withExistingParent(SpectrumBlocks.PYRITE_RIPPER.getId().toString(), modLoc("block/pyrite_ripper"));
-		withExistingParent(SpectrumBlocks.PYRITE_SLAB.getId().toString(), modLoc("block/pyrite_slab"));
-		withExistingParent(SpectrumBlocks.PYRITE_STACK.getId().toString(), modLoc("block/pyrite_stack"));
-		withExistingParent(SpectrumBlocks.PYRITE_STAIRS.getId().toString(), modLoc("block/pyrite_stairs"));
-		withExistingParent(SpectrumBlocks.PYRITE_TILE_SLAB.getId().toString(), modLoc("block/pyrite_tile_slab"));
-		withExistingParent(SpectrumBlocks.PYRITE_TILE_STAIRS.getId().toString(), modLoc("block/pyrite_tile_stairs"));
+		simpleBlockItem(SpectrumBlocks.PYRITE_PANELING.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_PILE.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_PLATING.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_PROJECTOR.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_RELIEF.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_RIPPER.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_STACK.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_TILE_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.PYRITE_TILE_WALL.getId().toString(), modLoc("block/pyrite_tile_wall_inventory"));
-		withExistingParent(SpectrumBlocks.PYRITE_TILES.getId().toString(), modLoc("block/pyrite_tiles"));
-		withExistingParent(SpectrumBlocks.PYRITE_TUBING.getId().toString(), modLoc("block/pyrite_tubing"));
-		withExistingParent(SpectrumBlocks.PYRITE_VENT.getId().toString(), modLoc("block/pyrite_vent"));
+		simpleBlockItem(SpectrumBlocks.PYRITE_TILES.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_TUBING.getId());
+		simpleBlockItem(SpectrumBlocks.PYRITE_VENT.getId());
 		withExistingParent(SpectrumBlocks.PYRITE_WALL.getId().toString(), modLoc("block/pyrite_wall_inventory"));
 		basicItem(SpectrumItems.QUITOXIC_POWDER.get());
 		basicItem(SpectrumBlocks.QUITOXIC_REEDS.get().asItem());
@@ -1103,20 +1134,20 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 	}
 
 	private void registerModelGroup28() {
-		withExistingParent(SpectrumBlocks.RADIANT_GLASS.getId().toString(), modLoc("block/radiant_glass"));
+		simpleBlockItem(SpectrumBlocks.RADIANT_GLASS.getId());
 		withExistingParent(SpectrumBlocks.RADIANT_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/radiant_glass");
 		withExistingParent(SpectrumBlocks.RADIANT_SEMI_PERMEABLE_GLASS.getId().toString(), modLoc("block/radiant_glass"));
-		withExistingParent(SpectrumBlocks.RADIATING_ENDER.getId().toString(), modLoc("block/radiating_ender"));
+		simpleBlockItem(SpectrumBlocks.RADIATING_ENDER.getId());
 		basicItem(SpectrumItems.RAW_AZURITE.get());
-		withExistingParent(SpectrumBlocks.RAW_AZURITE_BLOCK.getId().toString(), modLoc("block/raw_azurite_block"));
+		simpleBlockItem(SpectrumBlocks.RAW_AZURITE_BLOCK.getId());
 		basicItem(SpectrumItems.RAW_BLOODSTONE.get());
-		withExistingParent(SpectrumBlocks.RAW_BLOODSTONE_BLOCK.getId().toString(), modLoc("block/raw_bloodstone_block"));
+		simpleBlockItem(SpectrumBlocks.RAW_BLOODSTONE_BLOCK.getId());
 		basicItem(SpectrumItems.RAW_MALACHITE.get());
-		withExistingParent(SpectrumBlocks.RAW_MALACHITE_BLOCK.getId().toString(), modLoc("block/raw_malachite_block"));
+		simpleBlockItem(SpectrumBlocks.RAW_MALACHITE_BLOCK.getId());
 	}
 
 	private void registerModelGroup29() {
-		withExistingParent(SpectrumBlocks.REDSTONE_SAND.getId().toString(), modLoc("block/redstone_sand"));
+		simpleBlockItem(SpectrumBlocks.REDSTONE_SAND.getId());
 	}
 
 	private void registerModelGroup30() {
@@ -1126,82 +1157,82 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.REPRISE.get());
 		basicItem(SpectrumItems.RESONANCE_SHARD.get());
 		withExistingParent(SpectrumBlocks.RESONANT_LILY.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/resonant_lily");
-		withExistingParent(SpectrumBlocks.RESPLENDENT_BLOCK.getId().toString(), modLoc("block/resplendent_block"));
-		withExistingParent(SpectrumBlocks.RESPLENDENT_CARPET.getId().toString(), modLoc("block/resplendent_carpet"));
-		withExistingParent(SpectrumBlocks.RESPLENDENT_CUSHION.getId().toString(), modLoc("block/resplendent_cushion"));
+		simpleBlockItem(SpectrumBlocks.RESPLENDENT_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.RESPLENDENT_CARPET.getId());
+		simpleBlockItem(SpectrumBlocks.RESPLENDENT_CUSHION.getId());
 		basicItem(SpectrumItems.RESPLENDENT_FEATHER.get());
 		basicItem(SpectrumItems.RESTORATION_TEA.get());
 		basicItem(SpectrumItems.RING_OF_AERIAL_GRACE.get());
 		basicItem(SpectrumItems.RING_OF_DENSER_STEPS.get());
 		basicItem(SpectrumItems.RING_OF_PURSUIT.get());
 		basicItem(SpectrumItems.ROCK_CANDY.get());
-		withExistingParent(SpectrumBlocks.ROCK_CRYSTAL.getId().toString(), modLoc("block/rock_crystal"));
-		withExistingParent(SpectrumBlocks.ROTTEN_GROUND.getId().toString(), modLoc("block/rotten_ground"));
+		simpleBlockItem(SpectrumBlocks.ROCK_CRYSTAL.getId());
+		simpleBlockItem(SpectrumBlocks.ROTTEN_GROUND.getId());
 	}
 
 	private void registerModelGroup32() {
-		withExistingParent(SpectrumBlocks.SACRED_SOIL.getId().toString(), modLoc("block/sacred_soil"));
+		simpleBlockItem(SpectrumBlocks.SACRED_SOIL.getId());
 		basicItem(SpectrumItems.SALTED_JARAMEL_TART.get());
 		basicItem(SpectrumItems.SALTED_JARAMEL_TRIFLE.get());
-		withExistingParent(SpectrumBlocks.SAWBLADE_GRASS.getId().toString(), modLoc("block/sawblade_grass"));
+		simpleBlockItem(SpectrumBlocks.SAWBLADE_GRASS.getId());
 		basicItem(SpectrumItems.SAWBLADE_HOLLY_BERRY.get());
 		basicItem(SpectrumItems.SCONE.get());
 		basicItem(SpectrumItems.SEDATIVES.get());
 		var model809 = withExistingParent("semi_permeable_glass", ResourceLocation.parse("minecraft:block/glass"));
 		basicItem(SpectrumItems.SEVEN_LEAGUE_BOOTS.get());
-		withExistingParent(SpectrumBlocks.SHALE_CLAY.getId().toString(), modLoc("block/shale_clay"));
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_BRICK_SLAB.getId().toString(), modLoc("block/shale_clay_brick_slab"));
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_BRICK_STAIRS.getId().toString(), modLoc("block/shale_clay_brick_stairs"));
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_BRICKS.getId().toString(), modLoc("block/shale_clay_bricks"));
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY.getId());
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_BRICK_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_BRICK_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_BRICKS.getId());
 	}
 
 	private void registerModelGroup33() {
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_TILE_SLAB.getId().toString(), modLoc("block/shale_clay_tile_slab"));
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_TILE_STAIRS.getId().toString(), modLoc("block/shale_clay_tile_stairs"));
-		withExistingParent(SpectrumBlocks.SHALE_CLAY_TILES.getId().toString(), modLoc("block/shale_clay_tiles"));
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_TILE_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_TILE_STAIRS.getId());
+		simpleBlockItem(SpectrumBlocks.SHALE_CLAY_TILES.getId());
 		withExistingParent(SpectrumBlocks.SHEEP_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.SHIELDGRASP_AMULET.get());
-		withExistingParent(SpectrumBlocks.SHIMMEL.getId().toString(), modLoc("block/shimmel"));
-		withExistingParent(SpectrumBlocks.SHIMMERING_PRESERVATION_BRICKS.getId().toString(), modLoc("block/shimmering_preservation_bricks"));
-		withExistingParent(SpectrumBlocks.SHIMMERSTONE_BLOCK.getId().toString(), modLoc("block/shimmerstone_block"));
+		simpleBlockItem(SpectrumBlocks.SHIMMEL.getId());
+		simpleBlockItem(SpectrumBlocks.SHIMMERING_PRESERVATION_BRICKS.getId());
+		simpleBlockItem(SpectrumBlocks.SHIMMERSTONE_BLOCK.getId());
 		basicItem(SpectrumItems.SHIMMERSTONE_GEM.get());
-		withExistingParent(SpectrumBlocks.SHIMMERSTONE_ORE.getId().toString(), modLoc("block/shimmerstone_ore"));
+		simpleBlockItem(SpectrumBlocks.SHIMMERSTONE_ORE.getId());
 		withExistingParent(SpectrumBlocks.SHULKER_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.SILVERFISH_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.SKELETON_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXCAP_BLOCK.getId().toString(), modLoc("block/slate_noxcap_block"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXCAP_GILLS.getId().toString(), modLoc("block/slate_noxcap_gills"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXCAP_HYPHAE.getId().toString(), modLoc("block/slate_noxcap_hyphae"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXCAP_STEM.getId().toString(), modLoc("block/slate_noxcap_stem"));
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXCAP_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXCAP_GILLS.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXCAP_HYPHAE.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXCAP_STEM.getId());
 		withExistingParent(SpectrumBlocks.SLATE_NOXSHROOM.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/slate_noxshroom_type_1");
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_AMPHORA.getId().toString(), modLoc("block/slate_noxwood_amphora"));
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_AMPHORA.getId());
 		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_BUTTON.getId().toString(), modLoc("block/slate_noxwood_button_inventory"));
 		basicItem(SpectrumBlocks.SLATE_NOXWOOD_DOOR.get().asItem());
 		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_FENCE.getId().toString(), modLoc("block/slate_noxwood_fence_inventory"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_FENCE_GATE.getId().toString(), modLoc("block/slate_noxwood_fence_gate"));
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_FENCE_GATE.getId());
 		withExistingParent("slate_noxwood_hanging_sign", mcLoc("item/generated")).texture("layer0", "item/slate_noxwood_hanging_sign");
 		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_LAMP.getId().toString(), modLoc("block/slate_noxwood_lamp_off"));
 		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_LANTERN.getId().toString(), mcLoc("item/generated")).texture("layer0", "item/slate_noxwood_lantern_item");
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_LIGHT.getId().toString(), modLoc("block/slate_noxwood_light"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_PILLAR.getId().toString(), modLoc("block/slate_noxwood_pillar"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_PLANKS.getId().toString(), modLoc("block/slate_noxwood_planks"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_PRESSURE_PLATE.getId().toString(), modLoc("block/slate_noxwood_pressure_plate"));
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_LIGHT.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_PILLAR.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_PLANKS.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_PRESSURE_PLATE.getId());
 		withExistingParent("slate_noxwood_sign", mcLoc("item/generated")).texture("layer0", "item/slate_noxwood_sign");
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_SLAB.getId().toString(), modLoc("block/slate_noxwood_slab"));
-		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_STAIRS.getId().toString(), modLoc("block/slate_noxwood_stairs"));
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.SLATE_NOXWOOD_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.SLATE_NOXWOOD_TRAPDOOR.getId().toString(), modLoc("block/slate_noxwood_trapdoor_bottom"));
 		withExistingParent(SpectrumBlocks.SLIME_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.SLUSH.getId().toString(), modLoc("block/slush"));
+		simpleBlockItem(SpectrumBlocks.SLUSH.getId());
 		basicItem(SpectrumItems.SLUSHSLIDE.get());
 		withExistingParent(SpectrumBlocks.SMALL_BLACK_DRAGONJAG.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/small_black_dragonjag");
 		withExistingParent(SpectrumBlocks.SMALL_PINK_DRAGONJAG.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/small_pink_dragonjag");
 		withExistingParent(SpectrumBlocks.SMALL_PURPLE_DRAGONJAG.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/small_purple_dragonjag");
 		withExistingParent(SpectrumBlocks.SMALL_RED_DRAGONJAG.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/small_red_dragonjag");
 		withExistingParent(SpectrumBlocks.SMALL_YELLOW_DRAGONJAG.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/small_yellow_dragonjag");
-		withExistingParent(SpectrumBlocks.SMOOTH_BASALT_SLAB.getId().toString(), modLoc("block/smooth_basalt_slab"));
-		withExistingParent(SpectrumBlocks.SMOOTH_BASALT_STAIRS.getId().toString(), modLoc("block/smooth_basalt_stairs"));
+		simpleBlockItem(SpectrumBlocks.SMOOTH_BASALT_SLAB.getId());
+		simpleBlockItem(SpectrumBlocks.SMOOTH_BASALT_STAIRS.getId());
 		withExistingParent(SpectrumBlocks.SMOOTH_BASALT_WALL.getId().toString(), modLoc("block/smooth_basalt_wall_inventory"));
-		withExistingParent(SpectrumBlocks.SNAPPING_IVY.getId().toString(), modLoc("block/snapping_ivy"));
+		simpleBlockItem(SpectrumBlocks.SNAPPING_IVY.getId());
 		withExistingParent(SpectrumBlocks.SNOW_GOLEM_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.SOOTHING_BOUQUET.get());
 		basicItem(SpectrumItems.SPECTRAL_SHARD.get());
@@ -1210,17 +1241,17 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 
 	private void registerModelGroup34() {
 		basicItem(SpectrumItems.SPIRIT_INSTILLER_STRUCTURE_PLACER.get());
-		withExistingParent(SpectrumBlocks.SPIRIT_SALLOW_HEART.getId().toString(), modLoc("block/spirit_sallow_heart"));
-		withExistingParent(SpectrumBlocks.SPIRIT_SALLOW_LEAVES.getId().toString(), modLoc("block/spirit_sallow_leaves"));
-		withExistingParent(SpectrumBlocks.SPIRIT_SALLOW_LOG.getId().toString(), modLoc("block/spirit_sallow_log"));
-		withExistingParent(SpectrumBlocks.SPIRIT_SALLOW_ROOTS.getId().toString(), modLoc("block/spirit_sallow_roots"));
+		simpleBlockItem(SpectrumBlocks.SPIRIT_SALLOW_HEART.getId());
+		simpleBlockItem(SpectrumBlocks.SPIRIT_SALLOW_LEAVES.getId());
+		simpleBlockItem(SpectrumBlocks.SPIRIT_SALLOW_LOG.getId());
+		simpleBlockItem(SpectrumBlocks.SPIRIT_SALLOW_ROOTS.getId());
 		withExistingParent(SpectrumBlocks.SPLINTERSPAWN_INFESTED_PYRITE.getId().toString(), modLoc("block/pyrite"));
 		withExistingParent(SpectrumBlocks.SPLINTERSPAWN_INFESTED_SHALE_CLAY.getId().toString(), modLoc("block/shale_clay"));
 		withExistingParent(SpectrumBlocks.SQUID_IDOL.getId().toString(), modLoc("block/mob_block"));
 		basicItem(SpectrumItems.STAR_FRAGMENT.get());
 		basicItem(SpectrumItems.STARDUST.get());
-		withExistingParent(SpectrumBlocks.STARDUST_BLOCK.getId().toString(), modLoc("block/stardust_block"));
-		withExistingParent(SpectrumBlocks.STONE_SHIMMERSTONE_LIGHT.getId().toString(), modLoc("block/stone_shimmerstone_light"));
+		simpleBlockItem(SpectrumBlocks.STARDUST_BLOCK.getId());
+		simpleBlockItem(SpectrumBlocks.STONE_SHIMMERSTONE_LIGHT.getId());
 	}
 
 	private void registerModelGroup35() {

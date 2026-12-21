@@ -7,6 +7,8 @@
     "spectrum:preservation_wall",
     "spectrum:preservation_slab",
 
+    "spectrum:conservatory_portal",
+
     "spectrum:shimmering_preservation_bricks",
     "spectrum:powder_chiseled_preservation_stone",
     "spectrum:dike_chiseled_preservation_stone",
@@ -16,12 +18,12 @@
     "spectrum:tinted_preservation_glass",
     "spectrum:dike_gate",
     "spectrum:dream_gate",
-    "spectrum:courier_statue",
     "spectrum:preservation_chest",
     "spectrum:dike_gate_fountain",
     "spectrum:preservation_roundel",
-    "spectrum:preservation_sensor",
     "spectrum:preservation_block_detector",
+    "spectrum:preservation_redstone_detector",
+    "spectrum:preservation_redstone_emitter",
     "spectrum:preservation_item_bowl",
     "spectrum:black_chiseled_preservation_stone",
     "spectrum:blue_chiseled_preservation_stone",

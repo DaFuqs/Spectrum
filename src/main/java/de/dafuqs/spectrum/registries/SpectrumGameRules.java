@@ -16,6 +16,9 @@ public class SpectrumGameRules {
 	public static final GameRules.Key<GameRules.BooleanValue> RULE_MIDNIGHT_SOLUTION_SOURCE_CONVERSION = GameRules.register(
 			"spectrum:midnightSolutionSourceConversion", GameRules.Category.UPDATES, GameRules.BooleanValue.create(false)
 	);
+	public static final GameRules.Key<GameRules.BooleanValue> RULE_DEVELOPER_UTILITIES = GameRules.register(
+			"spectrum:developerUtilities", GameRules.Category.MISC, GameRules.BooleanValue.create(false)
+	);
 	
 	public static void register() {
 	

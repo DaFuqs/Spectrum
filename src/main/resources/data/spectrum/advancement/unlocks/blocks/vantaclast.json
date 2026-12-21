@@ -1,9 +1,9 @@
 {
   "criteria": {
-    "unlocked_ink": {
+    "unlocked_twill": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+        "advancement_identifier": "spectrum:unlocks/blocks/twill"
       }
     },
     "collected_midnight_chip": {

@@ -29,8 +29,7 @@ public class WorkstaffScreenHandler extends QuickNavigationGridScreenHandler {
 		return false;
 	}
 	
-	public void onWorkstaffToggleSelectionPacket(WorkstaffItem.GUIToggle toggle) {
-		WorkstaffItem.applyToggle(player, workstaffStack, toggle);
+	public void onSelectionPacket(int itemId) {
+		WorkstaffItem.applyToggle(player, workstaffStack, WorkstaffItem.GUIToggle.byId(itemId));
 	}
-	
 }

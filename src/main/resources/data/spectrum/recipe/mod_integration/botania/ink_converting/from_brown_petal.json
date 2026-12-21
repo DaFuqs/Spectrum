@@ -2,7 +2,7 @@
   "type": "spectrum:ink_converting",
   "ingredient": [
     {
-      "item": "botania:brown_petal"
+      "item": "botania:brown_mystical_petal"
     }
   ],
   "ink_color": "spectrum:brown",

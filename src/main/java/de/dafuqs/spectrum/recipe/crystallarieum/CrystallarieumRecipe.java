@@ -16,12 +16,28 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.material.*;
+import net.neoforged.neoforge.fluids.*;
 import net.neoforged.neoforge.fluids.crafting.*;
 import org.jspecify.annotations.*;
 
 import java.util.*;
 
-public class CrystallarieumRecipe extends GatedSpectrumRecipe<SingleRecipeInput> {
+public class CrystallarieumRecipe extends GatedSpectrumRecipe<CrystallarieumRecipe.CrystallarieumRecipeInput> {
+	
+	public record CrystallarieumRecipeInput(ItemStack item, FluidStack fluid) implements RecipeInput {
+		public ItemStack getItem(int i) {
+			if (i != 0) {
+				throw new IllegalArgumentException("No item for index " + i);
+			} else {
+				return this.item;
+			}
+		}
+		
+		public int size() {
+			return 1;
+		}
+	}
 	
 	public static final ResourceLocation UNLOCK_IDENTIFIER = SpectrumCommon.locate("unlocks/blocks/crystallarieum");
 	public static final int GROWTH_SPEED_V = 0;
@@ -57,11 +73,11 @@ public class CrystallarieumRecipe extends GatedSpectrumRecipe<SingleRecipeInput>
 		registerInToastManager(getType(), this);
 	}
 
-	public static @Nullable RecipeHolder<CrystallarieumRecipe> getRecipeForState(Level world, BlockState state) {
+	public static @Nullable RecipeHolder<CrystallarieumRecipe> getRecipeForState(Level world, BlockState state, FluidStack fluid) {
 		return STATE_CACHE.computeIfAbsent(state, s -> {
 			var recipes = world.getRecipeManager().getAllRecipesFor(SpectrumRecipeTypes.CRYSTALLARIEUM);
 			for (var recipe : recipes) {
-				if (recipe.value().growthStages.contains(s) && !recipe.value().growthStages.getLast().equals(s))
+				if (recipe.value().getFluid().test(fluid) && recipe.value().growthStages.contains(s) && !recipe.value().growthStages.getLast().equals(s))
 					return recipe;
 			}
 			return null;
@@ -118,13 +134,13 @@ public class CrystallarieumRecipe extends GatedSpectrumRecipe<SingleRecipeInput>
 	}
 	
 	@Override
-	public boolean matches(SingleRecipeInput input, Level world) {
-		return ingredient.test(input.getItem(0));
+	public boolean matches(CrystallarieumRecipe.CrystallarieumRecipeInput input, Level world) {
+		return ingredient.test(input.getItem(0)) && fluid.test(input.fluid);
 	}
 	
 	@Override
 	@Deprecated
-	public ItemStack assemble(SingleRecipeInput inv, HolderLookup.Provider registryLookup) {
+	public ItemStack assemble(CrystallarieumRecipe.CrystallarieumRecipeInput inv, HolderLookup.Provider registryLookup) {
 		return ItemStack.EMPTY;
 	}
 	

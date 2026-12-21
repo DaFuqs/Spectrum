@@ -5,7 +5,21 @@
         "model": "spectrum:block/magenta_grass_block"
       },
       {
+        "model": "spectrum:block/magenta_grass_block"
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block_flowers"
+      },
+      {
         "model": "spectrum:block/magenta_grass_block",
+        "y": 90
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block",
+        "y": 90
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block_flowers",
         "y": 90
       },
       {
@@ -14,6 +28,22 @@
       },
       {
         "model": "spectrum:block/magenta_grass_block",
+        "y": 180
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block_flowers",
+        "y": 180
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block",
+        "y": 270
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block",
+        "y": 270
+      },
+      {
+        "model": "spectrum:block/magenta_grass_block_flowers",
         "y": 270
       }
     ],

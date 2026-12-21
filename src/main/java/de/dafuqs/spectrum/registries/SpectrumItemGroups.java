@@ -11,6 +11,7 @@ import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
 import de.dafuqs.spectrum.blocks.memory.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.helpers.*;
+import de.dafuqs.spectrum.items.magic_items.*;
 import de.dafuqs.spectrum.recipe.titration_barrel.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
@@ -188,10 +189,10 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumEnchantmentHelper.getEnchantedStack(lookup, SpectrumItems.NATURES_STAFF.get(), Map.of(Enchantments.EFFICIENCY, 5)));
 					entries.accept(SpectrumItems.STAFF_OF_REMEMBRANCE);
 					entries.accept(SpectrumItems.CONSTRUCTORS_STAFF);
-					entries.accept(SpectrumItems.EXCHANGING_STAFF);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), Enchantments.FORTUNE, 3, true, true).ifPresent(entries::accept);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), Enchantments.SILK_TOUCH, 1, true, true).ifPresent(entries::accept);
-					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.EXCHANGING_STAFF.get().getDefaultInstance(), SpectrumEnchantmentKeys.RESONANCE, 1, true, true).ifPresent(entries::accept);
+					entries.accept(SpectrumItems.ARCHITECTS_STAFF);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), Enchantments.FORTUNE, 3, true, true).ifPresent(entries::accept);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), Enchantments.SILK_TOUCH, 1, true, true).ifPresent(entries::accept);
+					SpectrumEnchantmentHelper.addOrUpgradeEnchantmentOpt(lookup, SpectrumItems.ARCHITECTS_STAFF.get().getDefaultInstance(), SpectrumEnchantmentKeys.RESONANCE, 1, true, true).ifPresent(entries::accept);
 					entries.accept(SpectrumItems.BLOCK_FLOODER);
 					entries.accept(SpectrumItems.ENDER_SPLICE);
 					entries.accept(SpectrumEnchantmentHelper.getEnchantedStack(lookup, SpectrumItems.ENDER_SPLICE.get(), Map.of(SpectrumEnchantmentKeys.RESONANCE, 1, SpectrumEnchantmentKeys.INDESTRUCTIBLE, 1)));
@@ -227,16 +228,16 @@ public class SpectrumItemGroups {
 					
 					// Ink Sources
 					entries.accept(SpectrumBlocks.COLOR_PICKER);
-					entries.accept(SpectrumBlocks.VINTAGE_COLOR_PICKER); // TODO: secret unlock & recipe
-					entries.accept(SpectrumBlocks.TWILL); // TODO: unlock
-					entries.accept(SpectrumBlocks.BRIGHT_TWILL); // TODO: secret unlock & recipe
-					entries.accept(SpectrumBlocks.JADE_TWILL); // TODO: secret unlock & recipe
-					entries.accept(SpectrumBlocks.VANTACLAST); // TODO: unlock
-					entries.accept(SpectrumBlocks.DAYDREAMER); // TODO: unlock#
+					entries.accept(SpectrumBlocks.VINTAGE_COLOR_PICKER);
+					entries.accept(SpectrumBlocks.TWILL);
+					entries.accept(SpectrumBlocks.BRIGHT_TWILL);
+					entries.accept(SpectrumBlocks.JADE_TWILL);
+					entries.accept(SpectrumBlocks.VANTACLAST);
+					entries.accept(SpectrumBlocks.DAYDREAMER);
 					
 					// Ink Sinks
-					entries.accept(SpectrumBlocks.TINTING_STATION); // TODO: gui
-					entries.accept(SpectrumBlocks.CINDERHEARTH); // TODO: gui
+					entries.accept(SpectrumBlocks.TINTING_STATION);
+					entries.accept(SpectrumBlocks.CINDERHEARTH);
 					entries.accept(SpectrumBlocks.CRYSTALLARIEUM);
 					
 					entries.accept(SpectrumBlocks.UPGRADE_SPEED);
@@ -618,6 +619,7 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.BISMUTH_CLUSTER);
 					entries.accept(SpectrumItems.BISMUTH_CRYSTAL);
 					entries.accept(SpectrumBlocks.BISMUTH_BLOCK);
+					entries.accept(SpectrumBlocks.BISMUTH_BRICKS);
 					
 					entries.accept(SpectrumItems.FROSTBITE_ESSENCE);
 					entries.accept(SpectrumBlocks.FROSTBITE_CRYSTAL);
@@ -1722,6 +1724,9 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumItems.SPIRIT_INSTILLER_STRUCTURE_PLACER);
 					entries.accept(SpectrumItems.CINDERHEARTH_STRUCTURE_PLACER);
 					
+					entries.accept(ConstructorsStaffItem.getWithStoredBlock(Blocks.AIR));
+					entries.accept(ConstructorsStaffItem.getWithStoredBlock(Blocks.STRUCTURE_VOID));
+					
 					entries.accept(SpectrumBlocks.CREATIVE_PARTICLE_SPAWNER);
 					entries.accept(SpectrumItems.CREATIVE_INK_ASSORTMENT);
 					entries.accept(SpectrumItems.PRIMORDIAL_LIGHTER);
@@ -1740,13 +1745,18 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.PRESERVATION_ITEM_BOWL);
 					entries.accept(SpectrumBlocks.PRESERVATION_GLASS);
 					entries.accept(SpectrumBlocks.TINTED_PRESERVATION_GLASS);
+					
 					entries.accept(SpectrumBlocks.PRESERVATION_ROUNDEL);
-					entries.accept(SpectrumBlocks.PRESERVATION_SENSOR);
 					entries.accept(SpectrumBlocks.PRESERVATION_BLOCK_DETECTOR);
+					entries.accept(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR);
+					entries.accept(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER);
+					entries.accept(SpectrumBlocks.PRESERVATION_CHEST);
+					entries.accept(SpectrumBlocks.PRESERVATION_CONTROLLER);
+					
 					entries.accept(SpectrumBlocks.DIKE_GATE_FOUNTAIN);
 					entries.accept(SpectrumBlocks.DIKE_GATE);
 					entries.accept(SpectrumBlocks.DREAM_GATE);
-					entries.accept(SpectrumBlocks.PRESERVATION_CONTROLLER);
+					entries.accept(SpectrumBlocks.INVISIBLE_WALL);
 					
 					entries.accept(SpectrumBlocks.BLACK_CHISELED_PRESERVATION_STONE);
 					entries.accept(SpectrumBlocks.BLUE_CHISELED_PRESERVATION_STONE);
@@ -1765,9 +1775,6 @@ public class SpectrumItemGroups {
 					entries.accept(SpectrumBlocks.WHITE_CHISELED_PRESERVATION_STONE);
 					entries.accept(SpectrumBlocks.YELLOW_CHISELED_PRESERVATION_STONE);
 					
-					entries.accept(SpectrumBlocks.INVISIBLE_WALL);
-					entries.accept(SpectrumBlocks.COURIER_STATUE);
-					entries.accept(SpectrumBlocks.PRESERVATION_CHEST);
 					
 					entries.accept(SpectrumItems.DIVINATION_HEART);
 				}).build();

@@ -65,10 +65,10 @@
         ]
       }
     },
-    "found_preservation_ruin": {
+    "found_conservatory_remnant": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:find_preservation_ruins"
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
       }
     }
   },
@@ -80,7 +80,7 @@
       "has_nightdew",
       "has_mermaids_gem",
       "has_radiating_ender",
-      "found_preservation_ruin"
+      "found_conservatory_remnant"
     ]
   ]
 }

@@ -6,10 +6,10 @@
         "advancement_identifier": "spectrum:collect_shimmerstone"
       }
     },
-    "entered_color_mixing_preservation_ruin": {
+    "entered_color_mixing_conservatory_remnant": {
       "trigger": "revelationary:advancement_gotten",
       "conditions": {
-        "advancement_identifier": "spectrum:enter_color_mixing_preservation_ruin"
+        "advancement_identifier": "spectrum:enter_color_mixing_conservatory_remnant"
       }
     }
   }

@@ -1,0 +1,93 @@
+{
+  "name": "book.spectrum.guidebook.conservatory_remnants.name",
+  "icon": {
+    "item": "spectrum:preservation_controller"
+  },
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "spectrum:enter_conservatory_remnant"
+  },
+  "turnin": "spectrum:hidden/solve_every_conservatory_remnant",
+  "category": "spectrum:general",
+  "hide_while_locked": true,
+  "parents": [],
+  "background_u_index": 0,
+  "background_v_index": 0,
+  "x": 0,
+  "y": 7,
+  "pages": [
+    {
+      "type": "modonomicon:spotlight",
+      "title": "book.spectrum.guidebook.conservatory_remnants.name",
+      "item": {
+        "item": "spectrum:preservation_controller"
+      },
+      "text": "book.spectrum.guidebook.conservatory_remnants.page0.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.spectrum.guidebook.conservatory_remnants.page1.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:hidden/solve_any_conservatory_remnant"
+      },
+      "text": "book.spectrum.guidebook.conservatory_remnants.page1.text"
+    },
+    {
+      "type": "spectrum:checklist",
+      "title": "book.spectrum.guidebook.conservatory_remnants.page2.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:hidden/solve_any_conservatory_remnant"
+      },
+      "checklist": {
+        "spectrum:solve_color_mixing_conservatory_remnant": "book.spectrum.guidebook.conservatory_remnants.page2.checklist.entry0",
+        "spectrum:solve_dike_gate_conservatory_remnant": "book.spectrum.guidebook.conservatory_remnants.page2.checklist.entry1",
+        "spectrum:solve_wireless_redstone_conservatory_remnant": "book.spectrum.guidebook.conservatory_remnants.page2.checklist.entry2"
+      },
+      "text": "book.spectrum.guidebook.conservatory_remnants.page2.text"
+    },
+    {
+      "type": "modonomicon:image",
+      "use_legacy_rendering": true,
+      "title": "book.spectrum.guidebook.conservatory_remnants.page3.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_dike_gate_conservatory_remnant"
+      },
+      "images": [
+        "spectrum:textures/gui/guidebook/conservatory_dike_gate.png"
+      ],
+      "border": true,
+      "text": "book.spectrum.guidebook.conservatory_remnants.page3.text"
+    },
+    {
+      "type": "modonomicon:image",
+      "use_legacy_rendering": true,
+      "title": "book.spectrum.guidebook.conservatory_remnants.page4.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_color_mixing_conservatory_remnant"
+      },
+      "images": [
+        "spectrum:textures/gui/guidebook/conservatory_color_mixing.png"
+      ],
+      "border": true,
+      "text": "book.spectrum.guidebook.conservatory_remnants.page4.text"
+    },
+    {
+      "type": "modonomicon:image",
+      "use_legacy_rendering": true,
+      "title": "advancements.spectrum.enter_wireless_redstone_conservatory_remnant.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_wireless_redstone_conservatory_remnant"
+      },
+      "images": [
+        "spectrum:textures/gui/guidebook/conservatory_wireless_redstone.png"
+      ],
+      "border": true,
+      "text": "book.spectrum.guidebook.conservatory_remnants.page5.text"
+    }
+  ]
+}

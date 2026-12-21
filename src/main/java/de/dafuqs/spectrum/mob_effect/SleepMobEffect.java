@@ -66,14 +66,14 @@ public class SleepMobEffect extends MobEffect {
 	 */
 	public static float getSleepScaling(@Nullable LivingEntity entity) {
 		if (entity == null) return -1;
-		var potency = getGeneralSleepResistanceIfEntityHasSoporificEffect(entity);
-		if (potency == -1) {
+		var resistance = getGeneralSleepResistanceIfEntityHasSoporificEffect(entity);
+		if (resistance == -1 || resistance > 1) {
 			return -1;
 		}
 		
 		// Converts a range of [0, infinity] to [0, 2]
 		// Also accounts for a smaller resist meaning stronger sleep
-		return 2 * (float) Math.pow(1 - potency, 2);
+		return 2 * (float) Math.pow(1 - resistance, 2);
 	}
 	
 	private static boolean isConstruct(EntityType<?> type) {

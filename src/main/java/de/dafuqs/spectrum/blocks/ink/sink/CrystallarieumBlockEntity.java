@@ -26,7 +26,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.*;
 import net.neoforged.neoforge.fluids.capability.templates.*;
 import org.jspecify.annotations.*;
-import vazkii.botania.common.helper.*;
+import org.violetmoon.botania.common.helper.*;
 
 import java.util.*;
 
@@ -124,11 +124,13 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	private static void tickRecipe(Level level, BlockPos pos, CrystallarieumBlockEntity crystallarieum, RecipeHolder<CrystallarieumRecipe> recipe) {
 		if (crystallarieum.currentAdditive == CrystallarieumAdditive.EMPTY && !recipe.value().growsWithoutAdditive()) {
 			crystallarieum.canWork = false;
+			crystallarieum.updateInClientWorld();
 			return;
 		}
 		
 		if (!recipe.value().getFluid().test(crystallarieum.tank.getFluid())) {
 			crystallarieum.canWork = false;
+			crystallarieum.updateInClientWorld();
 			return;
 		}
 		
@@ -157,6 +159,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 				crystallarieum.currentAdditive = CrystallarieumAdditive.EMPTY;
 				if (!recipe.value().growsWithoutAdditive()) {
 					crystallarieum.canWork = false;
+					crystallarieum.updateInClientWorld();
 				}
 			}
 		}
@@ -174,6 +177,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 				}
 			} else {
 				crystallarieum.canWork = false;
+				crystallarieum.updateInClientWorld();
 			}
 			crystallarieum.currentGrowthStageTicks = 0;
 		}
@@ -246,18 +250,18 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	/**
 	 * Searches recipes for a valid one using inkAmount and plants the first block of that recipe on top
 	 *
-	 * @param itemStack stack that is tried to plant on top, if a valid recipe
+	 * @param stack stack that is tried to plant on top, if a valid recipe
 	 */
-	public void acceptStack(ItemStack itemStack, boolean creative, @Nullable UUID player) {
+	public void acceptStack(ItemStack stack, boolean creative, @Nullable UUID player) {
 		boolean changed = false;
 		
 		if (level == null) return;
 		
 		if (level.getBlockState(worldPosition.above()).isAir()) {
-			var recipe = level.getRecipeManager().getRecipeFor(SpectrumRecipeTypes.CRYSTALLARIEUM, new SingleRecipeInput(itemStack), level);
+			var recipe = level.getRecipeManager().getRecipeFor(SpectrumRecipeTypes.CRYSTALLARIEUM, new CrystallarieumRecipe.CrystallarieumRecipeInput(stack, getFluidTank().getFluid()), level);
 			if (recipe.isPresent()) {
 				if (!creative) {
-					itemStack.shrink(1);
+					stack.shrink(1);
 				}
 				BlockState placedState = recipe.get().value().getGrowthStages().getFirst();
 				level.setBlockAndUpdate(worldPosition.above(), placedState);
@@ -267,17 +271,17 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 		} else if (this.currentRecipe != null) {
 			ItemStack currentCatalystStack = getItem(ADDITIVE_SLOT_ID);
 			if (currentCatalystStack.isEmpty()) {
-				CrystallarieumAdditive catalyst = this.currentRecipe.value().getAdditive(itemStack);
+				CrystallarieumAdditive catalyst = this.currentRecipe.value().getAdditive(stack);
 				if (catalyst != CrystallarieumAdditive.EMPTY) {
-					setItem(ADDITIVE_SLOT_ID, itemStack.copy());
+					setItem(ADDITIVE_SLOT_ID, stack.copy());
 					if (!creative) {
-						itemStack.setCount(0);
+						stack.setCount(0);
 					}
 					this.currentAdditive = catalyst;
 					changed = true;
 				}
-			} else if (ItemStack.isSameItemSameComponents(currentCatalystStack, itemStack)) {
-				InventoryHelper.combineStacks(currentCatalystStack, itemStack);
+			} else if (ItemStack.isSameItemSameComponents(currentCatalystStack, stack)) {
+				InventoryHelper.combineStacks(currentCatalystStack, stack);
 				changed = true;
 			}
 		}
@@ -310,7 +314,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 			setChanged();
 			updateInClientWorld();
 		} else {
-			this.currentRecipe = recipe == null ? CrystallarieumRecipe.getRecipeForState(level, newState) : recipe;
+			this.currentRecipe = recipe == null ? CrystallarieumRecipe.getRecipeForState(level, newState, getFluidTank().getFluid()) : recipe;
 			if (this.currentRecipe != null) {
 				ItemStack catalystStack = getItem(ADDITIVE_SLOT_ID);
 				if (!catalystStack.isEmpty()) {
@@ -342,6 +346,7 @@ public class CrystallarieumBlockEntity extends InWorldInteractionBlockEntity imp
 	public void setChanged() {
 		super.setChanged();
 		this.canWork = true;
+		updateInClientWorld();
 	}
 	
 	@Override

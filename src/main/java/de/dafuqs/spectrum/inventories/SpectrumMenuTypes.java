@@ -18,6 +18,7 @@ public class SpectrumMenuTypes {
 	
 	public static MenuType<PaintbrushScreenHandler> PAINTBRUSH = registerSimple(SpectrumCommon.locate("paintbrush"), PaintbrushScreenHandler::new);
 	public static MenuType<WorkstaffScreenHandler> WORKSTAFF = registerSimple(SpectrumCommon.locate("workstaff"), WorkstaffScreenHandler::new);
+	public static MenuType<BuildingStaffScreenHandler> BUILDING_STAFF = registerSimple(SpectrumCommon.locate("building_staff"), BuildingStaffScreenHandler::new);
 	public static MenuType<PedestalScreenHandler> PEDESTAL = registerExtended(SpectrumCommon.locate("pedestal"), PedestalScreenHandler::new);
 	public static MenuType<CraftingTabletScreenHandler> CRAFTING_TABLET = registerSimple(SpectrumCommon.locate("crafting_tablet"), CraftingTabletScreenHandler::new);
 	public static MenuType<FabricationChestScreenHandler> FABRICATION_CHEST = registerSimple(SpectrumCommon.locate("fabrication_chest"), FabricationChestScreenHandler::new);
@@ -65,6 +66,7 @@ public class SpectrumMenuTypes {
 	public static void registerClient(RegisterMenuScreensEvent event) {
 		event.register(SpectrumMenuTypes.PAINTBRUSH, PaintbrushScreen::new);
 		event.register(SpectrumMenuTypes.WORKSTAFF, WorkstaffScreen::new);
+		event.register(SpectrumMenuTypes.BUILDING_STAFF, BuildingStaffScreen::new);
 		event.register(SpectrumMenuTypes.PEDESTAL, PedestalScreen::new);
 		event.register(SpectrumMenuTypes.CRAFTING_TABLET, CraftingTabletScreen::new);
 		event.register(SpectrumMenuTypes.FABRICATION_CHEST, FabricationChestScreen::new);

@@ -22,14 +22,13 @@ import java.util.concurrent.atomic.*;
 public class SpectrumEnchantmentHelper {
 	
 	public static Tuple<Boolean, ItemStack> addOrUpgradeEnchantment(HolderLookup.Provider registryLookup, ItemStack stack, ResourceKey<Enchantment> enchantmentKey, int level, boolean forceEvenIfNotApplicable, boolean allowEnchantmentConflicts) {
-		return getEntry(registryLookup, enchantmentKey)
-				.map(entry -> addOrUpgradeEnchantment(stack, entry, level, forceEvenIfNotApplicable, allowEnchantmentConflicts))
-				.orElse(new Tuple<>(false, stack));
+		Optional<Holder<Enchantment>> enchantmentHolder = getEntry(registryLookup, enchantmentKey);
+		return enchantmentHolder.map(holder -> addOrUpgradeEnchantment(stack, holder, level, forceEvenIfNotApplicable, allowEnchantmentConflicts)).orElseGet(() -> new Tuple<>(false, stack));
 	}
 	
 	public static Optional<ItemStack> addOrUpgradeEnchantmentOpt(HolderLookup.Provider registryLookup, ItemStack stack, ResourceKey<Enchantment> enchantmentKey, int level, boolean forceEvenIfNotApplicable, boolean allowEnchantmentConflicts) {
 		Tuple<Boolean, ItemStack> result = addOrUpgradeEnchantment(registryLookup, stack, enchantmentKey, level, forceEvenIfNotApplicable, allowEnchantmentConflicts);
-		return result.getA() ? Optional.empty() : Optional.of(result.getB());
+		return result.getA() ? Optional.of(result.getB()) : Optional.empty();
 	}
 	
 	/**

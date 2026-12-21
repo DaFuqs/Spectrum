@@ -114,6 +114,7 @@ public class SpectrumAdvancements {
 	
 	// Misc
 	public static final ResourceLocation KILLED_MONSTROSITY = SpectrumCommon.locate("lategame/killed_monstrosity");
+	public static final ResourceLocation REPLACE_BLOCK_WITH_ITSELF = SpectrumCommon.locate("midgame/replace_block_with_itself");
 	public static final ResourceLocation ASCEND_KINDLING = SpectrumCommon.locate("ascend_kindling");
 	public static final ResourceLocation BREAK_CRACKED_DRAGONBONE = SpectrumCommon.locate("break_cracked_dragonbone");
 	public static final ResourceLocation COLLECT_HIBERNATING_JADE_VINE_BULB = SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb");
@@ -129,7 +130,6 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation BREAK_DECAYED_BEDROCK = locate("midgame/break_decayed_bedrock");
 	public static final ResourceLocation MYSTERIOUS_LOCKET_SOCKETING = SpectrumCommon.locate("unlocks/mysterious_locket_socketing");
 	public static final ResourceLocation PLUCK_RESPLENDENT_FEATHER = SpectrumCommon.locate("pluck_resplendent_feather");
-	public static final ResourceLocation SOLVE_WIRELESS_REDSTONE_PRESERVATION_RUIN = SpectrumCommon.locate("solve_wireless_redstone_preservation_ruin");
 	public static final ResourceLocation STRIKE_UP_HUMMINGSTONE_HYMN = SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn");
 	public static final ResourceLocation VIVISECT_KINDLING = SpectrumCommon.locate("mod_integration/neepmeat/vivisect_kindling");
 	

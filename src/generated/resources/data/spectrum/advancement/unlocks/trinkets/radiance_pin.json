@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_star_fragment": {
+    "has_collect_star_fragment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_star_fragment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_advanced_crafting": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_liquid_crystal": {
+    "has_unlocks_blocks_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_liquid_crystal"
+      "has_unlocks_blocks_liquid_crystal"
     ],
     [
-      "unlocked_advanced_crafting"
+      "has_midgame_build_advanced_pedestal_structure"
     ],
     [
-      "collected_star_fragment"
+      "has_collect_star_fragment"
     ]
   ]
 }

@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_star_fragment": {
+    "has_collect_star_fragment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_star_fragment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_glass_crest_tools": {
+    "has_unlocks_malachite_glass_crest_tools": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/malachite/glass_crest_tools"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_glass_crest_tools"
+      "has_unlocks_malachite_glass_crest_tools"
     ],
     [
-      "collected_star_fragment"
+      "has_collect_star_fragment"
     ]
   ]
 }

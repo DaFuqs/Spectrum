@@ -20,7 +20,7 @@ import java.util.function.*;
 
 public class SpectrumAdvancementGeneratorEndgame {
 	
-	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
+	public static void generate(Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
 		builder.display(
 			new ItemStack(SpectrumItems.MYSTERIOUS_LOCKET.get()),
@@ -32,10 +32,10 @@ public class SpectrumAdvancementGeneratorEndgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		builder.addCriterion("collected_enough_hints", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_enough_hints")));
-		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_mysterious_locket")));
-		AdvancementHolder spectrumEndgame = builder.save(consumer, SpectrumCommon.locate("endgame/spectrum_endgame"), helper);
+		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
+		builder.addCriterion("collected_enough_hints", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_ENOUGH_HINTS));
+		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_MYSTERIOUS_LOCKET));
+		AdvancementHolder spectrumEndgame = builder.save(consumer, SpectrumAdvancements.ENDGAME, helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.parent(spectrumEndgame);
@@ -51,9 +51,9 @@ public class SpectrumAdvancementGeneratorEndgame {
 		);
 		builder.addCriterion("socketed_mysterious_locket", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_LOCKET.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("opened_mysterious_locket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_COMPASS.get()).build()));
-		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("endgame/spectrum_endgame")));
+		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ENDGAME));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
-		AdvancementHolder openMysteriousCompass = builder.save(consumer, SpectrumCommon.locate("endgame/open_mysterious_compass"), helper);
+		builder.save(consumer, SpectrumAdvancements.ENDGAME_OPEN_MYSTERIOUS_COMPASS, helper);
 		
 
 		

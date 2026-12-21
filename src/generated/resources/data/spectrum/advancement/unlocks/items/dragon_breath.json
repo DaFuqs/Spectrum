@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_raw_bloodstone": {
+    "has_hidden_collect_raw_bloodstone": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_raw_bloodstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_knowledge_gem": {
+    "has_unlocks_items_knowledge_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/items/knowledge_gem"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_raw_bloodstone"
+      "has_hidden_collect_raw_bloodstone"
     ],
     [
-      "unlocked_knowledge_gem"
+      "has_unlocks_items_knowledge_gem"
     ]
   ]
 }

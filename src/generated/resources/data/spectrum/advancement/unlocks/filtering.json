@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "unlocked_black_hole_chest": {
+    "has_unlocks_blocks_black_hole_chest": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/black_hole_chest"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_pastel_network": {
+    "has_unlocks_pastel_network_base": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/base"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_pastel_network"
+      "has_unlocks_pastel_network_base"
     ],
     [
-      "unlocked_black_hole_chest"
+      "has_unlocks_blocks_black_hole_chest"
     ]
   ]
 }

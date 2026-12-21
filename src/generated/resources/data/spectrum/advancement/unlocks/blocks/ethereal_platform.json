@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_shimmerstone": {
+    "has_collect_shimmerstone": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_stardust": {
+    "has_hidden_collect_stardust": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_stardust"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_shimmerstone"
+      "has_collect_shimmerstone"
     ],
     [
-      "collected_stardust"
+      "has_hidden_collect_stardust"
     ]
   ]
 }

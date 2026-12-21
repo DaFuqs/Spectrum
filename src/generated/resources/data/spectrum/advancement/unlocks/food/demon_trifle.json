@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_amaranth_bushel": {
+    "has_collect_amaranth_bushel": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_amaranth_bushel"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_blood_orchid_petal": {
+    "has_midgame_collect_blood_orchid_petal": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_jade_jelly": {
+    "has_midgame_collect_jade_jelly": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_jade_jelly"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "collected_amaranth_bushel"
+      "has_collect_amaranth_bushel"
     ],
     [
-      "collected_jade_jelly"
+      "has_midgame_collect_jade_jelly"
     ],
     [
-      "collected_blood_orchid_petal"
+      "has_midgame_collect_blood_orchid_petal"
     ]
   ]
 }

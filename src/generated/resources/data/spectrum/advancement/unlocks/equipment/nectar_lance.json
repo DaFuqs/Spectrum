@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_aether_vestiges": {
+    "has_lategame_collect_aether_vestiges": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_aether_vestiges"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_evernectar": {
+    "has_lategame_create_evernectar": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/create_evernectar"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_knotted_Sword": {
+    "has_unlocks_equipment_knotted_sword": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/equipment/knotted_sword"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_knotted_Sword"
+      "has_unlocks_equipment_knotted_sword"
     ],
     [
-      "collected_evernectar"
+      "has_lategame_create_evernectar"
     ],
     [
-      "collected_aether_vestiges"
+      "has_lategame_collect_aether_vestiges"
     ]
   ]
 }

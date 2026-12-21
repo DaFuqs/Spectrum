@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "collected_amethyst_shard": {
+    "has_collect_vegetal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_topaz_shard": {
+    "has_hidden_collect_shards_topaz": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "has_vegetal": {
-      "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_topaz_shard"
+      "has_hidden_collect_shards_topaz"
     ],
     [
-      "collected_amethyst_shard"
+      "has_hidden_collect_shards_amethyst"
     ]
   ]
 }

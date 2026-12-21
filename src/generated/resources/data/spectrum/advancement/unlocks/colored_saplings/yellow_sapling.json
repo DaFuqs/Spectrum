@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_citrine_shard": {
+    "has_collect_vegetal": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_vegetal": {
+    "has_hidden_collect_shards_citrine": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_citrine_shard"
+      "has_hidden_collect_shards_citrine"
     ]
   ]
 }

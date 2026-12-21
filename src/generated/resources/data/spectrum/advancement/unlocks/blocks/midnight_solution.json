@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_midnight_chip": {
+    "has_midgame_collect_midnight_chip": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "crafted_midnight_aberration": {
+    "has_midgame_create_midnight_aberration": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/create_midnight_aberration"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "crafted_midnight_aberration"
+      "has_midgame_create_midnight_aberration"
     ],
     [
-      "collected_midnight_chip"
+      "has_midgame_collect_midnight_chip"
     ]
   ]
 }

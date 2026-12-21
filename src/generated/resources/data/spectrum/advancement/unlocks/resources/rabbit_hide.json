@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_clover": {
+    "has_collect_vegetal": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_clover"
+        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_vegetal": {
+    "has_hidden_collect_clover": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
+        "advancement_identifier": "spectrum:hidden/collect_clover"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_clover"
+      "has_hidden_collect_clover"
     ]
   ]
 }

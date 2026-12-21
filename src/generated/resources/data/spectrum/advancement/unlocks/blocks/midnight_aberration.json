@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_neolith": {
+    "has_midgame_collect_neolith": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_neolith"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_liquid_crystal": {
+    "has_unlocks_blocks_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_liquid_crystal"
+      "has_unlocks_blocks_liquid_crystal"
     ],
     [
-      "collected_neolith"
+      "has_midgame_collect_neolith"
     ]
   ]
 }

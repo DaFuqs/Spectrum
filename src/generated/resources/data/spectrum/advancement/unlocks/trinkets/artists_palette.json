@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "created_spectral_shard": {
+    "has___wip": {
       "conditions": {
         "advancement_identifier": "spectrum:__wip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_pigment_palette": {
+    "has_unlocks_trinkets_pigment_palette": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/trinkets/pigment_palette"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_pigment_palette"
+      "has_unlocks_trinkets_pigment_palette"
     ],
     [
-      "created_spectral_shard"
+      "has___wip"
     ]
   ]
 }

@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "has_brown_pigment": {
+    "has_collect_shimmerstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_pigment/brown"
+        "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_shimmerstone_gem": {
+    "has_hidden_collect_pigment_brown": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_shimmerstone"
+        "advancement_identifier": "spectrum:hidden/collect_pigment/brown"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ],
     [
-      "has_brown_pigment"
+      "has_hidden_collect_pigment_brown"
     ]
   ]
 }

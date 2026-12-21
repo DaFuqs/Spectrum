@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_mermaids_gems": {
+    "has_collect_mermaids_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_storm_stone": {
+    "has_midgame_collect_storm_stone": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_storm_stone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_glass_crest_tools": {
+    "has_unlocks_malachite_glass_crest_tools": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/malachite/glass_crest_tools"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_glass_crest_tools"
+      "has_unlocks_malachite_glass_crest_tools"
     ],
     [
-      "collected_mermaids_gems"
+      "has_collect_mermaids_gem"
     ],
     [
-      "collected_storm_stone"
+      "has_midgame_collect_storm_stone"
     ]
   ]
 }

@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_enchanting_structure": {
+    "has_hidden_collect_pigment_black": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+        "advancement_identifier": "spectrum:hidden/collect_pigment/black"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_black_pigment": {
+    "has_midgame_build_enchanting_structure": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_pigment/black"
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_enchanting_structure"
+      "has_midgame_build_enchanting_structure"
     ],
     [
-      "collected_black_pigment"
+      "has_hidden_collect_pigment_black"
     ]
   ]
 }

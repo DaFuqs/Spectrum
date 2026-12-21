@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_pure_resource": {
+    "has_lategame_collect_pure_resource": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_pure_resource"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_pure_resource"
+      "has_lategame_collect_pure_resource"
     ]
   ]
 }

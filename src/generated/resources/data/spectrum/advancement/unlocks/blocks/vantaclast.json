@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_midnight_chip": {
+    "has_midgame_collect_midnight_chip": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_twill": {
+    "has_unlocks_blocks_twill": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/twill"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_twill"
+      "has_unlocks_blocks_twill"
     ],
     [
-      "collected_midnight_chip"
+      "has_midgame_collect_midnight_chip"
     ]
   ]
 }

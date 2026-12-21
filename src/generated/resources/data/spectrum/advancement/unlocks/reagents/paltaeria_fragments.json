@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_paltaeria": {
+    "has_lategame_collect_paltaeria": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_paltaeria"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_paltaeria"
+      "has_lategame_collect_paltaeria"
     ]
   ]
 }

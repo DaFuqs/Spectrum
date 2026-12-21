@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_moonstone": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_moonstone"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_paltaeria_gem": {
+    "has_hidden_collect_paltaeria_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_white_pigment": {
+    "has_hidden_collect_pigment_white": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/white"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_lesser_potion_pendant": {
+    "has_lategame_collect_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_trinkets_lesser_potion_pendant": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/trinkets/lesser_potion_pendant"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "unlocked_lesser_potion_pendant"
+      "has_unlocks_trinkets_lesser_potion_pendant"
     ],
     [
-      "collected_paltaeria_gem"
+      "has_hidden_collect_paltaeria_gem"
     ],
     [
-      "collected_moonstone"
+      "has_lategame_collect_moonstone"
     ],
     [
-      "collected_white_pigment"
+      "has_hidden_collect_pigment_white"
     ]
   ]
 }

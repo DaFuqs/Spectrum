@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_four_leaf_clover": {
+    "has_collect_four_leaf_clover": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_four_leaf_clover"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_four_leaf_clover"
+      "has_collect_four_leaf_clover"
     ]
   ]
 }

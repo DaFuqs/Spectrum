@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_enchanting_structure": {
+    "has_unlocks_enchantments_vanilla_treasure": {
       "conditions": {
-        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_trial"
+        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_treasure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_brown_pigment": {
+    "has_unlocks_enchantments_vanilla_trial": {
       "conditions": {
-        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_treasure"
+        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_trial"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_enchanting_structure"
+      "has_unlocks_enchantments_vanilla_trial"
     ],
     [
-      "collected_brown_pigment"
+      "has_unlocks_enchantments_vanilla_treasure"
     ]
   ]
 }

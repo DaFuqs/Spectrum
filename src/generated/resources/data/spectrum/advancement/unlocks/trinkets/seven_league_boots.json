@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_four_leaf_clover": {
+    "has_collect_four_leaf_clover": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_four_leaf_clover"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_phantom_membrane": {
+    "has_hidden_collect_vanilla_phantom_membrane": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_advanced_crafting": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_liquid_crystal": {
+    "has_unlocks_blocks_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "unlocked_liquid_crystal"
+      "has_unlocks_blocks_liquid_crystal"
     ],
     [
-      "unlocked_advanced_crafting"
+      "has_midgame_build_advanced_pedestal_structure"
     ],
     [
-      "collected_four_leaf_clover"
+      "has_collect_four_leaf_clover"
     ],
     [
-      "collected_phantom_membrane"
+      "has_hidden_collect_vanilla_phantom_membrane"
     ]
   ]
 }

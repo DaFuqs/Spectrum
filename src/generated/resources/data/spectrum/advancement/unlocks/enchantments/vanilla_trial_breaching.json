@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "built_enchanting_structure": {
+    "has_break_cracked_dragonbone": {
       "conditions": {
-        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_trial"
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_blood_orchid_petal": {
+    "has_midgame_collect_blood_orchid_petal": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_dragonbone": {
+    "has_unlocks_enchantments_vanilla_trial": {
       "conditions": {
-        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_trial"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_enchanting_structure"
+      "has_unlocks_enchantments_vanilla_trial"
     ],
     [
-      "collected_dragonbone"
+      "has_break_cracked_dragonbone"
     ],
     [
-      "collected_blood_orchid_petal"
+      "has_midgame_collect_blood_orchid_petal"
     ]
   ]
 }

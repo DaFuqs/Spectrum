@@ -1,30 +1,30 @@
 {
   "criteria": {
-    "collected_blood_orchid_petal": {
-      "conditions": {
-        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_quitoxic_reeds": {
+    "has_collect_quitoxic_reeds": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_quitoxic_reeds"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "confirmed_drinking_age": {
+    "has_midgame_collect_blood_orchid_petal": {
       "conditions": {
-        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "crafted_bottle_of_ruin": {
+    "has_midgame_craft_bottle_of_ruin": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/craft_bottle_of_ruin"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_titration_barrel": {
+    "has_triggers_confirmed_drinking_age": {
+      "conditions": {
+        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -33,19 +33,19 @@
   },
   "requirements": [
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ],
     [
-      "confirmed_drinking_age"
+      "has_triggers_confirmed_drinking_age"
     ],
     [
-      "collected_quitoxic_reeds"
+      "has_collect_quitoxic_reeds"
     ],
     [
-      "collected_blood_orchid_petal"
+      "has_midgame_collect_blood_orchid_petal"
     ],
     [
-      "crafted_bottle_of_ruin"
+      "has_midgame_craft_bottle_of_ruin"
     ]
   ]
 }

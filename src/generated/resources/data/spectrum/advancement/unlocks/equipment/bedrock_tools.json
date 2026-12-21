@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_bedrock_dust": {
+    "has_hidden_collect_stratine_gem": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+        "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_stratine_gem": {
+    "has_midgame_break_decayed_bedrock": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_bedrock_dust"
+      "has_midgame_break_decayed_bedrock"
     ],
     [
-      "collected_stratine_gem"
+      "has_hidden_collect_stratine_gem"
     ]
   ]
 }

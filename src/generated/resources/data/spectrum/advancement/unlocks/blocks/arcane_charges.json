@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_midnight_chip": {
+    "has_midgame_collect_midnight_chip": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_stratine": {
+    "has_midgame_collect_stratine": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_stratine"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_stratine"
+      "has_midgame_collect_stratine"
     ],
     [
-      "collected_midnight_chip"
+      "has_midgame_collect_midnight_chip"
     ]
   ]
 }

@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "has_light_gray_pigment": {
+    "has_hidden_collect_pigment_light_gray": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/light_gray"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_glowblocks": {
+    "has_unlocks_glowblocks_any_glowblock": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/glowblocks/any_glowblock"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_glowblocks"
+      "has_unlocks_glowblocks_any_glowblock"
     ],
     [
-      "has_light_gray_pigment"
+      "has_hidden_collect_pigment_light_gray"
     ]
   ]
 }

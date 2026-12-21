@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_gemstone_shard": {
+    "has_collect_any_basic_shard": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_any_basic_shard"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_shimmerstone_gem": {
+    "has_collect_shimmerstone": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_shimmerstone"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_gemstone_shard"
+      "has_collect_any_basic_shard"
     ],
     [
-      "collected_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ]
   ]
 }

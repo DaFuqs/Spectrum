@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_bismuth": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_bismuth"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_paltaeria_gem": {
+    "has_hidden_collect_paltaeria_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_lategame_collect_bismuth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_liquid_crystal": {
+    "has_unlocks_blocks_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "unlocked_liquid_crystal"
+      "has_unlocks_blocks_liquid_crystal"
     ],
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ],
     [
-      "collected_paltaeria_gem"
+      "has_hidden_collect_paltaeria_gem"
     ],
     [
-      "collected_bismuth"
+      "has_lategame_collect_bismuth"
     ]
   ]
 }

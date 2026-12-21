@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_stratine": {
+    "has_midgame_collect_stratine": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_stratine"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "collected_stratine"
+      "has_midgame_collect_stratine"
     ]
   ]
 }

@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_advanced_pedestal_structure": {
+    "has_hidden_interact_with_doombloom": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+        "advancement_identifier": "spectrum:hidden/interact_with_doombloom"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "interacted_with_doombloom": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/interact_with_doombloom"
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "interacted_with_doombloom"
+      "has_hidden_interact_with_doombloom"
     ],
     [
-      "built_advanced_pedestal_structure"
+      "has_midgame_build_advanced_pedestal_structure"
     ]
   ]
 }

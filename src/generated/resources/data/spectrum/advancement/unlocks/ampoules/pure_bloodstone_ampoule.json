@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_paltaeria_gem": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "grew_bloodstone_in_crystallarieum": {
+    "has_grow_bloodstone_in_crystallarieum": {
       "conditions": {
         "advancement_identifier": "spectrum:grow_bloodstone_in_crystallarieum"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_raw_bloodstone_ampoule": {
+    "has_hidden_collect_paltaeria_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_ampoules_raw_bloodstone_ampoule": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/ampoules/raw_bloodstone_ampoule"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_raw_bloodstone_ampoule"
+      "has_unlocks_ampoules_raw_bloodstone_ampoule"
     ],
     [
-      "collected_paltaeria_gem"
+      "has_hidden_collect_paltaeria_gem"
     ],
     [
-      "grew_bloodstone_in_crystallarieum"
+      "has_grow_bloodstone_in_crystallarieum"
     ]
   ]
 }

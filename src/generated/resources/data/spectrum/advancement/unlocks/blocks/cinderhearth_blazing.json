@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_ash": {
+    "has_hidden_collect_blazing_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_blazing_crystal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ],
     [
-      "collected_ash"
+      "has_hidden_collect_blazing_crystal"
     ]
   ]
 }

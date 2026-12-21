@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_midnight_chip": {
+    "has_midgame_collect_midnight_chip": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_midnight_chip"
+      "has_midgame_collect_midnight_chip"
     ]
   ]
 }

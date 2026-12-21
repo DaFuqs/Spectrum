@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "built_advanced_structure": {
-      "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_ash": {
+    "has_hidden_collect_ash": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_ash"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_frostbite": {
+    "has_hidden_collect_frostbite_resource": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_frostbite_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_advanced_structure"
+      "has_midgame_build_advanced_pedestal_structure"
     ],
     [
-      "collected_ash"
+      "has_hidden_collect_ash"
     ],
     [
-      "collected_frostbite"
+      "has_hidden_collect_frostbite_resource"
     ]
   ]
 }

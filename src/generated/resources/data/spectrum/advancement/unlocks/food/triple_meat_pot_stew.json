@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_prickly_bayleaf": {
+    "has_lategame_collect_prickly_bayleaf": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_prickly_bayleaf"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_titration_barrel": {
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_prickly_bayleaf"
+      "has_lategame_collect_prickly_bayleaf"
     ],
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ]
   ]
 }

@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_stardust": {
+    "has_hidden_collect_stardust": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_stardust"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_stardust"
+      "has_hidden_collect_stardust"
     ]
   ]
 }

@@ -1,48 +1,48 @@
 {
   "criteria": {
-    "apply_calming": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/status_effects/calming"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "built_complex_pedestal_structure": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_nectardew": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_nectardew"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_pure_resource": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_purple_pigment": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_star_fragment": {
+    "has_collect_star_fragment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_star_fragment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_hidden_collect_pigment_purple": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_status_effects_calming": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/calming"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_nectardew": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_liquid_crystal": {
+    "has_unlocks_blocks_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
       },
@@ -51,28 +51,28 @@
   },
   "requirements": [
     [
-      "built_complex_pedestal_structure"
+      "has_lategame_build_complex_pedestal_structure"
     ],
     [
-      "unlocked_liquid_crystal"
+      "has_unlocks_blocks_liquid_crystal"
     ],
     [
-      "collected_purple_pigment"
+      "has_hidden_collect_pigment_purple"
     ],
     [
-      "collected_nectardew"
+      "has_lategame_collect_nectardew"
     ],
     [
-      "collected_pure_resource"
+      "has_lategame_collect_pure_resource"
     ],
     [
-      "collected_star_fragment"
+      "has_collect_star_fragment"
     ],
     [
-      "apply_calming"
+      "has_hidden_status_effects_calming"
     ],
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ]
   ]
 }

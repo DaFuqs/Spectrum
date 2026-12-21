@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_neolith": {
+    "has_collect_radiating_ender": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/collect_neolith"
+        "advancement_identifier": "spectrum:collect_radiating_ender"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_radiating_ender": {
+    "has_midgame_collect_neolith": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_radiating_ender"
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_radiating_ender"
+      "has_collect_radiating_ender"
     ],
     [
-      "collected_neolith"
+      "has_midgame_collect_neolith"
     ]
   ]
 }

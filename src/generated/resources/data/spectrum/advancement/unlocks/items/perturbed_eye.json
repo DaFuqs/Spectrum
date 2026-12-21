@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_paltaeria": {
+    "has_collect_radiating_ender": {
       "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+        "advancement_identifier": "spectrum:collect_radiating_ender"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_radiating_ender": {
+    "has_lategame_collect_paltaeria": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_radiating_ender"
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_paltaeria"
+      "has_lategame_collect_paltaeria"
     ],
     [
-      "collected_radiating_ender"
+      "has_collect_radiating_ender"
     ]
   ]
 }

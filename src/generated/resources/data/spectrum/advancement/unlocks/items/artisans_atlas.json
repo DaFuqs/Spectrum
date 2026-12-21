@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_four_leaf_clover": {
+    "has_collect_four_leaf_clover": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_four_leaf_clover"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_stardust": {
+    "has_hidden_collect_stardust": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_stardust"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_stardust"
+      "has_hidden_collect_stardust"
     ],
     [
-      "collected_four_leaf_clover"
+      "has_collect_four_leaf_clover"
     ]
   ]
 }

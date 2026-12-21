@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_gemstone_shard": {
+    "has_lategame_collect_moonstone": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_moonstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "placed_pedestal": {
+    "has_place_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:place_pedestal"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "placed_pedestal"
+      "has_place_pedestal"
     ],
     [
-      "collected_gemstone_shard"
+      "has_lategame_collect_moonstone"
     ]
   ]
 }

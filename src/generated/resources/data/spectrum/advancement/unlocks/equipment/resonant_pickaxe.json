@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "built_complex_pedestal_structure": {
+    "has_lategame_build_complex_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "struck_up_hummingstone_hymn": {
+    "has_lategame_strike_up_hummingstone_hymn": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/strike_up_hummingstone_hymn"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "built_complex_pedestal_structure"
+      "has_lategame_build_complex_pedestal_structure"
     ],
     [
-      "struck_up_hummingstone_hymn"
+      "has_lategame_strike_up_hummingstone_hymn"
     ]
   ]
 }

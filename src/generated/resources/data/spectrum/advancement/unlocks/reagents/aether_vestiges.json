@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_aether_vestiges": {
+    "has_lategame_collect_aether_vestiges": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_aether_vestiges"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "collected_aether_vestiges"
+      "has_lategame_collect_aether_vestiges"
     ]
   ]
 }

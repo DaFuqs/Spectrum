@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "obtained_azurite": {
+    "has_midgame_collect_azurite": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_azurite"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "obtained_azurite"
+      "has_midgame_collect_azurite"
     ]
   ]
 }

@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_amaranth": {
+    "has_collect_amaranth": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_amaranth"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_prism_scale": {
+    "has_hidden_collect_prism_scale": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_prism_scale"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_prism_scale"
+      "has_hidden_collect_prism_scale"
     ],
     [
-      "collected_amaranth"
+      "has_collect_amaranth"
     ]
   ]
 }

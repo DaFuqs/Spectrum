@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_aloe": {
+    "has_hidden_collect_aloe": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_aloe"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_sawblade_holly_berry": {
+    "has_hidden_collect_sawblade_holly_berry": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_sawblade_holly_berry"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_aloe"
+      "has_hidden_collect_aloe"
     ],
     [
-      "collected_sawblade_holly_berry"
+      "has_hidden_collect_sawblade_holly_berry"
     ]
   ]
 }

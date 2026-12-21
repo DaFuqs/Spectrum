@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_raw_bloodstone": {
+    "has_hidden_collect_raw_bloodstone": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_raw_bloodstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "solved_wireless_redstone_conservatory_remnant": {
+    "has_milestones_reveal_blood_orchid_petals": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/reveal_blood_orchid_petals"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_raw_bloodstone"
+      "has_hidden_collect_raw_bloodstone"
     ],
     [
-      "solved_wireless_redstone_conservatory_remnant"
+      "has_milestones_reveal_blood_orchid_petals"
     ]
   ]
 }

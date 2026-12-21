@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_corresponding_shard": {
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_quartz": {
+    "has_hidden_collect_vanilla_quartz": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_vanilla/quartz"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "placed_pedestal": {
+    "has_place_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:place_pedestal"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "placed_pedestal"
+      "has_place_pedestal"
     ],
     [
-      "has_quartz"
+      "has_hidden_collect_vanilla_quartz"
     ],
     [
-      "collected_corresponding_shard"
+      "has_hidden_collect_shards_amethyst"
     ]
   ]
 }

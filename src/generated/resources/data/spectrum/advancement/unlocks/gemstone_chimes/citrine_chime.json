@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "built_advanced_pedestal_structure": {
+    "has_collect_shimmerstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+        "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_gemstone_shard": {
+    "has_hidden_collect_shards_citrine": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_shimmerstone_gem": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_shimmerstone"
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_advanced_pedestal_structure"
+      "has_midgame_build_advanced_pedestal_structure"
     ],
     [
-      "collected_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ],
     [
-      "collected_gemstone_shard"
+      "has_hidden_collect_shards_citrine"
     ]
   ]
 }

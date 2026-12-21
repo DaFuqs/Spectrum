@@ -1,51 +1,51 @@
 {
   "criteria": {
-    "collected_jadeite": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_jadeite"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_nectardew_burgeon": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_nectardew_burgeon"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "found_poisoners_handbook": {
+    "has_hidden_collect_cookbooks_poisoners_handbook": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_cookbooks/poisoners_handbook"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "plucked_resplendent_feather": {
+    "has_hidden_collect_jadeite": {
       "conditions": {
-        "advancement_identifier": "spectrum:pluck_resplendent_feather"
+        "advancement_identifier": "spectrum:hidden/collect_jadeite"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_hidden_collect_nectardew_burgeon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_nectardew_burgeon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pluck_resplendent_feather": {
+      "conditions": {
+        "advancement_identifier": "spectrum:pluck_resplendent_feather"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "found_poisoners_handbook"
+      "has_hidden_collect_cookbooks_poisoners_handbook"
     ],
     [
-      "collected_jadeite"
+      "has_hidden_collect_jadeite"
     ],
     [
-      "plucked_resplendent_feather"
+      "has_pluck_resplendent_feather"
     ],
     [
-      "collected_nectardew_burgeon"
+      "has_hidden_collect_nectardew_burgeon"
     ]
   ]
 }

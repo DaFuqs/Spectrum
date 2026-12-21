@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "created_onyx_shard": {
+    "has_create_onyx_shard": {
       "conditions": {
         "advancement_identifier": "spectrum:create_onyx_shard"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_complex_reagents": {
+    "has_milestones_unlock_complex_reagents": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_complex_reagents"
+      "has_milestones_unlock_complex_reagents"
     ],
     [
-      "created_onyx_shard"
+      "has_create_onyx_shard"
     ]
   ]
 }

@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_moonstone_core": {
+    "has___wip": {
       "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+        "advancement_identifier": "spectrum:__wip"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "whoever_reads_this_is_dum_dum": {
+    "has_lategame_collect_moonstone_core": {
       "conditions": {
-        "advancement_identifier": "spectrum:__wip"
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_moonstone_core"
+      "has_lategame_collect_moonstone_core"
     ],
     [
-      "whoever_reads_this_is_dum_dum"
+      "has___wip"
     ]
   ]
 }

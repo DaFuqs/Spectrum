@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "unlocked_ink_use": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_refined_pastel_network": {
+    "has_unlocks_pastel_network_base_refined": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/base_refined"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_refined_pastel_network"
+      "has_unlocks_pastel_network_base_refined"
     ],
     [
-      "unlocked_ink_use"
+      "has_milestones_unlock_ink_use"
     ]
   ]
 }

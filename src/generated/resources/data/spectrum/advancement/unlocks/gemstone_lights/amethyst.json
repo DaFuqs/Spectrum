@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_gemstone_shard": {
+    "has_collect_shimmerstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+        "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_shimmerstone_gem": {
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_shimmerstone"
+        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_gemstone_shard"
+      "has_hidden_collect_shards_amethyst"
     ],
     [
-      "collected_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ]
   ]
 }

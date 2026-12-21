@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "plucked_resplendent_feather": {
+    "has_pluck_resplendent_feather": {
       "conditions": {
         "advancement_identifier": "spectrum:pluck_resplendent_feather"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_crystallarieum": {
+    "has_unlocks_blocks_crystallarieum": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/crystallarieum"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "plucked_resplendent_feather"
+      "has_pluck_resplendent_feather"
     ],
     [
-      "unlocked_crystallarieum"
+      "has_unlocks_blocks_crystallarieum"
     ]
   ]
 }

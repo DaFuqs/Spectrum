@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_amaranth_bushel": {
+    "has_collect_amaranth_bushel": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_amaranth_bushel"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_titration_barrel": {
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_amaranth_bushel"
+      "has_collect_amaranth_bushel"
     ],
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ]
   ]
 }

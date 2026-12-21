@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_complex_pedestal_structure": {
+    "has_lategame_build_complex_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_fluid_pastel_network": {
+    "has_unlocks_pastel_network_fluid": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/fluid"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink_pastel_network": {
+    "has_unlocks_pastel_network_ink": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/ink"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_item_pastel_network": {
+    "has_unlocks_pastel_network_item": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/item"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "built_complex_pedestal_structure"
+      "has_lategame_build_complex_pedestal_structure"
     ],
     [
-      "unlocked_item_pastel_network"
+      "has_unlocks_pastel_network_item"
     ],
     [
-      "unlocked_fluid_pastel_network"
+      "has_unlocks_pastel_network_fluid"
     ],
     [
-      "unlocked_ink_pastel_network"
+      "has_unlocks_pastel_network_ink"
     ]
   ]
 }

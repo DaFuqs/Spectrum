@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_stratine_gem": {
+    "has_hidden_collect_stratine_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ],
     [
-      "collected_stratine_gem"
+      "has_hidden_collect_stratine_gem"
     ]
   ]
 }

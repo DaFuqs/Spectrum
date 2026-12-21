@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_advanced_pedestal_structure": {
+    "has_collect_mermaids_gem": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_mermaids_gem": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_mermaids_gem"
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_advanced_pedestal_structure"
+      "has_midgame_build_advanced_pedestal_structure"
     ],
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ]
   ]
 }

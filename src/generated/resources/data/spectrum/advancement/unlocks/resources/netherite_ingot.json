@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_netherite_scrap": {
+    "has_hidden_collect_vanilla_netherite_scrap": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_vanilla/netherite_scrap"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "created_midnight_abberation": {
+    "has_midgame_create_midnight_aberration": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/create_midnight_aberration"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "created_midnight_abberation"
+      "has_midgame_create_midnight_aberration"
     ],
     [
-      "collected_netherite_scrap"
+      "has_hidden_collect_vanilla_netherite_scrap"
     ]
   ]
 }

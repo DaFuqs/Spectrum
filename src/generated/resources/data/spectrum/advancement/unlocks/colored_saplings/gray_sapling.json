@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "collected_moonstone_shard": {
+    "has_collect_vegetal": {
       "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_onyx_shard": {
+    "has_create_onyx_shard": {
       "conditions": {
         "advancement_identifier": "spectrum:create_onyx_shard"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_vegetal": {
+    "has_lategame_collect_moonstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_onyx_shard"
+      "has_create_onyx_shard"
     ],
     [
-      "collected_moonstone_shard"
+      "has_lategame_collect_moonstone"
     ]
   ]
 }

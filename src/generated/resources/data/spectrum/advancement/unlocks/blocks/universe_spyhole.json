@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_midnight_chip": {
+    "has_collect_radiating_ender": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
+        "advancement_identifier": "spectrum:collect_radiating_ender"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "gotten_radiating_ender": {
+    "has_midgame_collect_midnight_chip": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_radiating_ender"
+        "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "gotten_radiating_ender"
+      "has_collect_radiating_ender"
     ],
     [
-      "collected_midnight_chip"
+      "has_midgame_collect_midnight_chip"
     ]
   ]
 }

@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "built_structure": {
+    "has_build_basic_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:build_basic_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_pigment": {
+    "has_collect_pigment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_pigment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "gotten_radiating_ender": {
+    "has_collect_radiating_ender": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_radiating_ender"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "built_structure"
+      "has_build_basic_pedestal_structure"
     ],
     [
-      "gotten_radiating_ender"
+      "has_collect_radiating_ender"
     ],
     [
-      "collected_pigment"
+      "has_collect_pigment"
     ]
   ]
 }

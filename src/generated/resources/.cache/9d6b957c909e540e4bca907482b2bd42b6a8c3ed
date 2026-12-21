@@ -1,10 +1,13 @@
-// 1.21.1	2026-12-18T21:06:05.8712108	Tags for minecraft:worldgen/structure mod id spectrum
+// 1.21.1	2026-12-21T13:12:12.2667967	Tags for minecraft:worldgen/structure mod id spectrum
 9210dddba046a4b9feb640c1a3046dc94ed155ce data/c/tags/worldgen/structure/hidden_from_displayers.json
 2b0fa20e7a1f052ae3fd359fd3010efb7554bbd6 data/c/tags/worldgen/structure/hidden_from_locator_selection.json
+333fcd0ba24f46df7924b3285d47195331af4472 data/spectrum/tags/worldgen/structure/city_below.json
 2dae30488c7f9b0e13a6c7c11623d4e2d8501902 data/spectrum/tags/worldgen/structure/conservatory_entrances.json
 345c536b1fcf6a71a3d3bf7990ceb3898f389024 data/spectrum/tags/worldgen/structure/conservatory_remnants.json
 896efc85d20c07f3cbc8091e7d861aaa16c90a27 data/spectrum/tags/worldgen/structure/end_cities.json
+74914bedfc4680961dd4278de4511f0cfbdbcad0 data/spectrum/tags/worldgen/structure/excavation_site.json
 127a16abfc12218fb846783dc2b22fc528c2f6f9 data/spectrum/tags/worldgen/structure/lizard_dens.json
 9210dddba046a4b9feb640c1a3046dc94ed155ce data/spectrum/tags/worldgen/structure/mysterious_compass_located.json
 83c4958ab578e5a7c7c803dceba33836680704a6 data/spectrum/tags/worldgen/structure/on_surveillance_maps.json
 5cc53d82110461f9ef7b89eee2e5ab60d8695147 data/spectrum/tags/worldgen/structure/pedestal_ruins.json
+83c4958ab578e5a7c7c803dceba33836680704a6 data/spectrum/tags/worldgen/structure/undergrowth_manor.json

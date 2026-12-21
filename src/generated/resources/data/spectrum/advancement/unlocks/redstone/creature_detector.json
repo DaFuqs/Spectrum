@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "built_complex_pedestal_structure": {
+    "has_hidden_collect_vanilla_quartz": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/quartz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_corresponding_shard": {
+    "has_lategame_collect_moonstone": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_moonstone"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "has_quartz": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_vanilla/quartz"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_complex_pedestal_structure"
+      "has_lategame_build_complex_pedestal_structure"
     ],
     [
-      "has_quartz"
+      "has_hidden_collect_vanilla_quartz"
     ],
     [
-      "collected_corresponding_shard"
+      "has_lategame_collect_moonstone"
     ]
   ]
 }

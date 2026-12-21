@@ -1,33 +1,33 @@
 {
   "criteria": {
-    "collected_cyan_pigment": {
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pigment_cyan": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_green_pigment": {
+    "has_hidden_collect_pigment_green": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/green"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_mermaids_gem": {
-      "conditions": {
-        "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_cyan_pigment"
+      "has_hidden_collect_pigment_cyan"
     ],
     [
-      "collected_green_pigment"
+      "has_hidden_collect_pigment_green"
     ],
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ]
   ]
 }

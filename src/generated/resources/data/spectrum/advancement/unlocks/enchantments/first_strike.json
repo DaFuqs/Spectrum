@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "built_enchanting_structure": {
+    "has_hidden_collect_vanilla_ghast_tear": {
       "conditions": {
-        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/ghast_tear"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_ghast_tear": {
+    "has_midgame_build_enchanting_structure": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_vanilla/ghast_tear"
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "built_enchanting_structure"
+      "has_midgame_build_enchanting_structure"
     ],
     [
-      "collected_ghast_tear"
+      "has_hidden_collect_vanilla_ghast_tear"
     ]
   ]
 }

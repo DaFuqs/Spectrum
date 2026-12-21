@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_amethyst": {
+    "has_collect_pigment": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+        "advancement_identifier": "spectrum:collect_pigment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_pigment": {
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_pigment"
+        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_pigment"
+      "has_collect_pigment"
     ],
     [
-      "collected_amethyst"
+      "has_hidden_collect_shards_amethyst"
     ]
   ]
 }

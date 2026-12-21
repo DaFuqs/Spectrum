@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_onyx_shard": {
+    "has_collect_vegetal": {
       "conditions": {
-        "advancement_identifier": "spectrum:create_onyx_shard"
+        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_vegetal": {
+    "has_create_onyx_shard": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
+        "advancement_identifier": "spectrum:create_onyx_shard"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_onyx_shard"
+      "has_create_onyx_shard"
     ]
   ]
 }

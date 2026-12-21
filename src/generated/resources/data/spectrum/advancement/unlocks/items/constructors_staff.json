@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_orange_pigment": {
+    "has_hidden_collect_pigment_orange": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/orange"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_stratine": {
+    "has_midgame_collect_stratine": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_stratine"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "collected_stratine"
+      "has_midgame_collect_stratine"
     ],
     [
-      "collected_orange_pigment"
+      "has_hidden_collect_pigment_orange"
     ],
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ]
   ]
 }

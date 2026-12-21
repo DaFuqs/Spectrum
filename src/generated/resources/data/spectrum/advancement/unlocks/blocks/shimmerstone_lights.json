@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_citrine_shard": {
+    "has_collect_shimmerstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+        "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_shimmerstone": {
+    "has_hidden_collect_shards_citrine": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_shimmerstone"
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_shimmerstone"
+      "has_collect_shimmerstone"
     ],
     [
-      "collected_citrine_shard"
+      "has_hidden_collect_shards_citrine"
     ]
   ]
 }

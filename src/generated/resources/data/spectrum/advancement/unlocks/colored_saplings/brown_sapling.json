@@ -1,42 +1,42 @@
 {
   "criteria": {
-    "collected_amethyst_shard": {
+    "has_collect_vegetal": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+        "advancement_identifier": "spectrum:collect_vegetal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_citrine_shard": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_onyx_shard": {
+    "has_create_onyx_shard": {
       "conditions": {
         "advancement_identifier": "spectrum:create_onyx_shard"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_vegetal": {
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_vegetal"
+        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_citrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_vegetal"
+      "has_collect_vegetal"
     ],
     [
-      "collected_amethyst_shard"
+      "has_hidden_collect_shards_amethyst"
     ],
     [
-      "collected_citrine_shard"
+      "has_hidden_collect_shards_citrine"
     ],
     [
-      "collected_onyx_shard"
+      "has_create_onyx_shard"
     ]
   ]
 }

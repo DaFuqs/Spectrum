@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_all_basic_pigments_besides_brown": {
+    "has_collect_all_basic_pigments_besides_brown": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_all_basic_pigments_besides_brown"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "crafted_cmy_pedestal": {
+    "has_craft_cmy_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:craft_cmy_pedestal"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_all_basic_pigments_besides_brown"
+      "has_collect_all_basic_pigments_besides_brown"
     ],
     [
-      "crafted_cmy_pedestal"
+      "has_craft_cmy_pedestal"
     ]
   ]
 }

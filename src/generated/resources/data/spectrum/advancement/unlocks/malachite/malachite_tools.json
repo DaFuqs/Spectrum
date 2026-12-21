@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_malachite": {
+    "has_lategame_collect_malachite": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_malachite"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_paltaeria": {
+    "has_lategame_collect_paltaeria": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_paltaeria"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_crystallarieum": {
+    "has_unlocks_blocks_crystallarieum": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/crystallarieum"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "collected_malachite"
+      "has_lategame_collect_malachite"
     ],
     [
-      "unlocked_crystallarieum"
+      "has_unlocks_blocks_crystallarieum"
     ],
     [
-      "collected_paltaeria"
+      "has_lategame_collect_paltaeria"
     ]
   ]
 }

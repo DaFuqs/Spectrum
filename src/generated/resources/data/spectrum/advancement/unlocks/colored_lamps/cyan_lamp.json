@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "has_cyan_pigment": {
+    "has_collect_shimmerstone": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
+        "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "has_shimmerstone_gem": {
+    "has_hidden_collect_pigment_cyan": {
       "conditions": {
-        "advancement_identifier": "spectrum:collect_shimmerstone"
+        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "has_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ],
     [
-      "has_cyan_pigment"
+      "has_hidden_collect_pigment_cyan"
     ]
   ]
 }

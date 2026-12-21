@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "confirmed_drinking_age": {
+    "has_triggers_confirmed_drinking_age": {
       "conditions": {
         "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_titration_barrel": {
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ],
     [
-      "confirmed_drinking_age"
+      "has_triggers_confirmed_drinking_age"
     ]
   ]
 }

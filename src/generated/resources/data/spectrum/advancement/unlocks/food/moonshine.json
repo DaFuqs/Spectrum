@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_moonstone": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_moonstone"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_paltaeria": {
-      "conditions": {
-        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_stardust": {
+    "has_hidden_collect_stardust": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_stardust"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "confirmed_drinking_age": {
+    "has_lategame_collect_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_paltaeria": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_triggers_confirmed_drinking_age": {
       "conditions": {
         "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "confirmed_drinking_age"
+      "has_triggers_confirmed_drinking_age"
     ],
     [
-      "collected_moonstone"
+      "has_lategame_collect_moonstone"
     ],
     [
-      "collected_stardust"
+      "has_hidden_collect_stardust"
     ],
     [
-      "collected_paltaeria"
+      "has_lategame_collect_paltaeria"
     ]
   ]
 }

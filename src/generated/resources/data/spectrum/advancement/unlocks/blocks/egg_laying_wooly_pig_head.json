@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "created_midnight_aberration": {
+    "has_midgame_create_midnight_aberration": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/create_midnight_aberration"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_head_fusion": {
+    "has_unlocks_head_fusion_basic_recipes": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/head_fusion/basic_recipes"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "created_midnight_aberration"
+      "has_midgame_create_midnight_aberration"
     ],
     [
-      "unlocked_head_fusion"
+      "has_unlocks_head_fusion_basic_recipes"
     ]
   ]
 }

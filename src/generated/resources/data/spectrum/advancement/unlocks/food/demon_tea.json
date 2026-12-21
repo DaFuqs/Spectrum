@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_blood_orchid_petal": {
+    "has_midgame_collect_blood_orchid_petal": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_jade_vine_petals": {
+    "has_midgame_collect_jade_vine_petals": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_jade_vine_petals"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_potion_workshop": {
+    "has_unlocks_blocks_potion_workshop": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/potion_workshop"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "collected_jade_vine_petals"
+      "has_midgame_collect_jade_vine_petals"
     ],
     [
-      "collected_blood_orchid_petal"
+      "has_midgame_collect_blood_orchid_petal"
     ],
     [
-      "unlocked_potion_workshop"
+      "has_unlocks_blocks_potion_workshop"
     ]
   ]
 }

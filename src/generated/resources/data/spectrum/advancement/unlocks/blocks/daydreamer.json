@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_moonstone_core": {
+    "has_lategame_collect_moonstone_core": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_pure_resource": {
+    "has_lategame_collect_pure_resource": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_pure_resource"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_ink": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ],
     [
-      "collected_moonstone_core"
+      "has_lategame_collect_moonstone_core"
     ],
     [
-      "collected_pure_resource"
+      "has_lategame_collect_pure_resource"
     ]
   ]
 }

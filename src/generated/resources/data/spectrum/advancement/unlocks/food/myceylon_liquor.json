@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_myceylon": {
+    "has_lategame_collect_myceylon": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_myceylon"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "confirmed_drinking_age": {
+    "has_triggers_confirmed_drinking_age": {
       "conditions": {
         "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_titration_barrel": {
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ],
     [
-      "collected_myceylon"
+      "has_lategame_collect_myceylon"
     ],
     [
-      "confirmed_drinking_age"
+      "has_triggers_confirmed_drinking_age"
     ]
   ]
 }

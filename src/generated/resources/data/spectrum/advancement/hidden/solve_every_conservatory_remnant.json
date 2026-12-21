@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "solved_color_mixing_conservatory_remnant": {
+    "has_solve_color_mixing_conservatory_remnant": {
       "conditions": {
         "advancement_identifier": "spectrum:solve_color_mixing_conservatory_remnant"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "solved_dike_gate_conservatory_remnant": {
+    "has_solve_dike_gate_conservatory_remnant": {
       "conditions": {
         "advancement_identifier": "spectrum:solve_dike_gate_conservatory_remnant"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "solved_wireless_redstone_conservatory_remnant": {
+    "has_solve_wireless_redstone_conservatory_remnant": {
       "conditions": {
         "advancement_identifier": "spectrum:solve_wireless_redstone_conservatory_remnant"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "solved_color_mixing_conservatory_remnant"
+      "has_solve_color_mixing_conservatory_remnant"
     ],
     [
-      "solved_dike_gate_conservatory_remnant"
+      "has_solve_dike_gate_conservatory_remnant"
     ],
     [
-      "solved_wireless_redstone_conservatory_remnant"
+      "has_solve_wireless_redstone_conservatory_remnant"
     ]
   ]
 }

@@ -1,6 +1,7 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.registries.SpectrumAdvancements;
 import net.minecraft.advancements.*;
 import net.minecraft.core.*;
 import net.neoforged.neoforge.common.data.*;
@@ -9,158 +10,176 @@ import java.util.*;
 import java.util.function.*;
 
 public class SpectrumAdvancementGeneratorMilestones {
-	
-	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
-		
+
+	public static void generate(Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
+
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("solved_color_mixing_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_color_mixing_conservatory_remnant")));
-		builder.addCriterion("collected_amaranth", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_amaranth")));
+		builder.addCriterion("solved_color_mixing_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_SOLVE_COLOR_MIXING_CONSERVATORY_REMNANT));
+		builder.addCriterion("collected_amaranth", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_AMARANTH));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("solved_color_mixing_conservatory_remnant", "collected_amaranth")));
-		AdvancementHolder revealAmaranth = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_amaranth"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.REVEAL_AMARANTH, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_neolith", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_neolith")));
-		AdvancementHolder revealAzurite = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_azurite"), helper);
-		
+		builder.addCriterion("collected_neolith", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.MIDGAME_COLLECT_NEOLITH));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_AZURITE, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("solved_wireless_redstone_ruin", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_wireless_redstone_conservatory_remnant")));
-		builder.addCriterion("entered_undergrowth_manor", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/find_undergrowth_manor")));
+		builder.addCriterion("solved_wireless_redstone_ruin", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_SOLVE_WIRELESS_REDSTONE_CONSERVATORY_REMNANT));
+		builder.addCriterion("entered_undergrowth_manor", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_FIND_UNDERGROWTH_MANOR));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("solved_wireless_redstone_ruin", "entered_undergrowth_manor")));
-		AdvancementHolder revealBloodOrchidPetals = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_blood_orchid_petals"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.REVEAL_BLOOD_ORCHID_PETALS, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("colored_grass", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("color_grass")));
-		AdvancementHolder revealColoredGrass = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_colored_grass"), helper);
-		
+		builder.addCriterion("colored_grass", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLOR_GRASS));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_COLORED_GRASS, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_vegetal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_vegetal")));
-		AdvancementHolder revealColoredSaplingsCmy = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_colored_saplings_cmy"), helper);
-		
+		builder.addCriterion("collected_vegetal", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_VEGETAL));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_COLORED_SAPLINGS_CMY, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
-		AdvancementHolder revealColoredTreesCmy = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_colored_trees_cmy"), helper);
-		
+		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_CRAFT_COLORED_SAPLING));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_COLORED_TREES_CMY, helper);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.REVEAL_COLORED_TREES_BLACK,
+			consumer,
+			helper,
+			SpectrumAdvancements.ROOT_CRAFT_COLORED_SAPLING,
+			SpectrumAdvancements.BUILD_ADVANCED_PEDESTAL_STRUCTURE
+		);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.REVEAL_COLORED_TREES_WHITE,
+			consumer,
+			helper,
+			SpectrumAdvancements.ROOT_CRAFT_COLORED_SAPLING,
+			SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE
+		);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
-		builder.addCriterion("built_advanced_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/build_advanced_pedestal_structure")));
-		AdvancementHolder revealColoredTreesK = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_colored_trees_k"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
-		builder.addCriterion("build_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		AdvancementHolder revealColoredTreesW = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_colored_trees_w"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("build_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		builder.addCriterion("collected_dragonbone_chunk", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_dragonbone_chunk")));
-		builder.addCriterion("broke_cracked_dragonbone", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("break_cracked_dragonbone")));
+		builder.addCriterion("build_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
+		builder.addCriterion("collected_dragonbone_chunk", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.HIDDEN_COLLECT_DRAGONBONE_CHUNK));
+		builder.addCriterion("broke_cracked_dragonbone", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BREAK_CRACKED_DRAGONBONE));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("build_complex_pedestal_structure"), List.of("collected_dragonbone_chunk", "broke_cracked_dragonbone"))));
-		AdvancementHolder revealDragonbone = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_dragonbone"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.REVEAL_DRAGONBONE, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_pigment", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_pigment")));
-		AdvancementHolder revealFourLeafClover = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_four_leaf_clover"), helper);
-		
+		builder.addCriterion("collected_pigment", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_PIGMENT));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_FOUR_LEAF_CLOVER, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("unlocked_liquid_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/blocks/liquid_crystal")));
-		builder.addCriterion("collected_frostbite_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_frostbite_resource")));
+		builder.addCriterion("unlocked_liquid_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.UNLOCKS_BLOCKS_LIQUID_CRYSTAL));
+		builder.addCriterion("collected_frostbite_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.HIDDEN_COLLECT_FROSTBITE_RESOURCE));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("unlocked_liquid_crystal", "collected_frostbite_resource")));
-		AdvancementHolder revealFrostbiteResources = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_frostbite_resources"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.REVEAL_FROSTBITE_RESOURCES, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("unlocked_liquid_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/blocks/liquid_crystal")));
-		builder.addCriterion("collected_incandescent_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_incandescent_resource")));
+		builder.addCriterion("unlocked_liquid_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.UNLOCKS_BLOCKS_LIQUID_CRYSTAL));
+		builder.addCriterion("collected_incandescent_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.HIDDEN_COLLECT_INCANDESCENT_RESOURCE));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("unlocked_liquid_crystal", "collected_incandescent_resource")));
-		AdvancementHolder revealIncandescentResources = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_incandescent_resources"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.REVEAL_INCANDESCENT_RESOURCES, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		AdvancementHolder revealMalachite = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_malachite"), helper);
-		
+		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_MALACHITE, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_mermaids_gem", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_mermaids_gem")));
-		AdvancementHolder revealMermaidsBrush = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_mermaids_brush"), helper);
-		
+		builder.addCriterion("collected_mermaids_gem", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_MERMAIDS_GEM));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_MERMAIDS_BRUSH, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		AdvancementHolder revealPaltaeria = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_paltaeria"), helper);
-		
+		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_PALTAERIA, helper);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.REVEAL_PRISM_SCALE,
+			consumer,
+			helper,
+			SpectrumAdvancements.HIDDEN_COLLECT_PRISM_SCALE,
+			SpectrumAdvancements.ROOT_COLLECT_AMARANTH
+		);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_prism_scale", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_prism_scale")));
-		builder.addCriterion("collected_amaranth", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_amaranth")));
-		AdvancementHolder revealPrismScale = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_prism_scale"), helper);
-		
+		builder.addCriterion("built_basic_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_BASIC_PEDESTAL_STRUCTURE));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_QUITOXIC_REEDS, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("built_basic_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("build_basic_pedestal_structure")));
-		AdvancementHolder revealQuitoxicReeds = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_quitoxic_reeds"), helper);
-		
+		builder.addCriterion("collected_radiating_ender", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_RADIATING_ENDER));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_RADIATING_ENDER, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_radiating_ender", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_radiating_ender")));
-		AdvancementHolder revealRadiatingEnder = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_radiating_ender"), helper);
-		
+		builder.addCriterion("crafted_using_pedestal", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_CRAFT_USING_PEDESTAL));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_SHIMMERSTONE, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_using_pedestal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_using_pedestal")));
-		AdvancementHolder revealShimmerstone = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_shimmerstone"), helper);
-		
+		builder.addCriterion("collected_neolith", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.MIDGAME_COLLECT_NEOLITH));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_STORM_STONES, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_neolith", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_neolith")));
-		AdvancementHolder revealStormStones = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_storm_stones"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("built_advanced_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/build_advanced_pedestal_structure")));
-		AdvancementHolder revealStratine = builder.save(consumer, SpectrumCommon.locate("milestones/reveal_stratine"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("unlocked_potion_workshop", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/blocks/potion_workshop")));
-		builder.addCriterion("reached_midgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/spectrum_midgame")));
-		AdvancementHolder unlockComplexReagents = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_complex_reagents"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("reached_endgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("__wip")));
-		AdvancementHolder unlockConflictedEnchantingWithEnchanter = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_conflicted_enchanting_with_enchanter"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("reached_potion_mastery", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/potion_mastery")));
-		AdvancementHolder unlockFourthPotionWorkshopReagentSlot = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_fourth_potion_workshop_reagent_slot"), helper);
-		
+		builder.addCriterion("built_advanced_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_ADVANCED_PEDESTAL_STRUCTURE));
+		builder.save(consumer, SpectrumAdvancements.REVEAL_STRATINE, helper);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.UNLOCK_COMPLEX_REAGENTS,
+			consumer,
+			helper,
+			SpectrumAdvancements.UNLOCKS_BLOCKS_POTION_WORKSHOP,
+			SpectrumAdvancements.MIDGAME
+		);
+
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("reached_endgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("__wip")));
-		AdvancementHolder unlockHostileMemorizing = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_hostile_memorizing"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.APPLY_CONFLICTING_ENCHANTMENTS, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("reached_midgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/spectrum_midgame")));
-		AdvancementHolder unlockInkUse = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_ink_use"), helper);
-		
+		builder.addCriterion("reached_potion_mastery", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.MIDGAME_POTION_MASTERY));
+		builder.save(consumer, SpectrumAdvancements.FOURTH_BREWING_SLOT, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("reached_endgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("__wip")));
-		AdvancementHolder unlockOverenchantingWithEnchanter = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_overenchanting_with_enchanter"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.HOSTILE_MEMORIZING, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("collected_pigment", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_pigment")));
-		AdvancementHolder unlockPaintbrushColoring = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_paintbrush_coloring"), helper);
-		
+		builder.addCriterion("reached_midgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.MIDGAME));
+		builder.save(consumer, SpectrumAdvancements.UNLOCK_INK_USE, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("filled_ink_container", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/fill_ink_container")));
-		AdvancementHolder unlockPaintbrushInkSlinging = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_paintbrush_ink_slinging"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("unlocked_memories", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/blocks/memories")));
 		builder.addCriterion("reached_endgame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("__wip")));
-		AdvancementHolder unlockRememberingBossMemories = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_remembering_boss_memories"), helper);
-		
+		builder.save(consumer, SpectrumAdvancements.OVERENCHANTING, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_something_brown", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("collect_all_basic_pigments")));
-		AdvancementHolder unlockShootingStars = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_shooting_stars"), helper);
-		
+		builder.addCriterion("collected_pigment", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_PIGMENT));
+		builder.save(consumer, SpectrumAdvancements.PAINTBRUSH_COLORING, helper);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("unlocked_spawner_manipulation", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("milestones/unlock_spawner_manipulation")));
-		builder.addCriterion("collected_downstone_fragments", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_downstone_fragments")));
-		AdvancementHolder unlockSpawnerCreatureChange = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_spawner_creature_change"), helper);
-		
+		builder.addCriterion("filled_ink_container", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.MIDGAME_FILL_INK_CONTAINER));
+		builder.save(consumer, SpectrumAdvancements.PAINTBRUSH_INK_SLINGING, helper);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.MILESTONES_UNLOCK_REMEMBERING_BOSS_MEMORIES,
+			consumer,
+			helper,
+			SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES,
+			SpectrumCommon.locate("__wip")
+		);
+
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("broken_spawner_with_resonance_tool", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/break_spawner_with_resonance_tool")));
-		AdvancementHolder unlockSpawnerManipulation = builder.save(consumer, SpectrumCommon.locate("milestones/unlock_spawner_manipulation"), helper);
-		
+		builder.addCriterion("crafted_something_brown", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ROOT_COLLECT_ALL_BASIC_PIGMENTS));
+		builder.save(consumer, SpectrumAdvancements.UNLOCK_SHOOTING_STARS, helper);
+
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.SPAWNER_CREATURE_CHANGE,
+			consumer,
+			helper,
+			SpectrumAdvancements.SPAWNER_MANIPULATION,
+			SpectrumAdvancements.LATEGAME_COLLECT_DOWNSTONE_FRAGMENTS
+		);
+
+		builder = Advancement.Builder.recipeAdvancement();
+		builder.addCriterion("broken_spawner_with_resonance_tool", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_BREAK_SPAWNER_WITH_RESONANCE_TOOL));
+		builder.save(consumer, SpectrumAdvancements.SPAWNER_MANIPULATION, helper);
+
 	}
-	
+
 }

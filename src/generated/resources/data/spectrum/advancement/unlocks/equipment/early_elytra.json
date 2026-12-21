@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_phantom_membrane": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_star_fragment": {
+    "has_collect_star_fragment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_star_fragment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "crafted_cmy_pedestal": {
+    "has_craft_cmy_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:craft_cmy_pedestal"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "plucked_resplendent_feather": {
+    "has_hidden_collect_vanilla_phantom_membrane": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pluck_resplendent_feather": {
       "conditions": {
         "advancement_identifier": "spectrum:pluck_resplendent_feather"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "crafted_cmy_pedestal"
+      "has_craft_cmy_pedestal"
     ],
     [
-      "collected_star_fragment"
+      "has_collect_star_fragment"
     ],
     [
-      "plucked_resplendent_feather"
+      "has_pluck_resplendent_feather"
     ],
     [
-      "collected_phantom_membrane"
+      "has_hidden_collect_vanilla_phantom_membrane"
     ]
   ]
 }

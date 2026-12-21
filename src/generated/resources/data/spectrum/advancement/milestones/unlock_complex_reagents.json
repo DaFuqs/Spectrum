@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "reached_midgame": {
+    "has_midgame_spectrum_midgame": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/spectrum_midgame"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_potion_workshop": {
+    "has_unlocks_blocks_potion_workshop": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/potion_workshop"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_potion_workshop"
+      "has_unlocks_blocks_potion_workshop"
     ],
     [
-      "reached_midgame"
+      "has_midgame_spectrum_midgame"
     ]
   ]
 }

@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_phantom_membrane": {
+    "has_hidden_collect_pigment_purple": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_purple_pigment": {
+    "has_hidden_collect_vanilla_phantom_membrane": {
       "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/phantom_membrane"
       },
       "trigger": "revelationary:advancement_gotten"
     }
   },
   "requirements": [
     [
-      "collected_purple_pigment"
+      "has_hidden_collect_pigment_purple"
     ],
     [
-      "collected_phantom_membrane"
+      "has_hidden_collect_vanilla_phantom_membrane"
     ]
   ]
 }

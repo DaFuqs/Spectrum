@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_mermaids_gem": {
+    "has_collect_mermaids_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "harvested_moonstruck_nectar": {
+    "has_midgame_harvest_moonstruck_nectar": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "harvested_moonstruck_nectar"
+      "has_midgame_harvest_moonstruck_nectar"
     ],
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ]
   ]
 }

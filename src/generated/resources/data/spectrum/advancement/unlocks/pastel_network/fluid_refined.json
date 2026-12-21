@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_mermaids_gem": {
+    "has_collect_mermaids_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "unlocked_refined_pastel_network": {
+    "has_unlocks_pastel_network_base_refined": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/base_refined"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "unlocked_refined_pastel_network"
+      "has_unlocks_pastel_network_base_refined"
     ],
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ]
   ]
 }

@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "collected_mermaids_gem": {
+    "has_collect_mermaids_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_quitoxic_reeds": {
+    "has_collect_quitoxic_reeds": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_quitoxic_reeds"
       },
@@ -15,10 +15,10 @@
   },
   "requirements": [
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ],
     [
-      "collected_quitoxic_reeds"
+      "has_collect_quitoxic_reeds"
     ]
   ]
 }

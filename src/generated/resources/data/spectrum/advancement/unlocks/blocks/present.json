@@ -1,24 +1,24 @@
 {
   "criteria": {
-    "collected_citrine": {
-      "conditions": {
-        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
-      },
-      "trigger": "revelationary:advancement_gotten"
-    },
-    "collected_pigment": {
+    "has_collect_pigment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_pigment"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_shimmerstone": {
+    "has_collect_shimmerstone": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_shimmerstone"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_topaz": {
+    "has_hidden_collect_shards_citrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_topaz": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
       },
@@ -27,16 +27,16 @@
   },
   "requirements": [
     [
-      "collected_shimmerstone"
+      "has_collect_shimmerstone"
     ],
     [
-      "collected_pigment"
+      "has_collect_pigment"
     ],
     [
-      "collected_topaz"
+      "has_hidden_collect_shards_topaz"
     ],
     [
-      "collected_citrine"
+      "has_hidden_collect_shards_citrine"
     ]
   ]
 }

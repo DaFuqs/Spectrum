@@ -1,18 +1,18 @@
 {
   "criteria": {
-    "collected_amethyst_shard": {
+    "has_hidden_collect_shards_amethyst": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "collected_citrine_shard": {
+    "has_hidden_collect_shards_citrine": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
       },
       "trigger": "revelationary:advancement_gotten"
     },
-    "placed_pedestal": {
+    "has_place_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:place_pedestal"
       },
@@ -21,13 +21,13 @@
   },
   "requirements": [
     [
-      "placed_pedestal"
+      "has_place_pedestal"
     ],
     [
-      "collected_amethyst_shard"
+      "has_hidden_collect_shards_amethyst"
     ],
     [
-      "collected_citrine_shard"
+      "has_hidden_collect_shards_citrine"
     ]
   ]
 }

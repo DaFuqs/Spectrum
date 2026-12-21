@@ -15,7 +15,9 @@
             "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
-              "location": {}
+              "location": {
+                "structures": "#spectrum:conservatory_remnants"
+              }
             }
           }
         ]

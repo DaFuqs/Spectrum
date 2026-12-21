@@ -38,7 +38,15 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("broken_budding_block_with_resonance", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_broken\",\"conditions\":{\"player\":{\"type_specific\":{\"type\":\"minecraft:player\",\"advancements\":{\"spectrum:unlocks/enchantments/resonance_usage\":true}},\"equipment\":{\"mainhand\":{\"predicates\":{\"minecraft:enchantments\":[{\"enchantments\":\"spectrum:resonance\",\"levels\":{\"min\":1}}]}}}},\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"#spectrum:budding_blocks\"}}}]}}"));
+		builder.addCriterion("broken_budding_block_with_resonance", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+				.subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumAdvancements.ENCHANTMENTS_RESONANCE, true).build())
+				.equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().withSubPredicate(ItemSubPredicates.ENCHANTMENTS, ItemEnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(SpectrumEnchantmentKeys.RESONANCE), MinMaxBounds.Ints.atLeast(1)))))).build())
+				.build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location()
+				.setBlock(BlockPredicate.Builder.block().of(SpectrumBlockTags.BUDDING_BLOCKS))
+			).build()))
+		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_resonant_pickaxe")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/break_budding_block_with_resonance_tool"), helper);
 		
@@ -54,7 +62,15 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("broken_infested_block_with_resonance", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_broken\",\"conditions\":{\"player\":{\"type_specific\":{\"type\":\"minecraft:player\",\"advancements\":{\"spectrum:unlocks/enchantments/resonance_usage\":true}},\"equipment\":{\"mainhand\":{\"predicates\":{\"minecraft:enchantments\":[{\"enchantments\":\"spectrum:resonance\",\"levels\":{\"min\":1}}]}}}},\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"#spectrum:infested_blocks\"}}}]}}"));
+		builder.addCriterion("broken_infested_block_with_resonance", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+				.subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumAdvancements.ENCHANTMENTS_RESONANCE, true).build())
+				.equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().withSubPredicate(ItemSubPredicates.ENCHANTMENTS, ItemEnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(SpectrumEnchantmentKeys.RESONANCE), MinMaxBounds.Ints.atLeast(1)))))).build())
+				.build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location()
+				.setBlock(BlockPredicate.Builder.block().of(SpectrumBlockTags.INFESTED_BLOCKS))
+			).build()))
+		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_resonant_pickaxe")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/break_infested_block_with_resonance_tool"), helper);
 		
@@ -70,7 +86,15 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("broken_spawner_with_resonance", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_broken\",\"conditions\":{\"player\":{\"type_specific\":{\"type\":\"minecraft:player\",\"advancements\":{\"spectrum:unlocks/enchantments/resonance_usage\":true}},\"equipment\":{\"mainhand\":{\"predicates\":{\"minecraft:enchantments\":[{\"enchantments\":\"spectrum:resonance\",\"levels\":{\"min\":1}}]}}}},\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"minecraft:spawner\"}}}]}}"));
+		builder.addCriterion("broken_spawner_with_resonance", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
+			Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity()
+				.subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(SpectrumAdvancements.ENCHANTMENTS_RESONANCE, true).build())
+				.equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().withSubPredicate(ItemSubPredicates.ENCHANTMENTS, ItemEnchantmentsPredicate.enchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(SpectrumEnchantmentKeys.RESONANCE), MinMaxBounds.Ints.atLeast(1)))))).build())
+				.build())),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location()
+				.setBlock(BlockPredicate.Builder.block().of(Blocks.SPAWNER))
+			).build()))
+		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_resonant_pickaxe")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/break_spawner_with_resonance_tool"), helper);
 		
@@ -304,7 +328,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("has_collected_enough_hints", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"revelationary:advancement_count\",\"conditions\":{\"count\":{\"min\":5},\"advancement_identifiers\":[\"spectrum:break_cracked_dragonbone\",\"spectrum:lategame/visit_all_deeper_down_biomes\",\"spectrum:lategame/revive_black_sludge_plant\",\"spectrum:lategame/find_excavation_site\",\"spectrum:lategame/find_forgotten_city\",\"spectrum:lategame/reached_dd_floor\",\"spectrum:lategame/strike_up_hummingstone_hymn\",\"spectrum:lategame/collect_moonstone\"]}}"));
+		builder.addCriterion("has_collected_enough_hints", new AdvancementCountCriterion().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("break_cracked_dragonbone"), SpectrumCommon.locate("lategame/visit_all_deeper_down_biomes"), SpectrumCommon.locate("lategame/revive_black_sludge_plant"), SpectrumCommon.locate("lategame/find_excavation_site"), SpectrumCommon.locate("lategame/find_forgotten_city"), SpectrumCommon.locate("lategame/reached_dd_floor"), SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn"), SpectrumCommon.locate("lategame/collect_moonstone")), MinMaxBounds.Ints.atLeast(5))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/find_forgotten_city")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/collect_enough_hints"), helper);
 		
@@ -356,7 +380,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true
 		);
 		builder.addCriterion("has_hummingstone", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.HUMMINGSTONES).build()));
-		builder.addCriterion("struck_up_hummingstone_hymn", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:hummingstone_hymn\",\"conditions\":{}}"));
+		builder.addCriterion("struck_up_hummingstone_hymn", SpectrumAdvancementCriteria.HUMMINGSTONE_HYMN.createCriterion(new HummingstoneHymnCriterion.Conditions(Optional.empty(), LocationPredicate.Builder.location().build())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("has_hummingstone", "struck_up_hummingstone_hymn"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("lategame/collect_hummingstone"), helper);
@@ -566,8 +590,8 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("interact_with_existing_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"player\":{},\"location\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"spectrum:pedestal_moonstone\"}]}}"));
-		builder.addCriterion("crafted_moonstone_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:pedestal_moonstone\"}}}"));
+		builder.addCriterion("interact_with_existing_pedestal", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PEDESTAL_MOONSTONE.get()))).build())))));
+		builder.addCriterion("crafted_moonstone_pedestal", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.PEDESTAL_MOONSTONE.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("crafted_moonstone_pedestal", "interact_with_existing_pedestal"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("lategame/craft_moonstone_pedestal"), helper);
@@ -584,7 +608,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("craft_pedestal", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:resonant_pickaxe\"}}}"));
+		builder.addCriterion("craft_pedestal", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumItems.RESONANT_PICKAXE.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/craft_resonant_pickaxe"), helper);
 		
@@ -665,8 +689,9 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("crafted_resonance_book", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:enchanter_crafting\",\"conditions\":{\"item\":{\"items\":\"minecraft:enchanted_book\",\"predicates\":{\"minecraft:stored_enchantments\":[{\"enchantments\":\"spectrum:resonance\",\"levels\":{\"min\":1}}]}}}}"));
-		builder.addCriterion("enchanted_resonance_book", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:enchanted_item\",\"conditions\":{\"item\":{\"items\":\"minecraft:enchanted_book\",\"predicates\":{\"minecraft:stored_enchantments\":[{\"enchantments\":\"spectrum:resonance\",\"levels\":{\"min\":1}}]}}}}"));
+		ItemPredicate resonanceBook = ItemPredicate.Builder.item().of(Items.ENCHANTED_BOOK).withSubPredicate(ItemSubPredicates.STORED_ENCHANTMENTS, ItemEnchantmentsPredicate.storedEnchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(SpectrumEnchantmentKeys.RESONANCE), MinMaxBounds.Ints.atLeast(1))))).build();
+		builder.addCriterion("crafted_resonance_book", SpectrumAdvancementCriteria.ENCHANTER_ENCHANTING.createCriterion(new EnchanterCraftingCriterion.Conditions(Optional.empty(), resonanceBook, MinMaxBounds.Ints.ANY)));
+		builder.addCriterion("enchanted_resonance_book", CriteriaTriggers.ENCHANTED_ITEM.createCriterion(new EnchantedItemTrigger.TriggerInstance(Optional.empty(), Optional.of(resonanceBook), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_resonant_pickaxe")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("crafted_resonance_book", "enchanted_resonance_book"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("lategame/create_resonance_enchanted_book"), helper);
@@ -683,31 +708,31 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("aqua_regia", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:aqua_regia\"}}}"));
-		builder.addCriterion("bagnun", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:bagnun\"}}}"));
-		builder.addCriterion("banyash", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:banyash\"}}}"));
-		builder.addCriterion("berliner", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:berliner\"}}}"));
-		builder.addCriterion("bristle_mead", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:bristle_mead\"}}}"));
-		builder.addCriterion("chauve_souris_au_vin", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:chauve_souris_au_vin\"}}}"));
-		builder.addCriterion("crawfish_cocktail", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:crawfish_cocktail\"}}}"));
-		builder.addCriterion("cream_pastry", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:cream_pastry\"}}}"));
-		builder.addCriterion("faded_koi", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:faded_koi\"}}}"));
-		builder.addCriterion("fishcake", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:fishcake\"}}}"));
-		builder.addCriterion("golden_bristle_tea", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:golden_bristle_tea\"}}}"));
-		builder.addCriterion("hare_roast", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:hare_roast\"}}}"));
-		builder.addCriterion("junket", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:junket\"}}}"));
-		builder.addCriterion("meatloaf", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:meatloaf\"}}}"));
-		builder.addCriterion("meatloaf_sandwich", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:meatloaf_sandwich\"}}}"));
-		builder.addCriterion("mellow_shallot_soup", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:mellow_shallot_soup\"}}}"));
-		builder.addCriterion("morchella", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:morchella\"}}}"));
-		builder.addCriterion("nectered_viognier", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:nectered_viognier\"}}}"));
-		builder.addCriterion("peaches_flambe", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:peaches_flambe\"}}}"));
-		builder.addCriterion("peach_cream", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:peach_cream\"}}}"));
-		builder.addCriterion("peach_jam", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:peach_jam\"}}}"));
-		builder.addCriterion("rabbit_cream_pie", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:rabbit_cream_pie\"}}}"));
-		builder.addCriterion("sedatives", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:sedatives\"}}}"));
-		builder.addCriterion("slushslide", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:slushslide\"}}}"));
-		builder.addCriterion("surstromming", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:surstromming\"}}}"));
+		builder.addCriterion("aqua_regia", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.AQUA_REGIA.get()));
+		builder.addCriterion("bagnun", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.BAGNUN.get()));
+		builder.addCriterion("banyash", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.BANYASH.get()));
+		builder.addCriterion("berliner", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.BERLINER.get()));
+		builder.addCriterion("bristle_mead", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.BRISTLE_MEAD.get()));
+		builder.addCriterion("chauve_souris_au_vin", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.CHAUVE_SOURIS_AU_VIN.get()));
+		builder.addCriterion("crawfish_cocktail", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.CRAWFISH_COCKTAIL.get()));
+		builder.addCriterion("cream_pastry", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.CREAM_PASTRY.get()));
+		builder.addCriterion("faded_koi", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.FADED_KOI.get()));
+		builder.addCriterion("fishcake", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.FISHCAKE.get()));
+		builder.addCriterion("golden_bristle_tea", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.GOLDEN_BRISTLE_TEA.get()));
+		builder.addCriterion("hare_roast", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.HARE_ROAST.get()));
+		builder.addCriterion("junket", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.JUNKET.get()));
+		builder.addCriterion("meatloaf", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.MEATLOAF.get()));
+		builder.addCriterion("meatloaf_sandwich", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.MEATLOAF_SANDWICH.get()));
+		builder.addCriterion("mellow_shallot_soup", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.MELLOW_SHALLOT_SOUP.get()));
+		builder.addCriterion("morchella", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.MORCHELLA.get()));
+		builder.addCriterion("nectered_viognier", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.NECTERED_VIOGNIER.get()));
+		builder.addCriterion("peaches_flambe", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.PEACHES_FLAMBE.get()));
+		builder.addCriterion("peach_cream", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.PEACH_CREAM.get()));
+		builder.addCriterion("peach_jam", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.PEACH_JAM.get()));
+		builder.addCriterion("rabbit_cream_pie", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.RABBIT_CREAM_PIE.get()));
+		builder.addCriterion("sedatives", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.SEDATIVES.get()));
+		builder.addCriterion("slushslide", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.SLUSHSLIDE.get()));
+		builder.addCriterion("surstromming", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.SURSTROMMING.get()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_all_cookbooks")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/eat_each_cookbook_heavy_meal"), helper);
 		
@@ -723,7 +748,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("enchanted_staff", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:enchanted_item\",\"conditions\":{\"item\":{\"items\":\"spectrum:architects_staff\"}}}"));
+		builder.addCriterion("enchanted_staff", CriteriaTriggers.ENCHANTED_ITEM.createCriterion(new EnchantedItemTrigger.TriggerInstance(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumItems.ARCHITECTS_STAFF.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_paltaeria")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/enchant_architects_staff"), helper);
 		
@@ -755,7 +780,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("equipped_neat_ring", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:trinket_change\",\"conditions\":{\"items\":[{\"items\":\"spectrum:neat_ring\"}]}}"));
+		builder.addCriterion("equipped_neat_ring", SpectrumAdvancementCriteria.TRINKET_CHANGE.createCriterion(new TrinketChangeCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.NEAT_RING.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/equip_neat_ring"), helper);
 		
@@ -787,7 +812,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("fully_grown_bismuth", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crystallarieum_growing\",\"conditions\":{\"grown_block\":{\"blocks\":\"spectrum:bismuth_cluster\"}}}"));
+		builder.addCriterion("fully_grown_bismuth", SpectrumAdvancementCriteria.CRYSTALLARIEUM_GROWING.createCriterion(new CrystallarieumGrownCriterion.Conditions(Optional.empty(), BlockPredicate.Builder.block().of(SpectrumBlocks.BISMUTH_CLUSTER.get()).build(), ItemPredicate.Builder.item().build())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_bismuth_crystal")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/grow_bismuth_in_crystallarieum"), helper);
 		
@@ -803,7 +828,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("fully_grown_malachite", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crystallarieum_growing\",\"conditions\":{\"grown_block\":{\"blocks\":\"spectrum:malachite_cluster\"}}}"));
+		builder.addCriterion("fully_grown_malachite", SpectrumAdvancementCriteria.CRYSTALLARIEUM_GROWING.createCriterion(new CrystallarieumGrownCriterion.Conditions(Optional.empty(), BlockPredicate.Builder.block().of(SpectrumBlocks.MALACHITE_CLUSTER.get()).build(), ItemPredicate.Builder.item().build())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_malachite")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/grow_malachite_in_crystallarieum"), helper);
 		
@@ -852,7 +877,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("reached_dd_floor", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:location\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"location\":{\"position\":{\"y\":{\"max\":-310}},\"dimension\":\"spectrum:deeper_down\"}}}]}}"));
+		builder.addCriterion("reached_dd_floor", CriteriaTriggers.LOCATION.createCriterion(new PlayerTrigger.TriggerInstance(Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().located(LocationPredicate.Builder.location().setDimension(ResourceKey.create(Registries.DIMENSION, SpectrumCommon.locate("deeper_down"))).setY(MinMaxBounds.Doubles.atMost(-310))).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/reached_dd_floor"), helper);
 		
@@ -868,9 +893,9 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("revived_sag_leaf", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:natures_staff_conversion\",\"conditions\":{\"source_block\":\"spectrum:sag_leaf\"}}"));
-		builder.addCriterion("revived_sag_bubble", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:natures_staff_conversion\",\"conditions\":{\"source_block\":\"spectrum:sag_bubble\"}}"));
-		builder.addCriterion("revived_small_sag_bubble", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:natures_staff_conversion\",\"conditions\":{\"source_block\":\"spectrum:small_sag_bubble\"}}"));
+		builder.addCriterion("revived_sag_leaf", SpectrumAdvancementCriteria.NATURES_STAFF_CONVERSION.createCriterion(new NaturesStaffConversionCriterion.Conditions(Optional.empty(), Optional.of(SpectrumBlocks.SAG_LEAF.get()), new StatePropertiesPredicate(List.of()), Optional.empty(), new StatePropertiesPredicate(List.of()))));
+		builder.addCriterion("revived_sag_bubble", SpectrumAdvancementCriteria.NATURES_STAFF_CONVERSION.createCriterion(new NaturesStaffConversionCriterion.Conditions(Optional.empty(), Optional.of(SpectrumBlocks.SAG_BUBBLE.get()), new StatePropertiesPredicate(List.of()), Optional.empty(), new StatePropertiesPredicate(List.of()))));
+		builder.addCriterion("revived_small_sag_bubble", SpectrumAdvancementCriteria.NATURES_STAFF_CONVERSION.createCriterion(new NaturesStaffConversionCriterion.Conditions(Optional.empty(), Optional.of(SpectrumBlocks.SMALL_SAG_BUBBLE.get()), new StatePropertiesPredicate(List.of()), Optional.empty(), new StatePropertiesPredicate(List.of()))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("revived_sag_leaf", "revived_sag_bubble", "revived_small_sag_bubble"), List.of("gotten_previous"))));
 		builder.save(consumer, SpectrumCommon.locate("lategame/revive_black_sludge_plant"), helper);
@@ -918,7 +943,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("struck_up_hummingstone_hymn", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:hummingstone_hymn\",\"conditions\":{}}"));
+		builder.addCriterion("struck_up_hummingstone_hymn", SpectrumAdvancementCriteria.HUMMINGSTONE_HYMN.createCriterion(new HummingstoneHymnCriterion.Conditions(Optional.empty(), LocationPredicate.Builder.location().build())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/strike_up_hummingstone_hymn"), helper);
 		
@@ -950,7 +975,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("tamed_lizard", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:tame_animal\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:lizard\"}}]}}"));
+		builder.addCriterion("tamed_lizard", CriteriaTriggers.TAME_ANIMAL.createCriterion(new TameAnimalTrigger.TriggerInstance(Optional.empty(), Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(SpectrumEntityTypes.LIZARD.get()).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/tame_lizard"), helper);
 		
@@ -982,7 +1007,10 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("used", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:item_used_on_block\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":[\"minecraft:end_portal_frame\",\"spectrum:cracked_end_portal_frame\"]}}},{\"condition\":\"minecraft:match_tool\",\"predicate\":{\"items\":\"spectrum:perturbed_eye\"}}]}}"));
+		builder.addCriterion("used", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(AllOfCondition.allOf(
+			LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(Blocks.END_PORTAL_FRAME, SpectrumBlocks.CRACKED_END_PORTAL_FRAME.get()))),
+			MatchTool.toolMatches(ItemPredicate.Builder.item().of(SpectrumItems.PERTURBED_EYE.get()))
+		).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_paltaeria")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/use_perturbed_eye"), helper);
 		
@@ -1022,7 +1050,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("wearing_both_gravity_trinkets", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:trinket_change\",\"conditions\":{\"items\":[{\"items\":[\"spectrum:ring_of_aerial_grace\"]},{\"items\":[\"spectrum:ring_of_denser_steps\"]}]}}"));
+		builder.addCriterion("wearing_both_gravity_trinkets", SpectrumAdvancementCriteria.TRINKET_CHANGE.createCriterion(new TrinketChangeCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.RING_OF_AERIAL_GRACE.get()).build(), ItemPredicate.Builder.item().of(SpectrumItems.RING_OF_DENSER_STEPS.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_paltaeria")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/wear_both_gravity_trinkets"), helper);
 		

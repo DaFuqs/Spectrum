@@ -14,7 +14,10 @@
           "predicates": {
             "minecraft:enchantments": [
               {
-                "enchantments": "minecraft:efficiency"
+                "enchantments": "minecraft:efficiency",
+                "levels": {
+                  "min": 1
+                }
               }
             ]
           }

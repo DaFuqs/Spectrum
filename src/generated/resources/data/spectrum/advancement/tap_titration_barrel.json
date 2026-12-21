@@ -8,6 +8,11 @@
       "trigger": "revelationary:advancement_gotten"
     },
     "tapped_titration_barrel": {
+      "conditions": {
+        "ingredient_count": {
+          "min": 1
+        }
+      },
       "trigger": "spectrum:titration_barrel_tapping"
     }
   },

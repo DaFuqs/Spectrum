@@ -2,6 +2,11 @@
   "parent": "spectrum:collect_amaranth_bushel",
   "criteria": {
     "drank_any_tea_with_scone": {
+      "conditions": {
+        "paired_item": {
+          "items": "spectrum:scone"
+        }
+      },
       "trigger": "spectrum:consumed_paired_food"
     },
     "gotten_previous": {

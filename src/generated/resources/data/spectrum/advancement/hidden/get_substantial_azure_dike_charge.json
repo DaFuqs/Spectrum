@@ -7,6 +7,11 @@
       "trigger": "revelationary:advancement_gotten"
     },
     "max_azure_dike_charge": {
+      "conditions": {
+        "charges": {
+          "min": 30
+        }
+      },
       "trigger": "spectrum:azure_dike_charge_change"
     }
   },

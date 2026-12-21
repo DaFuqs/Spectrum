@@ -1,13 +1,18 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.*;
+import de.dafuqs.revelationary.advancement_criteria.AdvancementCountCriterion;
 import net.minecraft.world.item.*;
 import net.minecraft.advancements.critereon.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
+import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -114,7 +119,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.save(consumer, SpectrumCommon.locate("unlocks/blocks/color_picker"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("colored_spore_blossom", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_colored\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"#spectrum:colored_spore_blossoms\"}}}]}}"));
+		builder.addCriterion("colored_spore_blossom", SpectrumAdvancementCriteria.BLOCK_COLORED.createCriterion(new BlockColoredCriterion.Conditions(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlockTags.COLORED_SPORE_BLOSSOMS))).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("spectrum")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/blocks/colored_spore_blossoms"), helper);
 		
@@ -1478,7 +1483,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_moonstone_core", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone_core")));
 		builder.addCriterion("collected_doombloom_seed", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_doombloom_seed")));
-		builder.addCriterion("opened_seed_vault_treasure2", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_generates_container_loot\",\"conditions\":{\"loot_table\":\"spectrum:chests/city_below/seed_vault_treasure2\"}}"));
+		builder.addCriterion("opened_seed_vault_treasure2", CriteriaTriggers.GENERATE_LOOT.createCriterion(new LootTableTrigger.TriggerInstance(Optional.empty(), ResourceKey.create(Registries.LOOT_TABLE, SpectrumCommon.locate("chests/city_below/seed_vault_treasure2")))));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/items/pipe_bomb"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -1602,7 +1607,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("unlocked_pastel_network", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/pastel_network/base")));
-		builder.addCriterion("has_any_advanced_pastel_network_advancement", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"revelationary:advancement_count\",\"conditions\":{\"count\":{\"min\":1},\"advancement_identifiers\":[\"spectrum:midgame/create_big_pastel_network\",\"spectrum:midgame/create_pastel_network_using_every_node_type\",\"spectrum:midgame/upgrade_pastel_node_throughput\"]}}"));
+		builder.addCriterion("has_any_advanced_pastel_network_advancement", new AdvancementCountCriterion().createCriterion(new AdvancementCountCriterion.Conditions(Optional.empty(), List.of(SpectrumCommon.locate("midgame/create_big_pastel_network"), SpectrumCommon.locate("midgame/create_pastel_network_using_every_node_type"), SpectrumCommon.locate("midgame/upgrade_pastel_node_throughput")), MinMaxBounds.Ints.atLeast(1))));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/pastel_network/unlock_pastel_node_coloring"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -1619,7 +1624,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.addCriterion("unlocked_complex_reagents", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("milestones/unlock_complex_reagents")));
 		builder.addCriterion("harvested_moonstruck_nectar", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/harvest_moonstruck_nectar")));
 		builder.addCriterion("collected_frostbite_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_frostbite_resource")));
-		builder.addCriterion("eat_sprout", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":[\"spectrum:nightdew_sprout\"]}}}"));
+		builder.addCriterion("eat_sprout", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.NIGHTDEW_SPROUT.get()));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/potions/calming"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -1641,7 +1646,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.addCriterion("unlocked_complex_reagents", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("milestones/unlock_complex_reagents")));
 		builder.addCriterion("collected_neolith", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_neolith")));
 		builder.addCriterion("created_onyx_shard", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("create_onyx_shard")));
-		builder.addCriterion("eat_sprout", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:consume_item\",\"conditions\":{\"item\":{\"items\":[\"spectrum:nightdew_sprout\"]}}}"));
+		builder.addCriterion("eat_sprout", ConsumeItemTrigger.TriggerInstance.usedItem(SpectrumItems.NIGHTDEW_SPROUT.get()));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/potions/somnolence"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -2191,7 +2196,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_efficiency"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:upgrade_efficiency\"}}}"));
+		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.UPGRADE_EFFICIENCY.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("collected_pure_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_pure_resource")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_efficiency2"), helper);
 		
@@ -2200,7 +2205,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_experience"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":[\"spectrum:upgrade_experience\"]}}}"));
+		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.UPGRADE_EXPERIENCE.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("collected_moonstone_shard", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_experience2"), helper);
 		
@@ -2209,12 +2214,12 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_speed"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":[\"spectrum:upgrade_speed\"]}}}"));
+		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.UPGRADE_SPEED.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("collected_storm_stone", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_storm_stone")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_speed2"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":[\"spectrum:upgrade_speed2\"]}}}"));
+		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.UPGRADE_SPEED2.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("collected_pure_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_pure_resource")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_speed3"), helper);
 		
@@ -2223,7 +2228,7 @@ public class SpectrumAdvancementGeneratorUnlocks {
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_yield"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_pedestal\",\"conditions\":{\"item\":{\"items\":\"spectrum:upgrade_yield\"}}}"));
+		builder.addCriterion("crafted_previous_upgrade", SpectrumAdvancementCriteria.PEDESTAL_CRAFTING.createCriterion(new PedestalCraftingCriterion.Conditions(Optional.empty(), Optional.of(ItemPredicate.Builder.item().of(SpectrumBlocks.UPGRADE_YIELD.get()).build()), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("collected_pure_resource", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_pure_resource")));
 		builder.save(consumer, SpectrumCommon.locate("unlocks/upgrades/upgrade_yield2"), helper);
 		

@@ -1,6 +1,8 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.ConfirmationButtonPressedCriterion;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
@@ -14,7 +16,7 @@ public class SpectrumAdvancementGeneratorTriggers {
 	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("confirmed_drinking_age", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:confirmation_button_pressed\",\"conditions\":{\"confirmation\":\"confirm_drinking_age\"}}"));
+		builder.addCriterion("confirmed_drinking_age", SpectrumAdvancementCriteria.CONFIRMATION_BUTTON_PRESSED.createCriterion(new ConfirmationButtonPressedCriterion.Conditions(Optional.empty(), Optional.of("confirm_drinking_age"))));
 		builder.save(consumer, SpectrumCommon.locate("triggers/confirmed_drinking_age"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();

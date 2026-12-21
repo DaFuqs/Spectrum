@@ -19,12 +19,22 @@ public class SpectrumAdvancementGeneratorHidden {
 	
 	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("broken_black_materia", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_broken\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"spectrum:black_materia\"}}}]}}"));
+		builder.addCriterion("broken_black_materia", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
+			Optional.empty(),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location()
+				.setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.BLACK_MATERIA.get()))
+			).build()))
+		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/create_midnight_aberration")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/break_black_materia"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("broken_nightdew", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:block_broken\",\"conditions\":{\"location\":[{\"condition\":\"minecraft:location_check\",\"predicate\":{\"block\":{\"blocks\":\"spectrum:nightdew\"}}}]}}"));
+		builder.addCriterion("broken_nightdew", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
+			Optional.empty(),
+			Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location()
+				.setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.NIGHTDEW.get()))
+			).build()))
+		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/break_nightdew_vine"), helper);
 		
@@ -394,74 +404,34 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/discover_weeping_gala"), helper);
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:crawfish\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:crawfish\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:crawfish\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/crawfish"), helper);
+		generateEntityInteractAdvancement(registries, consumer, helper, "crawfish");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "eraser");
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:eraser\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:eraser\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:eraser\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/eraser"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("killed_by_monstrosity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_killed_player\",\"conditions\":{\"player\":[],\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:monstrosity\"}}]}}"));
+		builder.addCriterion("killed_by_monstrosity", CriteriaTriggers.ENTITY_KILLED_PLAYER.createCriterion(new KilledTrigger.TriggerInstance(Optional.empty(), Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(SpectrumEntityTypes.MONSTROSITY.get()).build())), Optional.empty())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/killed_by_monstrosity"), helper);
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:kindling\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:kindling\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:kindling\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/kindling"), helper);
+		generateEntityInteractAdvancement(registries, consumer, helper, "kindling");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "koi");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "lizard");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "marrow");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "preservation_turret");
+		
+		generateEntityInteractAdvancement(registries, consumer, helper, "splinterspawn");
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:koi\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:koi\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:koi\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/koi"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:lizard\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:lizard\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:lizard\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/lizard"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:marrow\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:marrow\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:marrow\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/marrow"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:preservation_turret\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:preservation_turret\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:preservation_turret\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/preservation_turret"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("entity_interact", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_interacted_with_entity\",\"conditions\":{\"player\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:splinterspawn\"}}]}}"));
-		builder.addCriterion("entity_hurt_player", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:entity_hurt_player\",\"conditions\":{\"damage\":{\"source_entity\":{\"type\":\"spectrum:splinterspawn\"}}}}"));
-		builder.addCriterion("player_hurt_entity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:player_hurt_entity\",\"conditions\":{\"entity\":[{\"condition\":\"minecraft:entity_properties\",\"entity\":\"this\",\"predicate\":{\"type\":\"spectrum:splinterspawn\"}}]}}"));
-		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/splinterspawn"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("max_azure_dike_charge", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:azure_dike_charge_change\",\"new_charges\":{\"min\":30}}"));
+		builder.addCriterion("max_azure_dike_charge", SpectrumAdvancementCriteria.AZURE_DIKE_CHARGE.createCriterion(new AzureDikeChargeCriterion.Conditions(Optional.empty(), MinMaxBounds.Ints.atLeast(30), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/get_azure_dike_charge")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/get_substantial_azure_dike_charge"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("instilled_germinated_jade_vine_bulb", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_spirit_instiller\",\"conditions\":{\"items\":[{\"items\":\"spectrum:germinated_jade_vine_bulb\"}]}}"));
+		builder.addCriterion("instilled_germinated_jade_vine_bulb", SpectrumAdvancementCriteria.SPIRIT_INSTILLER_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.GERMINATED_JADE_VINE_BULB.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/build_spirit_instiller_structure")));
 		builder.addCriterion("collected_seeds", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/instilled_germinated_jade_vine_bulb"), helper);
@@ -474,7 +444,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumCommon.locate("hidden/interact_with_doombloom"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("enter_dragonrot", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:enter_block\",\"conditions\":{\"block\":\"spectrum:dragonrot\"}}"));
+		builder.addCriterion("enter_dragonrot", CriteriaTriggers.ENTER_BLOCK.createCriterion(new EnterBlockTrigger.TriggerInstance(Optional.empty(), Optional.of(SpectrumBlocks.DRAGONROT.get().builtInRegistryHolder()), Optional.empty())));
 		builder.addCriterion("get_dragonrot_bucket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.DRAGONROT_BUCKET.get()).build()));
 		builder.addCriterion("entered_dragonrot_swamp", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/visit_dd_biomes/dragonrot_swamp")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("enter_dragonrot", "get_dragonrot_bucket"), List.of("entered_dragonrot_swamp"))));
@@ -499,9 +469,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.requirements(AdvancementRequirements.anyOf(List.of("eternal_slumber", "fatal_slumber")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/advanced_sleep"), helper);
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("another_roll", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:another_roll\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/another_roll"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "another_roll", "another_roll");
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("calming", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/calming")));
@@ -511,89 +479,46 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.requirements(AdvancementRequirements.anyOf(List.of("calming", "somnolence", "eternal_slumber", "fatal_slumber")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/any_sleep"), helper);
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("ascension", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:ascension\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/ascension"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "ascension", "ascension");
+		generateStatusEffectAdvancement(registries, consumer, helper, "calming", "calming");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("calming", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:calming\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/calming"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "deadly_poison", "another_roll");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("another_roll", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:deadly_poison\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/deadly_poison"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "density", "density");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("density", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:density\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/density"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "divinity", "divinity");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("divinity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:divinity\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/divinity"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "effect_prolonging", "another_roll");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("another_roll", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:effect_prolonging\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/effect_prolonging"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "eternal_slumber", "eternal_slumber");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("eternal_slumber", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:eternal_slumber\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/eternal_slumber"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "fatal_slumber", "fatal_slumber");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("fatal_slumber", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:fatal_slumber\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/fatal_slumber"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "frenzy", "frenzy");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("frenzy", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:frenzy\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/frenzy"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "immunity", "immunity");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("immunity", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:immunity\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/immunity"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "lava_gliding", "lava_gliding");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("lava_gliding", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:lava_gliding\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/lava_gliding"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "life_drain", "life_drain");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("life_drain", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:life_drain\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/life_drain"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "lightweight", "lightweight");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("lightweight", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:lightweight\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/lightweight"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "magic_annulation", "magic_annulation");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("magic_annulation", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:magic_annulation\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/magic_annulation"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "projectile_rebound", "projectile_rebound");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("projectile_rebound", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:projectile_rebound\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/projectile_rebound"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "scarred", "scarred");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("scarred", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:scarred\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/scarred"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "somnolence", "somnolence");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("somnolence", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:somnolence\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/somnolence"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "stiffness", "stiffness");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("stiffness", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:stiffness\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/stiffness"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "swiftness", "swiftness");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("swiftness", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:swiftness\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/swiftness"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "toughness", "toughness");
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("toughness", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:toughness\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/toughness"), helper);
-		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("vulnerability", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"minecraft:effects_changed\",\"conditions\":{\"effects\":{\"spectrum:vulnerability\":{}}}}"));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/vulnerability"), helper);
+		generateStatusEffectAdvancement(registries, consumer, helper, "vulnerability", "vulnerability");
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("remembered_kindling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("remember_kindling")));
@@ -605,9 +530,25 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumCommon.locate("hidden/used_tip"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("updated_from_unknown_to_1_13_0", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:mod_updated\",\"conditions\":{\"previous_version\":1,\"current_version\":2}}"));
+		builder.addCriterion("updated_from_unknown_to_1_13_0", SpectrumAdvancementCriteria.MOD_UPDATED.createCriterion(new ModUpdatedCriterion.Conditions(Optional.empty(), MinMaxBounds.Ints.exactly(1), MinMaxBounds.Ints.exactly(2))));
 		builder.save(consumer, SpectrumCommon.locate("hidden/version_upgrade/to_1_13_0"), helper);
 		
 	}
 	
+	private static void generateEntityInteractAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper, String entityType) {
+		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
+		var targetEntityType = registries.lookupOrThrow(Registries.ENTITY_TYPE).getOrThrow(ResourceKey.create(Registries.ENTITY_TYPE, SpectrumCommon.locate(entityType))).value();
+		builder.addCriterion("entity_interact", CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY.createCriterion(new PlayerInteractTrigger.TriggerInstance(Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(targetEntityType).build())), Optional.empty(), Optional.empty())));
+		builder.addCriterion("entity_hurt_player", CriteriaTriggers.ENTITY_HURT_PLAYER.createCriterion(new EntityHurtPlayerTrigger.TriggerInstance(Optional.empty(), Optional.of(DamagePredicate.Builder.damageInstance().sourceEntity(EntityPredicate.Builder.entity().of(targetEntityType).build()).build()))));
+		builder.addCriterion("player_hurt_entity", CriteriaTriggers.PLAYER_HURT_ENTITY.createCriterion(new PlayerHurtEntityTrigger.TriggerInstance(Optional.empty(), Optional.empty(), Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(targetEntityType).build())))));
+		builder.requirements(AdvancementRequirements.anyOf(List.of("entity_interact", "entity_hurt_player", "player_hurt_entity")));
+		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/" + entityType), helper);
+	}
+
+	private static void generateStatusEffectAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper, String effect, String criterion) {
+		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
+		builder.addCriterion(criterion, CriteriaTriggers.EFFECTS_CHANGED.createCriterion(new EffectsChangedTrigger.TriggerInstance(Optional.empty(), MobEffectsPredicate.Builder.effects().and(registries.lookupOrThrow(Registries.MOB_EFFECT).getOrThrow(ResourceKey.create(Registries.MOB_EFFECT, SpectrumCommon.locate(effect)))).build(), Optional.empty())));
+		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/" + effect), helper);
+	}
+
 }

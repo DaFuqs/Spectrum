@@ -16,8 +16,7 @@
               "type": "spectrum:monstrosity"
             }
           }
-        ],
-        "player": []
+        ]
       },
       "trigger": "minecraft:entity_killed_player"
     }

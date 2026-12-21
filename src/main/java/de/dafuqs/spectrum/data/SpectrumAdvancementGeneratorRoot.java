@@ -23,6 +23,8 @@ import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import de.dafuqs.spectrum.blocks.decoration.PersistentLightBlock;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -690,7 +692,10 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("toggled_light", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PERSISTENT_LIGHT.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PersistentLightBlock.LEVEL, 1)))).build())))));
+		builder.addCriterion("toggled_light", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(AllOfCondition.allOf(
+			LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.PERSISTENT_LIGHT.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PersistentLightBlock.LEVEL, 1)))),
+			MatchTool.toolMatches(ItemPredicate.Builder.item().of(SpectrumItems.RADIANCE_STAFF.get()))
+		).build())))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("build_basic_pedestal_structure")));
 		builder.save(consumer, SpectrumCommon.locate("dark_radiance_staff"), helper);
 		

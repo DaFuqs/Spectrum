@@ -700,7 +700,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			false
 		);
 		ItemPredicate resonanceBook = ItemPredicate.Builder.item().of(Items.ENCHANTED_BOOK).withSubPredicate(ItemSubPredicates.STORED_ENCHANTMENTS, ItemEnchantmentsPredicate.storedEnchantments(List.of(new EnchantmentPredicate(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(SpectrumEnchantmentKeys.RESONANCE), MinMaxBounds.Ints.atLeast(1))))).build();
-		builder.addCriterion("crafted_resonance_book", SpectrumAdvancementCriteria.ENCHANTER_ENCHANTING.createCriterion(new EnchanterCraftingCriterion.Conditions(Optional.empty(), resonanceBook, MinMaxBounds.Ints.ANY)));
+		builder.addCriterion("crafted_resonance_book", SpectrumAdvancementCriteria.ENCHANTER_CRAFTING.createCriterion(new EnchanterCraftingCriterion.Conditions(Optional.empty(), resonanceBook, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("enchanted_resonance_book", CriteriaTriggers.ENCHANTED_ITEM.createCriterion(new EnchantedItemTrigger.TriggerInstance(Optional.empty(), Optional.of(resonanceBook), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_resonant_pickaxe")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("crafted_resonance_book", "enchanted_resonance_book"), List.of("gotten_previous"))));

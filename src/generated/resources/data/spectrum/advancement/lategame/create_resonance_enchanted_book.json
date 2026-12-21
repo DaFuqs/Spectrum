@@ -17,7 +17,7 @@
           }
         }
       },
-      "trigger": "spectrum:enchanter_enchanting"
+      "trigger": "spectrum:enchanter_crafting"
     },
     "enchanted_resonance_book": {
       "conditions": {

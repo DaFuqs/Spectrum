@@ -1,22 +1,24 @@
 package de.dafuqs.spectrum.data.advancement;
 
 import de.dafuqs.spectrum.data.*;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
-import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
-import java.util.*;
-import net.minecraft.world.item.*;
-import net.minecraft.advancements.critereon.*;
+import de.dafuqs.spectrum.progression.*;
+import de.dafuqs.spectrum.progression.advancement.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.resources.*;
+import net.minecraft.world.item.*;
 import net.neoforged.neoforge.common.data.*;
 
+import java.util.*;
 import java.util.function.*;
 
-public class SpectrumAdvancementGeneratorEndgame {
+public class SpectrumAdvancementGeneratorEndgame implements AdvancementProvider.AdvancementGenerator {
 	
-	public static void generate(Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
+	@Override
+	public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
 		builder.display(
 			new ItemStack(SpectrumItems.MYSTERIOUS_LOCKET.get()),
@@ -28,9 +30,9 @@ public class SpectrumAdvancementGeneratorEndgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
-		builder.addCriterion("collected_enough_hints", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_ENOUGH_HINTS));
-		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_MYSTERIOUS_LOCKET));
+		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementProvider.advancementGotten(SpectrumAdvancements.BUILD_COMPLEX_PEDESTAL_STRUCTURE));
+		builder.addCriterion("collected_enough_hints", SpectrumAdvancementProvider.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_ENOUGH_HINTS));
+		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementProvider.advancementGotten(SpectrumAdvancements.LATEGAME_COLLECT_MYSTERIOUS_LOCKET));
 		AdvancementHolder spectrumEndgame = builder.save(consumer, SpectrumAdvancements.ENDGAME, helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
@@ -47,7 +49,7 @@ public class SpectrumAdvancementGeneratorEndgame {
 		);
 		builder.addCriterion("socketed_mysterious_locket", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_LOCKET.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("opened_mysterious_locket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_COMPASS.get()).build()));
-		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.ENDGAME));
+		builder.addCriterion("gotten_previous", SpectrumAdvancementProvider.advancementGotten(SpectrumAdvancements.ENDGAME));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
 		builder.save(consumer, SpectrumAdvancements.ENDGAME_OPEN_MYSTERIOUS_COMPASS, helper);
 		

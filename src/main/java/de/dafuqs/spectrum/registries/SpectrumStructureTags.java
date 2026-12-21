@@ -12,12 +12,30 @@ import java.util.*;
 
 public class SpectrumStructureTags {
 	
-	public static final TagKey<Structure> MYSTERIOUS_COMPASS_LOCATED = of("mysterious_compass_located");
-	public static final TagKey<Structure> ON_SURVEILLANCE_MAPS = of("on_surveillance_maps");
-	public static final TagKey<Structure> UNLOCATABLE = of("unlocatable");
+	public static final List<TagKey<Structure>> LOCATED_BY_TAG = new ArrayList<>() {{
+		add(minecraft("ruined_portal"));
+		add(minecraft("shipwreck"));
+		add(minecraft("village"));
+		add(minecraft("ocean_ruin"));
+		add(minecraft("abandoned_camp"));
+		add(spectrum("conservatory_entrances"));
+	}}; // mutable, in case someone wants to add to it
 	
-	private static TagKey<Structure> of(String id) {
-		return TagKey.create(Registries.STRUCTURE, SpectrumCommon.locate(id));
+	public static final TagKey<Structure> MYSTERIOUS_COMPASS_LOCATED = spectrum("mysterious_compass_located");
+	public static final TagKey<Structure> ON_SURVEILLANCE_MAPS = spectrum("on_surveillance_maps");
+	public static final TagKey<Structure> END_CITIES = spectrum("end_cities");
+	
+	
+	private static TagKey<Structure> minecraft(String name) {
+		return TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace(name));
+	}
+	
+	private static TagKey<Structure> spectrum(String name) {
+		return TagKey.create(Registries.STRUCTURE, SpectrumCommon.locate(name));
+	}
+	
+	private static TagKey<Structure> c(String name) {
+		return TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("c", name));
 	}
 	
 	public static Optional<HolderSet.Named<Structure>> entriesOf(Level world, TagKey<Structure> tag) {

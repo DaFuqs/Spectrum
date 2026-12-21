@@ -6,6 +6,7 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
+import net.minecraft.tags.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.*;
 import net.minecraft.world.level.levelgen.structure.*;
@@ -31,6 +32,13 @@ public class StructureLocatorAsync {
 		this.delayMillis = delayMillis;
 	}
 	
+	public StructureLocatorAsync(ServerLevel world, TagKey<Structure> targetTag, long delayMillis) {
+		this.world = world;
+		this.structures = world.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(targetTag).map(s -> s);
+		this.pinging = new AtomicBoolean(false);
+		this.delayMillis = delayMillis;
+	}
+
 	public void ping(BlockPos pos, BiConsumer<LevelAccessor, BlockPos> acceptor) {
 		if (structures.isEmpty() || pinging.get())
 			return;

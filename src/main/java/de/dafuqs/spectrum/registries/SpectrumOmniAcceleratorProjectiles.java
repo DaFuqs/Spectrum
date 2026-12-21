@@ -22,10 +22,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 	public static void register() {
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				ThrownPotion potionEntity = new ThrownPotion(world, shooter);
 				potionEntity.setItem(stack);
-				potionEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				potionEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				world.addFreshEntity(potionEntity);
 				return potionEntity;
 			}
@@ -34,30 +34,14 @@ public class SpectrumOmniAcceleratorProjectiles {
 			public SoundEvent getSoundEffect() {
 				return SoundEvents.SPLASH_POTION_THROW;
 			}
-		}, Items.SPLASH_POTION);
+		}, Items.SPLASH_POTION, Items.LINGERING_POTION);
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
-				ThrownPotion potionEntity = new ThrownPotion(world, shooter);
-				potionEntity.setItem(stack);
-				potionEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
-				world.addFreshEntity(potionEntity);
-				return potionEntity;
-			}
-			
-			@Override
-			public SoundEvent getSoundEffect() {
-				return SoundEvents.LINGERING_POTION_THROW;
-			}
-		}, Items.LINGERING_POTION);
-		
-		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
-			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				ThrownEnderpearl enderPearlEntity = new ThrownEnderpearl(world, shooter);
 				enderPearlEntity.setItem(stack);
-				enderPearlEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				enderPearlEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				world.addFreshEntity(enderPearlEntity);
 				return enderPearlEntity;
 			}
@@ -70,10 +54,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				if (stack.getItem() instanceof ArrowItem arrowItem) {
 					AbstractArrow arrowEntity = arrowItem.createArrow(world, stack, shooter, shotFrom);
-					arrowEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+					arrowEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 					world.addFreshEntity(arrowEntity);
 					return arrowEntity;
 				}
@@ -88,10 +72,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				Snowball snowballEntity = new Snowball(world, shooter);
 				snowballEntity.setItem(stack);
-				snowballEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				snowballEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				world.addFreshEntity(snowballEntity);
 				return snowballEntity;
 			}
@@ -104,10 +88,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				ThrownEgg eggEntity = new ThrownEgg(world, shooter);
 				eggEntity.setItem(stack);
-				eggEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				eggEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				world.addFreshEntity(eggEntity);
 				return eggEntity;
 			}
@@ -120,10 +104,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				Vec3 pos = shooter.getEyePosition();
 				PrimedTnt tntEntity = new PrimedTnt(world, pos.x() + 0.5, pos.y(), pos.z() + 0.5, shooter);
-				OmniAcceleratorProjectile.setVelocity(tntEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				OmniAcceleratorProjectile.setVelocity(tntEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				if (world.addFreshEntity(tntEntity)) {
 					world.gameEvent(shooter, GameEvent.PRIME_FUSE, pos);
 					return tntEntity;
@@ -139,10 +123,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				BlockFlooderProjectile blockFlooderProjectile = new BlockFlooderProjectile(world, shooter);
 				blockFlooderProjectile.setItem(stack);
-				blockFlooderProjectile.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 1.0F);
+				blockFlooderProjectile.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * speedMultiplier, 1.0F);
 				world.addFreshEntity(blockFlooderProjectile);
 				return blockFlooderProjectile;
 			}
@@ -155,10 +139,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				ParametricMiningDeviceEntity entity = new ParametricMiningDeviceEntity(world, shooter);
 				entity.setItem(stack);
-				entity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F, 0F);
+				entity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F * speedMultiplier, 0F);
 				world.addFreshEntity(entity);
 				return entity;
 			}
@@ -171,9 +155,9 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				FireworkRocketEntity fireworkRocketEntity = new FireworkRocketEntity(world, stack, shooter);
-				fireworkRocketEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F, 0F);
+				fireworkRocketEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F * speedMultiplier, 0F);
 				world.addFreshEntity(fireworkRocketEntity);
 				return fireworkRocketEntity;
 			}
@@ -186,9 +170,9 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				ShootingStarEntity shootingStarEntity = ((ShootingStarItem) stack.getItem()).getEntityForStack(world, shooter.getEyePosition(), stack);
-				OmniAcceleratorProjectile.setVelocity(shootingStarEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F, 0F);
+				OmniAcceleratorProjectile.setVelocity(shootingStarEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F * speedMultiplier, 0F);
 				world.addFreshEntity(shootingStarEntity);
 				
 				shootingStarEntity.noPhysics = true;
@@ -207,12 +191,12 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				Vec3 pos = shooter.getEyePosition();
 				
 				if (stack.getItem() instanceof BlockItem blockItem) {
 					FallingBlockEntity fallingBlockEntity = new FallingBlockEntity(world, pos.x() + 0.5, pos.y(), pos.z() + 0.5, blockItem.getBlock().defaultBlockState());
-					OmniAcceleratorProjectile.setVelocity(fallingBlockEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F, 0F);
+					OmniAcceleratorProjectile.setVelocity(fallingBlockEntity, shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F * speedMultiplier, 0F);
 					world.addFreshEntity(fallingBlockEntity);
 					world.addFreshEntity(fallingBlockEntity);
 					return fallingBlockEntity;
@@ -229,10 +213,10 @@ public class SpectrumOmniAcceleratorProjectiles {
 		
 		OmniAcceleratorProjectile.register(new OmniAcceleratorProjectile() {
 			@Override
-			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom) {
+			public @Nullable Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier) {
 				if (shooter instanceof Player player) {
 					WindCharge windChargeEntity = new WindCharge(player, world, shooter.position().x(), shooter.getEyePosition().y(), shooter.position().z());
-					windChargeEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F, 0F);
+					windChargeEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0, 2.5F * speedMultiplier, 0F);
 					world.addFreshEntity(windChargeEntity);
 				}
 				return null;

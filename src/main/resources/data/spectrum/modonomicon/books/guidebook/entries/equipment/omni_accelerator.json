@@ -24,6 +24,57 @@
       "type": "spectrum:pedestal_crafting",
       "recipe_id": "spectrum:pedestal/tier3/omni_accelerator",
       "text": "book.spectrum.guidebook.omni_accelerator.page1.text"
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:unlocks/enchantments/resonance_usage"
+      },
+      "title": "enchantment.spectrum.resonance",
+      "item": {
+        "item": "spectrum:omni_accelerator",
+        "components": {
+          "minecraft:enchantments": {
+            "spectrum:resonance": 1
+          }
+        }
+      },
+      "text": "book.spectrum.guidebook.omni_accelerator.page2.text"
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:unlocks/enchantments/vanilla_projectile"
+      },
+      "title": "enchantment.minecraft.quick_charge",
+      "item": {
+        "item": "spectrum:omni_accelerator",
+        "components": {
+          "minecraft:enchantments": {
+            "minecraft:quick_charge": 3
+          }
+        }
+      },
+      "text": "book.spectrum.guidebook.omni_accelerator.page3.text"
+    },
+    {
+      "type": "modonomicon:spotlight",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:unlocks/enchantments/sniping"
+      },
+      "title": "enchantment.spectrum.sniping",
+      "item": {
+        "item": "spectrum:omni_accelerator",
+        "components": {
+          "minecraft:enchantments": {
+            "spectrum:sniping": 2
+          }
+        }
+      },
+      "text": "book.spectrum.guidebook.omni_accelerator.page4.text"
     }
   ]
 }

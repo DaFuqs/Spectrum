@@ -39,7 +39,7 @@
       "type": "modonomicon:spotlight",
       "title": "book.spectrum.guidebook.mod_integration.botania.petal_picking.title",
       "item": {
-        "item": "botania:magenta_petal"
+        "item": "botania:magenta_mystical_petal"
       },
       "text": "book.spectrum.guidebook.mod_integration.botania.petal_picking.text"
     },
@@ -139,9 +139,9 @@
         "advancement_id": "spectrum:milestones/unlock_complex_reagents"
       },
       "item": {
-        "item": "botania:life_essence"
+        "item": "botania:gaia_spirit"
       },
-      "text": "book.spectrum.guidebook.mod_integration.botania.life_essence_reagent.text"
+      "text": "book.spectrum.guidebook.mod_integration.botania.gaia_spirit_reagent.text"
     },
     {
       "type": "modonomicon:spotlight",

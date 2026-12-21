@@ -253,7 +253,7 @@ public class SpectrumEnchantments {
 	).withEnchantable(provider -> provider
 			.forceAddTag(ItemTags.MINING_ENCHANTABLE)
 			.add(SpectrumItems.ENDER_SPLICE)
-			.add(SpectrumItems.EXCHANGING_STAFF)
+			.add(SpectrumItems.ARCHITECTS_STAFF)
 	).withExclusiveSet((key, provider) -> provider
 			.forceAddTag(EnchantmentTags.MINING_EXCLUSIVE)
 			.add(PEST_CONTROL)

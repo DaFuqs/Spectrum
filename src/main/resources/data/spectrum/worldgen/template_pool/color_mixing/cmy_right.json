@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:preservation_ruins/color_mixing/orange",
+        "location": "spectrum:conservatory_remnant/color_mixing/orange",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -14,7 +14,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:preservation_ruins/color_mixing/pink",
+        "location": "spectrum:conservatory_remnant/color_mixing/pink",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -23,7 +23,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:preservation_ruins/color_mixing/purple",
+        "location": "spectrum:conservatory_remnant/color_mixing/purple",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }
@@ -32,7 +32,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "spectrum:preservation_ruins/color_mixing/red",
+        "location": "spectrum:conservatory_remnant/color_mixing/red",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

@@ -2729,7 +2729,7 @@
   "recipeGroup.spectrum.bedrock_armor": "基岩盔甲",
   "recipeGroup.spectrum.fusion_shrines": "融合圣坛",
   "recipeGroup.spectrum.item_bowls": "物品底座",
-  "recipeGroup.spectrum.enchanter_architects_staff": "建筑法杖",
+  "recipeGroup.spectrum.enchanter_architects_staff": "建筑师法杖",
   "recipeGroup.spectrum.vanilla": "原版附魔",
   "recipeGroup.spectrum.vanilla_enchantment_upgrades": "原版附魔升级",
   "recipeGroup.spectrum.pastel_network": "绘彩网络",
@@ -3277,7 +3277,7 @@
   "spectrum.subtitles.radiance_staff_charging": "辐芒法杖：充能",
   "spectrum.subtitles.radiance_staff_place": "辐芒法杖：放置",
   "spectrum.subtitles.radiance_staff_break": "光源：被破坏",
-  "spectrum.subtitles.block_select": "建筑法杖：叮当",
+  "spectrum.subtitles.block_select": "建筑师法杖：叮当",
   "spectrum.subtitles.deeper_down_portal_open": "传送门开启",
   "spectrum.subtitles.block.parametric_mining_device.throw": "采矿装置：飞出",
 
@@ -3404,8 +3404,8 @@
 
   "config.spectrum.block_flooder_fallback_block": "方块填充器备用方块",
   "config.spectrum.dimension_portals": "生成传送门",
-  "config.spectrum.constructors_staff_ink_cost_per_block": "建筑师法杖每放置一个方块所需墨水",
-  "config.spectrum.architects_staff_ink_cost_per_block": "建筑法杖每放置一个方块所需墨水",
+  "config.spectrum.constructors_staff_ink_cost_per_block": "建造法杖每放置一个方块所需墨水",
+  "config.spectrum.architects_staff_ink_cost_per_block": "建筑师法杖每放置一个方块所需墨水",
   "config.spectrum.add_item_tooltips": "为刷怪笼、告示牌、幽匿尖啸体等添加高级提示信息",
   "config.spectrum.bedrock_anvil_can_exceed_max_vanilla_enchantment_level": "基岩铁砧可突破原版附魔等级上限",
   "config.spectrum.bedrock_armor_helmet_protection": "基岩头盔护甲值",

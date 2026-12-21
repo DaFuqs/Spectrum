@@ -113,8 +113,8 @@ public class QuickNavigationGridScreen<T extends AbstractContainerMenu> extends 
 			return new EmptyGridEntry(callback);
 		}
 		
-		public static GridEntry textured(int textureStartX, int textureStartY, Component text, @Nullable GridEntryCallback callback) {
-			return new TexturedGridEntry(textureStartX, textureStartY, text, callback);
+		public static GridEntry sprite(ResourceLocation sprite, Component text, @Nullable GridEntryCallback callback) {
+			return new SpriteGridEntry(sprite, text, callback);
 		}
 		
 		public static GridEntry text(Component innerText, Component text, @Nullable GridEntryCallback callback) {
@@ -200,27 +200,25 @@ public class QuickNavigationGridScreen<T extends AbstractContainerMenu> extends 
 		
 	}
 	
-	public static class TexturedGridEntry extends GridEntry {
+	public static class SpriteGridEntry extends GridEntry {
 		
-		protected final int textureStartX;
-		protected final int textureStartY;
+		protected final ResourceLocation sprite;
 		
-		private TexturedGridEntry(int textureStartX, int textureStartY, Component text, GridEntry.@Nullable GridEntryCallback callback) {
+		private SpriteGridEntry(ResourceLocation sprite, Component text, GridEntry.@Nullable GridEntryCallback callback) {
 			super(text, callback);
-			this.textureStartX = textureStartX;
-			this.textureStartY = textureStartY;
+			this.sprite = sprite;
 		}
 		
 		@Override
 		void drawBigBackground(Screen screen, GuiGraphics drawContext, int startX, int startY) {
 			super.drawBigBackground(screen, drawContext, startX, startY);
-			drawContext.blit(BACKGROUND, startX + 11, startY + 11, textureStartX, textureStartY, 20, 20);
+			drawContext.blitSprite(sprite, 32, 32, 0, 0, startX + 3, startY + 3, 0, 32, 32);
 		}
 		
 		@Override
 		void drawSmallBackground(Screen screen, GuiGraphics drawContext, int startX, int startY) {
 			super.drawSmallBackground(screen, drawContext, startX, startY);
-			drawContext.blit(BACKGROUND, startX, startY, textureStartX, textureStartY, 20, 20);
+			drawContext.blitSprite(sprite, 24, 24, 0, 0, startX + 2, startY + 2, 0, 24, 24);
 		}
 		
 	}
@@ -262,13 +260,13 @@ public class QuickNavigationGridScreen<T extends AbstractContainerMenu> extends 
 		@Override
 		void drawBigForeground(Screen screen, GuiGraphics drawContext, int startX, int startY) {
 			super.drawBigForeground(screen, drawContext, startX, startY);
-			drawContext.renderItem(stack, startX + 10, startY + 10);
+			drawContext.renderItem(stack, startX + 11, startY + 11);
 		}
 		
 		@Override
 		void drawSmallForeground(Screen screen, GuiGraphics drawContext, int startX, int startY) {
 			super.drawSmallForeground(screen, drawContext, startX, startY);
-			drawContext.renderItem(stack, startX + 5, startY + 5);
+			drawContext.renderItem(stack, startX + 6, startY + 6);
 		}
 		
 	}

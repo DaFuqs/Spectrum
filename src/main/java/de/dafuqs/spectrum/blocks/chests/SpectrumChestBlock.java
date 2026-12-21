@@ -27,7 +27,7 @@ public abstract class SpectrumChestBlock extends BaseEntityBlock {
 	
 	protected SpectrumChestBlock(Properties settings) {
 		super(settings);
-		this.registerDefaultState((this.stateDefinition.any()).setValue(FACING, Direction.NORTH));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 	
 	public static boolean isChestBlocked(LevelAccessor world, BlockPos pos) {

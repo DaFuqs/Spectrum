@@ -1,0 +1,72 @@
+{
+  "name": "book.spectrum.guidebook.idea",
+  "description": "book.spectrum.guidebook.ideas.conservatory_remnants.name",
+  "category": "spectrum:general",
+  "hide_while_locked": true,
+  "parents": [],
+  "background_u_index": 0,
+  "background_v_index": 5,
+  "x": -1,
+  "y": 7,
+  "icon": "spectrum:textures/gui/guidebook/icons/idea.png",
+  "condition": {
+    "type": "modonomicon:advancement",
+    "advancement_id": "spectrum:midgame/break_decayed_bedrock"
+  },
+  "read_by_default": true,
+  "turnin": "spectrum:hidden/solve_every_conservatory_remnant",
+  "pages": [
+    {
+      "type": "spectrum:hint",
+      "title": "book.spectrum.guidebook.ideas.where_to_find",
+      "completion_advancement": "spectrum:triggers/hints/conservatory_remnants_page0",
+      "cost": {
+        "item": "spectrum:pure_azurite",
+        "count": 4
+      },
+      "text": "book.spectrum.guidebook.ideas.conservatory_remnants.page0.text"
+    },
+    {
+      "type": "spectrum:hint",
+      "title": "book.spectrum.guidebook.ideas.conservatory_remnants.page1.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_conservatory_remnant"
+      },
+      "completion_advancement": "spectrum:triggers/hints/conservatory_remnants_page1",
+      "cost": {
+        "item": "spectrum:pure_azurite",
+        "count": 12
+      },
+      "text": "book.spectrum.guidebook.ideas.conservatory_remnants.page1.text"
+    },
+    {
+      "type": "spectrum:hint",
+      "title": "book.spectrum.guidebook.ideas.conservatory_remnants.page2.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_conservatory_remnant"
+      },
+      "completion_advancement": "spectrum:triggers/hints/conservatory_remnants_page2",
+      "cost": {
+        "item": "spectrum:pure_azurite",
+        "count": 12
+      },
+      "text": "book.spectrum.guidebook.ideas.conservatory_remnants.page2.text"
+    },
+    {
+      "type": "spectrum:hint",
+      "title": "book.spectrum.guidebook.ideas.conservatory_remnants.page3.title",
+      "condition": {
+        "type": "modonomicon:advancement",
+        "advancement_id": "spectrum:enter_conservatory_remnant"
+      },
+      "completion_advancement": "spectrum:triggers/hints/conservatory_remnants_page3",
+      "cost": {
+        "item": "spectrum:pure_azurite",
+        "count": 12
+      },
+      "text": "book.spectrum.guidebook.ideas.conservatory_remnants.page3.text"
+    }
+  ]
+}

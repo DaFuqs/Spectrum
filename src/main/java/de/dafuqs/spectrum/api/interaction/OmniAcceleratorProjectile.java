@@ -19,10 +19,10 @@ public interface OmniAcceleratorProjectile {
 	
 	List<Tuple<Supplier<ItemPredicate>, OmniAcceleratorProjectile>> PROJECTILES = new ArrayList<>();
 	
-	OmniAcceleratorProjectile DEFAULT = (stack, shooter, world, shotFrom) -> {
+	OmniAcceleratorProjectile DEFAULT = (stack, shooter, world, shotFrom, velocityMultiplier) -> {
 		ItemProjectileEntity itemProjectileEntity = new ItemProjectileEntity(world, shooter);
 		itemProjectileEntity.setItem(stack);
-		itemProjectileEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F, 0.5F);
+		itemProjectileEntity.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, 2.5F * velocityMultiplier, 0.5F);
 		world.addFreshEntity(itemProjectileEntity);
 		return itemProjectileEntity;
 	};
@@ -62,7 +62,7 @@ public interface OmniAcceleratorProjectile {
 	 * @return The created projectile. If not null, the fired stack will be decremented and the getSoundEffect() sound will play
 	 */
 	@Nullable
-	Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom);
+	Entity createProjectile(ItemStack stack, LivingEntity shooter, Level world, ItemStack shotFrom, float speedMultiplier);
 	
 	/**
 	 * The sound effect to play when the projectile has been fired successfully

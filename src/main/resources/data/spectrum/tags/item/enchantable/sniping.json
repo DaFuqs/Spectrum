@@ -2,6 +2,7 @@
   "values": [
     "#minecraft:enchantable/crossbow",
 
-    "spectrum:gleaming_pin"
+    "spectrum:gleaming_pin",
+    "spectrum:omni_accelerator"
   ]
 }

@@ -180,7 +180,7 @@ public interface InkPowered {
 			return false;
 		}
 		
-		if (player.isCreative()) {
+		if (player.isCreative() || amount == 0) {
 			return true;
 		}
 		

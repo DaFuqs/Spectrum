@@ -23,6 +23,9 @@ public class SpectrumStructureTags {
 	public static final TagKey<Structure> CONSERVATORY_ENTRANCES = spectrum("conservatory_entrances");
 	public static final TagKey<Structure> CONSERVATORY_REMNANTS = spectrum("conservatory_remnants");
 	public static final TagKey<Structure> END_CITIES = spectrum("end_cities");
+	public static final TagKey<Structure> EXCAVATION_SITE = spectrum("excavation_site");
+	public static final TagKey<Structure> CITY_BELOW = spectrum("city_below");
+	public static final TagKey<Structure> UNDERGROWTH_MANOR = spectrum("undergrowth_manor");
 	public static final TagKey<Structure> LIZARD_DENS = spectrum("lizard_dens");
 	public static final TagKey<Structure> MYSTERIOUS_COMPASS_LOCATED = spectrum("mysterious_compass_located");
 	public static final TagKey<Structure> ON_SURVEILLANCE_MAPS = spectrum("on_surveillance_maps");

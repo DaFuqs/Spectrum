@@ -34,7 +34,7 @@ public class SpectrumAdvancementGeneratorHidden {
 			).build()))
 		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/create_midnight_aberration")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/break_black_materia"), helper);
+		AdvancementHolder breakBlackMateria = builder.save(consumer, SpectrumCommon.locate("hidden/break_black_materia"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("broken_nightdew", SpectrumAdvancementCriteria.BLOCK_BROKEN.createCriterion(new BlockBrokenCriterion.Conditions(
@@ -44,373 +44,373 @@ public class SpectrumAdvancementGeneratorHidden {
 			).build()))
 		)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/break_nightdew_vine"), helper);
+		AdvancementHolder breakNightdewVine = builder.save(consumer, SpectrumCommon.locate("hidden/break_nightdew_vine"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("with_moonstone", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_STRUCTURE_CHECK))));
 		builder.addCriterion("without_moonstone", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_STRUCTURE_WITHOUT_MOONSTONE_CHECK))));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("with_moonstone", "without_moonstone")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/build_any_complex_structure"), helper);
+		AdvancementHolder buildAnyComplexStructure = builder.save(consumer, SpectrumCommon.locate("hidden/build_any_complex_structure"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("found_crystal_gardens", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/visit_dd_biomes/crystal_gardens")));
 		builder.addCriterion("has_apricotti", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.APRICOTTI.get()).build()));
 		builder.addCriterion("has_sweet_pea", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.SWEET_PEA.get()).build()));
 		builder.addCriterion("has_humming_bell", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.HUMMING_BELL.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_crystal_flowers"), helper);
+		AdvancementHolder collectAllCrystalFlowers = builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_crystal_flowers"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("harvested_moonstruck_nectar", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/harvest_moonstruck_nectar")));
 		builder.addCriterion("collected_jade_vine_petals", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_jade_vine_petals")));
 		builder.addCriterion("collected_jade_jelly", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_jade_jelly")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_jade_vine_products"), helper);
+		AdvancementHolder collectAllJadeVineProducts = builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_jade_vine_products"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_pure_malachite", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_MALACHITE.get()).build()));
 		builder.addCriterion("has_pure_azurite", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_AZURITE.get()).build()));
 		builder.addCriterion("has_pure_bloodstone", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_BLOODSTONE.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_refined_rgb_resources"), helper);
+		AdvancementHolder collectAllRefinedRgbResources = builder.save(consumer, SpectrumCommon.locate("hidden/collect_all_refined_rgb_resources"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_aloe", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.ALOE_LEAF.get()).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_aloe"), helper);
+		AdvancementHolder collectAloe = builder.save(consumer, SpectrumCommon.locate("hidden/collect_aloe"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_blazing_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_blazing_crystal")));
 		builder.addCriterion("collected_frostbite_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_frostbite_crystal")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("collected_blazing_crystal", "collected_frostbite_crystal")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_any_crystallized_block"), helper);
+		AdvancementHolder collectAnyCrystallizedBlock = builder.save(consumer, SpectrumCommon.locate("hidden/collect_any_crystallized_block"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_ash_flakes", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.ASH_FLAKES.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_ash"), helper);
+		AdvancementHolder collectAsh = builder.save(consumer, SpectrumCommon.locate("hidden/collect_ash"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_basal_marble", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.BASAL_MARBLES).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_basal_marble"), helper);
+		AdvancementHolder collectBasalMarble = builder.save(consumer, SpectrumCommon.locate("hidden/collect_basal_marble"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_blackslag", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.BLACKSLAGS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_blackslag"), helper);
+		AdvancementHolder collectBlackslag = builder.save(consumer, SpectrumCommon.locate("hidden/collect_blackslag"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_blazing_crystal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.BLAZING_CRYSTAL.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_blazing_crystal"), helper);
+		AdvancementHolder collectBlazingCrystal = builder.save(consumer, SpectrumCommon.locate("hidden/collect_blazing_crystal"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_clover", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.CLOVERS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_clover"), helper);
+		AdvancementHolder collectClover = builder.save(consumer, SpectrumCommon.locate("hidden/collect_clover"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_brewers_handbook", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.BREWERS_HANDBOOK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/brewers_handbook"), helper);
+		AdvancementHolder collectCookbooksbrewersHandbook = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/brewers_handbook"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_imbrifer_cookbook", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.IMBRIFER_COOKBOOK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/imbrifer_cookbook"), helper);
+		AdvancementHolder collectCookbooksimbriferCookbook = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/imbrifer_cookbook"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_imperial_cookbook", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.IMPERIAL_COOKBOOK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/imperial_cookbook"), helper);
+		AdvancementHolder collectCookbooksimperialCookbook = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/imperial_cookbook"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_melochites_cookbook_vol_1", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MELOCHITES_COOKBOOK_VOL_1.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/melochites_cookbook_vol_1"), helper);
+		AdvancementHolder collectCookbooksmelochitesCookbookVol1 = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/melochites_cookbook_vol_1"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_melochites_cookbook_vol_2", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MELOCHITES_COOKBOOK_VOL_2.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/melochites_cookbook_vol_2"), helper);
+		AdvancementHolder collectCookbooksmelochitesCookbookVol2 = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/melochites_cookbook_vol_2"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_cookbook", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.POISONERS_HANDBOOK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/poisoners_handbook"), helper);
+		AdvancementHolder collectCookbookspoisonersHandbook = builder.save(consumer, SpectrumCommon.locate("hidden/collect_cookbooks/poisoners_handbook"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_koi", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.CRAWFISH.get()).build()));
 		builder.addCriterion("interacted_with_crawfish", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/entity_interact/crawfish")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("interacted_with_crawfish", "has_koi")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_crawfish"), helper);
+		AdvancementHolder collectCrawfish = builder.save(consumer, SpectrumCommon.locate("hidden/collect_crawfish"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_dragonbone_chunk", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.DRAGONBONE_CHUNK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_dragonbone_chunk"), helper);
+		AdvancementHolder collectDragonboneChunk = builder.save(consumer, SpectrumCommon.locate("hidden/collect_dragonbone_chunk"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_dragonjag", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.DRAGONJAGS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_dragonjag"), helper);
+		AdvancementHolder collectDragonjag = builder.save(consumer, SpectrumCommon.locate("hidden/collect_dragonjag"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("unlocked_star_candy", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("unlocks/food/star_candy")));
 		builder.addCriterion("collected_enchanted_star_candy", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.ENCHANTED_STAR_CANDY.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_enchanted_star_candy"), helper);
+		AdvancementHolder collectEnchantedStarCandy = builder.save(consumer, SpectrumCommon.locate("hidden/collect_enchanted_star_candy"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_pure_azurite", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_AZURITE.get()).build()));
 		builder.addCriterion("has_pure_bloodstone", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_BLOODSTONE.get()).build()));
 		builder.addCriterion("has_pure_malachite", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURE_MALACHITE.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_every_pure_cmy_resource"), helper);
+		AdvancementHolder collectEveryPureCmyResource = builder.save(consumer, SpectrumCommon.locate("hidden/collect_every_pure_cmy_resource"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("reached_lategame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.addCriterion("has_glass_peach", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.FISSURE_PLUM.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_fissure_plum"), helper);
+		AdvancementHolder collectFissurePlum = builder.save(consumer, SpectrumCommon.locate("hidden/collect_fissure_plum"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_frostbite_crystal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.FROSTBITE_CRYSTAL.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_frostbite_crystal"), helper);
+		AdvancementHolder collectFrostbiteCrystal = builder.save(consumer, SpectrumCommon.locate("hidden/collect_frostbite_crystal"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_frostbite_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_frostbite_crystal")));
 		builder.addCriterion("has_frostbite_essence", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.FROSTBITE_ESSENCE.get()).build()));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("collected_frostbite_crystal", "has_frostbite_essence")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_frostbite_resource"), helper);
+		AdvancementHolder collectFrostbiteResource = builder.save(consumer, SpectrumCommon.locate("hidden/collect_frostbite_resource"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("gotten_gilded_book", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.GILDED_BOOK.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_gilded_book"), helper);
+		AdvancementHolder collectGildedBook = builder.save(consumer, SpectrumCommon.locate("hidden/collect_gilded_book"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("reached_lategame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.addCriterion("has_glass_peach", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.GLASS_PEACH.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_glass_peach"), helper);
+		AdvancementHolder collectGlassPeach = builder.save(consumer, SpectrumCommon.locate("hidden/collect_glass_peach"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_hibernating_jade_vine_bulb", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.HIBERNATING_JADE_VINE_BULB.get(), SpectrumItems.GERMINATED_JADE_VINE_BULB.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb"), helper);
+		AdvancementHolder collectHibernatingJadeVineBulb = builder.save(consumer, SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_blazing_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_blazing_crystal")));
 		builder.addCriterion("has_incandescent_essence", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.INCANDESCENT_ESSENCE.get()).build()));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("collected_blazing_crystal", "has_incandescent_essence")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_incandescent_resource"), helper);
+		AdvancementHolder collectIncandescentResource = builder.save(consumer, SpectrumCommon.locate("hidden/collect_incandescent_resource"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("reached_lategame", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.addCriterion("has_jadeite_petals", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.JADEITE_LOTUS_FLOWER.get(), SpectrumBlocks.JADEITE_LOTUS_BULB.get(), SpectrumItems.JADEITE_PETALS.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_jadeite"), helper);
+		AdvancementHolder collectJadeite = builder.save(consumer, SpectrumCommon.locate("hidden/collect_jadeite"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_koi", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.KOI.get(), SpectrumItems.BUCKET_OF_KOI.get()).build()));
 		builder.addCriterion("interacted_with_koi", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/entity_interact/koi")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("interacted_with_koi", "has_koi")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_koi"), helper);
+		AdvancementHolder collectKoi = builder.save(consumer, SpectrumCommon.locate("hidden/collect_koi"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_milky_resin", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MILKY_RESIN.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_milky_resin"), helper);
+		AdvancementHolder collectMilkyResin = builder.save(consumer, SpectrumCommon.locate("hidden/collect_milky_resin"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_nectardew_burgeon", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.NECTARDEW_BURGEON.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_nectardew_burgeon"), helper);
+		AdvancementHolder collectNectardewBurgeon = builder.save(consumer, SpectrumCommon.locate("hidden/collect_nectardew_burgeon"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_paltaeria", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_paltaeria")));
 		builder.addCriterion("has_paltaeria_gem", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PALTAERIA_GEM.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_paltaeria_gem"), helper);
+		AdvancementHolder collectPaltaeriaGem = builder.save(consumer, SpectrumCommon.locate("hidden/collect_paltaeria_gem"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_onyx", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("create_onyx_shard")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.BLACK_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/black"), helper);
+		AdvancementHolder collectPigmentblack = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/black"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.BLUE_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/blue"), helper);
+		AdvancementHolder collectPigmentblue = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/blue"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_onyx", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("create_onyx_shard")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.BROWN_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/brown"), helper);
+		AdvancementHolder collectPigmentbrown = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/brown"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.CYAN_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/cyan"), helper);
+		AdvancementHolder collectPigmentcyan = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/cyan"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_moonstone", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.GRAY_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/gray"), helper);
+		AdvancementHolder collectPigmentgray = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/gray"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.GREEN_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/green"), helper);
+		AdvancementHolder collectPigmentgreen = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/green"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.LIGHT_BLUE_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/light_blue"), helper);
+		AdvancementHolder collectPigmentlightBlue = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/light_blue"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_moonstone", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.LIGHT_GRAY_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/light_gray"), helper);
+		AdvancementHolder collectPigmentlightGray = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/light_gray"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.LIME_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/lime"), helper);
+		AdvancementHolder collectPigmentlime = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/lime"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MAGENTA_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/magenta"), helper);
+		AdvancementHolder collectPigmentmagenta = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/magenta"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.ORANGE_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/orange"), helper);
+		AdvancementHolder collectPigmentorange = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/orange"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PINK_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/pink"), helper);
+		AdvancementHolder collectPigmentpink = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/pink"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PURPLE_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/purple"), helper);
+		AdvancementHolder collectPigmentpurple = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/purple"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.RED_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/red"), helper);
+		AdvancementHolder collectPigmentred = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/red"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_moonstone", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_moonstone")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.WHITE_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/white"), helper);
+		AdvancementHolder collectPigmentwhite = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/white"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("crafted_colored_sapling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_colored_sapling")));
 		builder.addCriterion("has_pigment", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.YELLOW_PIGMENT.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/yellow"), helper);
+		AdvancementHolder collectPigmentyellow = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pigment/yellow"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_primordial_torch", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.PRIMORDIAL_TORCH.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_primordial_torch"), helper);
+		AdvancementHolder collectPrimordialTorch = builder.save(consumer, SpectrumCommon.locate("hidden/collect_primordial_torch"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_prism_scale", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.PRISM_SCALE.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_prism_scale"), helper);
+		AdvancementHolder collectPrismScale = builder.save(consumer, SpectrumCommon.locate("hidden/collect_prism_scale"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_clover", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.PYRITE).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_pyrite"), helper);
+		AdvancementHolder collectPyrite = builder.save(consumer, SpectrumCommon.locate("hidden/collect_pyrite"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_raw_bloodstone", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.RAW_BLOODSTONE.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_raw_bloodstone"), helper);
+		AdvancementHolder collectRawBloodstone = builder.save(consumer, SpectrumCommon.locate("hidden/collect_raw_bloodstone"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_rock_candy", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.ROCK_CANDY).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/enter_liquid_crystal")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_rock_candy"), helper);
+		AdvancementHolder collectRockCandy = builder.save(consumer, SpectrumCommon.locate("hidden/collect_rock_candy"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_rock_crystal", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.ROCK_CRYSTAL.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_rock_crystal"), helper);
+		AdvancementHolder collectRockCrystal = builder.save(consumer, SpectrumCommon.locate("hidden/collect_rock_crystal"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_sawblade_holly_berry", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.SAWBLADE_HOLLY_BERRY.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_sawblade_holly_berry"), helper);
+		AdvancementHolder collectSawbladeHollyBerry = builder.save(consumer, SpectrumCommon.locate("hidden/collect_sawblade_holly_berry"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_shale_clay", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.SHALE_CLAYS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_shale_clay"), helper);
+		AdvancementHolder collectShaleClay = builder.save(consumer, SpectrumCommon.locate("hidden/collect_shale_clay"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_amethyst_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.AMETHYST_CRYSTALS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/amethyst"), helper);
+		AdvancementHolder collectShardsamethyst = builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/amethyst"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_citrine_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.CITRINE_CRYSTALS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/citrine"), helper);
+		AdvancementHolder collectShardscitrine = builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/citrine"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_topaz_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItemTags.TOPAZ_CRYSTALS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/topaz"), helper);
+		AdvancementHolder collectShardstopaz = builder.save(consumer, SpectrumCommon.locate("hidden/collect_shards/topaz"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_slush", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.SLUSH.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_slush"), helper);
+		AdvancementHolder collectSlush = builder.save(consumer, SpectrumCommon.locate("hidden/collect_slush"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("unlocked_shooting_stars", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("milestones/unlock_shooting_stars")));
 		builder.addCriterion("has_stardust", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.STARDUST.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_stardust"), helper);
+		AdvancementHolder collectStardust = builder.save(consumer, SpectrumCommon.locate("hidden/collect_stardust"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_stratine", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_stratine")));
 		builder.addCriterion("has_stratine_gem", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.STRATINE_GEM.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_stratine_gem"), helper);
+		AdvancementHolder collectStratineGem = builder.save(consumer, SpectrumCommon.locate("hidden/collect_stratine_gem"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_dragon_breath", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.DRAGON_BREATH).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/dragon_breath"), helper);
+		AdvancementHolder collectVanilladragonBreath = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/dragon_breath"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_echo_shard", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.ECHO_SHARD).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/echo_shard"), helper);
+		AdvancementHolder collectVanillaechoShard = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/echo_shard"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_ender_eye", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.ENDER_EYE).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/ender_eye"), helper);
+		AdvancementHolder collectVanillaenderEye = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/ender_eye"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_ghast_tear", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.GHAST_TEAR).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/ghast_tear"), helper);
+		AdvancementHolder collectVanillaghastTear = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/ghast_tear"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_glow_lichen", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.GLOW_LICHEN).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/glow_lichen"), helper);
+		AdvancementHolder collectVanillaglowLichen = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/glow_lichen"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_glowstone", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.GLOWSTONE_DUST).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/glowstone_dust"), helper);
+		AdvancementHolder collectVanillaglowstoneDust = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/glowstone_dust"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_nautilus_shell", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.NAUTILUS_SHELL).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/nautilus_shell"), helper);
+		AdvancementHolder collectVanillanautilusShell = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/nautilus_shell"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_nether_star", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.NETHER_STAR).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/nether_star"), helper);
+		AdvancementHolder collectVanillanetherStar = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/nether_star"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_netherite_scrap", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.NETHERITE_SCRAP, Items.ANCIENT_DEBRIS).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/netherite_scrap"), helper);
+		AdvancementHolder collectVanillanetheriteScrap = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/netherite_scrap"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_phantom_membrane", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.PHANTOM_MEMBRANE).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/phantom_membrane"), helper);
+		AdvancementHolder collectVanillaphantomMembrane = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/phantom_membrane"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_quartz", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.QUARTZ).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/quartz"), helper);
+		AdvancementHolder collectVanillaquartz = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/quartz"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("has_wither_skeleton_skull", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(Items.WITHER_SKELETON_SKULL).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/wither_skeleton_skull"), helper);
+		AdvancementHolder collectVanillawitherSkeletonSkull = builder.save(consumer, SpectrumCommon.locate("hidden/collect_vanilla/wither_skeleton_skull"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collected_weeping_gala_log", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumBlocks.WEEPING_GALA_SPRIG.get(), SpectrumBlocks.WEEPING_GALA_LEAVES.get(), SpectrumBlocks.WEEPING_GALA_LOG.get(), SpectrumBlocks.STRIPPED_WEEPING_GALA_LOG.get()).build()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/collect_weeping_gala"), helper);
+		AdvancementHolder collectWeepingGala = builder.save(consumer, SpectrumCommon.locate("hidden/collect_weeping_gala"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("collect_rock_crystal", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_rock_crystal")));
 		builder.addCriterion("find_razor_edge", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/visit_dd_biomes/razor_edge")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("collect_rock_crystal", "find_razor_edge")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/discover_rock_crystal"), helper);
+		AdvancementHolder discoverRockCrystal = builder.save(consumer, SpectrumCommon.locate("hidden/discover_rock_crystal"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("found_weeping_gala", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_weeping_gala")));
 		builder.addCriterion("found_howling_spires", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/visit_dd_biomes/howling_spires")));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/discover_weeping_gala"), helper);
+		AdvancementHolder discoverWeepingGala = builder.save(consumer, SpectrumCommon.locate("hidden/discover_weeping_gala"), helper);
 		
 		generateEntityInteractAdvancement(registries, consumer, helper, "crawfish");
 		
@@ -419,7 +419,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("killed_by_monstrosity", CriteriaTriggers.ENTITY_KILLED_PLAYER.createCriterion(new KilledTrigger.TriggerInstance(Optional.empty(), Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(SpectrumEntityTypes.MONSTROSITY.get()).build())), Optional.empty())));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/killed_by_monstrosity"), helper);
+		AdvancementHolder entityInteractkilledByMonstrosity = builder.save(consumer, SpectrumCommon.locate("hidden/entity_interact/killed_by_monstrosity"), helper);
 		
 		generateEntityInteractAdvancement(registries, consumer, helper, "kindling");
 		
@@ -436,46 +436,46 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("max_azure_dike_charge", SpectrumAdvancementCriteria.AZURE_DIKE_CHARGE.createCriterion(new AzureDikeChargeCriterion.Conditions(Optional.empty(), MinMaxBounds.Ints.atLeast(30), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/get_azure_dike_charge")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/get_substantial_azure_dike_charge"), helper);
+		AdvancementHolder getSubstantialAzureDikeCharge = builder.save(consumer, SpectrumCommon.locate("hidden/get_substantial_azure_dike_charge"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("instilled_germinated_jade_vine_bulb", SpectrumAdvancementCriteria.SPIRIT_INSTILLER_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.GERMINATED_JADE_VINE_BULB.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/build_spirit_instiller_structure")));
 		builder.addCriterion("collected_seeds", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/collect_hibernating_jade_vine_bulb")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/instilled_germinated_jade_vine_bulb"), helper);
+		AdvancementHolder instilledGerminatedJadeVineBulb = builder.save(consumer, SpectrumCommon.locate("hidden/instilled_germinated_jade_vine_bulb"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("interacted_with_doombloom", CriteriaTriggers.ITEM_USED_ON_BLOCK.createCriterion(new ItemUsedOnLocationTrigger.TriggerInstance(Optional.empty(), Optional.of(ContextAwarePredicate.create(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(SpectrumBlocks.DOOMBLOOM.get()))).build())))));
 		builder.addCriterion("has_doombloom", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.DOOMBLOOM_SEED.get()).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/spectrum_lategame")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("interacted_with_doombloom", "has_doombloom"), List.of("gotten_previous"))));
-		builder.save(consumer, SpectrumCommon.locate("hidden/interact_with_doombloom"), helper);
+		AdvancementHolder interactWithDoombloom = builder.save(consumer, SpectrumCommon.locate("hidden/interact_with_doombloom"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("enter_dragonrot", CriteriaTriggers.ENTER_BLOCK.createCriterion(new EnterBlockTrigger.TriggerInstance(Optional.empty(), Optional.of(SpectrumBlocks.DRAGONROT.get().builtInRegistryHolder()), Optional.empty())));
 		builder.addCriterion("get_dragonrot_bucket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.DRAGONROT_BUCKET.get()).build()));
 		builder.addCriterion("entered_dragonrot_swamp", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/visit_dd_biomes/dragonrot_swamp")));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("enter_dragonrot", "get_dragonrot_bucket"), List.of("entered_dragonrot_swamp"))));
-		builder.save(consumer, SpectrumCommon.locate("hidden/interact_with_dragonrot"), helper);
+		AdvancementHolder interactWithDragonrot = builder.save(consumer, SpectrumCommon.locate("hidden/interact_with_dragonrot"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("solved_color_mixing_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_color_mixing_conservatory_remnant")));
 		builder.addCriterion("solved_dike_gate_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_dike_gate_conservatory_remnant")));
 		builder.addCriterion("solved_wireless_redstone_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_wireless_redstone_conservatory_remnant")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("solved_color_mixing_conservatory_remnant", "solved_dike_gate_conservatory_remnant", "solved_wireless_redstone_conservatory_remnant")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/solve_any_conservatory_remnant"), helper);
+		AdvancementHolder solveAnyConservatoryRemnant = builder.save(consumer, SpectrumCommon.locate("hidden/solve_any_conservatory_remnant"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("solved_color_mixing_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_color_mixing_conservatory_remnant")));
 		builder.addCriterion("solved_dike_gate_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_dike_gate_conservatory_remnant")));
 		builder.addCriterion("solved_wireless_redstone_conservatory_remnant", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("solve_wireless_redstone_conservatory_remnant")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/solve_every_conservatory_remnant"), helper);
+		AdvancementHolder solveEveryConservatoryRemnant = builder.save(consumer, SpectrumCommon.locate("hidden/solve_every_conservatory_remnant"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("eternal_slumber", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/eternal_slumber")));
 		builder.addCriterion("fatal_slumber", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/fatal_slumber")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("eternal_slumber", "fatal_slumber")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/advanced_sleep"), helper);
+		AdvancementHolder statusEffectsadvancedSleep = builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/advanced_sleep"), helper);
 		
 		generateStatusEffectAdvancement(registries, consumer, helper, "another_roll", "another_roll");
 		
@@ -485,7 +485,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.addCriterion("eternal_slumber", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/eternal_slumber")));
 		builder.addCriterion("fatal_slumber", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/fatal_slumber")));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("calming", "somnolence", "eternal_slumber", "fatal_slumber")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/any_sleep"), helper);
+		AdvancementHolder statusEffectsanySleep = builder.save(consumer, SpectrumCommon.locate("hidden/status_effects/any_sleep"), helper);
 		
 		generateStatusEffectAdvancement(registries, consumer, helper, "ascension", "ascension");
 		generateStatusEffectAdvancement(registries, consumer, helper, "calming", "calming");
@@ -531,15 +531,15 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("remembered_kindling", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("remember_kindling")));
 		builder.addCriterion("experienced_somnolence", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("hidden/status_effects/somnolence")));
-		builder.save(consumer, SpectrumCommon.locate("hidden/unlock_explard_hint"), helper);
+		AdvancementHolder unlockExplardHint = builder.save(consumer, SpectrumCommon.locate("hidden/unlock_explard_hint"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("used_tip", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()));
-		builder.save(consumer, SpectrumCommon.locate("hidden/used_tip"), helper);
+		AdvancementHolder usedTip = builder.save(consumer, SpectrumCommon.locate("hidden/used_tip"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.addCriterion("updated_from_unknown_to_1_13_0", SpectrumAdvancementCriteria.MOD_UPDATED.createCriterion(new ModUpdatedCriterion.Conditions(Optional.empty(), MinMaxBounds.Ints.exactly(1), MinMaxBounds.Ints.exactly(2))));
-		builder.save(consumer, SpectrumCommon.locate("hidden/version_upgrade/to_1_13_0"), helper);
+		AdvancementHolder versionUpgradeto1130 = builder.save(consumer, SpectrumCommon.locate("hidden/version_upgrade/to_1_13_0"), helper);
 		
 	}
 	

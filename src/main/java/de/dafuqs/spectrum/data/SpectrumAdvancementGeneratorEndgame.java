@@ -22,7 +22,23 @@ public class SpectrumAdvancementGeneratorEndgame {
 	
 	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
-		builder.parent(AdvancementSubProvider.createPlaceholder("spectrum:endgame/spectrum_endgame"));
+		builder.display(
+			new ItemStack(SpectrumItems.MYSTERIOUS_LOCKET.get()),
+			Component.translatable("advancements.spectrum.spectrum_endgame.title"),
+			Component.translatable("advancements.spectrum.spectrum_endgame.description"),
+			ResourceLocation.parse("spectrum:textures/gui/advancement_background_endgame.png"),
+			AdvancementType.TASK,
+			true,
+			true,
+			false
+		);
+		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
+		builder.addCriterion("collected_enough_hints", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_enough_hints")));
+		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_mysterious_locket")));
+		AdvancementHolder spectrumEndgame = builder.save(consumer, SpectrumCommon.locate("endgame/spectrum_endgame"), helper);
+		
+		builder = Advancement.Builder.recipeAdvancement();
+		builder.parent(spectrumEndgame);
 		builder.display(
 			new ItemStack(SpectrumItems.MYSTERIOUS_COMPASS.get()),
 			Component.translatable("advancements.spectrum.open_mysterious_compass.title"),
@@ -37,23 +53,9 @@ public class SpectrumAdvancementGeneratorEndgame {
 		builder.addCriterion("opened_mysterious_locket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_COMPASS.get()).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("endgame/spectrum_endgame")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
-		builder.save(consumer, SpectrumCommon.locate("endgame/open_mysterious_compass"), helper);
+		AdvancementHolder openMysteriousCompass = builder.save(consumer, SpectrumCommon.locate("endgame/open_mysterious_compass"), helper);
 		
-		builder = Advancement.Builder.recipeAdvancement();
-		builder.display(
-			new ItemStack(SpectrumItems.MYSTERIOUS_LOCKET.get()),
-			Component.translatable("advancements.spectrum.spectrum_endgame.title"),
-			Component.translatable("advancements.spectrum.spectrum_endgame.description"),
-			ResourceLocation.parse("spectrum:textures/gui/advancement_background_endgame.png"),
-			AdvancementType.TASK,
-			true,
-			true,
-			false
-		);
-		builder.addCriterion("built_complex_pedestal_structure", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
-		builder.addCriterion("collected_enough_hints", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_enough_hints")));
-		builder.addCriterion("collected_mysterious_locket", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/collect_mysterious_locket")));
-		builder.save(consumer, SpectrumCommon.locate("endgame/spectrum_endgame"), helper);
+
 		
 	}
 	

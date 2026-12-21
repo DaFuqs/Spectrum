@@ -25,7 +25,6 @@ import java.util.*;
 import java.util.function.*;
 
 public class SpectrumAdvancementGenerator implements AdvancementProvider.AdvancementGenerator {
-	
 	@Override
 	public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
 		SpectrumAdvancementGeneratorRoot.generate(registries, consumer, helper);

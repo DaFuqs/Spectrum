@@ -39,6 +39,15 @@ public class SpectrumStructureTagProvider extends SpectrumTagsProvider<net.minec
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:conservatory_remnant/dike_gate")));
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:conservatory_remnant/wireless_redstone")));
 		});
+		addTag(SpectrumStructureTags.EXCAVATION_SITE, false, appender -> {
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("excavation_site")));
+		});
+		addTag(SpectrumStructureTags.CITY_BELOW, false, appender -> {
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("city_below")));
+		});
+		addTag(SpectrumStructureTags.UNDERGROWTH_MANOR, false, appender -> {
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("undergrowth_manor")));
+		});
 		addTag(SpectrumStructureTags.END_CITIES, false, appender -> {
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:end_city")));
 		});

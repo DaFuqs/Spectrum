@@ -2,7 +2,7 @@ package de.dafuqs.spectrum.data;
 
 import com.google.gson.*;
 import com.mojang.serialization.*;
-import net.minecraft.advancements.*;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
@@ -19,7 +19,7 @@ public class SpectrumAdvancementProvider extends AdvancementProvider {
 	}
 
 	private static List<AdvancementGenerator> generators(ExistingFileHelper existingFileHelper) {
-		SpectrumAdvancementIds.all().forEach(id -> existingFileHelper.trackGenerated(id, PackType.SERVER_DATA, ".json", "advancement"));
+        SpectrumAdvancements.all().forEach(id -> existingFileHelper.trackGenerated(id, PackType.SERVER_DATA, ".json", "advancement"));
 		return List.of(new SpectrumAdvancementGenerator());
 	}
 

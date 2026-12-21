@@ -2,6 +2,13 @@
   "parent": "spectrum:lategame/grow_malachite_in_crystallarieum",
   "criteria": {
     "created_malachite_tool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:malachite_equipment"
+          }
+        ]
+      },
       "trigger": "spectrum:crafted_with_fusion_shrine"
     },
     "gotten_previous": {

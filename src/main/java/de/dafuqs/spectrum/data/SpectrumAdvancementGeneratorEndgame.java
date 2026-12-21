@@ -4,6 +4,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
 import java.util.*;
 import net.minecraft.world.item.*;
 import net.minecraft.advancements.critereon.*;
@@ -31,7 +33,7 @@ public class SpectrumAdvancementGeneratorEndgame {
 			true,
 			true
 		);
-		builder.addCriterion("socketed_mysterious_locket", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"conditions\":{\"items\":[{\"items\":\"spectrum:mysterious_locket\"}]}}"));
+		builder.addCriterion("socketed_mysterious_locket", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_LOCKET.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("opened_mysterious_locket", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(SpectrumItems.MYSTERIOUS_COMPASS.get()).build()));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("endgame/spectrum_endgame")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));

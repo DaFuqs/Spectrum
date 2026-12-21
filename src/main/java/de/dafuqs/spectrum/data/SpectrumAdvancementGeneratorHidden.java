@@ -1,6 +1,8 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.CompletedMultiblockCriterion;
 
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
@@ -27,8 +29,8 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumCommon.locate("hidden/break_nightdew_vine"), helper);
 		
 		builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("with_moonstone", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex_structure_check\"}}"));
-		builder.addCriterion("without_moonstone", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex_structure_without_moonstone_check\"}}"));
+		builder.addCriterion("with_moonstone", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_STRUCTURE_CHECK))));
+		builder.addCriterion("without_moonstone", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_STRUCTURE_WITHOUT_MOONSTONE_CHECK))));
 		builder.requirements(AdvancementRequirements.anyOf(List.of("with_moonstone", "without_moonstone")));
 		builder.save(consumer, SpectrumCommon.locate("hidden/build_any_complex_structure"), helper);
 		

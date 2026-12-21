@@ -105,9 +105,9 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumCommon.locate("pedestal_simple")))));
-		builder.addCriterion("built_advanced_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumCommon.locate("pedestal_advanced")))));
-		builder.addCriterion("built_complex_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumCommon.locate("pedestal_complex")))));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_SIMPLE))));
+		builder.addCriterion("built_advanced_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_ADVANCED))));
+		builder.addCriterion("built_complex_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("craft_cmy_pedestal")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(100));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("built_structure", "built_advanced_structure", "built_complex_structure"), List.of("gotten_previous"))));
@@ -645,7 +645,7 @@ public class SpectrumAdvancementGeneratorRoot {
 			true,
 			false
 		);
-		builder.addCriterion("created_onyx", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"conditions\":{\"items\":[{\"items\":\"spectrum:onyx_shard\"}]}}"));
+		builder.addCriterion("created_onyx", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.ONYX_SHARD.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("build_fusion_shrine")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
 		builder.save(consumer, SpectrumCommon.locate("create_onyx_shard"), helper);

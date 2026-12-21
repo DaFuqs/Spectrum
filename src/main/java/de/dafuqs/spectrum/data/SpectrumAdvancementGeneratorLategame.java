@@ -8,6 +8,9 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.Rarity;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
+import de.dafuqs.spectrum.progression.advancement.CompletedMultiblockCriterion;
+import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
 
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
@@ -83,7 +86,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex\"}}"));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_moonstone_pedestal")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(500));
 		builder.save(consumer, SpectrumCommon.locate("lategame/build_complex_pedestal_structure"), helper);
@@ -100,8 +103,8 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex_without_engravings\"}}"));
-		builder.addCriterion("built_complete_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex_structure_check\"}}"));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_WITHOUT_ENGRAVINGS))));
+		builder.addCriterion("built_complete_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX_STRUCTURE_CHECK))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/craft_moonstone_pedestal")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(500));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("built_structure", "built_complete_structure"), List.of("gotten_previous"))));
@@ -613,7 +616,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("created_glass_crest_tool", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"conditions\":{\"items\":[{\"items\":\"#spectrum:glass_crest_equipment\"}]}}"));
+		builder.addCriterion("created_glass_crest_tool", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItemTags.GLASS_CREST_EQUIPMENT).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/create_malachite_tool")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
 		builder.save(consumer, SpectrumCommon.locate("lategame/create_glass_crest_tool"), helper);
@@ -646,7 +649,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			false
 		);
-		builder.addCriterion("created_malachite_tool", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"items\":[{\"items\":\"#spectrum:malachite_equipment\"}]}"));
+		builder.addCriterion("created_malachite_tool", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItemTags.MALACHITE_EQUIPMENT).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/grow_malachite_in_crystallarieum")));
 		builder.save(consumer, SpectrumCommon.locate("lategame/create_malachite_tool"), helper);
 		
@@ -816,7 +819,7 @@ public class SpectrumAdvancementGeneratorLategame {
 			true,
 			true
 		);
-		builder.addCriterion("created_a_dud", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"conditions\":{\"items\":[{\"items\":\"minecraft:raw_copper\"}]}}"));
+		builder.addCriterion("created_a_dud", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(Items.RAW_COPPER).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("lategame/build_complex_pedestal_structure")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
 		builder.save(consumer, SpectrumCommon.locate("lategame/no_rgb"), helper);

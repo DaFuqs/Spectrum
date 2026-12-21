@@ -5,6 +5,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.effect.MobEffects;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.predicate.item.*;
 
@@ -184,8 +185,8 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_advanced\"}}"));
-		builder.addCriterion("built_complex_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:pedestal_complex\"}}"));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_ADVANCED))));
+		builder.addCriterion("built_complex_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.PEDESTAL_COMPLEX))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/spectrum_midgame")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(250));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("built_structure", "built_complex_structure"), List.of("gotten_previous"))));
@@ -203,8 +204,8 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_cinderhearth_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:cinderhearth\"}}"));
-		builder.addCriterion("built_cinderhearth_structure_without_lava", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:cinderhearth_without_lava_structure\"}}"));
+		builder.addCriterion("built_cinderhearth_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.CINDERHEARTH))));
+		builder.addCriterion("built_cinderhearth_structure_without_lava", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.CINDERHEARTH_WITHOUT_LAVA))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/fill_ink_container")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(50));
 		builder.requirements(new AdvancementRequirements(List.of(List.of("built_cinderhearth_structure", "built_cinderhearth_structure_without_lava"), List.of("gotten_previous"))));
@@ -222,7 +223,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			true
 		);
-		builder.addCriterion("built_cinderhearth_structure_without_lava", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:cinderhearth_no_lava\"}}"));
+		builder.addCriterion("built_cinderhearth_structure_without_lava", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.CINDERHEARTH_WITHOUT_LAVA))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/fill_ink_container")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(50));
 		builder.save(consumer, SpectrumCommon.locate("midgame/build_cinderhearth_structure_without_lava"), helper);
@@ -239,7 +240,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:enchanter\"}}"));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.ENCHANTER))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/enter_liquid_crystal")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(50));
 		builder.save(consumer, SpectrumCommon.locate("midgame/build_enchanting_structure"), helper);
@@ -256,7 +257,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("built_structure", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:completed_multiblock\",\"conditions\":{\"multiblock_identifier\":\"spectrum:spirit_instiller\"}}"));
+		builder.addCriterion("built_structure", SpectrumAdvancementCriteria.COMPLETED_MULTIBLOCK.createCriterion(new CompletedMultiblockCriterion.Conditions(Optional.empty(), Optional.of(SpectrumMultiblocks.SPIRIT_INSTILLER))));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_azurite")));
 		builder.rewards(new AdvancementRewards.Builder().addExperience(50));
 		builder.save(consumer, SpectrumCommon.locate("midgame/build_spirit_instiller_structure"), helper);
@@ -876,7 +877,7 @@ public class SpectrumAdvancementGeneratorMidgame {
 			true,
 			false
 		);
-		builder.addCriterion("created_midnight_aberration", SpectrumAdvancementProvider.decode(Criterion.CODEC, registries, "{\"trigger\":\"spectrum:crafted_with_fusion_shrine\",\"conditions\":{\"items\":[{\"items\":\"spectrum:midnight_aberration\"}]}}"));
+		builder.addCriterion("created_midnight_aberration", SpectrumAdvancementCriteria.FUSION_SHRINE_CRAFTING.createCriterion(new FusionShrineCraftingCriterion.Conditions(Optional.empty(), List.of(ItemPredicate.Builder.item().of(SpectrumItems.MIDNIGHT_ABERRATION.get()).build()), MinMaxBounds.Ints.ANY)));
 		builder.addCriterion("gotten_previous", SpectrumAdvancementGenerator.advancementGotten(SpectrumCommon.locate("midgame/collect_neolith")));
 		builder.save(consumer, SpectrumCommon.locate("midgame/create_midnight_aberration"), helper);
 		

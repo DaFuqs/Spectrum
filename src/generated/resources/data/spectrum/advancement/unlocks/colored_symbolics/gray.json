@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "has_gray_pigment": {
+    "has_hidden_collect_pigment_gray": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/gray"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "has_gray_pigment"
+      "has_hidden_collect_pigment_gray"
     ]
   ]
 }

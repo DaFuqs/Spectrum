@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "reached_endgame": {
+    "has___wip": {
       "conditions": {
         "advancement_identifier": "spectrum:__wip"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "reached_endgame"
+      "has___wip"
     ]
   ]
 }

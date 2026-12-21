@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "reached_potion_mastery": {
+    "has_midgame_potion_mastery": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/potion_mastery"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "reached_potion_mastery"
+      "has_midgame_potion_mastery"
     ]
   ]
 }

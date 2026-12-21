@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "built_complex_pedestal_structure": {
+    "has_lategame_build_complex_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "built_complex_pedestal_structure"
+      "has_lategame_build_complex_pedestal_structure"
     ]
   ]
 }

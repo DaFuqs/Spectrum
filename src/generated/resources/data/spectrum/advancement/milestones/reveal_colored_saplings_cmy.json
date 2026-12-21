@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_vegetal": {
+    "has_collect_vegetal": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_vegetal"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_vegetal"
+      "has_collect_vegetal"
     ]
   ]
 }

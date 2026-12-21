@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_storm_stone": {
+    "has_midgame_collect_storm_stone": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_storm_stone"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_storm_stone"
+      "has_midgame_collect_storm_stone"
     ]
   ]
 }

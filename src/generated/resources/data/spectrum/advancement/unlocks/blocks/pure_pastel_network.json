@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "created_pure_azurite": {
+    "has_midgame_grow_azurite_in_crystallarieum": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/grow_azurite_in_crystallarieum"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "created_pure_azurite"
+      "has_midgame_grow_azurite_in_crystallarieum"
     ]
   ]
 }

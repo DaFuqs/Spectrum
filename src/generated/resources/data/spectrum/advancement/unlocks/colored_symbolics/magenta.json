@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "has_magenta_pigment": {
+    "has_hidden_collect_pigment_magenta": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/magenta"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "has_magenta_pigment"
+      "has_hidden_collect_pigment_magenta"
     ]
   ]
 }

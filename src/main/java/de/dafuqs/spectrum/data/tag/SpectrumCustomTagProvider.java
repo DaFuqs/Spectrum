@@ -1,4 +1,4 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.tag;
 
 import com.google.gson.*;
 import com.mojang.serialization.*;

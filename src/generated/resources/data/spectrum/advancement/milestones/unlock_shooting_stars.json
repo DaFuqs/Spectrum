@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "crafted_something_brown": {
+    "has_collect_all_basic_pigments": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_all_basic_pigments"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "crafted_something_brown"
+      "has_collect_all_basic_pigments"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "built_fusion_shrine": {
+    "has_build_fusion_shrine": {
       "conditions": {
         "advancement_identifier": "spectrum:build_fusion_shrine"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "built_fusion_shrine"
+      "has_build_fusion_shrine"
     ]
   ]
 }

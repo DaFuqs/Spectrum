@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "todo": {
+    "has___wip": {
       "conditions": {
         "advancement_identifier": "spectrum:__wip"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "todo"
+      "has___wip"
     ]
   ]
 }

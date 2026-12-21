@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_quitoxic_reeds": {
+    "has_collect_quitoxic_reeds": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_quitoxic_reeds"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_quitoxic_reeds"
+      "has_collect_quitoxic_reeds"
     ]
   ]
 }

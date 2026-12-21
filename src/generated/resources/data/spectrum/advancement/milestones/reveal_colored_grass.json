@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "colored_grass": {
+    "has_color_grass": {
       "conditions": {
         "advancement_identifier": "spectrum:color_grass"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "colored_grass"
+      "has_color_grass"
     ]
   ]
 }

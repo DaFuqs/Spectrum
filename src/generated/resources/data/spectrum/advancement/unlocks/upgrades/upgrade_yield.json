@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_paltaeria": {
+    "has_lategame_collect_paltaeria": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_paltaeria"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_paltaeria"
+      "has_lategame_collect_paltaeria"
     ]
   ]
 }

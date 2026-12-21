@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "crafted_colored_sapling": {
+    "has_craft_colored_sapling": {
       "conditions": {
         "advancement_identifier": "spectrum:craft_colored_sapling"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "crafted_colored_sapling"
+      "has_craft_colored_sapling"
     ]
   ]
 }

@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data;
 
+import de.dafuqs.spectrum.data.tag.*;
 import net.minecraft.data.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
@@ -22,6 +23,7 @@ public class SpectrumDataGenerator {
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap),
 					SpectrumBiomeModifierBootstrap::addConditions);
 
+			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumBlockTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumItemTagProvider(output, event.getLookupProvider(), existingFileHelper));
@@ -37,15 +39,21 @@ public class SpectrumDataGenerator {
 			generator.addProvider(true, new SpectrumMobEffectTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumPoiTypeTagProvider(output, event.getLookupProvider(), existingFileHelper));
 			generator.addProvider(true, new SpectrumInkColorTagProvider(output, event.getLookupProvider(), existingFileHelper));
+			generator.addProvider(true, new SpectrumCustomTagProvider(output));
+			
+			// Data Loaders
 			generator.addProvider(true, new SpectrumNaturesStaffConversionProvider(output));
 			generator.addProvider(true, new SpectrumCrystalApothecaryProvider(output));
 			generator.addProvider(true, new SpectrumResonanceProcessorProvider(output, event.getLookupProvider()));
 			generator.addProvider(true, new SpectrumEntityFishingProvider(output));
-			generator.addProvider(true, new SpectrumDataMapProvider(output, event.getLookupProvider()));
 			generator.addProvider(true, new SpectrumLootModifierProvider(output, event.getLookupProvider()));
+			
+			// Color Mappings
 			generator.addProvider(true, new SpectrumItemColorMappingProvider(output));
 			generator.addProvider(true, new SpectrumFluidColorMappingProvider(output));
-			generator.addProvider(true, new SpectrumCustomTagProvider(output));
+			
+			// Misc
+			generator.addProvider(true, new SpectrumDataMapProvider(output, event.getLookupProvider()));
 		}
 
 		if (event.includeClient()) {

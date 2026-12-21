@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "unlocked_refined_pastel_network": {
+    "has_unlocks_pastel_network_base_refined": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/pastel_network/base_refined"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "unlocked_refined_pastel_network"
+      "has_unlocks_pastel_network_base_refined"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_mermaids_gem": {
+    "has_collect_mermaids_gem": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_mermaids_gem"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_mermaids_gem"
+      "has_collect_mermaids_gem"
     ]
   ]
 }

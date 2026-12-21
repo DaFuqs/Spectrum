@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "built_advanced_structure": {
+    "has_midgame_build_advanced_pedestal_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "built_advanced_structure"
+      "has_midgame_build_advanced_pedestal_structure"
     ]
   ]
 }

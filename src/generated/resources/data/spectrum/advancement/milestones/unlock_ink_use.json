@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "reached_midgame": {
+    "has_midgame_spectrum_midgame": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/spectrum_midgame"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "reached_midgame"
+      "has_midgame_spectrum_midgame"
     ]
   ]
 }

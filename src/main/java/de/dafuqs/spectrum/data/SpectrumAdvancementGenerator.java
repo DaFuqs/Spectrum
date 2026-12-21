@@ -2,9 +2,9 @@ package de.dafuqs.spectrum.data;
 
 import de.dafuqs.revelationary.advancement_criteria.*;
 import de.dafuqs.revelationary.api.advancements.*;
-import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.components.*;
+import de.dafuqs.spectrum.data.advancement.*;
 import de.dafuqs.spectrum.registries.SpectrumDataComponentTypes;
 import net.minecraft.advancements.*;
 import net.minecraft.core.*;
@@ -19,7 +19,6 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.*;
 import net.neoforged.neoforge.common.data.*;
-import org.intellij.lang.annotations.*;
 
 import java.util.*;
 import java.util.function.*;

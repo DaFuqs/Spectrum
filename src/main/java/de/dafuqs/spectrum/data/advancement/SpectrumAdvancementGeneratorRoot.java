@@ -1,9 +1,7 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
+import de.dafuqs.spectrum.data.*;
 import net.minecraft.network.chat.Component;
-
-import de.dafuqs.revelationary.advancement_criteria.*;
-import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.predicate.item.*;
 import net.minecraft.world.item.*;
@@ -18,7 +16,6 @@ import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
-import net.minecraft.data.advancements.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import de.dafuqs.spectrum.blocks.decoration.PersistentLightBlock;

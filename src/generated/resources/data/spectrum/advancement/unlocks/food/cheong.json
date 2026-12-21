@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "unlocked_titration_barrel": {
+    "has_unlocks_blocks_titration_barrel": {
       "conditions": {
         "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "unlocked_titration_barrel"
+      "has_unlocks_blocks_titration_barrel"
     ]
   ]
 }

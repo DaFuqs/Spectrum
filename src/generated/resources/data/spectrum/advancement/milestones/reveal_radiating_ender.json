@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_radiating_ender": {
+    "has_collect_radiating_ender": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_radiating_ender"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_radiating_ender"
+      "has_collect_radiating_ender"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_incandescent_essence": {
+    "has_hidden_collect_incandescent_resource": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_incandescent_essence"
+      "has_hidden_collect_incandescent_resource"
     ]
   ]
 }

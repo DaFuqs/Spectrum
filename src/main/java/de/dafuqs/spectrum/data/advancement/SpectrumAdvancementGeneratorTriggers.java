@@ -1,12 +1,11 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
-import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.registries.SpectrumAdvancements;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.progression.advancement.ConfirmationButtonPressedCriterion;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
-import net.minecraft.core.*;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_neolith": {
+    "has_midgame_collect_neolith": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_neolith"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_neolith"
+      "has_midgame_collect_neolith"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "has_any_pigment": {
+    "has_collect_pigment": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_pigment"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "has_any_pigment"
+      "has_collect_pigment"
     ]
   ]
 }

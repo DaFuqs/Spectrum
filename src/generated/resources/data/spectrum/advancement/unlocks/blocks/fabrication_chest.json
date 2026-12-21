@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_stratine": {
+    "has_midgame_collect_stratine": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_stratine"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_stratine"
+      "has_midgame_collect_stratine"
     ]
   ]
 }

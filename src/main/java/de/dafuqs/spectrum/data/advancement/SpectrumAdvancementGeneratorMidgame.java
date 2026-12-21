@@ -1,5 +1,6 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
+import de.dafuqs.spectrum.data.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.effect.MobEffects;
@@ -19,7 +20,6 @@ import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
-import net.minecraft.data.advancements.*;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
@@ -40,9 +40,11 @@ import java.util.function.*;
 public class SpectrumAdvancementGeneratorMidgame {
 	
 	public static void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
-		Advancement.Builder builder = Advancement.Builder.recipeAdvancement();
-		builder.addCriterion("backwards_compat_proxy", SpectrumAdvancementGenerator.advancementGotten(SpectrumAdvancements.COLLECT_MOONSTONE));
-		builder.save(consumer, SpectrumAdvancements.MIDGAME_COLLECT_MOONSTONE_SHARD, helper);
+		Advancement.Builder builder;
+		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
+			SpectrumAdvancements.MIDGAME_COLLECT_MOONSTONE_SHARD, consumer, helper,
+			SpectrumAdvancements.COLLECT_MOONSTONE
+		);
 		
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.display(

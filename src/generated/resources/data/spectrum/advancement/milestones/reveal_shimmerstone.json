@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "crafted_using_pedestal": {
+    "has_craft_using_pedestal": {
       "conditions": {
         "advancement_identifier": "spectrum:craft_using_pedestal"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "crafted_using_pedestal"
+      "has_craft_using_pedestal"
     ]
   ]
 }

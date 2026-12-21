@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_lime_pigment": {
+    "has_hidden_collect_pigment_lime": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/lime"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_lime_pigment"
+      "has_hidden_collect_pigment_lime"
     ]
   ]
 }

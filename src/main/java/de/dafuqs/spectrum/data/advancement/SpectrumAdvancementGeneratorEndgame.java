@@ -1,19 +1,15 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
+import de.dafuqs.spectrum.data.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-
-import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
 import java.util.*;
 import net.minecraft.world.item.*;
 import net.minecraft.advancements.critereon.*;
-import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
-import net.minecraft.core.*;
-import net.minecraft.data.advancements.*;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.function.*;

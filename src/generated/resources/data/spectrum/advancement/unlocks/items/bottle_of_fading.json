@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_shimmerstone_gem": {
+    "has_collect_shimmerstone": {
       "conditions": {
         "advancement_identifier": "spectrum:collect_shimmerstone"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_shimmerstone_gem"
+      "has_collect_shimmerstone"
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "interacted_with_doombloom": {
+    "has_hidden_interact_with_doombloom": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/interact_with_doombloom"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "interacted_with_doombloom"
+      "has_hidden_interact_with_doombloom"
     ]
   ]
 }

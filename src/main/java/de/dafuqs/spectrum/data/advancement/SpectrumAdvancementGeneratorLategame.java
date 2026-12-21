@@ -1,5 +1,6 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
+import de.dafuqs.spectrum.data.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -15,14 +16,11 @@ import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
 import de.dafuqs.spectrum.progression.advancement.*;
 import de.dafuqs.revelationary.advancement_criteria.*;
 import de.dafuqs.revelationary.api.advancements.AdvancementCriteria;
-
-import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.advancements.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;

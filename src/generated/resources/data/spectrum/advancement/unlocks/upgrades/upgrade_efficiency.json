@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "collected_azurite": {
+    "has_midgame_collect_azurite": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/collect_azurite"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "collected_azurite"
+      "has_midgame_collect_azurite"
     ]
   ]
 }

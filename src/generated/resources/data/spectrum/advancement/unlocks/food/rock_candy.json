@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "entered_liquid_crystal": {
+    "has_midgame_enter_liquid_crystal": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "entered_liquid_crystal"
+      "has_midgame_enter_liquid_crystal"
     ]
   ]
 }

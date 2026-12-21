@@ -1,15 +1,13 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.advancement;
 
 import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.progression.SpectrumAdvancementCriteria;
 import de.dafuqs.spectrum.progression.advancement.BlockBrokenCriterion;
 import de.dafuqs.spectrum.progression.advancement.CompletedMultiblockCriterion;
 import de.dafuqs.spectrum.progression.advancement.FusionShrineCraftingCriterion;
 import de.dafuqs.spectrum.progression.advancement.AzureDikeChargeCriterion;
 import de.dafuqs.spectrum.progression.advancement.ModUpdatedCriterion;
-import de.dafuqs.spectrum.progression.advancement.*;
-
-import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
@@ -60,9 +58,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumAdvancements.HIDDEN_COLLECT_ALL_CRYSTAL_FLOWERS, helper);
 
 		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
-			SpectrumAdvancements.HIDDEN_COLLECT_ALL_JADE_VINE_PRODUCTS,
-			consumer,
-			helper,
+			SpectrumAdvancements.HIDDEN_COLLECT_ALL_JADE_VINE_PRODUCTS, consumer, helper,
 			SpectrumAdvancements.MIDGAME_HARVEST_MOONSTRUCK_NECTAR,
 			SpectrumAdvancements.COLLECT_JADE_VINE_PETALS,
 			SpectrumAdvancements.MIDGAME_COLLECT_JADE_JELLY
@@ -469,9 +465,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		builder.save(consumer, SpectrumAdvancements.HIDDEN_SOLVE_ANY_CONSERVATORY_REMNANT, helper);
 
 		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
-			SpectrumAdvancements.HIDDEN_SOLVE_EVERY_CONSERVATORY_REMNANT,
-			consumer,
-			helper,
+			SpectrumAdvancements.HIDDEN_SOLVE_EVERY_CONSERVATORY_REMNANT, consumer, helper,
 			SpectrumAdvancements.ROOT_SOLVE_COLOR_MIXING_CONSERVATORY_REMNANT,
 			SpectrumAdvancements.ROOT_SOLVE_DIKE_GATE_CONSERVATORY_REMNANT,
 			SpectrumAdvancements.ROOT_SOLVE_WIRELESS_REDSTONE_CONSERVATORY_REMNANT
@@ -535,9 +529,7 @@ public class SpectrumAdvancementGeneratorHidden {
 		generateStatusEffectAdvancement(registries, consumer, helper, SpectrumAdvancements.HIDDEN_STATUS_EFFECTS_VULNERABILITY, "vulnerability", "vulnerability");
 
 		SpectrumAdvancementGenerator.multiAdvancementGottenAdvancement(
-			SpectrumAdvancements.HIDDEN_UNLOCK_EXPLARD_HINT,
-			consumer,
-			helper,
+			SpectrumAdvancements.HIDDEN_UNLOCK_EXPLARD_HINT, consumer, helper,
 			SpectrumAdvancements.ROOT_REMEMBER_KINDLING,
 			SpectrumAdvancements.HIDDEN_STATUS_EFFECTS_SOMNOLENCE
 		);

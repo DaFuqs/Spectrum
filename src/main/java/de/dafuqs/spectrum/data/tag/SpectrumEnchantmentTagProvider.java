@@ -1,9 +1,7 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.tag;
 
-import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;

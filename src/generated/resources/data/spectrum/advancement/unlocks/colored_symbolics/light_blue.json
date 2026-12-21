@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "has_light_blue_pigment": {
+    "has_hidden_collect_pigment_light_blue": {
       "conditions": {
         "advancement_identifier": "spectrum:hidden/collect_pigment/light_blue"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "has_light_blue_pigment"
+      "has_hidden_collect_pigment_light_blue"
     ]
   ]
 }

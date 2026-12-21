@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "filled_ink_container": {
+    "has_midgame_fill_ink_container": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/fill_ink_container"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "filled_ink_container"
+      "has_midgame_fill_ink_container"
     ]
   ]
 }

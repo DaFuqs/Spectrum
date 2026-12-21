@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "unlocked_ink": {
+    "has_milestones_unlock_ink_use": {
       "conditions": {
         "advancement_identifier": "spectrum:milestones/unlock_ink_use"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "unlocked_ink"
+      "has_milestones_unlock_ink_use"
     ]
   ]
 }

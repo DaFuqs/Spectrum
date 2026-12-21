@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "built_enchanting_structure": {
+    "has_midgame_build_enchanting_structure": {
       "conditions": {
         "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "built_enchanting_structure"
+      "has_midgame_build_enchanting_structure"
     ]
   ]
 }

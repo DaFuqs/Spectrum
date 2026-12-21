@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "backwards_compat_proxy": {
+    "has_lategame_collect_moonstone": {
       "conditions": {
         "advancement_identifier": "spectrum:lategame/collect_moonstone"
       },
@@ -9,7 +9,7 @@
   },
   "requirements": [
     [
-      "backwards_compat_proxy"
+      "has_lategame_collect_moonstone"
     ]
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "spectrum:item/ashen_circlet_cooldown",
+      "predicate": {
+        "minecraft:cooldown": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/ashen_circlet"
+  }
+}

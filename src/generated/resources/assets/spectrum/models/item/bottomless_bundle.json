@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "spectrum:item/bottomless_bundle_filled",
+      "predicate": {
+        "minecraft:filled": 1.0,
+        "minecraft:locked": 0.0
+      }
+    },
+    {
+      "model": "spectrum:item/bottomless_bundle_empty_locked",
+      "predicate": {
+        "minecraft:filled": 0.0,
+        "minecraft:locked": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/bottomless_bundle_filled_locked",
+      "predicate": {
+        "minecraft:filled": 1.0,
+        "minecraft:locked": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/bottomless_bundle_empty"
+  }
+}

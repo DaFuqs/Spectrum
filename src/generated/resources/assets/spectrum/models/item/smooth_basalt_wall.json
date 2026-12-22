@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/smooth_basalt_wall_inventory"
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "minecraft:block/smooth_basalt"
+  }
 }

@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/pink_fence_inventory"
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "spectrum:block/pink_planks"
+  }
 }

@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/chestnut_noxwood_fence_inventory"
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "spectrum:block/chestnut_noxwood_planks"
+  }
 }

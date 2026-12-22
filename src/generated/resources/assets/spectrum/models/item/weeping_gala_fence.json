@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/weeping_gala_fence_inventory"
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "spectrum:block/weeping_gala_planks"
+  }
 }

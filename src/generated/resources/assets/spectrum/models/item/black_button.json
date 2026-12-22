@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/black_button_inventory"
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "spectrum:block/black_planks"
+  }
 }

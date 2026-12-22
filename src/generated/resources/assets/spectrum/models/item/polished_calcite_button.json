@@ -1,3 +1,6 @@
 {
-  "parent": "spectrum:block/polished_calcite_button_inventory"
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "spectrum:block/polished_calcite"
+  }
 }

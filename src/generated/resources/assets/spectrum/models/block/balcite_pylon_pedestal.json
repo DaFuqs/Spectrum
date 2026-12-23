@@ -1,0 +1,9 @@
+{
+  "parent": "spectrum:templates/base_pylon_pedestal",
+  "textures": {
+    "anchor": "spectrum:block/balcite_pylon_stand_anchor",
+    "bottom": "spectrum:block/balcite_pylon_stand_bottom",
+    "side": "spectrum:block/balcite_pylon_stand_side",
+    "top": "spectrum:block/balcite_pylon_stand_top"
+  }
+}

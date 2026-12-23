@@ -198,15 +198,8 @@ sourceSets.main.resources.srcDir generateModMetadata
 // To avoid having to run "generateModMetadata" manually, make it run on every project reload
 neoForge.ideSyncTask generateModMetadata
 
-// TODO: fix duplicates
-tasks.withType(Jar).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
-}
-tasks.withType(Zip).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
-}
-tasks.withType(Copy).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
+tasks.named('processResources') {
+	duplicatesStrategy = DuplicatesStrategy.FAIL
 }
 
 // configure the maven publication

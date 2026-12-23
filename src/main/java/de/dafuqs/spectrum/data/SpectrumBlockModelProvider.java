@@ -694,7 +694,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		withExistingParent("pedestal_all_basic", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_all_basic_breaking", "pedestal", "spectrum:block/pedestal_all_basic");
 		withExistingParent("pedestal_basic_amethyst", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_basic_amethyst_breaking", "pedestal", "spectrum:block/pedestal_basic_amethyst");
 		withExistingParent("pedestal_basic_citrine", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_basic_citrine_breaking", "pedestal", "spectrum:block/pedestal_basic_citrine");
-		withExistingParent("pedestal_basic_topaz", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_basic_topaz_breaking", "pedestal", "spectrum:block/pedestal_basic_topaz");
 		withExistingParent("pedestal_moonstone", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_moonstone_breaking", "pedestal", "spectrum:block/pedestal_moonstone");
 		withExistingParent("pedestal_onyx", "spectrum:templates/pedestal", "particle", "spectrum:block/pedestal_onyx_breaking", "pedestal", "spectrum:block/pedestal_onyx");
 		withExistingParent("player_detector", "spectrum:templates/slab_detector", "side", "spectrum:block/player_detector_side", "top", "spectrum:block/player_detector_top");

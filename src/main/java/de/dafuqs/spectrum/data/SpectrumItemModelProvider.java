@@ -921,7 +921,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.GLOW_PHANTOM_FRAME.get());
 		basicItem(SpectrumItems.GLOW_VISION_GOGGLES.get());
 		basicItem(SpectrumItems.GOLDEN_BRISTLE_TEA.get());
-		basicItem(SpectrumItems.GUIDEBOOK.get());
 		basicItem(SpectrumItems.HARE_ROAST.get());
 		basicItem(SpectrumItems.HEARTSINGERS_REWARD.get());
 		basicItem(SpectrumItems.HIBERNATING_JADE_VINE_BULB.get());
@@ -1416,7 +1415,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.PEDESTAL_ALL_BASIC.getId().toString(), modLoc("block/pedestal_all_basic"));
 		withExistingParent(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST.getId().toString(), modLoc("block/pedestal_basic_amethyst"));
 		withExistingParent(SpectrumBlocks.PEDESTAL_BASIC_CITRINE.getId().toString(), modLoc("block/pedestal_basic_citrine"));
-		withExistingParent(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ.getId().toString(), modLoc("block/pedestal_basic_topaz"));
 		withExistingParent(SpectrumBlocks.PEDESTAL_MOONSTONE.getId().toString(), modLoc("block/pedestal_moonstone"));
 		withExistingParent(SpectrumBlocks.PEDESTAL_ONYX.getId().toString(), modLoc("block/pedestal_onyx"));
 		withExistingParent(SpectrumBlocks.PHANTOM_IDOL.getId().toString(), modLoc("block/mob_block"));

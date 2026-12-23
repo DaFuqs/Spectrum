@@ -57,8 +57,7 @@ public class SpectrumDataGenerator {
 		}
 
 		if (event.includeClient()) {
-			generator.addProvider(true, new SpectrumBlockModelProvider(output, existingFileHelper));
-			generator.addProvider(true, new SpectrumItemModelProvider(output, existingFileHelper));
+			generator.addProvider(true, new SpectrumBlockStateProvider(output, existingFileHelper));
 			generator.addProvider(true, new SpectrumBiomeRenderingProvider(output));
 			generator.addProvider(true, new SpectrumParticleSpawnerProvider(output));
 		}

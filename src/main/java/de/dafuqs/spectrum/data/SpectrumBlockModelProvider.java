@@ -29,24 +29,11 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		registerWithExistingParentModels();
 		registerOrientableModels();
 		registerOrientableVerticalModels();
-		registerPaneNoSideModels();
-		registerPaneNoSideAltModels();
-		registerPanePostModels();
-		registerPaneSideModels();
-		registerPaneSideAltModels();
-		registerSlabModels();
-		registerStairModels();
-		registerWallModels();
-		registerButtonModels();
-		registerFenceModels();
-		registerPressurePlateModels();
-		registerPaneModels();
 		registerCarpetModels();
 		registerLeavesModels();
 		registerFlowerPotCrossModels();
 		registerSingleTextureModels();
 		registerColoredDoorModels();
-		registerSignModels();
 
 		var paltaeriaFloatblock = cubeColumn("paltaeria_floatblock", modLoc("block/paltaeria_floatblock"), modLoc("block/paltaeria_floatblock_top"));
 		var paltaeriaFloatblockGroundTransform = paltaeriaFloatblock.transforms().transform(ItemDisplayContext.GROUND);
@@ -70,81 +57,7 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		}
 	}
 
-	private void generateStairModels(String name, ResourceLocation side, ResourceLocation bottom, ResourceLocation top) {
-		stairs(name + "_stairs", side, bottom, top);
-		stairsInner(name + "_stairs_inner", side, bottom, top);
-		stairsOuter(name + "_stairs_outer", side, bottom, top);
-	}
 
-	private void generateStairModels(String name, ResourceLocation texture) {
-		generateStairModels(name, texture, texture, texture);
-	}
-
-	private void generateSlabModels(String name, ResourceLocation side, ResourceLocation bottom, ResourceLocation top) {
-		slab(name + "_slab", side, bottom, top);
-		slabTop(name + "_slab_top", side, bottom, top);
-	}
-
-	private void generateSlabModels(String name, ResourceLocation texture) {
-		generateSlabModels(name, texture, texture, texture);
-	}
-
-	private void generateWallModels(String name, ResourceLocation texture) {
-		wallInventory(name + "_wall_inventory", texture);
-		wallPost(name + "_wall_post", texture);
-		wallSide(name + "_wall_side", texture);
-		wallSideTall(name + "_wall_side_tall", texture);
-	}
-
-	private void generateButtonModels(String name, ResourceLocation texture) {
-		button(name + "_button", texture);
-		buttonInventory(name + "_button_inventory", texture);
-		buttonPressed(name + "_button_pressed", texture);
-	}
-
-	private void generateFenceModels(String name, ResourceLocation texture) {
-		fenceGate(name + "_fence_gate", texture);
-		fenceGateOpen(name + "_fence_gate_open", texture);
-		fenceGateWall(name + "_fence_gate_wall", texture);
-		fenceGateWallOpen(name + "_fence_gate_wall_open", texture);
-		fenceInventory(name + "_fence_inventory", texture);
-		fencePost(name + "_fence_post", texture);
-		fenceSide(name + "_fence_side", texture);
-	}
-
-	private void generatePressurePlateModels(String name, ResourceLocation texture) {
-		pressurePlate(name + "_pressure_plate", texture);
-		pressurePlateDown(name + "_pressure_plate_down", texture);
-	}
-
-	private void generatePaneModels(String name, ResourceLocation glass, ResourceLocation top) {
-		paneNoSide(name + "_pane_noside", glass);
-		paneNoSideAlt(name + "_pane_noside_alt", glass);
-		panePost(name + "_pane_post", glass, top);
-		paneSide(name + "_pane_side", glass, top);
-		paneSideAlt(name + "_pane_side_alt", glass, top);
-	}
-
-	private void registerSignModels() {
-		for (String color : new String[]{"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"}) {
-			sign(color + "_sign", modLoc("block/" + color + "_planks"));
-			sign(color + "_wall_sign", modLoc("block/stripped_" + color + "_log"));
-			sign(color + "_hanging_sign", modLoc("block/" + color + "_planks"));
-			sign(color + "_hanging_wall_sign", modLoc("block/stripped_" + color + "_log"));
-		}
-
-		for (String wood : new String[]{"chestnut", "slate", "ebony", "ivory"}) {
-			sign(wood + "_noxwood_sign", modLoc("block/" + wood + "_noxwood_planks"));
-			sign(wood + "_noxwood_wall_sign", modLoc("block/stripped_" + wood + "_noxcap_stem"));
-			sign(wood + "_noxwood_hanging_sign", modLoc("block/" + wood + "_noxwood_planks"));
-			sign(wood + "_noxwood_hanging_wall_sign", modLoc("block/stripped_" + wood + "_noxcap_stem"));
-		}
-
-		sign("weeping_gala_sign", modLoc("block/weeping_gala_planks"));
-		sign("weeping_gala_wall_sign", modLoc("block/weeping_gala_planks"));
-		sign("weeping_gala_hanging_sign", modLoc("block/weeping_gala_planks"));
-		sign("weeping_gala_hanging_wall_sign", modLoc("block/weeping_gala_planks"));
-	}
 
 	private void registerCrossModels() {
 		cross("abyssal_vines", ResourceLocation.parse("spectrum:block/abyssal_vines"));
@@ -808,150 +721,10 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		orientableVertical("ender_dropper_vertical", modLoc("block/ender_dropper_top"), modLoc("block/ender_dropper_front_vertical"));
 	}
 
-	private void registerPaneNoSideModels() {
-		paneNoSide("hummingstone_glass_pane_noside", ResourceLocation.parse("spectrum:block/hummingstone_glass"));
-	}
 
-	private void registerPaneNoSideAltModels() {
-		paneNoSideAlt("hummingstone_glass_pane_noside_alt", ResourceLocation.parse("spectrum:block/hummingstone_glass"));
-	}
 
-	private void registerPanePostModels() {
-		panePost("hummingstone_glass_pane_post", ResourceLocation.parse("spectrum:block/hummingstone_glass"), ResourceLocation.parse("spectrum:block/hummingstone_glass_pane_top"));
-	}
 
-	private void registerPaneSideModels() {
-		paneSide("hummingstone_glass_pane_side", ResourceLocation.parse("spectrum:block/hummingstone_glass"), ResourceLocation.parse("spectrum:block/hummingstone_glass_pane_top"));
-	}
 
-	private void registerPaneSideAltModels() {
-		paneSideAlt("hummingstone_glass_pane_side_alt", ResourceLocation.parse("spectrum:block/hummingstone_glass"), ResourceLocation.parse("spectrum:block/hummingstone_glass_pane_top"));
-	}
-
-	private void registerSlabModels() {
-		generateSlabModels("basal_marble_brick", ResourceLocation.parse("spectrum:block/basal_marble_bricks"));
-		generateSlabModels("basal_marble", ResourceLocation.parse("spectrum:block/basal_marble"));
-		generateSlabModels("basal_marble_tile", ResourceLocation.parse("spectrum:block/basal_marble_tiles"));
-		generateSlabModels("basalt_brick", ResourceLocation.parse("spectrum:block/basalt_bricks"));
-		generateSlabModels("basalt_tile", ResourceLocation.parse("spectrum:block/basalt_tiles"));
-		generateSlabModels("blackslag_brick", ResourceLocation.parse("spectrum:block/blackslag_bricks"));
-		generateSlabModels("blackslag", ResourceLocation.parse("spectrum:block/blackslag"), ResourceLocation.parse("spectrum:block/blackslag_top"), ResourceLocation.parse("spectrum:block/blackslag_top"));
-		generateSlabModels("blackslag_tile", ResourceLocation.parse("spectrum:block/blackslag_tiles"));
-		generateSlabModels("bone_ash_brick", ResourceLocation.parse("spectrum:block/bone_ash_bricks"));
-		generateSlabModels("bone_ash_tile", ResourceLocation.parse("spectrum:block/bone_ash_tiles"));
-		generateSlabModels("calcite_brick", ResourceLocation.parse("spectrum:block/calcite_bricks"));
-		generateSlabModels("calcite", mcLoc("block/calcite"));
-		generateSlabModels("calcite_tile", ResourceLocation.parse("spectrum:block/calcite_tiles"));
-		generateSlabModels("cobbled_blackslag", ResourceLocation.parse("spectrum:block/cobbled_blackslag"));
-		generateSlabModels("exposed_polished_shale_clay", ResourceLocation.parse("spectrum:block/exposed_polished_shale_clay"));
-		generateSlabModels("exposed_shale_clay_brick", ResourceLocation.parse("spectrum:block/exposed_shale_clay_bricks"));
-		generateSlabModels("exposed_shale_clay_tile", ResourceLocation.parse("spectrum:block/exposed_shale_clay_tiles"));
-		generateSlabModels("polished_basal_marble", modLoc("block/polished_basal_marble_side"), modLoc("block/polished_basal_marble_bottom"), modLoc("block/polished_basal_marble_top"));
-		generateSlabModels("polished_basalt", modLoc("block/polished_basalt"));
-		generateSlabModels("polished_blackslag", modLoc("block/polished_blackslag"));
-		generateSlabModels("polished_bone_ash", modLoc("block/polished_bone_ash"));
-		generateSlabModels("polished_calcite", modLoc("block/polished_calcite"));
-		generateSlabModels("polished_shale_clay", modLoc("block/polished_shale_clay"));
-		generateSlabModels("preservation", modLoc("block/preservation_stone"));
-		generateSlabModels("pyrite", modLoc("block/pyrite_side"), modLoc("block/pyrite_top"), modLoc("block/pyrite_top"));
-		generateSlabModels("pyrite_tile", modLoc("block/pyrite_plating"));
-		generateSlabModels("shale_clay_brick", modLoc("block/shale_clay_bricks"));
-		generateSlabModels("shale_clay_tile", modLoc("block/shale_clay_tiles"));
-		generateSlabModels("smooth_basalt", mcLoc("block/smooth_basalt"));
-		generateSlabModels("weathered_polished_shale_clay", modLoc("block/weathered_polished_shale_clay"));
-		generateSlabModels("weathered_shale_clay_brick", modLoc("block/weathered_shale_clay_bricks"));
-		generateSlabModels("weathered_shale_clay_tile", modLoc("block/weathered_shale_clay_tiles"));
-		generateSlabModels("weeping_gala", modLoc("block/weeping_gala_planks"));
-	}
-
-	private void registerStairModels() {
-		generateStairModels("basal_marble_brick", ResourceLocation.parse("spectrum:block/basal_marble_bricks"));
-		generateStairModels("basal_marble", ResourceLocation.parse("spectrum:block/basal_marble"));
-		generateStairModels("basal_marble_tile", ResourceLocation.parse("spectrum:block/basal_marble_tiles"));
-		generateStairModels("basalt_brick", ResourceLocation.parse("spectrum:block/basalt_bricks"));
-		generateStairModels("basalt_tile", ResourceLocation.parse("spectrum:block/basalt_tiles"));
-		generateStairModels("blackslag_brick", ResourceLocation.parse("spectrum:block/blackslag_bricks"));
-		generateStairModels("blackslag", ResourceLocation.parse("spectrum:block/blackslag"), ResourceLocation.parse("spectrum:block/blackslag_top"), ResourceLocation.parse("spectrum:block/blackslag_top"));
-		generateStairModels("blackslag_tile", ResourceLocation.parse("spectrum:block/blackslag_tiles"));
-		generateStairModels("bone_ash_brick", ResourceLocation.parse("spectrum:block/bone_ash_bricks"));
-		generateStairModels("bone_ash_tile", ResourceLocation.parse("spectrum:block/bone_ash_tiles"));
-		generateStairModels("calcite_brick", ResourceLocation.parse("spectrum:block/calcite_bricks"));
-		generateStairModels("calcite", mcLoc("block/calcite"));
-		generateStairModels("calcite_tile", ResourceLocation.parse("spectrum:block/calcite_tiles"));
-		generateStairModels("cobbled_blackslag", ResourceLocation.parse("spectrum:block/cobbled_blackslag"));
-		generateStairModels("exposed_polished_shale_clay", ResourceLocation.parse("spectrum:block/exposed_polished_shale_clay"));
-		generateStairModels("exposed_shale_clay_brick", ResourceLocation.parse("spectrum:block/exposed_shale_clay_bricks"));
-		generateStairModels("exposed_shale_clay_tile", ResourceLocation.parse("spectrum:block/exposed_shale_clay_tiles"));
-		generateStairModels("polished_basal_marble", modLoc("block/polished_basal_marble_side"), modLoc("block/polished_basal_marble_bottom"), modLoc("block/polished_basal_marble_top"));
-		generateStairModels("polished_basalt", modLoc("block/polished_basalt"));
-		generateStairModels("polished_blackslag", modLoc("block/polished_blackslag"));
-		generateStairModels("polished_bone_ash", modLoc("block/polished_bone_ash"));
-		generateStairModels("polished_calcite", modLoc("block/polished_calcite"));
-		generateStairModels("polished_shale_clay", modLoc("block/polished_shale_clay"));
-		generateStairModels("preservation", modLoc("block/preservation_stone"));
-		generateStairModels("pyrite", modLoc("block/pyrite_side"), modLoc("block/pyrite_top"), modLoc("block/pyrite_top"));
-		generateStairModels("pyrite_tile", modLoc("block/pyrite_plating"));
-		generateStairModels("shale_clay_brick", modLoc("block/shale_clay_bricks"));
-		generateStairModels("shale_clay_tile", modLoc("block/shale_clay_tiles"));
-		generateStairModels("smooth_basalt", mcLoc("block/smooth_basalt"));
-		generateStairModels("weathered_polished_shale_clay", modLoc("block/weathered_polished_shale_clay"));
-		generateStairModels("weathered_shale_clay_brick", modLoc("block/weathered_shale_clay_bricks"));
-		generateStairModels("weathered_shale_clay_tile", modLoc("block/weathered_shale_clay_tiles"));
-		generateStairModels("weeping_gala", modLoc("block/weeping_gala_planks"));
-	}
-
-	private void registerWallModels() {
-		generateWallModels("basal_marble_brick", ResourceLocation.parse("spectrum:block/basal_marble_bricks"));
-		generateWallModels("basal_marble_tile", ResourceLocation.parse("spectrum:block/basal_marble_tiles"));
-		generateWallModels("basal_marble", ResourceLocation.parse("spectrum:block/basal_marble"));
-		generateWallModels("basalt_brick", ResourceLocation.parse("spectrum:block/basalt_bricks"));
-		generateWallModels("basalt_tile", ResourceLocation.parse("spectrum:block/basalt_tiles"));
-		generateWallModels("blackslag_brick", ResourceLocation.parse("spectrum:block/blackslag_bricks"));
-		generateWallModels("blackslag_tile", ResourceLocation.parse("spectrum:block/blackslag_tiles"));
-		generateWallModels("blackslag", ResourceLocation.parse("spectrum:block/blackslag"));
-		generateWallModels("bone_ash_brick", ResourceLocation.parse("spectrum:block/bone_ash_bricks"));
-		generateWallModels("bone_ash_tile", ResourceLocation.parse("spectrum:block/bone_ash_tiles"));
-		generateWallModels("calcite_brick", ResourceLocation.parse("spectrum:block/calcite_bricks"));
-		generateWallModels("calcite_tile", ResourceLocation.parse("spectrum:block/calcite_tiles"));
-		generateWallModels("calcite", mcLoc("block/calcite"));
-		generateWallModels("cobbled_blackslag", ResourceLocation.parse("spectrum:block/cobbled_blackslag"));
-		generateWallModels("polished_basal_marble", modLoc("block/polished_basal_marble_side"));
-		generateWallModels("polished_basalt", modLoc("block/polished_basalt"));
-		generateWallModels("polished_blackslag", modLoc("block/polished_blackslag"));
-		generateWallModels("polished_bone_ash", modLoc("block/polished_bone_ash"));
-		generateWallModels("polished_calcite", modLoc("block/polished_calcite"));
-		generateWallModels("preservation", modLoc("block/preservation_stone"));
-		generateWallModels("pyrite_tile", modLoc("block/pyrite_plating"));
-		generateWallModels("pyrite", modLoc("block/pyrite_side"));
-		generateWallModels("smooth_basalt", mcLoc("block/smooth_basalt"));
-	}
-
-	private void registerButtonModels() {
-		generateButtonModels("polished_basalt", modLoc("block/polished_basalt"));
-		generateButtonModels("polished_blackslag", modLoc("block/polished_blackslag"));
-		generateButtonModels("polished_calcite", modLoc("block/polished_calcite"));
-		generateButtonModels("weeping_gala", modLoc("block/weeping_gala_planks"));
-	}
-
-	private void registerFenceModels() {
-		generateFenceModels("weeping_gala", modLoc("block/weeping_gala_planks"));
-	}
-
-	private void registerPressurePlateModels() {
-		generatePressurePlateModels("polished_basalt", modLoc("block/polished_basalt"));
-		generatePressurePlateModels("polished_blackslag", modLoc("block/polished_blackslag"));
-		generatePressurePlateModels("polished_calcite", modLoc("block/polished_calcite"));
-		generatePressurePlateModels("weeping_gala", modLoc("block/weeping_gala_planks"));
-	}
-
-	private void registerPaneModels() {
-		generatePaneModels("chiseled_amethyst_glass", modLoc("block/chiseled_amethyst_glass"), modLoc("block/chiseled_amethyst_glass_pane_top"));
-		generatePaneModels("chiseled_citrine_glass", modLoc("block/chiseled_citrine_glass"), modLoc("block/chiseled_citrine_glass_pane_top"));
-		generatePaneModels("chiseled_moonstone_glass", modLoc("block/chiseled_moonstone_glass"), modLoc("block/chiseled_moonstone_glass_pane_top"));
-		generatePaneModels("chiseled_onyx_glass", modLoc("block/chiseled_onyx_glass"), modLoc("block/chiseled_onyx_glass_pane_top"));
-		generatePaneModels("chiseled_topaz_glass", modLoc("block/chiseled_topaz_glass"), modLoc("block/chiseled_topaz_glass_pane_top"));
-		generatePaneModels("radiant_glass", modLoc("block/radiant_glass"), modLoc("block/radiant_glass_pane_top"));
-	}
 
 	private void registerCarpetModels() {
 		carpet("jade_vine_petal_carpet", ResourceLocation.parse("spectrum:block/jade_vine_petal_block"));
@@ -1018,33 +791,16 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 
 		for (InkColor color : colors) {
 			String name = color.getID().getPath();
-			ResourceLocation planks = modLoc("block/" + name + "_planks");
-			ResourceLocation log = modLoc("block/" + name + "_log");
-			ResourceLocation logTop = modLoc("block/" + name + "_log_top");
 
 			cubeAll(name + "_block", modLoc("block/" + name + "_block"));
-			generateButtonModels(name, planks);
 			cubeColumn(name + "_chiseled_preservation_stone", modLoc("block/" + name + "_chiseled_preservation_stone"), modLoc("block/" + name + "_chiseled_preservation_stone_top"));
-			generateFenceModels(name, planks);
 			withExistingParent(name + "_glowblock", "spectrum:templates/glowblock", "all", "spectrum:block/" + name + "_glowblock");
 			withExistingParent(name + "_grass_block", "spectrum:templates/overgrown_grass", "bottom", "minecraft:block/dirt", "side", "minecraft:block/dirt", "fronds", "spectrum:block/" + name + "_grass_block_fronds", "top", "spectrum:block/" + name + "_grass_block_top", "overlay", "spectrum:block/" + name + "_grass_block_side_overlay");
 			withExistingParent(name + "_grass_block_flowers", "spectrum:templates/overgrown_grass", "bottom", "minecraft:block/dirt", "side", "minecraft:block/dirt", "fronds", "spectrum:block/" + name + "_grass_block_fronds", "top", "spectrum:block/" + name + "_grass_block_flowers_top", "overlay", "spectrum:block/" + name + "_grass_block_side_overlay");
 			cubeAll(name + "_lamp", modLoc("block/" + name + "_lamp"));
 			withExistingParent(name + "_lamp_on", "spectrum:templates/colored_lamp_on", "inner", "spectrum:block/" + name + "_lamp_on", "outer", "spectrum:block/" + name + "_lamp_outer");
-			leaves(name + "_leaves", modLoc("block/" + name + "_leaves"));
-			cubeColumn(name + "_log", log, logTop);
-			cubeColumnHorizontal(name + "_log_horizontal", log, logTop);
-			cubeAll(name + "_planks", planks);
-			ResourceLocation strippedLog = modLoc("block/stripped_" + name + "_log");
-			cubeColumn("stripped_" + name + "_log", strippedLog, modLoc("block/stripped_" + name + "_log_top"));
-			cubeColumnHorizontal("stripped_" + name + "_log_horizontal", strippedLog, modLoc("block/stripped_" + name + "_log_top"));
-			cubeColumn("stripped_" + name + "_wood", strippedLog, strippedLog);
-			generatePressurePlateModels(name, planks);
-			cross(name + "_sapling", modLoc("block/" + name + "_sapling"));
 			cross(name + "_short_grass", modLoc("block/" + name + "_short_grass")).texture("particle", modLoc("block/" + name + "_short_grass"));
-			generateSlabModels(name, planks, planks, planks);
 			withExistingParent(name + "_spore_blossom", "minecraft:block/spore_blossom", "flower", "spectrum:block/" + name + "_spore_blossom", "particle", "spectrum:block/" + name + "_spore_blossom");
-			generateStairModels(name, planks, planks, planks);
 			for (int index = 1; index <= 4; index++) {
 				withExistingParent(name + "_symbolic_basalt_" + index, "spectrum:templates/symbolic_balcite_" + index, "base", "spectrum:block/unpainted_symbolic_basalt", "overlay", "spectrum:block/" + name + "_symbolic_basalt");
 				withExistingParent(name + "_symbolic_calcite_" + index, "spectrum:templates/symbolic_balcite_" + index, "base", "spectrum:block/unpainted_symbolic_calcite", "overlay", "spectrum:block/" + name + "_symbolic_calcite");
@@ -1054,7 +810,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 			withExistingParent(name + "_trapdoor_bottom", "spectrum:improved_vanilla/colored_trapdoor_bottom", "texture", "spectrum:block/" + name + "_trapdoor");
 			withExistingParent(name + "_trapdoor_open", "spectrum:improved_vanilla/colored_trapdoor_open", "texture", "spectrum:block/" + name + "_trapdoor");
 			withExistingParent(name + "_trapdoor_top", "spectrum:improved_vanilla/colored_trapdoor_top", "texture", "spectrum:block/" + name + "_trapdoor");
-			cubeColumn(name + "_wood", log, log);
 			withExistingParent("redstone_transceiver_channel_" + name, "spectrum:templates/redstone_transceiver_channel_base", "all", "spectrum:block/" + name + "_block");
 		}
 	}
@@ -1074,8 +829,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 			String noxwood = wood + "_noxwood";
 			cubeBottomTop(noxwood + "_amphora", modLoc("block/" + noxwood + "_amphora_side"), modLoc("block/" + noxwood + "_light_top"), modLoc("block/" + noxwood + "_amphora_top"));
 			cubeBottomTop(noxwood + "_amphora_open", modLoc("block/" + noxwood + "_amphora_side"), modLoc("block/" + noxwood + "_light_top"), modLoc("block/" + noxwood + "_amphora_top_open"));
-			ResourceLocation planks = modLoc("block/" + noxwood + "_planks");
-			generateButtonModels(noxwood, planks);
 
 			for (String doorVariant : List.of("bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open", "top_left", "top_left_open", "top_right", "top_right_open")) {
 				String[] doorTextures;
@@ -1088,7 +841,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 				withExistingParent(noxwood + "_door_" + doorVariant, "spectrum:improved_vanilla/door_" + doorVariant, doorTextures);
 			}
 
-			generateFenceModels(noxwood, planks);
 			cubeAll(noxwood + "_lamp_off", modLoc("block/" + noxwood + "_lamp_off"));
 			cubeAll(noxwood + "_lamp_on", modLoc("block/" + noxwood + "_lamp_on"));
 			for (String lanternVariant : List.of("diagonal_small", "diagonal_tall", "hanging_diagonal_small", "hanging_diagonal_tall", "hanging_small", "hanging_tall", "small", "tall")) {
@@ -1096,10 +848,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 			}
 			withExistingParent(noxwood + "_light", "spectrum:templates/multilayer_light", "inside", "spectrum:block/" + wood + "_noxcap_gills", "side", "spectrum:block/" + noxwood + "_light", "top", "spectrum:block/" + noxwood + "_light_top");
 			cubeColumn(noxwood + "_pillar", modLoc("block/" + noxwood + "_pillar"), modLoc("block/" + noxwood + "_pillar_top"));
-			cubeAll(noxwood + "_planks", planks);
-			generatePressurePlateModels(noxwood, planks);
-			generateSlabModels(noxwood, planks, planks, planks);
-			generateStairModels(noxwood, planks, planks, planks);
 			for (String trapdoorVariant : List.of("bottom", "open", "top")) {
 				withExistingParent(noxwood + "_trapdoor_" + trapdoorVariant, "spectrum:improved_vanilla/template_orientable_trapdoor_" + trapdoorVariant, "texture", "spectrum:block/" + noxwood + "_trapdoor", "side", "spectrum:block/" + noxwood + "_door_side");
 			}
@@ -1118,7 +866,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 			cubeAll(gemstone + "_chiseled_calcite", modLoc("block/" + gemstone + "_chiseled_calcite"));
 			ResourceLocation glass = modLoc("block/" + gemstone + "_glass");
 			cubeAll(gemstone + "_glass", glass);
-			generatePaneModels(gemstone + "_glass", glass, modLoc("block/" + gemstone + "_glass_pane_top"));
 			cubeAll(gemstone + "_ore", modLoc("block/" + gemstone + "_ore"));
 			cubeBottomTop(gemstone + "_pillar", modLoc("block/" + gemstone + "_pillar"), modLoc("block/" + gemstone + "_pillar_bottom"), modLoc("block/" + gemstone + "_pillar_top"));
 			cubeAll(gemstone + "_powder_block", modLoc("block/" + gemstone + "_powder_block"));

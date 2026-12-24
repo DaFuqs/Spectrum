@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bottom": "spectrum:block/preservation_stone",
     "particle": "spectrum:block/preservation_stone",

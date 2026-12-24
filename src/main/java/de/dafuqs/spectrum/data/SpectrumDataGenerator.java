@@ -20,6 +20,7 @@ public class SpectrumDataGenerator {
 							.add(Registries.DAMAGE_TYPE, SpectrumDamageTypeBootstrap::bootstrap)
 							.add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap)
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap), SpectrumBiomeModifierBootstrap::addConditions);
+			generator.addProvider(true, new SpectrumRecipeProvider(output, event.getLookupProvider()));
 
 			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));

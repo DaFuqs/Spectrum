@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "spectrum:block/ancient_chiseled_polished_blackslag_4"
+    },
+    "facing=north": {
+      "model": "spectrum:block/ancient_chiseled_polished_blackslag_3"
+    },
+    "facing=south": {
+      "model": "spectrum:block/ancient_chiseled_polished_blackslag"
+    },
+    "facing=west": {
+      "model": "spectrum:block/ancient_chiseled_polished_blackslag_2"
+    }
+  }
+}

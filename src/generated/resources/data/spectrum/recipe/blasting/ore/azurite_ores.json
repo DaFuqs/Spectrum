@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 2.0,
+  "ingredient": {
+    "tag": "spectrum:azurite_ores"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:raw_azurite"
+  }
+}

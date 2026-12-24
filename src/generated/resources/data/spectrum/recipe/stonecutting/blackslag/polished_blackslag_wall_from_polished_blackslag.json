@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:polished_blackslag"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_blackslag_wall"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_light_blue_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:light_blue_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/colored_wood/light_blue_plank_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_light_blue_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/colored_wood/light_blue_plank_stairs"
+    ]
+  }
+}

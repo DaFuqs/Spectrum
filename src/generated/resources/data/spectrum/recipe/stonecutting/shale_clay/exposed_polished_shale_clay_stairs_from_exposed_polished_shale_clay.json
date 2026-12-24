@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:exposed_polished_shale_clay"
+  },
+  "result": {
+    "count": 2,
+    "id": "spectrum:exposed_polished_shale_clay_stairs"
+  }
+}

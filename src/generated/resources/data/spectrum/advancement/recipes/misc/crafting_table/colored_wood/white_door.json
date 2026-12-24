@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_white_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:white_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/colored_wood/white_door"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_white_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/colored_wood/white_door"
+    ]
+  }
+}

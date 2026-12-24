@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_polished_basal_marble": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_basal_marble"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/basal_marble/bricks_from_polished"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_polished_basal_marble"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/basal_marble/bricks_from_polished"
+    ]
+  }
+}

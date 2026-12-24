@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_blackslag_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:blackslag_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/blackslag/blackslag_tiles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_blackslag_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/blackslag/blackslag_tiles"
+    ]
+  }
+}

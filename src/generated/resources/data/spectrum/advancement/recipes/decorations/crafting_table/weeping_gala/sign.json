@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_minecraft_stick": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_weeping_gala_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:weeping_gala_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/weeping_gala/sign"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_weeping_gala_planks",
+      "has_minecraft_stick"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/weeping_gala/sign"
+    ]
+  }
+}

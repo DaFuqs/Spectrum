@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_minecraft_stick": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_brown_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:brown_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/colored_wood/brown_plank_fence_gate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_minecraft_stick",
+      "has_spectrum_brown_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/colored_wood/brown_plank_fence_gate"
+    ]
+  }
+}

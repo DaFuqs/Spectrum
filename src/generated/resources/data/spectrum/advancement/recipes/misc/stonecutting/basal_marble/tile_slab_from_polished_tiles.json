@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_basal_marble_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:basal_marble_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/basal_marble/tile_slab_from_polished_tiles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_basal_marble_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/basal_marble/tile_slab_from_polished_tiles"
+    ]
+  }
+}

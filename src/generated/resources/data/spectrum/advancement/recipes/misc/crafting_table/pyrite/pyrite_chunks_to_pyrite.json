@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_pyrite_chunk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pyrite_chunk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/pyrite/pyrite_chunks_to_pyrite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_pyrite_chunk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/pyrite/pyrite_chunks_to_pyrite"
+    ]
+  }
+}

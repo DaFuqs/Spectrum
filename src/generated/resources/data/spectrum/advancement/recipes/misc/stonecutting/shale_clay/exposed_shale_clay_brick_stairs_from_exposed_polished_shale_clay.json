@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_exposed_polished_shale_clay": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:exposed_polished_shale_clay"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/shale_clay/exposed_shale_clay_brick_stairs_from_exposed_polished_shale_clay"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_exposed_polished_shale_clay"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/shale_clay/exposed_shale_clay_brick_stairs_from_exposed_polished_shale_clay"
+    ]
+  }
+}

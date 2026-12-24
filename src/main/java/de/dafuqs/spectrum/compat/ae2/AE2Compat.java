@@ -6,7 +6,6 @@ import de.dafuqs.spectrum.blocks.gemstone.*;
 import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.registries.*;
 import de.dafuqs.spectrum.registries.SpectrumItems.*;
-import de.dafuqs.spectrum.registries.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
@@ -29,8 +28,13 @@ public class AE2Compat extends SpectrumIntegrationPacks.ModIntegrationPack {
 	public static DeferredBlock<SpectrumClusterBlock> LARGE_FLUIX_BUD = SpectrumBlocks.register(blockWithItem("large_fluix_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
 	public static DeferredBlock<SpectrumClusterBlock> FLUIX_CLUSTER = SpectrumBlocks.register(blockWithItem("fluix_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
 	
-	public static DeferredBlock<Block> PURE_CERTUS_QUARTZ_BLOCK = SpectrumBlocks.register(simple(blockWithItem("pure_certus_quartz_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS)))));
-	public static DeferredBlock<Block> PURE_FLUIX_BLOCK = SpectrumBlocks.register(simple(blockWithItem("pure_fluix_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS)))));
+	public static DeferredBlock<Block> PURE_CERTUS_QUARTZ_BLOCK;
+	public static DeferredBlock<Block> PURE_FLUIX_BLOCK;
+	
+	static {
+		PURE_CERTUS_QUARTZ_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_certus_quartz_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS))));
+		PURE_FLUIX_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_fluix_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS))));
+	}
 	
 	public static DeferredItem<Item> PURE_CERTUS_QUARTZ = SpectrumItems.register("pure_certus_quartz", () -> new Item(IS.of()));
 	public static DeferredItem<Item> PURE_FLUIX = SpectrumItems.register("pure_fluix", () -> new Item(IS.of()));

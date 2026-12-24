@@ -1,19 +1,13 @@
 package de.dafuqs.spectrum.compat.create;
 
-import com.simibubi.create.api.event.*;
 import de.dafuqs.fractal.api.*;
 import de.dafuqs.spectrum.api.item_group.*;
-import de.dafuqs.spectrum.blocks.fluid.*;
 import de.dafuqs.spectrum.blocks.gemstone.*;
 import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.registries.*;
-import de.dafuqs.spectrum.registries.client.*;
 import net.minecraft.client.renderer.*;
-import net.minecraft.core.*;
-import net.minecraft.data.models.model.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.material.*;
@@ -21,7 +15,6 @@ import net.neoforged.bus.api.*;
 import net.neoforged.fml.event.lifecycle.*;
 import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.registries.*;
-import org.jspecify.annotations.*;
 
 import static de.dafuqs.spectrum.registries.SpectrumBlocks.*;
 import static de.dafuqs.spectrum.registries.SpectrumItems.*;
@@ -32,9 +25,9 @@ public class CreateCompat extends SpectrumIntegrationPacks.ModIntegrationPack {
 	public static DeferredBlock<SpectrumClusterBlock> SMALL_ZINC_BUD = SpectrumBlocks.register(blockWithItem("small_zinc_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).destroyTime(1.0f).mapColor(Blocks.LIGHT_GRAY_CONCRETE.defaultMapColor()).requiresCorrectToolForDrops().noOcclusion(), SpectrumClusterBlock.GrowthStage.SMALL)));
 	public static DeferredBlock<SpectrumClusterBlock> LARGE_ZINC_BUD = SpectrumBlocks.register(blockWithItem("large_zinc_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ZINC_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
 	public static DeferredBlock<SpectrumClusterBlock> ZINC_CLUSTER = SpectrumBlocks.register(blockWithItem("zinc_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ZINC_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static DeferredBlock<Block> PURE_ZINC_BLOCK = SpectrumBlocks.register(simple(blockWithItem("pure_zinc_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)))));
-	
-	@Override
+	public static DeferredBlock<Block> PURE_ZINC_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_zinc_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK))));
+
+    @Override
 	public void register(IEventBus modBus) {
 		NeoForge.EVENT_BUS.addListener(CreateCompat::addItemsToSubTabs);
 	}

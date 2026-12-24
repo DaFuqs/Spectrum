@@ -6,7 +6,6 @@ import de.dafuqs.spectrum.blocks.gemstone.*;
 import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.registries.*;
 import de.dafuqs.spectrum.registries.SpectrumItems.*;
-import de.dafuqs.spectrum.registries.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
@@ -32,11 +31,17 @@ public class GobberCompat extends SpectrumIntegrationPacks.ModIntegrationPack {
 	public static DeferredBlock<SpectrumClusterBlock> LARGE_GLOBETTE_END_BUD = SpectrumBlocks.register(blockWithItem("large_globette_end_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOBETTE_END_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
 	public static DeferredBlock<SpectrumClusterBlock> GLOBETTE_END_CLUSTER = SpectrumBlocks.register(blockWithItem("globette_end_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOBETTE_END_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
 	
-	public static DeferredBlock<Block> PURE_GLOBETTE_BLOCK = SpectrumBlocks.register(SpectrumBlocks.simple(blockWithItem("pure_globette_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)))));
-	public static DeferredBlock<Block> PURE_GLOBETTE_NETHER_BLOCK = SpectrumBlocks.register(SpectrumBlocks.simple(blockWithItem("pure_globette_nether_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)))));
-	public static DeferredBlock<Block> PURE_GLOBETTE_END_BLOCK = SpectrumBlocks.register(SpectrumBlocks.simple(blockWithItem("pure_globette_end_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK)))));
-	
-	public static DeferredItem<Item> PURE_GLOBETTE = SpectrumItems.register("pure_globette", () -> new Item(IS.of()));
+	public static DeferredBlock<Block> PURE_GLOBETTE_BLOCK;
+	public static DeferredBlock<Block> PURE_GLOBETTE_NETHER_BLOCK;
+	public static DeferredBlock<Block> PURE_GLOBETTE_END_BLOCK;
+
+    static {
+        PURE_GLOBETTE_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_globette_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK))));
+        PURE_GLOBETTE_NETHER_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_globette_nether_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK))));
+        PURE_GLOBETTE_END_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_globette_end_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.QUARTZ_BLOCK))));
+    }
+
+    public static DeferredItem<Item> PURE_GLOBETTE = SpectrumItems.register("pure_globette", () -> new Item(IS.of()));
 	public static DeferredItem<Item> PURE_GLOBETTE_NETHER = SpectrumItems.register("pure_globette_nether", () -> new Item(IS.of()));
 	public static DeferredItem<Item> PURE_GLOBETTE_END = SpectrumItems.register("pure_globette_end", () -> new Item(IS.of()));
 	

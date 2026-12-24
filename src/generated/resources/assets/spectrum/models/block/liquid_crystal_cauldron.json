@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/template_cauldron_full",
+  "render_type": "minecraft:translucent",
   "textures": {
     "bottom": "minecraft:block/cauldron_bottom",
     "content": "spectrum:block/liquid_crystal_still",

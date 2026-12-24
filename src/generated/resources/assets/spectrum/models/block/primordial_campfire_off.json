@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/campfire_off",
+  "render_type": "minecraft:cutout",
   "textures": {
     "log": "spectrum:block/primordial_campfire_log"
   }

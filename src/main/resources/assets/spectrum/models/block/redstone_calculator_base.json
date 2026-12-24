@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+    "parent": "block/block",
   "ambientocclusion": false,
   "textures": {
     "3": "spectrum:block/redstone_calculator_citrine",

@@ -1,6 +1,5 @@
 {
-  "credit": "Made with Blockbench",
-  "textures": {
+    "textures": {
     "particle": "spectrum:block/amethyst_glass"
   },
   "elements": [

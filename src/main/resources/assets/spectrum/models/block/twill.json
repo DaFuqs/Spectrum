@@ -1,8 +1,8 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/block",
 	"format_version": "1.9.0",
-	"credit": "Made with Blockbench",
-	"texture_size": [64, 64],
+		"texture_size": [64, 64],
 	"textures": {
     "0": "spectrum:block/twill",
     "particle": "#0"

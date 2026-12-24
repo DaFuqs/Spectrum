@@ -1,6 +1,6 @@
 {
 	"format_version": "26.3",
-	"credit": "Made with Blockbench",
+
 	"parent": "minecraft:block/block",
 	"textures": {
 		"0": "#side",

@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/multilayer_light",
+  "render_type": "minecraft:translucent",
   "textures": {
     "inside": "spectrum:block/citrine_block",
     "side": "spectrum:block/citrine_basalt_light",

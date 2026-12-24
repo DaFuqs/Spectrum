@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/redstone_transceiver_sender_base",
+  "render_type": "minecraft:cutout",
   "textures": {
     "light": "minecraft:block/redstone_torch"
   }

@@ -1,5 +1,5 @@
 {
-  "credit": "Made with Blockbench",
+
   "parent": "minecraft:block/block",
   "textures": {
     "2": "spectrum:block/spirit_instiller_top",

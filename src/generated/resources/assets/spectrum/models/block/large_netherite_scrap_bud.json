@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/crystallarieum_farmable",
+  "render_type": "minecraft:cutout",
   "textures": {
     "cross": "spectrum:block/large_netherite_scrap_bud"
   }

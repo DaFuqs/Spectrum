@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/jade_vines_tip",
+  "render_type": "minecraft:cutout",
   "textures": {
     "flower": "spectrum:block/jade_vine_plant_blooming",
     "particle": "spectrum:block/jade_vine_plant_breaking"

@@ -1,7 +1,6 @@
 {
 	"format_version": "1.21.11",
-	"credit": "~ XOXO Azzyypaaras ~",
-	"textures": {
+		"textures": {
 		"2": "spectrum:block/connection_node_crystal"
 	},
 	"elements": [

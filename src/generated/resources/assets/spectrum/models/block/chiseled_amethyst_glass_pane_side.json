@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/template_glass_pane_side",
+  "render_type": "minecraft:translucent",
   "textures": {
     "edge": "spectrum:block/chiseled_amethyst_glass_pane_top",
     "pane": "spectrum:block/chiseled_amethyst_glass"

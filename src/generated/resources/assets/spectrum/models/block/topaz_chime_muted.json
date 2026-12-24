@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/chime",
+  "render_type": "minecraft:translucent",
   "textures": {
     "base": "spectrum:block/balcite_chime_base",
     "gemstone": "spectrum:block/topaz_chime_muted"

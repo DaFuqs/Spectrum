@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:improved_vanilla/door_top_left",
+  "render_type": "minecraft:cutout",
   "textures": {
     "side": "spectrum:block/chestnut_noxwood_door_side",
     "top": "spectrum:block/chestnut_noxwood_door_top"

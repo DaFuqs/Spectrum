@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/shooting_star",
+  "render_type": "minecraft:cutout",
   "textures": {
     "core": "spectrum:block/fiery_shooting_star",
     "side": "spectrum:block/fiery_shooting_star_side"

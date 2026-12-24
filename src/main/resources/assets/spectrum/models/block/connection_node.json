@@ -1,3 +1,4 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "spectrum:item/connection_node"
 }

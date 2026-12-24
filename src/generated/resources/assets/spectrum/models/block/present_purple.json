@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/present",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/purple_wool",
     "texture": "spectrum:block/present_purple"

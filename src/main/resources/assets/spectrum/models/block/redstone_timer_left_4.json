@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+    "ambientocclusion": false,
   "textures": {
     "3": "spectrum:block/polished_amethyst",
     "particle": "spectrum:block/polished_amethyst"

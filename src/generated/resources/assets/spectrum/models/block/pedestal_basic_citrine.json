@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/pedestal",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "spectrum:block/pedestal_basic_citrine_breaking",
     "pedestal": "spectrum:block/pedestal_basic_citrine"

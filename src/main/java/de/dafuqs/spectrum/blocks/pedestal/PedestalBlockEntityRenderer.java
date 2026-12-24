@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.*;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.recipe.pedestal.*;
-import de.dafuqs.spectrum.registries.client.*;
 import net.minecraft.client.*;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
@@ -46,7 +45,7 @@ public class PedestalBlockEntityRenderer<C extends PedestalBlockEntity> implemen
 		if (currentRecipe instanceof PedestalRecipe) {
 			float time = entity.getLevel().getGameTime() % 50000 + tickDelta;
 			this.circle.yRot = time / 25.0F;
-			this.circle.render(poseStack, vertexConsumerProvider.getBuffer(SpectrumRenderLayers.GlowInTheDarkRenderLayer.get(GROUND_MARK)), light, overlay);
+			this.circle.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.energySwirl(GROUND_MARK, 0.0F, 0.0F)), light, overlay);
 			
 			poseStack.pushPose();
 			double height = Math.sin((time) / 8.0) / 6.0; // item height

@@ -64,12 +64,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.IntFunction;
 
@@ -141,6 +143,45 @@ public class SpectrumBlockStateProvider extends BlockStateProvider {
 		registerSkullStatesAndModels();
 		registerWallStates();
 		registerSignStates();
+		
+		// VERY CURSED RENDER TYPE DATAGEN.
+		// In 1.21.1 MC does not add their render types through datagen yet,
+		// hence we add the render types after calling the vanilla block model generation methods
+		registerRenderTypes();
+	}
+
+	private void registerRenderTypes() {
+		Map<ResourceLocation, String> blockRenderTypes = SpectrumRenderTypeMappings.all();
+		for (Map.Entry<ResourceLocation, BlockModelBuilder> entry : models().generatedModels.entrySet()) {
+			ResourceLocation modelId = entry.getKey();
+			if (!modelId.getNamespace().equals("spectrum") || !modelId.getPath().startsWith("block/")) {
+				continue;
+			}
+
+			String modelName = modelId.getPath().substring("block/".length());
+			String renderType = renderTypeForModel(modelName, blockRenderTypes);
+			entry.getValue().renderType(mcLoc(renderType));
+		}
+	}
+
+	private String renderTypeForModel(String modelName, Map<ResourceLocation, String> blockRenderTypes) {
+		String renderType = null;
+		int longestBlockName = -1;
+		for (Map.Entry<ResourceLocation, String> entry : blockRenderTypes.entrySet()) {
+			String blockName = entry.getKey().getPath();
+			boolean matches = modelName.equals(blockName) || modelName.startsWith(blockName + "_") || (modelName.startsWith(blockName) && modelName.length() > blockName.length() && Character.isDigit(modelName.charAt(blockName.length())));
+			if (!matches) {
+				continue;
+			}
+
+			if (blockName.length() > longestBlockName) {
+				longestBlockName = blockName.length();
+				renderType = entry.getValue();
+			} else if (blockName.length() == longestBlockName && !entry.getValue().equals(renderType)) {
+				throw new IllegalStateException("Conflicting render types for model block/" + modelName + ": " + renderType + " and " + entry.getValue());
+			}
+		}
+		return renderType;
 	}
 
 	private void registerColoredWoodStates() {

@@ -93,7 +93,6 @@ import net.minecraft.world.phys.*;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.event.lifecycle.*;
 import net.neoforged.neoforge.registries.*;
-import org.jspecify.annotations.*;
 
 import java.util.*;
 import java.util.function.*;
@@ -119,38 +118,38 @@ public class SpectrumBlocks {
 		return settings(mapColor, blockSoundGroup, 5.0F, 8.0F).isRedstoneConductor(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never).noOcclusion().requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<Block> PEDESTAL_BASIC_TOPAZ = register(blockWithItem("pedestal_basic_topaz", () -> new PedestalBlock(craftingBlock(MapColor.DIAMOND, SpectrumSoundTypes.TOPAZ_BLOCK), BuiltinPedestalVariant.BASIC_TOPAZ), block5 -> new PedestalBlockItem(block5, IS.of(), BuiltinPedestalVariant.BASIC_TOPAZ, "item.spectrum.pedestal.tooltip.basic_topaz")));
-	public static final DeferredBlock<Block> PEDESTAL_BASIC_AMETHYST = register(blockWithItem("pedestal_basic_amethyst", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_PURPLE, SoundType.AMETHYST), BuiltinPedestalVariant.BASIC_AMETHYST), block4 -> new PedestalBlockItem(block4, IS.of(), BuiltinPedestalVariant.BASIC_AMETHYST, "item.spectrum.pedestal.tooltip.basic_amethyst")));
-	public static final DeferredBlock<Block> PEDESTAL_BASIC_CITRINE = register(blockWithItem("pedestal_basic_citrine", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK), BuiltinPedestalVariant.BASIC_CITRINE), block3 -> new PedestalBlockItem(block3, IS.of(), BuiltinPedestalVariant.BASIC_CITRINE, "item.spectrum.pedestal.tooltip.basic_citrine")));
-	public static final DeferredBlock<Block> PEDESTAL_ALL_BASIC = register(blockWithItem("pedestal_all_basic", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_PURPLE, SoundType.AMETHYST), BuiltinPedestalVariant.CMY), block2 -> new PedestalBlockItem(block2, IS.of(), BuiltinPedestalVariant.CMY, "item.spectrum.pedestal.tooltip.all_basic")));
-	public static final DeferredBlock<Block> PEDESTAL_ONYX = register(blockWithItem("pedestal_onyx", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK), BuiltinPedestalVariant.ONYX), block1 -> new PedestalBlockItem(block1, IS.of(), BuiltinPedestalVariant.ONYX, "item.spectrum.pedestal.tooltip.onyx")));
-	public static final DeferredBlock<Block> PEDESTAL_MOONSTONE = register(blockWithItem("pedestal_moonstone", () -> new PedestalBlock(craftingBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK), BuiltinPedestalVariant.MOONSTONE), block -> new PedestalBlockItem(block, IS.of(), BuiltinPedestalVariant.MOONSTONE, "item.spectrum.pedestal.tooltip.moonstone")));
-	public static final DeferredBlock<Block> FUSION_SHRINE_BASALT = register(blockWithItem("fusion_shrine_basalt", () -> new FusionShrineBlock(craftingBlock(MapColor.COLOR_BLACK, SoundType.BASALT).lightLevel(value -> value.getValue(FusionShrineBlock.LIGHT_LEVEL))), () -> IS.of()));
-	public static final DeferredBlock<Block> FUSION_SHRINE_CALCITE = register(blockWithItem("fusion_shrine_calcite", () -> new FusionShrineBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE).lightLevel(value -> value.getValue(FusionShrineBlock.LIGHT_LEVEL))), () -> IS.of()));
+	public static final DeferredBlock<Block> PEDESTAL_BASIC_TOPAZ = registerBlockWithItem("pedestal_basic_topaz", () -> new PedestalBlock(craftingBlock(MapColor.DIAMOND, SpectrumSoundTypes.TOPAZ_BLOCK), BuiltinPedestalVariant.BASIC_TOPAZ), block5 -> new PedestalBlockItem(block5, IS.of(), BuiltinPedestalVariant.BASIC_TOPAZ, "item.spectrum.pedestal.tooltip.basic_topaz"));
+	public static final DeferredBlock<Block> PEDESTAL_BASIC_AMETHYST = registerBlockWithItem("pedestal_basic_amethyst", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_PURPLE, SoundType.AMETHYST), BuiltinPedestalVariant.BASIC_AMETHYST), block4 -> new PedestalBlockItem(block4, IS.of(), BuiltinPedestalVariant.BASIC_AMETHYST, "item.spectrum.pedestal.tooltip.basic_amethyst"));
+	public static final DeferredBlock<Block> PEDESTAL_BASIC_CITRINE = registerBlockWithItem("pedestal_basic_citrine", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK), BuiltinPedestalVariant.BASIC_CITRINE), block3 -> new PedestalBlockItem(block3, IS.of(), BuiltinPedestalVariant.BASIC_CITRINE, "item.spectrum.pedestal.tooltip.basic_citrine"));
+	public static final DeferredBlock<Block> PEDESTAL_ALL_BASIC = registerBlockWithItem("pedestal_all_basic", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_PURPLE, SoundType.AMETHYST), BuiltinPedestalVariant.CMY), block2 -> new PedestalBlockItem(block2, IS.of(), BuiltinPedestalVariant.CMY, "item.spectrum.pedestal.tooltip.all_basic"));
+	public static final DeferredBlock<Block> PEDESTAL_ONYX = registerBlockWithItem("pedestal_onyx", () -> new PedestalBlock(craftingBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK), BuiltinPedestalVariant.ONYX), block1 -> new PedestalBlockItem(block1, IS.of(), BuiltinPedestalVariant.ONYX, "item.spectrum.pedestal.tooltip.onyx"));
+	public static final DeferredBlock<Block> PEDESTAL_MOONSTONE = registerBlockWithItem("pedestal_moonstone", () -> new PedestalBlock(craftingBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK), BuiltinPedestalVariant.MOONSTONE), block -> new PedestalBlockItem(block, IS.of(), BuiltinPedestalVariant.MOONSTONE, "item.spectrum.pedestal.tooltip.moonstone"));
+	public static final DeferredBlock<Block> FUSION_SHRINE_BASALT = registerBlockWithItem("fusion_shrine_basalt", () -> new FusionShrineBlock(craftingBlock(MapColor.COLOR_BLACK, SoundType.BASALT).lightLevel(value -> value.getValue(FusionShrineBlock.LIGHT_LEVEL))), () -> IS.of());
+	public static final DeferredBlock<Block> FUSION_SHRINE_CALCITE = registerBlockWithItem("fusion_shrine_calcite", () -> new FusionShrineBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE).lightLevel(value -> value.getValue(FusionShrineBlock.LIGHT_LEVEL))), () -> IS.of());
 	
-	public static final DeferredBlock<Block> ENCHANTER = register(blockWithItem("enchanter", () -> new EnchanterBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> ITEM_BOWL_BASALT = register(blockWithItem("item_bowl_basalt", () -> new ItemBowlBlock(craftingBlock(MapColor.COLOR_BLACK, SoundType.BASALT)), () -> IS.of()));
-	public static final DeferredBlock<Block> ITEM_BOWL_CALCITE = register(blockWithItem("item_bowl_calcite", () -> new ItemBowlBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> ITEM_ROUNDEL = register(blockWithItem("item_roundel", () -> new ItemRoundelBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
+	public static final DeferredBlock<Block> ENCHANTER = registerBlockWithItem("enchanter", () -> new EnchanterBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> ITEM_BOWL_BASALT = registerBlockWithItem("item_bowl_basalt", () -> new ItemBowlBlock(craftingBlock(MapColor.COLOR_BLACK, SoundType.BASALT)), () -> IS.of());
+	public static final DeferredBlock<Block> ITEM_BOWL_CALCITE = registerBlockWithItem("item_bowl_calcite", () -> new ItemBowlBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> ITEM_ROUNDEL = registerBlockWithItem("item_roundel", () -> new ItemRoundelBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
 	
-	public static final DeferredBlock<Block> POTION_WORKSHOP = register(blockWithItem("potion_workshop", () -> new PotionWorkshopBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> CRYSTAL_APOTHECARY = register(blockWithItem("crystal_apothecary", () -> new CrystalApothecaryBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
+	public static final DeferredBlock<Block> POTION_WORKSHOP = registerBlockWithItem("potion_workshop", () -> new PotionWorkshopBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> CRYSTAL_APOTHECARY = registerBlockWithItem("crystal_apothecary", () -> new CrystalApothecaryBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
 	
 	// Ink Generators
-	public static final DeferredBlock<Block> COLOR_PICKER = register(blockWithItem("color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> VINTAGE_COLOR_PICKER = register(blockWithItem("vintage_color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> TWILL = register(blockWithItem("twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> BRIGHT_TWILL = register(blockWithItem("bright_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> JADE_TWILL = register(blockWithItem("jade_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> VANTACLAST = register(blockWithItem("vantaclast", () -> new VantaclastBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<Block> DAYDREAMER = register(blockWithItem("daydreamer", () -> new DaydreamerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
+	public static final DeferredBlock<Block> COLOR_PICKER = registerBlockWithItem("color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> VINTAGE_COLOR_PICKER = registerBlockWithItem("vintage_color_picker", () -> new ColorPickerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> TWILL = registerBlockWithItem("twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> BRIGHT_TWILL = registerBlockWithItem("bright_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> JADE_TWILL = registerBlockWithItem("jade_twill", () -> new TwillBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> VANTACLAST = registerBlockWithItem("vantaclast", () -> new VantaclastBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<Block> DAYDREAMER = registerBlockWithItem("daydreamer", () -> new DaydreamerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
 	
 	// Ink Sinks
-	public static final DeferredBlock<Block> TINTING_STATION = register(blockWithItem("tinting_station", () -> new TintingStationBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()));
-	public static final DeferredBlock<SpiritInstillerBlock> SPIRIT_INSTILLER = register(blockWithItem("spirit_instiller", () -> new SpiritInstillerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<CrystallarieumBlock> CRYSTALLARIEUM = register(blockWithItem("crystallarieum", () -> new CrystallarieumBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<Block> TINTING_STATION = registerBlockWithItem("tinting_station", () -> new TintingStationBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<SpiritInstillerBlock> SPIRIT_INSTILLER = registerBlockWithItem("spirit_instiller", () -> new SpiritInstillerBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
+	public static final DeferredBlock<CrystallarieumBlock> CRYSTALLARIEUM = registerBlockWithItem("crystallarieum", () -> new CrystallarieumBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of());
 	
-	public static final DeferredBlock<Block> CINDERHEARTH = register(blockWithItem("cinderhearth", () -> new CinderhearthBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of().fireResistant()));
+	public static final DeferredBlock<Block> CINDERHEARTH = registerBlockWithItem("cinderhearth", () -> new CinderhearthBlock(craftingBlock(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE)), () -> IS.of().fireResistant());
 	
 	
 	private static BlockBehaviour.Properties gemstone(MapColor mapColor, SoundType blockSoundGroup, int luminance) {
@@ -161,50 +160,50 @@ public class SpectrumBlocks {
 		return settings(mapColor, blockSoundGroup, 1.5F).requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<SpectrumClusterBlock> TOPAZ_CLUSTER = register(blockWithItem("topaz_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_CLUSTER, 8), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_TOPAZ_BUD = register(blockWithItem("large_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.LARGE_TOPAZ_BUD, 6), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_TOPAZ_BUD = register(blockWithItem("medium_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.MEDIUM_TOPAZ_BUD, 4), SpectrumClusterBlock.GrowthStage.MEDIUM)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_TOPAZ_BUD = register(blockWithItem("small_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.SMALL_TOPAZ_BUD, 2), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<Block> BUDDING_TOPAZ = register(blockWithItem("budding_topaz", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_TOPAZ_BUD.get(), MEDIUM_TOPAZ_BUD.get(), LARGE_TOPAZ_BUD.get(), TOPAZ_CLUSTER.get(), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_HIT, SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME)));
-	public static final DeferredBlock<Block> TOPAZ_BLOCK = register(blockWithItem("topaz_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_HIT, SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME)));
+	public static final DeferredBlock<SpectrumClusterBlock> TOPAZ_CLUSTER = registerBlockWithItem("topaz_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_CLUSTER, 8), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_TOPAZ_BUD = registerBlockWithItem("large_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.LARGE_TOPAZ_BUD, 6), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_TOPAZ_BUD = registerBlockWithItem("medium_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.MEDIUM_TOPAZ_BUD, 4), SpectrumClusterBlock.GrowthStage.MEDIUM));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_TOPAZ_BUD = registerBlockWithItem("small_topaz_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_CYAN, SpectrumSoundTypes.SMALL_TOPAZ_BUD, 2), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<Block> BUDDING_TOPAZ = registerBlockWithItem("budding_topaz", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_TOPAZ_BUD.get(), MEDIUM_TOPAZ_BUD.get(), LARGE_TOPAZ_BUD.get(), TOPAZ_CLUSTER.get(), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_HIT, SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME));
+	public static final DeferredBlock<Block> TOPAZ_BLOCK = registerBlockWithItem("topaz_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_HIT, SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> CITRINE_CLUSTER = register(blockWithItem("citrine_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_CLUSTER, 9), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_CITRINE_BUD = register(blockWithItem("large_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.LARGE_CITRINE_BUD, 7), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_CITRINE_BUD = register(blockWithItem("medium_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.MEDIUM_CITRINE_BUD, 5), SpectrumClusterBlock.GrowthStage.MEDIUM)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_CITRINE_BUD = register(blockWithItem("small_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.SMALL_CITRINE_BUD, 3), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<Block> BUDDING_CITRINE = register(blockWithItem("budding_citrine", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_CITRINE_BUD.get(), MEDIUM_CITRINE_BUD.get(), LARGE_CITRINE_BUD.get(), CITRINE_CLUSTER.get(), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME)));
-	public static final DeferredBlock<Block> CITRINE_BLOCK = register(blockWithItem("citrine_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME)));
+	public static final DeferredBlock<SpectrumClusterBlock> CITRINE_CLUSTER = registerBlockWithItem("citrine_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_CLUSTER, 9), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_CITRINE_BUD = registerBlockWithItem("large_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.LARGE_CITRINE_BUD, 7), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_CITRINE_BUD = registerBlockWithItem("medium_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.MEDIUM_CITRINE_BUD, 5), SpectrumClusterBlock.GrowthStage.MEDIUM));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_CITRINE_BUD = registerBlockWithItem("small_citrine_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_YELLOW, SpectrumSoundTypes.SMALL_CITRINE_BUD, 3), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<Block> BUDDING_CITRINE = registerBlockWithItem("budding_citrine", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_CITRINE_BUD.get(), MEDIUM_CITRINE_BUD.get(), LARGE_CITRINE_BUD.get(), CITRINE_CLUSTER.get(), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME));
+	public static final DeferredBlock<Block> CITRINE_BLOCK = registerBlockWithItem("citrine_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> ONYX_CLUSTER = register(blockWithItem("onyx_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_CLUSTER, 6), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_ONYX_BUD = register(blockWithItem("large_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.LARGE_ONYX_BUD, 5), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_ONYX_BUD = register(blockWithItem("medium_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.MEDIUM_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.MEDIUM)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_ONYX_BUD = register(blockWithItem("small_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.SMALL_ONYX_BUD, 1), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<Block> BUDDING_ONYX = register(blockWithItem("budding_onyx", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_ONYX_BUD.get(), MEDIUM_ONYX_BUD.get(), LARGE_ONYX_BUD.get(), ONYX_CLUSTER.get(), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_HIT, SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME)));
-	public static final DeferredBlock<Block> ONYX_BLOCK = register(blockWithItem("onyx_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_HIT, SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME)));
+	public static final DeferredBlock<SpectrumClusterBlock> ONYX_CLUSTER = registerBlockWithItem("onyx_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_CLUSTER, 6), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_ONYX_BUD = registerBlockWithItem("large_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.LARGE_ONYX_BUD, 5), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_ONYX_BUD = registerBlockWithItem("medium_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.MEDIUM_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.MEDIUM));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_ONYX_BUD = registerBlockWithItem("small_onyx_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLACK, SpectrumSoundTypes.SMALL_ONYX_BUD, 1), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<Block> BUDDING_ONYX = registerBlockWithItem("budding_onyx", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_ONYX_BUD.get(), MEDIUM_ONYX_BUD.get(), LARGE_ONYX_BUD.get(), ONYX_CLUSTER.get(), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_HIT, SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME));
+	public static final DeferredBlock<Block> ONYX_BLOCK = registerBlockWithItem("onyx_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_HIT, SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> MOONSTONE_CLUSTER = register(blockWithItem("moonstone_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_CLUSTER, 15), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_MOONSTONE_BUD = register(blockWithItem("large_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.LARGE_MOONSTONE_BUD, 12), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_MOONSTONE_BUD = register(blockWithItem("medium_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.MEDIUM_MOONSTONE_BUD, 9), SpectrumClusterBlock.GrowthStage.MEDIUM)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_MOONSTONE_BUD = register(blockWithItem("small_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.SMALL_MOONSTONE_BUD, 6), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<Block> BUDDING_MOONSTONE = register(blockWithItem("budding_moonstone", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_MOONSTONE_BUD.get(), MEDIUM_MOONSTONE_BUD.get(), LARGE_MOONSTONE_BUD.get(), MOONSTONE_CLUSTER.get(), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME)));
-	public static final DeferredBlock<Block> MOONSTONE_BLOCK = register(blockWithItem("moonstone_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME)));
+	public static final DeferredBlock<SpectrumClusterBlock> MOONSTONE_CLUSTER = registerBlockWithItem("moonstone_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_CLUSTER, 15), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_MOONSTONE_BUD = registerBlockWithItem("large_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.LARGE_MOONSTONE_BUD, 12), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> MEDIUM_MOONSTONE_BUD = registerBlockWithItem("medium_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.MEDIUM_MOONSTONE_BUD, 9), SpectrumClusterBlock.GrowthStage.MEDIUM));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_MOONSTONE_BUD = registerBlockWithItem("small_moonstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.SNOW, SpectrumSoundTypes.SMALL_MOONSTONE_BUD, 6), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<Block> BUDDING_MOONSTONE = registerBlockWithItem("budding_moonstone", () -> new SpectrumBuddingBlock(gemstoneBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK).pushReaction(PushReaction.DESTROY).randomTicks(), SMALL_MOONSTONE_BUD.get(), MEDIUM_MOONSTONE_BUD.get(), LARGE_MOONSTONE_BUD.get(), MOONSTONE_CLUSTER.get(), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME));
+	public static final DeferredBlock<Block> MOONSTONE_BLOCK = registerBlockWithItem("moonstone_block", () -> new SpectrumGemstoneBlock(gemstoneBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_HIT, SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME));
 	
-	public static final DeferredBlock<Block> TOPAZ_POWDER_BLOCK = register(blockWithItem("topaz_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.CYAN.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_CYAN))));
-	public static final DeferredBlock<Block> AMETHYST_POWDER_BLOCK = register(blockWithItem("amethyst_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.MAGENTA.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_MAGENTA))));
-	public static final DeferredBlock<Block> CITRINE_POWDER_BLOCK = register(blockWithItem("citrine_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.YELLOW.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_YELLOW))));
-	public static final DeferredBlock<Block> ONYX_POWDER_BLOCK = register(blockWithItem("onyx_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.BLACK.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_BLACK))));
-	public static final DeferredBlock<Block> MOONSTONE_POWDER_BLOCK = register(blockWithItem("moonstone_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.WHITE.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SNOW))));
-	public static final DeferredBlock<Block> VEGETAL_BLOCK = register(blockWithItem("vegetal_block", () -> new FlammableBlock(settings(MapColor.GRASS, SoundType.FUNGUS, 2.0F).noOcclusion())));
+	public static final DeferredBlock<Block> TOPAZ_POWDER_BLOCK = registerBlockWithItem("topaz_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.CYAN.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_CYAN)));
+	public static final DeferredBlock<Block> AMETHYST_POWDER_BLOCK = registerBlockWithItem("amethyst_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.MAGENTA.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_MAGENTA)));
+	public static final DeferredBlock<Block> CITRINE_POWDER_BLOCK = registerBlockWithItem("citrine_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.YELLOW.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_YELLOW)));
+	public static final DeferredBlock<Block> ONYX_POWDER_BLOCK = registerBlockWithItem("onyx_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.BLACK.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_BLACK)));
+	public static final DeferredBlock<Block> MOONSTONE_POWDER_BLOCK = registerBlockWithItem("moonstone_powder_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.WHITE.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SNOW)));
+	public static final DeferredBlock<Block> VEGETAL_BLOCK = registerBlockWithItem("vegetal_block", () -> new FlammableBlock(settings(MapColor.GRASS, SoundType.FUNGUS, 2.0F).noOcclusion()));
 	
-	public static final DeferredBlock<Block> NEOLITH_BLOCK = register(blockWithItem("neolith_block", () -> new SpectrumDirectionalBlock(settings(MapColor.COLOR_PURPLE, SoundType.COPPER, 6.0F).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM).lightLevel(state -> 13).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
+	public static final DeferredBlock<Block> NEOLITH_BLOCK = registerBlockWithItem("neolith_block", () -> new SpectrumDirectionalBlock(settings(MapColor.COLOR_PURPLE, SoundType.COPPER, 6.0F).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM).lightLevel(state -> 13).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
 	// TODO: rename to shattered_bedrock_block
-	public static final DeferredBlock<Block> BEDROCK_DUST_BLOCK = register(blockWithItem("bedrock_dust_block", () -> new BlockWithTooltip(settings(MapColor.STONE, SoundType.STONE, 100.0F, 3600.0F).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM), Component.translatable("spectrum.tooltip.dragon_and_wither_immune")), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> BEDROCK_DUST_BLOCK = registerBlockWithItem("bedrock_dust_block", () -> new BlockWithTooltip(settings(MapColor.STONE, SoundType.STONE, 100.0F, 3600.0F).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM), Component.translatable("spectrum.tooltip.dragon_and_wither_immune")), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> BISMUTH_CLUSTER = register(blockWithItem("bismuth_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 8), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<BismuthBudBlock> LARGE_BISMUTH_BUD = register(blockWithItem("large_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 6).randomTicks(), SpectrumClusterBlock.GrowthStage.LARGE, (SpectrumClusterBlock) BISMUTH_CLUSTER.get()), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<BismuthBudBlock> SMALL_BISMUTH_BUD = register(blockWithItem("small_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 4).randomTicks(), SpectrumClusterBlock.GrowthStage.SMALL, (BismuthBudBlock) LARGE_BISMUTH_BUD.get()), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> BISMUTH_BLOCK = register(blockWithItem("bismuth_block", () -> new Block(gemstoneBlock(MapColor.WARPED_STEM, SoundType.CHAIN))));
-	public static final DeferredBlock<Block> BISMUTH_BRICKS = register(blockWithItem("bismuth_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BISMUTH_BLOCK.get()))));
+	public static final DeferredBlock<SpectrumClusterBlock> BISMUTH_CLUSTER = registerBlockWithItem("bismuth_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 8), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<BismuthBudBlock> LARGE_BISMUTH_BUD = registerBlockWithItem("large_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 6).randomTicks(), SpectrumClusterBlock.GrowthStage.LARGE, (SpectrumClusterBlock) BISMUTH_CLUSTER.get()), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<BismuthBudBlock> SMALL_BISMUTH_BUD = registerBlockWithItem("small_bismuth_bud", () -> new BismuthBudBlock(gemstone(MapColor.WARPED_STEM, SoundType.CHAIN, 4).randomTicks(), SpectrumClusterBlock.GrowthStage.SMALL, (BismuthBudBlock) LARGE_BISMUTH_BUD.get()), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> BISMUTH_BLOCK = registerBlockWithItem("bismuth_block", () -> new Block(gemstoneBlock(MapColor.WARPED_STEM, SoundType.CHAIN)));
+	public static final DeferredBlock<Block> BISMUTH_BRICKS = registerBlockWithItem("bismuth_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BISMUTH_BLOCK.get())));
 	
 	// DD BLOCKS
 	private static final float BLACKSLAG_HARDNESS = 5.0F;
@@ -214,278 +213,265 @@ public class SpectrumBlocks {
 		return settings(MapColor.COLOR_GRAY, blockSoundGroup, BLACKSLAG_HARDNESS, BLACKSLAG_RESISTANCE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<BlackslagBlock> BLACKSLAG = register(blockWithItem("blackslag", () -> new BlackslagBlock(blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> BLACKSLAG_STAIRS = register(blockWithItem("blackslag_stairs", () -> new StairBlock(BLACKSLAG.get().defaultBlockState(), blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> BLACKSLAG_SLAB = register(blockWithItem("blackslag_slab", () -> new SlabBlock(blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> BLACKSLAG_WALL = register(blockWithItem("blackslag_wall", () -> new WallBlock(blackslag(SoundType.DEEPSLATE))));
+	public static final DeferredBlock<BlackslagBlock> BLACKSLAG = registerBlockWithItem("blackslag", () -> new BlackslagBlock(blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> BLACKSLAG_STAIRS = registerBlockWithItem("blackslag_stairs", () -> new StairBlock(BLACKSLAG.get().defaultBlockState(), blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> BLACKSLAG_SLAB = registerBlockWithItem("blackslag_slab", () -> new SlabBlock(blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> BLACKSLAG_WALL = registerBlockWithItem("blackslag_wall", () -> new WallBlock(blackslag(SoundType.DEEPSLATE)));
 	
-	public static final DeferredBlock<Block> INFESTED_BLACKSLAG = register(blockWithItem("infested_blackslag", () -> new InfestedBlock(BLACKSLAG.get(), blackslag(SoundType.DEEPSLATE))));
+	public static final DeferredBlock<Block> INFESTED_BLACKSLAG = registerBlockWithItem("infested_blackslag", () -> new InfestedBlock(BLACKSLAG.get(), blackslag(SoundType.DEEPSLATE)));
 	
-	public static final DeferredBlock<Block> COBBLED_BLACKSLAG = register(blockWithItem("cobbled_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_STAIRS = register(blockWithItem("cobbled_blackslag_stairs", () -> new StairBlock(COBBLED_BLACKSLAG.get().defaultBlockState(), blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_SLAB = register(blockWithItem("cobbled_blackslag_slab", () -> new SlabBlock(blackslag(SoundType.DEEPSLATE))));
-	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_WALL = register(blockWithItem("cobbled_blackslag_wall", () -> new WallBlock(blackslag(SoundType.DEEPSLATE))));
+	public static final DeferredBlock<Block> COBBLED_BLACKSLAG = registerBlockWithItem("cobbled_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_STAIRS = registerBlockWithItem("cobbled_blackslag_stairs", () -> new StairBlock(COBBLED_BLACKSLAG.get().defaultBlockState(), blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_SLAB = registerBlockWithItem("cobbled_blackslag_slab", () -> new SlabBlock(blackslag(SoundType.DEEPSLATE)));
+	public static final DeferredBlock<Block> COBBLED_BLACKSLAG_WALL = registerBlockWithItem("cobbled_blackslag_wall", () -> new WallBlock(blackslag(SoundType.DEEPSLATE)));
 	
-	public static final DeferredBlock<Block> BLACKSLAG_TILES = register(blockWithItem("blackslag_tiles", () -> new Block(blackslag(SoundType.DEEPSLATE_TILES))));
-	public static final DeferredBlock<Block> BLACKSLAG_TILE_STAIRS = register(blockWithItem("blackslag_tile_stairs", () -> new StairBlock(BLACKSLAG_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get()))));
-	public static final DeferredBlock<Block> BLACKSLAG_TILE_SLAB = register(blockWithItem("blackslag_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get()))));
-	public static final DeferredBlock<Block> BLACKSLAG_TILE_WALL = register(blockWithItem("blackslag_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get()))));
-	public static final DeferredBlock<Block> CRACKED_BLACKSLAG_TILES = register(blockWithItem("cracked_blackslag_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get()))));
+	public static final DeferredBlock<Block> BLACKSLAG_TILES = registerBlockWithItem("blackslag_tiles", () -> new Block(blackslag(SoundType.DEEPSLATE_TILES)));
+	public static final DeferredBlock<Block> BLACKSLAG_TILE_STAIRS = registerBlockWithItem("blackslag_tile_stairs", () -> new StairBlock(BLACKSLAG_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get())));
+	public static final DeferredBlock<Block> BLACKSLAG_TILE_SLAB = registerBlockWithItem("blackslag_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get())));
+	public static final DeferredBlock<Block> BLACKSLAG_TILE_WALL = registerBlockWithItem("blackslag_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get())));
+	public static final DeferredBlock<Block> CRACKED_BLACKSLAG_TILES = registerBlockWithItem("cracked_blackslag_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_TILES.get())));
 	
-	public static final DeferredBlock<Block> BLACKSLAG_BRICKS = register(blockWithItem("blackslag_bricks", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS))));
-	public static final DeferredBlock<Block> BLACKSLAG_BRICK_STAIRS = register(blockWithItem("blackslag_brick_stairs", () -> new StairBlock(BLACKSLAG_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))));
-	public static final DeferredBlock<Block> BLACKSLAG_BRICK_SLAB = register(blockWithItem("blackslag_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))));
-	public static final DeferredBlock<Block> BLACKSLAG_BRICK_WALL = register(blockWithItem("blackslag_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))));
-	public static final DeferredBlock<Block> CRACKED_BLACKSLAG_BRICKS = register(blockWithItem("cracked_blackslag_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))));
+	public static final DeferredBlock<Block> BLACKSLAG_BRICKS = registerBlockWithItem("blackslag_bricks", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS)));
+	public static final DeferredBlock<Block> BLACKSLAG_BRICK_STAIRS = registerBlockWithItem("blackslag_brick_stairs", () -> new StairBlock(BLACKSLAG_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get())));
+	public static final DeferredBlock<Block> BLACKSLAG_BRICK_SLAB = registerBlockWithItem("blackslag_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get())));
+	public static final DeferredBlock<Block> BLACKSLAG_BRICK_WALL = registerBlockWithItem("blackslag_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get())));
+	public static final DeferredBlock<Block> CRACKED_BLACKSLAG_BRICKS = registerBlockWithItem("cracked_blackslag_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG = register(blockWithItem("polished_blackslag", () -> new Block(blackslag(SoundType.POLISHED_DEEPSLATE))));
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_STAIRS = register(blockWithItem("polished_blackslag_stairs", () -> new StairBlock(POLISHED_BLACKSLAG.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get()))));
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_SLAB = register(blockWithItem("polished_blackslag_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get()))));
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_WALL = register(blockWithItem("polished_blackslag_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get()))));
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_BUTTON = register(blockWithItem("polished_blackslag_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_BLACKSLAG, 5, BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).noCollission().strength(0.5F))));
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_PRESSURE_PLATE = register(blockWithItem("polished_blackslag_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_BLACKSLAG, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().noCollission().strength(0.5F))));
-	public static final DeferredBlock<Block> CHISELED_POLISHED_BLACKSLAG = register(blockWithItem("chiseled_polished_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS))));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG = registerBlockWithItem("polished_blackslag", () -> new Block(blackslag(SoundType.POLISHED_DEEPSLATE)));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_STAIRS = registerBlockWithItem("polished_blackslag_stairs", () -> new StairBlock(POLISHED_BLACKSLAG.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get())));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_SLAB = registerBlockWithItem("polished_blackslag_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get())));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_WALL = registerBlockWithItem("polished_blackslag_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BLACKSLAG.get())));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_BUTTON = registerBlockWithItem("polished_blackslag_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_BLACKSLAG, 5, BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).noCollission().strength(0.5F)));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_PRESSURE_PLATE = registerBlockWithItem("polished_blackslag_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_BLACKSLAG, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().noCollission().strength(0.5F)));
+	public static final DeferredBlock<Block> CHISELED_POLISHED_BLACKSLAG = registerBlockWithItem("chiseled_polished_blackslag", () -> new Block(blackslag(SoundType.DEEPSLATE_BRICKS)));
 	
-	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_PILLAR = register(blockWithItem("polished_blackslag_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get()))));
-	public static final DeferredBlock<GlazedTerracottaBlock> ANCIENT_CHISELED_POLISHED_BLACKSLAG = register(blockWithItem("ancient_chiseled_polished_blackslag", () -> new GlazedTerracottaBlock(blackslag(SoundType.DEEPSLATE_BRICKS))));
+	public static final DeferredBlock<Block> POLISHED_BLACKSLAG_PILLAR = registerBlockWithItem("polished_blackslag_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG_BRICKS.get())));
+	public static final DeferredBlock<GlazedTerracottaBlock> ANCIENT_CHISELED_POLISHED_BLACKSLAG = registerBlockWithItem("ancient_chiseled_polished_blackslag", () -> new GlazedTerracottaBlock(blackslag(SoundType.DEEPSLATE_BRICKS)));
 	
-	public static final DeferredBlock<Block> SHALE_CLAY = register(blockWithItem("shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, blackslag(SoundType.MUD_BRICKS))));
-	public static final DeferredBlock<Block> TILLED_SHALE_CLAY = register(blockWithItem("tilled_shale_clay", () -> new ImmutableFarmlandBlock(BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()), SHALE_CLAY.get().defaultBlockState())));
+	public static final DeferredBlock<Block> SHALE_CLAY = registerBlockWithItem("shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, blackslag(SoundType.MUD_BRICKS)));
+	public static final DeferredBlock<Block> TILLED_SHALE_CLAY = registerBlockWithItem("tilled_shale_clay", () -> new ImmutableFarmlandBlock(BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()), SHALE_CLAY.get().defaultBlockState()));
 	
-	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY = register(blockWithItem("polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY_STAIRS = register(blockWithItem("polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY_SLAB = register(blockWithItem("polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY = registerBlockWithItem("polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY_STAIRS = registerBlockWithItem("polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> POLISHED_SHALE_CLAY_SLAB = registerBlockWithItem("polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY = register(blockWithItem("exposed_polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY_STAIRS = register(blockWithItem("exposed_polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY_SLAB = register(blockWithItem("exposed_polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY = registerBlockWithItem("exposed_polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY_STAIRS = registerBlockWithItem("exposed_polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_POLISHED_SHALE_CLAY_SLAB = registerBlockWithItem("exposed_polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY = register(blockWithItem("weathered_polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY_STAIRS = register(blockWithItem("weathered_polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY_SLAB = register(blockWithItem("weathered_polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY = registerBlockWithItem("weathered_polished_shale_clay", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY_STAIRS = registerBlockWithItem("weathered_polished_shale_clay_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_POLISHED_SHALE_CLAY.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_POLISHED_SHALE_CLAY_SLAB = registerBlockWithItem("weathered_polished_shale_clay_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> SHALE_CLAY_BRICKS = register(blockWithItem("shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> SHALE_CLAY_BRICK_STAIRS = register(blockWithItem("shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> SHALE_CLAY_BRICK_SLAB = register(blockWithItem("shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> SHALE_CLAY_BRICKS = registerBlockWithItem("shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> SHALE_CLAY_BRICK_STAIRS = registerBlockWithItem("shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> SHALE_CLAY_BRICK_SLAB = registerBlockWithItem("shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICKS = register(blockWithItem("exposed_shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICK_STAIRS = register(blockWithItem("exposed_shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICK_SLAB = register(blockWithItem("exposed_shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICKS = registerBlockWithItem("exposed_shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICK_STAIRS = registerBlockWithItem("exposed_shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_BRICK_SLAB = registerBlockWithItem("exposed_shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICKS = register(blockWithItem("weathered_shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICK_STAIRS = register(blockWithItem("weathered_shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICK_SLAB = register(blockWithItem("weathered_shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICKS = registerBlockWithItem("weathered_shale_clay_bricks", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICK_STAIRS = registerBlockWithItem("weathered_shale_clay_brick_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_SHALE_CLAY_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_BRICK_SLAB = registerBlockWithItem("weathered_shale_clay_brick_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> SHALE_CLAY_TILES = register(blockWithItem("shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> SHALE_CLAY_TILE_STAIRS = register(blockWithItem("shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> SHALE_CLAY_TILE_SLAB = register(blockWithItem("shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> SHALE_CLAY_TILES = registerBlockWithItem("shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> SHALE_CLAY_TILE_STAIRS = registerBlockWithItem("shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.UNAFFECTED, SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> SHALE_CLAY_TILE_SLAB = registerBlockWithItem("shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.UNAFFECTED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILES = register(blockWithItem("exposed_shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILE_STAIRS = register(blockWithItem("exposed_shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILE_SLAB = register(blockWithItem("exposed_shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILES = registerBlockWithItem("exposed_shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILE_STAIRS = registerBlockWithItem("exposed_shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.EXPOSED, EXPOSED_SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> EXPOSED_SHALE_CLAY_TILE_SLAB = registerBlockWithItem("exposed_shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.EXPOSED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILES = register(blockWithItem("weathered_shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILE_STAIRS = register(blockWithItem("weathered_shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
-	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILE_SLAB = register(blockWithItem("weathered_shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILES = registerBlockWithItem("weathered_shale_clay_tiles", () -> new ShaleClayBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILE_STAIRS = registerBlockWithItem("weathered_shale_clay_tile_stairs", () -> new WeatheringStairsBlock(Weathering.WeatheringLevel.WEATHERED, WEATHERED_SHALE_CLAY_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
+	public static final DeferredBlock<Block> WEATHERED_SHALE_CLAY_TILE_SLAB = registerBlockWithItem("weathered_shale_clay_tile_slab", () -> new WeatheringSlabBlock(Weathering.WeatheringLevel.WEATHERED, BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> ROCK_CRYSTAL = register(blockWithItem("rock_crystal", () -> new Block(settings(MapColor.QUARTZ, SoundType.NETHER_BRICKS, 200F).requiresCorrectToolForDrops())));
+	public static final DeferredBlock<Block> ROCK_CRYSTAL = registerBlockWithItem("rock_crystal", () -> new Block(settings(MapColor.QUARTZ, SoundType.NETHER_BRICKS, 200F).requiresCorrectToolForDrops()));
 	
-	public static final DeferredBlock<Block> PYRITE = register(blockWithItem("pyrite", () -> new RotatedPillarBlock(settings(MapColor.TERRACOTTA_YELLOW, SoundType.CHAIN, 50.0F).requiresCorrectToolForDrops())));
+	public static final DeferredBlock<Block> PYRITE = registerBlockWithItem("pyrite", () -> new RotatedPillarBlock(settings(MapColor.TERRACOTTA_YELLOW, SoundType.CHAIN, 50.0F).requiresCorrectToolForDrops()));
 	
-	public static final DeferredBlock<Block> PYRITE_SLAB = register(blockWithItem("pyrite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_STAIRS = register(blockWithItem("pyrite_stairs", () -> new StairBlock(PYRITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_WALL = register(blockWithItem("pyrite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
+	public static final DeferredBlock<Block> PYRITE_SLAB = registerBlockWithItem("pyrite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_STAIRS = registerBlockWithItem("pyrite_stairs", () -> new StairBlock(PYRITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_WALL = registerBlockWithItem("pyrite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
 	
-	public static final DeferredBlock<Block> PYRITE_PILE = register(blockWithItem("pyrite_pile", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
+	public static final DeferredBlock<Block> PYRITE_PILE = registerBlockWithItem("pyrite_pile", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
 	
-	public static final DeferredBlock<Block> PYRITE_PLATING = register(blockWithItem("pyrite_plating", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_TUBING = register(blockWithItem("pyrite_tubing", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_RELIEF = register(blockWithItem("pyrite_relief", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_STACK = register(blockWithItem("pyrite_stack", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_PANELING = register(blockWithItem("pyrite_paneling", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_VENT = register(blockWithItem("pyrite_vent", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
+	public static final DeferredBlock<Block> PYRITE_PLATING = registerBlockWithItem("pyrite_plating", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_TUBING = registerBlockWithItem("pyrite_tubing", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_RELIEF = registerBlockWithItem("pyrite_relief", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_STACK = registerBlockWithItem("pyrite_stack", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_PANELING = registerBlockWithItem("pyrite_paneling", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_VENT = registerBlockWithItem("pyrite_vent", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
 	
-	public static final DeferredBlock<PyriteRipperBlock> PYRITE_RIPPER = register(blockWithItem("pyrite_ripper", () -> new PyriteRipperBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)))
-			);
-	public static final DeferredBlock<Block> PYRITE_PROJECTOR = register(blockWithItem("pyrite_projector", () -> new ProjectorBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()), "pyrite_projector_projection", 16, 14, 1.375F, 1F, 16F)));
+	public static final DeferredBlock<PyriteRipperBlock> PYRITE_RIPPER = registerBlockWithItem("pyrite_ripper", () -> new PyriteRipperBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)));
+	public static final DeferredBlock<Block> PYRITE_PROJECTOR = registerBlockWithItem("pyrite_projector", () -> new ProjectorBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()), "pyrite_projector_projection", 16, 14, 1.375F, 1F, 16F));
 	
-	public static final DeferredBlock<Block> PYRITE_TILES = register(blockWithItem("pyrite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> PYRITE_TILE_SLAB = register(blockWithItem("pyrite_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get()))));
-	public static final DeferredBlock<Block> PYRITE_TILE_STAIRS = register(blockWithItem("pyrite_tile_stairs", () -> new StairBlock(PYRITE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get()))));
-	public static final DeferredBlock<Block> PYRITE_TILE_WALL = register(blockWithItem("pyrite_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get()))));
+	public static final DeferredBlock<Block> PYRITE_TILES = registerBlockWithItem("pyrite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> PYRITE_TILE_SLAB = registerBlockWithItem("pyrite_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get())));
+	public static final DeferredBlock<Block> PYRITE_TILE_STAIRS = registerBlockWithItem("pyrite_tile_stairs", () -> new StairBlock(PYRITE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get())));
+	public static final DeferredBlock<Block> PYRITE_TILE_WALL = registerBlockWithItem("pyrite_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(PYRITE_TILES.get())));
 	
-	public static final DeferredBlock<Block> SPLINTERSPAWN_INFESTED_PYRITE = register(blockWithItem("splinterspawn_infested_pyrite", () -> new RotatedPillarSplinterspawnInfestedBlock(PYRITE.get(), BlockBehaviour.Properties.ofFullCopy(PYRITE.get()))));
-	public static final DeferredBlock<Block> SPLINTERSPAWN_INFESTED_SHALE_CLAY = register(blockWithItem("splinterspawn_infested_shale_clay", () -> new SplinterspawnInfestedBlock(SHALE_CLAY.get(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get()))));
+	public static final DeferredBlock<Block> SPLINTERSPAWN_INFESTED_PYRITE = registerBlockWithItem("splinterspawn_infested_pyrite", () -> new RotatedPillarSplinterspawnInfestedBlock(PYRITE.get(), BlockBehaviour.Properties.ofFullCopy(PYRITE.get())));
+	public static final DeferredBlock<Block> SPLINTERSPAWN_INFESTED_SHALE_CLAY = registerBlockWithItem("splinterspawn_infested_shale_clay", () -> new SplinterspawnInfestedBlock(SHALE_CLAY.get(), BlockBehaviour.Properties.ofFullCopy(SHALE_CLAY.get())));
 	
-	public static final DeferredBlock<Block> DRAGONBONE = register(blockWithItem("dragonbone", () -> new DragonboneBlock(BlockBehaviour.Properties.ofFullCopy(BONE_BLOCK).strength(-1.0F, 22.0F).pushReaction(PushReaction.BLOCK))));
-	public static final DeferredBlock<Block> CRACKED_DRAGONBONE = register(blockWithItem("cracked_dragonbone", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(BONE_BLOCK).strength(100.0F, 1200.0F).pushReaction(PushReaction.BLOCK)), () -> IS.of().component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION))));
+	public static final DeferredBlock<Block> DRAGONBONE = registerBlockWithItem("dragonbone", () -> new DragonboneBlock(BlockBehaviour.Properties.ofFullCopy(BONE_BLOCK).strength(-1.0F, 22.0F).pushReaction(PushReaction.BLOCK)));
+	public static final DeferredBlock<Block> CRACKED_DRAGONBONE = registerBlockWithItem("cracked_dragonbone", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(BONE_BLOCK).strength(100.0F, 1200.0F).pushReaction(PushReaction.BLOCK)), () -> IS.of().component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION)));
 	
-	public static final DeferredBlock<Block> POLISHED_BONE_ASH = register(blockWithItem("polished_bone_ash", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CRACKED_DRAGONBONE.get()).destroyTime(1500.0F).mapColor(MapColor.SNOW))));
-	public static final DeferredBlock<Block> POLISHED_BONE_ASH_STAIRS = register(blockWithItem("polished_bone_ash_stairs", () -> new StairBlock(POLISHED_BONE_ASH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
-	public static final DeferredBlock<Block> POLISHED_BONE_ASH_SLAB = register(blockWithItem("polished_bone_ash_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
-	public static final DeferredBlock<Block> POLISHED_BONE_ASH_WALL = register(blockWithItem("polished_bone_ash_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
+	public static final DeferredBlock<Block> POLISHED_BONE_ASH = registerBlockWithItem("polished_bone_ash", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CRACKED_DRAGONBONE.get()).destroyTime(1500.0F).mapColor(MapColor.SNOW)));
+	public static final DeferredBlock<Block> POLISHED_BONE_ASH_STAIRS = registerBlockWithItem("polished_bone_ash_stairs", () -> new StairBlock(POLISHED_BONE_ASH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
+	public static final DeferredBlock<Block> POLISHED_BONE_ASH_SLAB = registerBlockWithItem("polished_bone_ash_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
+	public static final DeferredBlock<Block> POLISHED_BONE_ASH_WALL = registerBlockWithItem("polished_bone_ash_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_BONE_ASH_PILLAR = register(blockWithItem("polished_bone_ash_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
+	public static final DeferredBlock<Block> POLISHED_BONE_ASH_PILLAR = registerBlockWithItem("polished_bone_ash_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
 	
-	public static final DeferredBlock<ShinglesBlock> BONE_ASH_SHINGLES = register(blockWithItem("bone_ash_shingles", () -> new ShinglesBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()).noOcclusion())));
+	public static final DeferredBlock<ShinglesBlock> BONE_ASH_SHINGLES = registerBlockWithItem("bone_ash_shingles", () -> new ShinglesBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()).noOcclusion()));
 	
-	public static final DeferredBlock<Block> BONE_ASH_BRICKS = register(blockWithItem("bone_ash_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_BRICK_STAIRS = register(blockWithItem("bone_ash_brick_stairs", () -> new StairBlock(BONE_ASH_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_BRICK_SLAB = register(blockWithItem("bone_ash_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_BRICK_WALL = register(blockWithItem("bone_ash_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get()))));
+	public static final DeferredBlock<Block> BONE_ASH_BRICKS = registerBlockWithItem("bone_ash_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
+	public static final DeferredBlock<Block> BONE_ASH_BRICK_STAIRS = registerBlockWithItem("bone_ash_brick_stairs", () -> new StairBlock(BONE_ASH_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get())));
+	public static final DeferredBlock<Block> BONE_ASH_BRICK_SLAB = registerBlockWithItem("bone_ash_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get())));
+	public static final DeferredBlock<Block> BONE_ASH_BRICK_WALL = registerBlockWithItem("bone_ash_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_BRICKS.get())));
 	
-	public static final DeferredBlock<Block> BONE_ASH_TILES = register(blockWithItem("bone_ash_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_TILE_STAIRS = register(blockWithItem("bone_ash_tile_stairs", () -> new StairBlock(BONE_ASH_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_TILE_SLAB = register(blockWithItem("bone_ash_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get()))));
-	public static final DeferredBlock<Block> BONE_ASH_TILE_WALL = register(blockWithItem("bone_ash_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get()))));
+	public static final DeferredBlock<Block> BONE_ASH_TILES = registerBlockWithItem("bone_ash_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BONE_ASH.get())));
+	public static final DeferredBlock<Block> BONE_ASH_TILE_STAIRS = registerBlockWithItem("bone_ash_tile_stairs", () -> new StairBlock(BONE_ASH_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get())));
+	public static final DeferredBlock<Block> BONE_ASH_TILE_SLAB = registerBlockWithItem("bone_ash_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get())));
+	public static final DeferredBlock<Block> BONE_ASH_TILE_WALL = registerBlockWithItem("bone_ash_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BONE_ASH_TILES.get())));
 	
-	public static final DeferredBlock<Block> SLUSH = register(blockWithItem("slush", () -> new SlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS))));
-	public static final DeferredBlock<Block> OVERGROWN_SLUSH = register(blockWithItem("overgrown_slush", () -> new OvergrownSlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS).randomTicks())));
-	public static final DeferredBlock<Block> TILLED_SLUSH = register(blockWithItem("tilled_slush", () -> new TilledSlushBlock(BlockBehaviour.Properties.ofFullCopy(SLUSH.get()), SLUSH.get().defaultBlockState())));
+	public static final DeferredBlock<Block> SLUSH = registerBlockWithItem("slush", () -> new SlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS)));
+	public static final DeferredBlock<Block> OVERGROWN_SLUSH = registerBlockWithItem("overgrown_slush", () -> new OvergrownSlushBlock(blackslag(SoundType.MUDDY_MANGROVE_ROOTS).randomTicks()));
+	public static final DeferredBlock<Block> TILLED_SLUSH = registerBlockWithItem("tilled_slush", () -> new TilledSlushBlock(BlockBehaviour.Properties.ofFullCopy(SLUSH.get()), SLUSH.get().defaultBlockState()));
 	
-	public static final DeferredBlock<Block> BLACK_MATERIA = register(blockWithItem("black_materia", () -> new BlackMateriaBlock(settings(MapColor.TERRACOTTA_BLACK, SoundType.SAND, 0.0F).instrument(NoteBlockInstrument.SNARE).randomTicks())));
-	public static final DeferredBlock<Block> BLACK_SLUDGE = register(blockWithItem("black_sludge", () -> new Block(settings(MapColor.TERRACOTTA_BLACK, SoundType.SAND, 0.5F).instrument(NoteBlockInstrument.SNARE))));
+	public static final DeferredBlock<Block> BLACK_MATERIA = registerBlockWithItem("black_materia", () -> new BlackMateriaBlock(settings(MapColor.TERRACOTTA_BLACK, SoundType.SAND, 0.0F).instrument(NoteBlockInstrument.SNARE).randomTicks()));
+	public static final DeferredBlock<Block> BLACK_SLUDGE = registerBlockWithItem("black_sludge", () -> new Block(settings(MapColor.TERRACOTTA_BLACK, SoundType.SAND, 0.5F).instrument(NoteBlockInstrument.SNARE)));
 	
-	public static final DeferredBlock<Block> SAG_LEAF = register(block("sag_leaf", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> SAG_BUBBLE = register(block("sag_bubble", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> SMALL_SAG_BUBBLE = register(block("small_sag_bubble", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK))));
+	public static final DeferredBlock<Block> SAG_LEAF = REGISTRAR.register("sag_leaf", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> SAG_BUBBLE = REGISTRAR.register("sag_bubble", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> SMALL_SAG_BUBBLE = REGISTRAR.register("small_sag_bubble", () -> new BlackSludgePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS).mapColor(MapColor.TERRACOTTA_BLACK)));
 	
-	public static final DeferredBlock<PrimordialFireBlock> PRIMORDIAL_FIRE = register(block("primordial_fire", () -> new PrimordialFireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FIRE).mapColor(MapColor.COLOR_PURPLE).lightLevel((state) -> 10))));
-	public static final DeferredBlock<Block> PRIMORDIAL_WALL_TORCH = register(block("primordial_wall_torch", () -> new WallTorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(SOUL_WALL_TORCH).lightLevel(s -> 13))));
-	public static final DeferredBlock<TorchBlock> PRIMORDIAL_TORCH = register(blockWithItem("primordial_torch", () -> new TorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(SOUL_TORCH).lightLevel(s -> 13)), block -> new StandingAndWallBlockItem(block, PRIMORDIAL_WALL_TORCH.get(), IS.of(), Direction.DOWN)));
+	public static final DeferredBlock<PrimordialFireBlock> PRIMORDIAL_FIRE = REGISTRAR.register("primordial_fire", () -> new PrimordialFireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FIRE).mapColor(MapColor.COLOR_PURPLE).lightLevel((state) -> 10)));
+	public static final DeferredBlock<Block> PRIMORDIAL_WALL_TORCH = REGISTRAR.register("primordial_wall_torch", () -> new WallTorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(SOUL_WALL_TORCH).lightLevel(s -> 13)));
+	public static final DeferredBlock<TorchBlock> PRIMORDIAL_TORCH = registerBlockWithItem("primordial_torch", () -> new TorchBlock(SpectrumParticleTypes.PRIMORDIAL_FLAME, BlockBehaviour.Properties.ofFullCopy(SOUL_TORCH).lightLevel(s -> 13)), block -> new StandingAndWallBlockItem(block, PRIMORDIAL_WALL_TORCH.get(), IS.of(), Direction.DOWN));
 	
-	public static final DeferredBlock<PrimordialCampfireBlock> PRIMORDIAL_CAMPFIRE = register(blockWithItem("primordial_campfire", () -> new PrimordialCampfireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion().ignitedByLava())));
-	public static final DeferredBlock<PrimordialBrazierBlock> PRIMORDIAL_BRAZIER = register(blockWithItem("primordial_brazier", () -> new PrimordialBrazierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(2.0F).sound(SoundType.METAL).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion())));
+	public static final DeferredBlock<PrimordialCampfireBlock> PRIMORDIAL_CAMPFIRE = registerBlockWithItem("primordial_campfire", () -> new PrimordialCampfireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion().ignitedByLava()));
+	public static final DeferredBlock<PrimordialBrazierBlock> PRIMORDIAL_BRAZIER = registerBlockWithItem("primordial_brazier", () -> new PrimordialBrazierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(2.0F).sound(SoundType.METAL).lightLevel(value -> value.getValue(BlockStateProperties.LIT) ? 15 : 0).noOcclusion()));
 	
-	public static <T extends Block> BlockRegistrar<T> moonstoneChiseled(BlockRegistrar<T> registrar, ResourceLocation capTexture) {
-		return registrar;
-	}
+	public static final DeferredBlock<Block> SMOOTH_BASALT_STAIRS = registerBlockWithItem("smooth_basalt_stairs", () -> new StairBlock(BASALT.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT)));
+	public static final DeferredBlock<Block> SMOOTH_BASALT_SLAB = registerBlockWithItem("smooth_basalt_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT)));
+	public static final DeferredBlock<Block> SMOOTH_BASALT_WALL = registerBlockWithItem("smooth_basalt_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT)));
 	
-	public static final DeferredBlock<Block> SMOOTH_BASALT_STAIRS = register(blockWithItem("smooth_basalt_stairs", () -> new StairBlock(BASALT.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT))));
-	public static final DeferredBlock<Block> SMOOTH_BASALT_SLAB = register(blockWithItem("smooth_basalt_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT))));
-	public static final DeferredBlock<Block> SMOOTH_BASALT_WALL = register(blockWithItem("smooth_basalt_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT))));
+	public static final DeferredBlock<Block> POLISHED_BASALT = registerBlockWithItem("polished_basalt", () -> new Block(settings(MapColor.COLOR_BLACK, SoundType.BASALT, 2.0F, 5.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()));
+	public static final DeferredBlock<Block> POLISHED_BASALT_STAIRS = registerBlockWithItem("polished_basalt_stairs", () -> new StairBlock(POLISHED_BASALT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> POLISHED_BASALT_SLAB = registerBlockWithItem("polished_basalt_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> POLISHED_BASALT_WALL = registerBlockWithItem("polished_basalt_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> POLISHED_BASALT_BUTTON = registerBlockWithItem("polished_basalt_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_BASALT, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> POLISHED_BASALT_PRESSURE_PLATE = registerBlockWithItem("polished_basalt_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_BASALT, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_BASALT = registerBlockWithItem("chiseled_polished_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_BASALT = register(blockWithItem("polished_basalt", () -> new Block(settings(MapColor.COLOR_BLACK, SoundType.BASALT, 2.0F, 5.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops())));
-	public static final DeferredBlock<Block> POLISHED_BASALT_STAIRS = register(blockWithItem("polished_basalt_stairs", () -> new StairBlock(POLISHED_BASALT.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> POLISHED_BASALT_SLAB = register(blockWithItem("polished_basalt_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> POLISHED_BASALT_WALL = register(blockWithItem("polished_basalt_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> POLISHED_BASALT_BUTTON = register(blockWithItem("polished_basalt_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_BASALT, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> POLISHED_BASALT_PRESSURE_PLATE = register(blockWithItem("polished_basalt_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_BASALT, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_BASALT = register(blockWithItem("chiseled_polished_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
+	public static final DeferredBlock<Block> POLISHED_BASALT_PILLAR = registerBlockWithItem("polished_basalt_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_BASALT_PILLAR = register(blockWithItem("polished_basalt_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
+	public static final DeferredBlock<CardinalFacingBlock> POLISHED_BASALT_CREST = registerBlockWithItem("polished_basalt_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> NOTCHED_POLISHED_BASALT = registerBlockWithItem("notched_polished_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
 	
-	public static final DeferredBlock<CardinalFacingBlock> POLISHED_BASALT_CREST = register(blockWithItem("polished_basalt_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> NOTCHED_POLISHED_BASALT = register(blockWithItem("notched_polished_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
+	public static final DeferredBlock<Block> BASALT_BRICKS = registerBlockWithItem("basalt_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> BASALT_BRICK_STAIRS = registerBlockWithItem("basalt_brick_stairs", () -> new StairBlock(BASALT_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get())));
+	public static final DeferredBlock<Block> BASALT_BRICK_SLAB = registerBlockWithItem("basalt_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get())));
+	public static final DeferredBlock<Block> BASALT_BRICK_WALL = registerBlockWithItem("basalt_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get())));
+	public static final DeferredBlock<Block> CRACKED_BASALT_BRICKS = registerBlockWithItem("cracked_basalt_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get())));
 	
-	public static final DeferredBlock<Block> BASALT_BRICKS = register(blockWithItem("basalt_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> BASALT_BRICK_STAIRS = register(blockWithItem("basalt_brick_stairs", () -> new StairBlock(BASALT_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()))));
-	public static final DeferredBlock<Block> BASALT_BRICK_SLAB = register(blockWithItem("basalt_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()))));
-	public static final DeferredBlock<Block> BASALT_BRICK_WALL = register(blockWithItem("basalt_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()))));
-	public static final DeferredBlock<Block> CRACKED_BASALT_BRICKS = register(blockWithItem("cracked_basalt_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()))));
+	public static final DeferredBlock<Block> BASALT_TILES = registerBlockWithItem("basalt_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get())));
+	public static final DeferredBlock<Block> BASALT_TILE_STAIRS = registerBlockWithItem("basalt_tile_stairs", () -> new StairBlock(BASALT_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get())));
+	public static final DeferredBlock<Block> BASALT_TILE_SLAB = registerBlockWithItem("basalt_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get())));
+	public static final DeferredBlock<Block> BASALT_TILE_WALL = registerBlockWithItem("basalt_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get())));
+	public static final DeferredBlock<Block> CRACKED_BASALT_TILES = registerBlockWithItem("cracked_basalt_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get())));
 	
-	public static final DeferredBlock<Block> BASALT_TILES = register(blockWithItem("basalt_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()))));
-	public static final DeferredBlock<Block> BASALT_TILE_STAIRS = register(blockWithItem("basalt_tile_stairs", () -> new StairBlock(BASALT_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get()))));
-	public static final DeferredBlock<Block> BASALT_TILE_SLAB = register(blockWithItem("basalt_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get()))));
-	public static final DeferredBlock<Block> BASALT_TILE_WALL = register(blockWithItem("basalt_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get()))));
-	public static final DeferredBlock<Block> CRACKED_BASALT_TILES = register(blockWithItem("cracked_basalt_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_TILES.get()))));
+	public static final DeferredBlock<Block> TOPAZ_CHISELED_BASALT = registerBlockWithItem("topaz_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s4 -> 6)));
+	public static final DeferredBlock<Block> AMETHYST_CHISELED_BASALT = registerBlockWithItem("amethyst_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s3 -> 5)));
+	public static final DeferredBlock<Block> CITRINE_CHISELED_BASALT = registerBlockWithItem("citrine_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s2 -> 7)));
+	public static final DeferredBlock<Block> ONYX_CHISELED_BASALT = registerBlockWithItem("onyx_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s1 -> 3)));
+	public static final DeferredBlock<Block> MOONSTONE_CHISELED_BASALT = registerBlockWithItem("moonstone_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12)));
 	
-	public static final DeferredBlock<Block> TOPAZ_CHISELED_BASALT = register(blockWithItem("topaz_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s4 -> 6))));
-	public static final DeferredBlock<Block> AMETHYST_CHISELED_BASALT = register(blockWithItem("amethyst_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s3 -> 5))));
-	public static final DeferredBlock<Block> CITRINE_CHISELED_BASALT = register(blockWithItem("citrine_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s2 -> 7))));
-	public static final DeferredBlock<Block> ONYX_CHISELED_BASALT = register(blockWithItem("onyx_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s1 -> 3))));
-	public static final DeferredBlock<Block> MOONSTONE_CHISELED_BASALT = register(blockWithItem("moonstone_chiseled_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12))));
+	public static final DeferredBlock<Block> CALCITE_STAIRS = registerBlockWithItem("calcite_stairs", () -> new StairBlock(CALCITE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE)));
+	public static final DeferredBlock<Block> CALCITE_SLAB = registerBlockWithItem("calcite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE)));
+	public static final DeferredBlock<Block> CALCITE_WALL = registerBlockWithItem("calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE)));
 	
-	public static final DeferredBlock<Block> CALCITE_STAIRS = register(blockWithItem("calcite_stairs", () -> new StairBlock(CALCITE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE))));
-	public static final DeferredBlock<Block> CALCITE_SLAB = register(blockWithItem("calcite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE))));
-	public static final DeferredBlock<Block> CALCITE_WALL = register(blockWithItem("calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE))));
+	public static final DeferredBlock<Block> POLISHED_CALCITE = registerBlockWithItem("polished_calcite", () -> new Block(settings(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE, 2.0F, 5.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_STAIRS = registerBlockWithItem("polished_calcite_stairs", () -> new StairBlock(POLISHED_CALCITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_SLAB = registerBlockWithItem("polished_calcite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_WALL = registerBlockWithItem("polished_calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_BUTTON = registerBlockWithItem("polished_calcite_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_PRESSURE_PLATE = registerBlockWithItem("polished_calcite_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_CALCITE = registerBlockWithItem("chiseled_polished_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_CALCITE = register(blockWithItem("polished_calcite", () -> new Block(settings(MapColor.TERRACOTTA_WHITE, SoundType.CALCITE, 2.0F, 5.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops())));
-	public static final DeferredBlock<Block> POLISHED_CALCITE_STAIRS = register(blockWithItem("polished_calcite_stairs", () -> new StairBlock(POLISHED_CALCITE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> POLISHED_CALCITE_SLAB = register(blockWithItem("polished_calcite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> POLISHED_CALCITE_WALL = register(blockWithItem("polished_calcite_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> POLISHED_CALCITE_BUTTON = register(blockWithItem("polished_calcite_button", () -> new ButtonBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, 5, BlockBehaviour.Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> POLISHED_CALCITE_PRESSURE_PLATE = register(blockWithItem("polished_calcite_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.POLISHED_CALCITE, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).forceSolidOn().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<GlazedTerracottaBlock> CHISELED_POLISHED_CALCITE = register(blockWithItem("chiseled_polished_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
+	public static final DeferredBlock<Block> POLISHED_CALCITE_PILLAR = registerBlockWithItem("polished_calcite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
 	
-	public static final DeferredBlock<Block> POLISHED_CALCITE_PILLAR = register(blockWithItem("polished_calcite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
+	public static final DeferredBlock<CardinalFacingBlock> POLISHED_CALCITE_CREST = registerBlockWithItem("polished_calcite_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> NOTCHED_POLISHED_CALCITE = registerBlockWithItem("notched_polished_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
 	
-	public static final DeferredBlock<CardinalFacingBlock> POLISHED_CALCITE_CREST = register(blockWithItem("polished_calcite_crest", () -> new CardinalFacingBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> NOTCHED_POLISHED_CALCITE = register(blockWithItem("notched_polished_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
+	public static final DeferredBlock<Block> CALCITE_BRICKS = registerBlockWithItem("calcite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> CALCITE_BRICK_STAIRS = registerBlockWithItem("calcite_brick_stairs", () -> new StairBlock(CALCITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get())));
+	public static final DeferredBlock<Block> CALCITE_BRICK_SLAB = registerBlockWithItem("calcite_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get())));
+	public static final DeferredBlock<Block> CALCITE_BRICK_WALL = registerBlockWithItem("calcite_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get())));
+	public static final DeferredBlock<Block> CRACKED_CALCITE_BRICKS = registerBlockWithItem("cracked_calcite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get())));
 	
-	public static final DeferredBlock<Block> CALCITE_BRICKS = register(blockWithItem("calcite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> CALCITE_BRICK_STAIRS = register(blockWithItem("calcite_brick_stairs", () -> new StairBlock(CALCITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()))));
-	public static final DeferredBlock<Block> CALCITE_BRICK_SLAB = register(blockWithItem("calcite_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()))));
-	public static final DeferredBlock<Block> CALCITE_BRICK_WALL = register(blockWithItem("calcite_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()))));
-	public static final DeferredBlock<Block> CRACKED_CALCITE_BRICKS = register(blockWithItem("cracked_calcite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()))));
+	public static final DeferredBlock<Block> CALCITE_TILES = registerBlockWithItem("calcite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get())));
+	public static final DeferredBlock<Block> CALCITE_TILE_STAIRS = registerBlockWithItem("calcite_tile_stairs", () -> new StairBlock(CALCITE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get())));
+	public static final DeferredBlock<Block> CALCITE_TILE_SLAB = registerBlockWithItem("calcite_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get())));
+	public static final DeferredBlock<Block> CALCITE_TILE_WALL = registerBlockWithItem("calcite_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get())));
+	public static final DeferredBlock<Block> CRACKED_CALCITE_TILES = registerBlockWithItem("cracked_calcite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get())));
 	
-	public static final DeferredBlock<Block> CALCITE_TILES = register(blockWithItem("calcite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CALCITE.get()))));
-	public static final DeferredBlock<Block> CALCITE_TILE_STAIRS = register(blockWithItem("calcite_tile_stairs", () -> new StairBlock(CALCITE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get()))));
-	public static final DeferredBlock<Block> CALCITE_TILE_SLAB = register(blockWithItem("calcite_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get()))));
-	public static final DeferredBlock<Block> CALCITE_TILE_WALL = register(blockWithItem("calcite_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get()))));
-	public static final DeferredBlock<Block> CRACKED_CALCITE_TILES = register(blockWithItem("cracked_calcite_tiles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_TILES.get()))));
+	public static final DeferredBlock<Block> TOPAZ_CHISELED_CALCITE = registerBlockWithItem("topaz_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s5 -> 6)));
+	public static final DeferredBlock<Block> AMETHYST_CHISELED_CALCITE = registerBlockWithItem("amethyst_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s4 -> 5)));
+	public static final DeferredBlock<Block> CITRINE_CHISELED_CALCITE = registerBlockWithItem("citrine_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s3 -> 7)));
+	public static final DeferredBlock<Block> ONYX_CHISELED_CALCITE = registerBlockWithItem("onyx_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s2 -> 3)));
+	public static final DeferredBlock<Block> MOONSTONE_CHISELED_CALCITE = registerBlockWithItem("moonstone_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s1 -> 12)));
 	
-	public static final DeferredBlock<Block> TOPAZ_CHISELED_CALCITE = register(blockWithItem("topaz_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s5 -> 6))));
-	public static final DeferredBlock<Block> AMETHYST_CHISELED_CALCITE = register(blockWithItem("amethyst_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s4 -> 5))));
-	public static final DeferredBlock<Block> CITRINE_CHISELED_CALCITE = register(blockWithItem("citrine_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s3 -> 7))));
-	public static final DeferredBlock<Block> ONYX_CHISELED_CALCITE = register(blockWithItem("onyx_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s2 -> 3))));
-	public static final DeferredBlock<Block> MOONSTONE_CHISELED_CALCITE = register(blockWithItem("moonstone_chiseled_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s1 -> 12))));
+	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_CALCITE = registerBlockWithItem("onyx_engraved_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)));
 	
-	//public static final DeferredBlock<Block> TOPAZ_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
-	//public static final DeferredBlock<Block> AMETHYST_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
-	//public static final DeferredBlock<Block> CITRINE_ENGRAVED_CALCITE = register(simple(blockWithItem("onyx_engraved_calcite", () -> new Block(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3)))));
-	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_CALCITE = register(blockWithItem("onyx_engraved_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 3))));
+	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_CALCITE = registerBlockWithItem("moonstone_engraved_calcite", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 12)));
 	
-	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_CALCITE = register(moonstoneChiseled(blockWithItem("moonstone_engraved_calcite", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.CALCITE_CAP));
+	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_BASALT = registerBlockWithItem("onyx_engraved_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)));
+	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_BASALT = registerBlockWithItem("moonstone_engraved_basalt", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12)));
 	
-	//public static final DeferredBlock<Block> TOPAZ_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
-	//public static final DeferredBlock<Block> AMETHYST_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
-	//public static final DeferredBlock<Block> CITRINE_ENGRAVED_BASALT = register(simple(blockWithItem("onyx_engraved_basalt", () -> new Block(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3)))));
-	public static final DeferredBlock<GlazedTerracottaBlock> ONYX_ENGRAVED_BASALT = register(blockWithItem("onyx_engraved_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 3))));
-	public static final DeferredBlock<Block> MOONSTONE_ENGRAVED_BASALT = register(moonstoneChiseled(blockWithItem("moonstone_engraved_basalt", () -> new SpectrumCounterDirectionalPlacedBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 12))), SpectrumTextures.BASALT_CAP));
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_CALCITE = registerBlockWithItem("white_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_CALCITE = registerBlockWithItem("light_gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_CALCITE = registerBlockWithItem("gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_CALCITE = registerBlockWithItem("black_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_CALCITE = registerBlockWithItem("brown_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_CALCITE = registerBlockWithItem("red_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_CALCITE = registerBlockWithItem("orange_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_CALCITE = registerBlockWithItem("yellow_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_CALCITE = registerBlockWithItem("lime_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_CALCITE = registerBlockWithItem("green_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_CALCITE = registerBlockWithItem("cyan_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_CALCITE = registerBlockWithItem("light_blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_CALCITE = registerBlockWithItem("blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_CALCITE = registerBlockWithItem("purple_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_CALCITE = registerBlockWithItem("magenta_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_CALCITE = registerBlockWithItem("pink_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
 	
-	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_CALCITE = register(blockWithItem("white_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_CALCITE = register(blockWithItem("light_gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_CALCITE = register(blockWithItem("gray_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_CALCITE = register(blockWithItem("black_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_CALCITE = register(blockWithItem("brown_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_CALCITE = register(blockWithItem("red_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_CALCITE = register(blockWithItem("orange_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_CALCITE = register(blockWithItem("yellow_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_CALCITE = register(blockWithItem("lime_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_CALCITE = register(blockWithItem("green_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_CALCITE = register(blockWithItem("cyan_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_CALCITE = register(blockWithItem("light_blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_CALCITE = register(blockWithItem("blue_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_CALCITE = register(blockWithItem("purple_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_CALCITE = register(blockWithItem("magenta_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_CALCITE = register(blockWithItem("pink_symbolic_calcite", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(CALCITE_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	
-	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_BASALT = register(blockWithItem("white_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_BASALT = register(blockWithItem("light_gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_BASALT = register(blockWithItem("gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_BASALT = register(blockWithItem("black_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_BASALT = register(blockWithItem("brown_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_BASALT = register(blockWithItem("red_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_BASALT = register(blockWithItem("orange_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_BASALT = register(blockWithItem("yellow_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_BASALT = register(blockWithItem("lime_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_BASALT = register(blockWithItem("green_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_BASALT = register(blockWithItem("cyan_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_BASALT = register(blockWithItem("light_blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_BASALT = register(blockWithItem("blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_BASALT = register(blockWithItem("purple_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_BASALT = register(blockWithItem("magenta_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_BASALT = register(blockWithItem("pink_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion())));
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_SYMBOLIC_BASALT = registerBlockWithItem("white_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_SYMBOLIC_BASALT = registerBlockWithItem("light_gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_SYMBOLIC_BASALT = registerBlockWithItem("gray_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_SYMBOLIC_BASALT = registerBlockWithItem("black_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_SYMBOLIC_BASALT = registerBlockWithItem("brown_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_SYMBOLIC_BASALT = registerBlockWithItem("red_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_SYMBOLIC_BASALT = registerBlockWithItem("orange_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_SYMBOLIC_BASALT = registerBlockWithItem("yellow_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_SYMBOLIC_BASALT = registerBlockWithItem("lime_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_SYMBOLIC_BASALT = registerBlockWithItem("green_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_SYMBOLIC_BASALT = registerBlockWithItem("cyan_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_SYMBOLIC_BASALT = registerBlockWithItem("light_blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_SYMBOLIC_BASALT = registerBlockWithItem("blue_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_SYMBOLIC_BASALT = registerBlockWithItem("purple_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_SYMBOLIC_BASALT = registerBlockWithItem("magenta_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_SYMBOLIC_BASALT = registerBlockWithItem("pink_symbolic_basalt", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(BASALT_BRICKS.get()).lightLevel(s -> 7).noOcclusion()));
 	
 	public static DeferredBlock<Block> registerGemstoneLight(String name, DeferredBlock<Block> gemBlock, DeferredBlock<Block> baseBlock, ResourceLocation capTexture, InkColor color) {
-		BlockRegistrar<Block> registrar = blockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(baseBlock.get()).lightLevel(s -> 15).noOcclusion().forceSolidOn()));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(baseBlock.get()).lightLevel(s -> 15).noOcclusion().forceSolidOn()));
 	}
 	
 	public static DeferredBlock<Block> registerGemstoneLight(String name, Block gemBlock, DeferredBlock<Block> baseBlock, ResourceLocation capTexture, InkColor color) {
-		BlockRegistrar<Block> registrar = blockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(baseBlock.get()).lightLevel(s -> 15).noOcclusion().forceSolidOn()));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(baseBlock.get()).lightLevel(s -> 15).noOcclusion().forceSolidOn()));
 	}
 	
 	public static final DeferredBlock<Block> TOPAZ_BASALT_LIGHT = registerGemstoneLight("topaz_basalt_light", TOPAZ_BLOCK, POLISHED_BASALT, SpectrumTextures.BASALT_CAP, InkColors.CYAN);
@@ -504,148 +490,144 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.ofFullCopy(GLASS).sound(soundGroup).mapColor(mapColor);
 	}
 	
-	public static final DeferredBlock<GemstoneGlassBlock> TOPAZ_GLASS = register(blockWithItem("topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
-	public static final DeferredBlock<Block> AMETHYST_GLASS = register(blockWithItem("amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
-	public static final DeferredBlock<Block> CITRINE_GLASS = register(blockWithItem("citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
-	public static final DeferredBlock<Block> ONYX_GLASS = register(blockWithItem("onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK)));
-	public static final DeferredBlock<Block> MOONSTONE_GLASS = register(blockWithItem("moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE)));
-	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS = register(blockWithItem("chiseled_topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
-	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS = register(blockWithItem("chiseled_amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
-	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS = register(blockWithItem("chiseled_citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
-	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS = register(blockWithItem("chiseled_onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK)));
-	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS = register(blockWithItem("chiseled_moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE)));
-	public static final DeferredBlock<Block> RADIANT_GLASS = register(blockWithItem("radiant_glass", () -> new RadiantGlassBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12))));
+	public static final DeferredBlock<GemstoneGlassBlock> TOPAZ_GLASS = registerBlockWithItem("topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN));
+	public static final DeferredBlock<Block> AMETHYST_GLASS = registerBlockWithItem("amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA));
+	public static final DeferredBlock<Block> CITRINE_GLASS = registerBlockWithItem("citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW));
+	public static final DeferredBlock<Block> ONYX_GLASS = registerBlockWithItem("onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK));
+	public static final DeferredBlock<Block> MOONSTONE_GLASS = registerBlockWithItem("moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS = registerBlockWithItem("chiseled_topaz_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS = registerBlockWithItem("chiseled_amethyst_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA));
+	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS = registerBlockWithItem("chiseled_citrine_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW));
+	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS = registerBlockWithItem("chiseled_onyx_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK), BuiltinGemstoneColor.BLACK));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS = registerBlockWithItem("chiseled_moonstone_glass", () -> new GemstoneGlassBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW), BuiltinGemstoneColor.WHITE));
+	public static final DeferredBlock<Block> RADIANT_GLASS = registerBlockWithItem("radiant_glass", () -> new RadiantGlassBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12)));
 	
-	public static final DeferredBlock<Block> TOPAZ_GLASS_PANE = register(blockWithItem("topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN))));
-	public static final DeferredBlock<Block> AMETHYST_GLASS_PANE = register(blockWithItem("amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA))));
-	public static final DeferredBlock<Block> CITRINE_GLASS_PANE = register(blockWithItem("citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW))));
-	public static final DeferredBlock<Block> ONYX_GLASS_PANE = register(blockWithItem("onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK))));
-	public static final DeferredBlock<Block> MOONSTONE_GLASS_PANE = register(blockWithItem("moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW))));
-	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS_PANE = register(blockWithItem("chiseled_topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN))));
-	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS_PANE = register(blockWithItem("chiseled_amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA))));
-	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS_PANE = register(blockWithItem("chiseled_citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW))));
-	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS_PANE = register(blockWithItem("chiseled_onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK))));
-	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS_PANE = register(blockWithItem("chiseled_moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW))));
-	public static final DeferredBlock<Block> RADIANT_GLASS_PANE = register(blockWithItem("radiant_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12))));
+	public static final DeferredBlock<Block> TOPAZ_GLASS_PANE = registerBlockWithItem("topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN)));
+	public static final DeferredBlock<Block> AMETHYST_GLASS_PANE = registerBlockWithItem("amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA)));
+	public static final DeferredBlock<Block> CITRINE_GLASS_PANE = registerBlockWithItem("citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW)));
+	public static final DeferredBlock<Block> ONYX_GLASS_PANE = registerBlockWithItem("onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK)));
+	public static final DeferredBlock<Block> MOONSTONE_GLASS_PANE = registerBlockWithItem("moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW)));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ_GLASS_PANE = registerBlockWithItem("chiseled_topaz_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.TOPAZ_CLUSTER, MapColor.COLOR_CYAN)));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST_GLASS_PANE = registerBlockWithItem("chiseled_amethyst_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.AMETHYST_CLUSTER, MapColor.COLOR_MAGENTA)));
+	public static final DeferredBlock<Block> CHISELED_CITRINE_GLASS_PANE = registerBlockWithItem("chiseled_citrine_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.CITRINE_CLUSTER, MapColor.COLOR_YELLOW)));
+	public static final DeferredBlock<Block> CHISELED_ONYX_GLASS_PANE = registerBlockWithItem("chiseled_onyx_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.ONYX_CLUSTER, MapColor.COLOR_BLACK)));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE_GLASS_PANE = registerBlockWithItem("chiseled_moonstone_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SpectrumSoundTypes.MOONSTONE_CLUSTER, MapColor.SNOW)));
+	public static final DeferredBlock<Block> RADIANT_GLASS_PANE = registerBlockWithItem("radiant_glass_pane", () -> new IronBarsBlock(gemstoneGlass(SoundType.GLASS, MapColor.SAND).lightLevel(value -> 12)));
 	
-	public static final DeferredBlock<Block> ETHEREAL_PLATFORM = register(blockWithItem("ethereal_platform", () -> new EtherealPlatformBlock(gemstoneGlass(SoundType.AMETHYST, MapColor.NONE).pushReaction(PushReaction.NORMAL))));
-	public static final DeferredBlock<Block> UNIVERSE_SPYHOLE = register(blockWithItem("universe_spyhole", () -> new TransparentBlock(settings(MapColor.NONE, SpectrumSoundTypes.CITRINE_BLOCK, 1.5F).requiresCorrectToolForDrops().isViewBlocking(SpectrumBlocks::never))));
+	public static final DeferredBlock<Block> ETHEREAL_PLATFORM = registerBlockWithItem("ethereal_platform", () -> new EtherealPlatformBlock(gemstoneGlass(SoundType.AMETHYST, MapColor.NONE).pushReaction(PushReaction.NORMAL)));
+	public static final DeferredBlock<Block> UNIVERSE_SPYHOLE = registerBlockWithItem("universe_spyhole", () -> new TransparentBlock(settings(MapColor.NONE, SpectrumSoundTypes.CITRINE_BLOCK, 1.5F).requiresCorrectToolForDrops().isViewBlocking(SpectrumBlocks::never)));
 	
 	private static BlockBehaviour.Properties chime(BlockBehaviour block) {
 		return BlockBehaviour.Properties.ofFullCopy(block).pushReaction(PushReaction.DESTROY).destroyTime(1.0F).noOcclusion();
 	}
 	
-	public static final DeferredBlock<Block> TOPAZ_CHIME = register(blockWithItem("topaz_chime", () -> new GemstoneChimeBlock(chime(TOPAZ_CLUSTER.get()), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.CYAN)));
-	public static final DeferredBlock<Block> AMETHYST_CHIME = register(blockWithItem("amethyst_chime", () -> new GemstoneChimeBlock(chime(AMETHYST_CLUSTER), SoundEvents.AMETHYST_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.MAGENTA)));
-	public static final DeferredBlock<Block> CITRINE_CHIME = register(blockWithItem("citrine_chime", () -> new GemstoneChimeBlock(chime(CITRINE_CLUSTER.get()), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.YELLOW)));
-	public static final DeferredBlock<Block> ONYX_CHIME = register(blockWithItem("onyx_chime", () -> new GemstoneChimeBlock(chime(ONYX_CLUSTER.get()), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.BLACK)));
-	public static final DeferredBlock<Block> MOONSTONE_CHIME = register(blockWithItem("moonstone_chime", () -> new GemstoneChimeBlock(chime(MOONSTONE_CLUSTER.get()), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.WHITE)));
+	public static final DeferredBlock<Block> TOPAZ_CHIME = registerBlockWithItem("topaz_chime", () -> new GemstoneChimeBlock(chime(TOPAZ_CLUSTER.get()), SpectrumSoundEvents.BLOCK_TOPAZ_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.CYAN));
+	public static final DeferredBlock<Block> AMETHYST_CHIME = registerBlockWithItem("amethyst_chime", () -> new GemstoneChimeBlock(chime(AMETHYST_CLUSTER), SoundEvents.AMETHYST_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.MAGENTA));
+	public static final DeferredBlock<Block> CITRINE_CHIME = registerBlockWithItem("citrine_chime", () -> new GemstoneChimeBlock(chime(CITRINE_CLUSTER.get()), SpectrumSoundEvents.BLOCK_CITRINE_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.YELLOW));
+	public static final DeferredBlock<Block> ONYX_CHIME = registerBlockWithItem("onyx_chime", () -> new GemstoneChimeBlock(chime(ONYX_CLUSTER.get()), SpectrumSoundEvents.BLOCK_ONYX_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.BLACK));
+	public static final DeferredBlock<Block> MOONSTONE_CHIME = registerBlockWithItem("moonstone_chime", () -> new GemstoneChimeBlock(chime(MOONSTONE_CLUSTER.get()), SpectrumSoundEvents.BLOCK_MOONSTONE_BLOCK_CHIME, ColoredSparkleRisingParticleEffect.WHITE));
 	
 	private static BlockBehaviour.Properties pylon(BlockBehaviour block) {
 		return BlockBehaviour.Properties.ofFullCopy(block).noOcclusion();
 	}
 	
-	public static final DeferredBlock<Block> TOPAZ_PYLON = register(blockWithItem("topaz_pylon", () -> new PylonBlock(pylon(TOPAZ_BLOCK.get()))));
-	public static final DeferredBlock<Block> AMETHYST_PYLON = register(blockWithItem("amethyst_pylon", () -> new PylonBlock(pylon(Blocks.AMETHYST_BLOCK))));
-	public static final DeferredBlock<Block> CITRINE_PYLON = register(blockWithItem("citrine_pylon", () -> new PylonBlock(pylon(CITRINE_BLOCK.get()))));
-	public static final DeferredBlock<Block> ONYX_PYLON = register(blockWithItem("onyx_pylon", () -> new PylonBlock(pylon(ONYX_BLOCK.get()))));
-	public static final DeferredBlock<Block> MOONSTONE_PYLON = register(blockWithItem("moonstone_pylon", () -> new PylonBlock(pylon(MOONSTONE_BLOCK.get()))));
+	public static final DeferredBlock<Block> TOPAZ_PYLON = registerBlockWithItem("topaz_pylon", () -> new PylonBlock(pylon(TOPAZ_BLOCK.get())));
+	public static final DeferredBlock<Block> AMETHYST_PYLON = registerBlockWithItem("amethyst_pylon", () -> new PylonBlock(pylon(Blocks.AMETHYST_BLOCK)));
+	public static final DeferredBlock<Block> CITRINE_PYLON = registerBlockWithItem("citrine_pylon", () -> new PylonBlock(pylon(CITRINE_BLOCK.get())));
+	public static final DeferredBlock<Block> ONYX_PYLON = registerBlockWithItem("onyx_pylon", () -> new PylonBlock(pylon(ONYX_BLOCK.get())));
+	public static final DeferredBlock<Block> MOONSTONE_PYLON = registerBlockWithItem("moonstone_pylon", () -> new PylonBlock(pylon(MOONSTONE_BLOCK.get())));
 	
-	public static final DeferredBlock<Block> SEMI_PERMEABLE_GLASS = register(blockWithItem("semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(GLASS), GLASS, false)));
-	public static final DeferredBlock<Block> TINTED_SEMI_PERMEABLE_GLASS = register(blockWithItem("tinted_semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(TINTED_GLASS), TINTED_GLASS, true)));
-	public static final DeferredBlock<Block> RADIANT_SEMI_PERMEABLE_GLASS = register(blockWithItem("radiant_semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(RADIANT_GLASS.get()), RADIANT_GLASS.get(), false)));
-	public static final DeferredBlock<Block> TOPAZ_SEMI_PERMEABLE_GLASS = register(blockWithItem("topaz_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(TOPAZ_GLASS.get()), BuiltinGemstoneColor.CYAN)));
-	public static final DeferredBlock<Block> AMETHYST_SEMI_PERMEABLE_GLASS = register(blockWithItem("amethyst_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(AMETHYST_GLASS.get()), BuiltinGemstoneColor.MAGENTA)));
-	public static final DeferredBlock<Block> CITRINE_SEMI_PERMEABLE_GLASS = register(blockWithItem("citrine_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(CITRINE_GLASS.get()), BuiltinGemstoneColor.YELLOW)));
-	public static final DeferredBlock<Block> ONYX_SEMI_PERMEABLE_GLASS = register(blockWithItem("onyx_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(ONYX_GLASS.get()), BuiltinGemstoneColor.BLACK)));
-	public static final DeferredBlock<Block> MOONSTONE_SEMI_PERMEABLE_GLASS = register(blockWithItem("moonstone_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(MOONSTONE_GLASS.get()), BuiltinGemstoneColor.WHITE)));
+	public static final DeferredBlock<Block> SEMI_PERMEABLE_GLASS = registerBlockWithItem("semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(GLASS), GLASS, false));
+	public static final DeferredBlock<Block> TINTED_SEMI_PERMEABLE_GLASS = registerBlockWithItem("tinted_semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(TINTED_GLASS), TINTED_GLASS, true));
+	public static final DeferredBlock<Block> RADIANT_SEMI_PERMEABLE_GLASS = registerBlockWithItem("radiant_semi_permeable_glass", () -> new SemiPermeableGlassBlock(BlockBehaviour.Properties.ofFullCopy(RADIANT_GLASS.get()), RADIANT_GLASS.get(), false));
+	public static final DeferredBlock<Block> TOPAZ_SEMI_PERMEABLE_GLASS = registerBlockWithItem("topaz_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(TOPAZ_GLASS.get()), BuiltinGemstoneColor.CYAN));
+	public static final DeferredBlock<Block> AMETHYST_SEMI_PERMEABLE_GLASS = registerBlockWithItem("amethyst_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(AMETHYST_GLASS.get()), BuiltinGemstoneColor.MAGENTA));
+	public static final DeferredBlock<Block> CITRINE_SEMI_PERMEABLE_GLASS = registerBlockWithItem("citrine_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(CITRINE_GLASS.get()), BuiltinGemstoneColor.YELLOW));
+	public static final DeferredBlock<Block> ONYX_SEMI_PERMEABLE_GLASS = registerBlockWithItem("onyx_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(ONYX_GLASS.get()), BuiltinGemstoneColor.BLACK));
+	public static final DeferredBlock<Block> MOONSTONE_SEMI_PERMEABLE_GLASS = registerBlockWithItem("moonstone_semi_permeable_glass", () -> new SemiPermeableGemstoneGlassBlock(BlockBehaviour.Properties.ofFullCopy(MOONSTONE_GLASS.get()), BuiltinGemstoneColor.WHITE));
 	
-	public static final DeferredBlock<Block> GLISTERING_MELON = register(new BlockRegistrar<>("glistering_melon").withBlock(() -> new Block(BlockBehaviour.Properties.ofFullCopy(MELON))).withItem(block -> new BlockItem(block, IS.of())));
+	public static final DeferredBlock<Block> GLISTERING_MELON = registerBlockWithItem("glistering_melon", () -> new Block(BlockBehaviour.Properties.ofFullCopy(MELON)));
 	
-	public static final DeferredBlock<Block> ATTACHED_GLISTERING_MELON_STEM = register(new BlockRegistrar<>("attached_glistering_melon_stem").withBlock(() -> new AttachedStemBlock(ResourceKey.create(Registries.BLOCK, SpectrumCommon.locate("glistering_melon_stem")), GLISTERING_MELON.getKey(), SpectrumItems.GLISTERING_MELON_SEEDS.getKey(), BlockBehaviour.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM))));
-	public static final DeferredBlock<Block> GLISTERING_MELON_STEM = register(new BlockRegistrar<>("glistering_melon_stem").withBlock(() -> new StemBlock(GLISTERING_MELON.getKey(), ATTACHED_GLISTERING_MELON_STEM.getKey(), SpectrumItems.GLISTERING_MELON_SEEDS.getKey(), BlockBehaviour.Properties.ofFullCopy(Blocks.MELON_STEM))));
+	public static final DeferredBlock<Block> ATTACHED_GLISTERING_MELON_STEM = REGISTRAR.register("attached_glistering_melon_stem", () -> new AttachedStemBlock(ResourceKey.create(Registries.BLOCK, SpectrumCommon.locate("glistering_melon_stem")), GLISTERING_MELON.getKey(), SpectrumItems.GLISTERING_MELON_SEEDS.getKey(), BlockBehaviour.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM)));
+	public static final DeferredBlock<Block> GLISTERING_MELON_STEM = REGISTRAR.register("glistering_melon_stem", () -> new StemBlock(GLISTERING_MELON.getKey(), ATTACHED_GLISTERING_MELON_STEM.getKey(), SpectrumItems.GLISTERING_MELON_SEEDS.getKey(), BlockBehaviour.Properties.ofFullCopy(Blocks.MELON_STEM)));
 	
-	public static final DeferredBlock<PresentBlock> PRESENT = register(blockWithItem("present", () -> new PresentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)), block1 -> new PresentBlockItem(block1, IS.of().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY))).withPredefinedItemModel());
-	public static final DeferredBlock<TitrationBarrelBlock> TITRATION_BARREL = register(blockWithItem("titration_barrel", () -> new TitrationBarrelBlock(BlockBehaviour.Properties.ofFullCopy(OAK_PLANKS).mapColor(MapColor.COLOR_RED))));
+	public static final DeferredBlock<PresentBlock> PRESENT = registerBlockWithItem("present", () -> new PresentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)), block1 -> new PresentBlockItem(block1, IS.of().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY)));
+	public static final DeferredBlock<TitrationBarrelBlock> TITRATION_BARREL = registerBlockWithItem("titration_barrel", () -> new TitrationBarrelBlock(BlockBehaviour.Properties.ofFullCopy(OAK_PLANKS).mapColor(MapColor.COLOR_RED)));
 	
-	public static final DeferredBlock<ParametricMiningDeviceBlock> PARAMETRIC_MINING_DEVICE = register(blockWithItem("parametric_mining_device", () -> new ParametricMiningDeviceBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG.get()).noOcclusion().instabreak()), block -> new ParametricMiningDeviceItem(block, IS.of(16).component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION)))));
-	public static final DeferredBlock<ThreatConfluxBlock> THREAT_CONFLUX = register(blockWithItem("threat_conflux", () -> new ThreatConfluxBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG.get()).noOcclusion().instabreak()), block -> new ThreatConfluxItem(block, IS.of(16).component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION)))));
+	public static final DeferredBlock<ParametricMiningDeviceBlock> PARAMETRIC_MINING_DEVICE = registerBlockWithItem("parametric_mining_device", () -> new ParametricMiningDeviceBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG.get()).noOcclusion().instabreak()), block -> new ParametricMiningDeviceItem(block, IS.of(16).component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION))));
+	public static final DeferredBlock<ThreatConfluxBlock> THREAT_CONFLUX = registerBlockWithItem("threat_conflux", () -> new ThreatConfluxBlock(BlockBehaviour.Properties.ofFullCopy(BLACKSLAG.get()).noOcclusion().instabreak()), block -> new ThreatConfluxItem(block, IS.of(16).component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION))));
 	
-	public static final DeferredBlock<Block> BLOCK_FLOODER = register(block("block_flooder", () -> new BlockFlooderBlock(settings(MapColor.CLAY, SoundType.ROOTED_DIRT, 0.0F))));
-	public static final DeferredBlock<BottomlessBundleBlock> BOTTOMLESS_BUNDLE = register(blockWithItem("bottomless_bundle", () -> new BottomlessBundleBlock(settings(MapColor.ICE, SoundType.WOOL, 1.0F).noOcclusion().pushReaction(PushReaction.DESTROY)), block1 -> new BottomlessBundleItem(block1, IS.of(1))).withPredefinedItemModel());
+	public static final DeferredBlock<Block> BLOCK_FLOODER = REGISTRAR.register("block_flooder", () -> new BlockFlooderBlock(settings(MapColor.CLAY, SoundType.ROOTED_DIRT, 0.0F)));
+	public static final DeferredBlock<BottomlessBundleBlock> BOTTOMLESS_BUNDLE = registerBlockWithItem("bottomless_bundle", () -> new BottomlessBundleBlock(settings(MapColor.ICE, SoundType.WOOL, 1.0F).noOcclusion().pushReaction(PushReaction.DESTROY)), block1 -> new BottomlessBundleItem(block1, IS.of(1)));
 	
-	public static final DeferredBlock<Block> PERSISTENT_LIGHT = register(block("persistent_light", () -> new PersistentLightBlock(BlockBehaviour.Properties.of().replaceable().strength(-1.0F, 3600000.8F).mapColor(MapColor.NONE).noLootTable().noOcclusion().lightLevel(PersistentLightBlock.LIGHT_EMISSION).sound(SpectrumSoundTypes.LIGHT).instabreak())));
+	public static final DeferredBlock<Block> PERSISTENT_LIGHT = REGISTRAR.register("persistent_light", () -> new PersistentLightBlock(BlockBehaviour.Properties.of().replaceable().strength(-1.0F, 3600000.8F).mapColor(MapColor.NONE).noLootTable().noOcclusion().lightLevel(PersistentLightBlock.LIGHT_EMISSION).sound(SpectrumSoundTypes.LIGHT).instabreak()));
 	
-	public static final DeferredBlock<Block> TRANSIENT_LIGHT = register(block("transient_light", () -> new TransientLightBlock(BlockBehaviour.Properties.ofFullCopy(PERSISTENT_LIGHT.get()).randomTicks())));
+	public static final DeferredBlock<Block> TRANSIENT_LIGHT = REGISTRAR.register("transient_light", () -> new TransientLightBlock(BlockBehaviour.Properties.ofFullCopy(PERSISTENT_LIGHT.get()).randomTicks()));
 	
 	private static BlockBehaviour.Properties decay(MapColor mapColor, SoundType soundGroup, float strength, float resistance, PushReaction pistonBehavior) {
 		return settings(mapColor, soundGroup, strength, resistance).pushReaction(pistonBehavior).randomTicks().isValidSpawn((state, world, pos, type) -> false);
 	}
 	
-	public static <T extends Block> BlockRegistrar<T> decay(BlockRegistrar<T> registrar) {
-		return registrar;
-	}
-	
-	public static final DeferredBlock<Block> FADING = register(decay(block("fading", () -> new FadingBlock(decay(MapColor.PLANT, SoundType.GRASS, 0.5F, 0.5F, PushReaction.DESTROY)))));
-	public static final DeferredBlock<Block> FAILING = register(decay(block("failing", () -> new FailingBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 20.0F, 50.0F, PushReaction.BLOCK)))));
-	public static final DeferredBlock<Block> RUIN = register(decay(block("ruin", () -> new RuinBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 100.0F, 3600000.0F, PushReaction.BLOCK)))));
-	public static final DeferredBlock<Block> FORFEITURE = register(decay(block("forfeiture", () -> new ForfeitureBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 100.0F, 3600000.0F, PushReaction.BLOCK)))));
-	public static final DeferredBlock<Block> DECAY_AWAY = register(block("decay_away", () -> new DecayAwayBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).pushReaction(PushReaction.DESTROY))));
+	public static final DeferredBlock<Block> FADING = REGISTRAR.register("fading", () -> new FadingBlock(decay(MapColor.PLANT, SoundType.GRASS, 0.5F, 0.5F, PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> FAILING = REGISTRAR.register("failing", () -> new FailingBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 20.0F, 50.0F, PushReaction.BLOCK)));
+	public static final DeferredBlock<Block> RUIN = REGISTRAR.register("ruin", () -> new RuinBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 100.0F, 3600000.0F, PushReaction.BLOCK)));
+	public static final DeferredBlock<Block> FORFEITURE = REGISTRAR.register("forfeiture", () -> new ForfeitureBlock(decay(MapColor.COLOR_BLACK, SoundType.STONE, 100.0F, 3600000.0F, PushReaction.BLOCK)));
+	public static final DeferredBlock<Block> DECAY_AWAY = REGISTRAR.register("decay_away", () -> new DecayAwayBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).pushReaction(PushReaction.DESTROY)));
 	
 	// PASTEL NETWORK
 	private static BlockBehaviour.Properties pastelNode(SoundType soundGroup) {
 		return settings(MapColor.NONE, soundGroup, 1.0F).pushReaction(PushReaction.DESTROY).noOcclusion();
 	}
 	
-	public static final DeferredBlock<PastelNodeBlock> CONNECTION_NODE = register(blockWithItem("connection_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.CONNECTION, PastelNodeBases.ITEM, Set.of(), List.of(Component.translatable("block.spectrum.connection_node.tooltip"))), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<PastelNodeBlock> CONNECTION_NODE = registerBlockWithItem("connection_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.CONNECTION, PastelNodeBases.ITEM, Set.of(), List.of(Component.translatable("block.spectrum.connection_node.tooltip"))), () -> IS.of());
 	
-	public static final DeferredBlock<PastelNodeBlock> INK_NODE = register(blockWithItem("ink_node",
-			() -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.INK, Set.of(SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.ink_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<PastelNodeBlock> INK_NODE = registerBlockWithItem("ink_node",
+			() -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.INK, Set.of(SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.ink_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
 	
 	// TODO: rename ids to "item_*" with next major update
-	public static final DeferredBlock<PastelNodeBlock> ITEM_PROVIDER_NODE = register(blockWithItem("provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> ITEM_STORAGE_NODE = register(blockWithItem("storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> ITEM_SENDER_NODE = register(blockWithItem("sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> ITEM_GATHER_NODE = register(blockWithItem("gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<PastelNodeBlock> ITEM_PROVIDER_NODE = registerBlockWithItem("provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> ITEM_STORAGE_NODE = registerBlockWithItem("storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> ITEM_SENDER_NODE = registerBlockWithItem("sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> ITEM_GATHER_NODE = registerBlockWithItem("gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.ITEM, Set.of(SpectrumPastelPayloadTypes.ITEM), List.of(Component.translatable("block.spectrum.gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
 	
-	public static final DeferredBlock<PastelNodeBlock> FLUID_PROVIDER_NODE = register(blockWithItem("fluid_provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> FLUID_STORAGE_NODE = register(blockWithItem("fluid_storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> FLUID_SENDER_NODE = register(blockWithItem("fluid_sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> FLUID_GATHER_NODE = register(blockWithItem("fluid_gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<PastelNodeBlock> FLUID_PROVIDER_NODE = registerBlockWithItem("fluid_provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> FLUID_STORAGE_NODE = registerBlockWithItem("fluid_storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> FLUID_SENDER_NODE = registerBlockWithItem("fluid_sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> FLUID_GATHER_NODE = registerBlockWithItem("fluid_gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.FLUID, Set.of(SpectrumPastelPayloadTypes.FLUID), List.of(Component.translatable("block.spectrum.fluid_gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.fluid_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
 	
-	public static final DeferredBlock<PastelNodeBlock> OMNI_PROVIDER_NODE = register(blockWithItem("omni_provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> OMNI_STORAGE_NODE = register(blockWithItem("omni_storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> OMNI_SENDER_NODE = register(blockWithItem("omni_sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
-	public static final DeferredBlock<PastelNodeBlock> OMNI_GATHER_NODE = register(blockWithItem("omni_gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of()).withPredefinedItemModel());
+	public static final DeferredBlock<PastelNodeBlock> OMNI_PROVIDER_NODE = registerBlockWithItem("omni_provider_node", () -> new PastelNodeBlock(pastelNode(SoundType.AMETHYST_CLUSTER), PastelNodeType.PROVIDER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_provider_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> OMNI_STORAGE_NODE = registerBlockWithItem("omni_storage_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.TOPAZ_CLUSTER), PastelNodeType.STORAGE, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_storage_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> OMNI_SENDER_NODE = registerBlockWithItem("omni_sender_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.CITRINE_CLUSTER), PastelNodeType.SENDER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_sender_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
+	public static final DeferredBlock<PastelNodeBlock> OMNI_GATHER_NODE = registerBlockWithItem("omni_gather_node", () -> new PastelNodeBlock(pastelNode(SpectrumSoundTypes.ONYX_CLUSTER), PastelNodeType.GATHER, PastelNodeBases.OMNI, Set.of(SpectrumPastelPayloadTypes.FLUID, SpectrumPastelPayloadTypes.ITEM, SpectrumPastelPayloadTypes.INK), List.of(Component.translatable("block.spectrum.ink_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_gather_node.tooltip").withStyle(ChatFormatting.WHITE), Component.translatable("block.spectrum.omni_pastel_network_nodes.tooltip.placing").withStyle(ChatFormatting.GRAY))), () -> IS.of());
 	
 	// COLORED BLOCK FAMILIES
 	
 	public static DeferredBlock<ColoredPlankBlock> registerColoredPlanks(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredPlankBlock(copyWithMapColor(OAK_PLANKS, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredPlankBlock(copyWithMapColor(OAK_PLANKS, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color));
 	}
 	
 	public static DeferredBlock<ColoredStairBlock> registerColoredStairs(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredStairBlock(baseBlock.get().defaultBlockState(), copyWithMapColor(OAK_STAIRS, baseBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredStairBlock(baseBlock.get().defaultBlockState(), copyWithMapColor(OAK_STAIRS, baseBlock.get().defaultMapColor()), color));
 	}
 	
 	public static DeferredBlock<ColoredPressurePlateBlock> registerColoredPressurePlate(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredPressurePlateBlock(copyWithMapColor(OAK_PRESSURE_PLATE, baseBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredPressurePlateBlock(copyWithMapColor(OAK_PRESSURE_PLATE, baseBlock.get().defaultMapColor()), color));
 	}
 	
 	public static DeferredBlock<ColoredFenceBlock> registerColoredFence(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredFenceBlock(copyWithMapColor(OAK_FENCE, baseBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredFenceBlock(copyWithMapColor(OAK_FENCE, baseBlock.get().defaultMapColor()), color));
 	}
 	
 	public static DeferredBlock<ColoredFenceGateBlock> registerColoredFenceGate(String name, DeferredBlock<ColoredPlankBlock> baseBlock, WoodType woodType, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredFenceGateBlock(copyWithMapColor(OAK_FENCE_GATE, baseBlock.get().defaultMapColor()), woodType, color)));
+		return registerBlockWithItem(name, () -> new ColoredFenceGateBlock(copyWithMapColor(OAK_FENCE_GATE, baseBlock.get().defaultMapColor()), woodType, color));
 	}
 	
 	public static DeferredBlock<ColoredWoodenButtonBlock> registerColoredButton(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredWoodenButtonBlock(copyWithMapColor(OAK_BUTTON, baseBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredWoodenButtonBlock(copyWithMapColor(OAK_BUTTON, baseBlock.get().defaultMapColor()), color));
 	}
 	
 	public static DeferredBlock<ColoredSlabBlock> registerColoredSlab(String name, DeferredBlock<ColoredPlankBlock> baseBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredSlabBlock(copyWithMapColor(baseBlock.get(), baseBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredSlabBlock(copyWithMapColor(baseBlock.get(), baseBlock.get().defaultMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredPlankBlock> BLACK_PLANKS = registerColoredPlanks("black_planks", InkColors.BLACK);
@@ -781,11 +763,11 @@ public class SpectrumBlocks {
 		return settings(color, soundGroup, BLACKSLAG_HARDNESS, BLACKSLAG_RESISTANCE).randomTicks();
 	}
 	
-	public static final DeferredBlock<Block> SAWBLADE_GRASS = register(blockWithItem("sawblade_grass", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.SAND, SoundType.AZALEA_LEAVES))));
-	public static final DeferredBlock<Block> SHIMMEL = register(blockWithItem("shimmel", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.TERRACOTTA_GRAY, SoundType.WART_BLOCK))));
-	public static final DeferredBlock<Block> OVERGROWN_BLACKSLAG = register(blockWithItem("overgrown_blackslag", () -> new OvergrownBlackslagBlock(overgrownBlackslag(MapColor.PLANT, SoundType.VINE).speedFactor(0.925F))));
+	public static final DeferredBlock<Block> SAWBLADE_GRASS = registerBlockWithItem("sawblade_grass", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.SAND, SoundType.AZALEA_LEAVES)));
+	public static final DeferredBlock<Block> SHIMMEL = registerBlockWithItem("shimmel", () -> new BlackslagVegetationBlock(overgrownBlackslag(MapColor.TERRACOTTA_GRAY, SoundType.WART_BLOCK)));
+	public static final DeferredBlock<Block> OVERGROWN_BLACKSLAG = registerBlockWithItem("overgrown_blackslag", () -> new OvergrownBlackslagBlock(overgrownBlackslag(MapColor.PLANT, SoundType.VINE).speedFactor(0.925F)));
 	
-	public static final DeferredBlock<RottenGroundBlock> ROTTEN_GROUND = register(blockWithItem("rotten_ground", () -> new RottenGroundBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).mapColor(MapColor.STONE).sound(SoundType.HONEY_BLOCK).jumpFactor(0.9F).strength(5F, 15F).isValidSpawn((blockState, blockGetter, blockPos, entityType) -> true))));
+	public static final DeferredBlock<RottenGroundBlock> ROTTEN_GROUND = registerBlockWithItem("rotten_ground", () -> new RottenGroundBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).mapColor(MapColor.STONE).sound(SoundType.HONEY_BLOCK).jumpFactor(0.9F).strength(5F, 15F).isValidSpawn((blockState, blockGetter, blockPos, entityType) -> true)));
 	
 	public static final float ASH_STRENGTH = 2F;
 	
@@ -793,18 +775,17 @@ public class SpectrumBlocks {
 		return settings(MapColor.QUARTZ, soundGroup, ASH_STRENGTH);
 	}
 	
-	public static final DeferredBlock<Block> ASHEN_BLACKSLAG = register(blockWithItem("ashen_blackslag", () -> new RotatedPillarBlock(blackslag(SoundType.DEEPSLATE).mapColor(MapColor.QUARTZ))));
+	public static final DeferredBlock<Block> ASHEN_BLACKSLAG = registerBlockWithItem("ashen_blackslag", () -> new RotatedPillarBlock(blackslag(SoundType.DEEPSLATE).mapColor(MapColor.QUARTZ)));
 	
-	public static final DeferredBlock<AshBlock> ASH = register(blockWithItem("ash", () -> new AshBlock(ash(SoundType.POWDER_SNOW))));
-	public static final DeferredBlock<AshPileBlock> ASH_PILE = register(blockWithItem("ash_pile", () -> new AshPileBlock(ash(SoundType.POWDER_SNOW).replaceable().isViewBlocking((state, world, pos) -> state.getValue(SnowLayerBlock.LAYERS) >= 8).pushReaction(PushReaction.DESTROY))));
+	public static final DeferredBlock<AshBlock> ASH = registerBlockWithItem("ash", () -> new AshBlock(ash(SoundType.POWDER_SNOW)));
+	public static final DeferredBlock<AshPileBlock> ASH_PILE = registerBlockWithItem("ash_pile", () -> new AshPileBlock(ash(SoundType.POWDER_SNOW).replaceable().isViewBlocking((state, world, pos) -> state.getValue(SnowLayerBlock.LAYERS) >= 8).pushReaction(PushReaction.DESTROY)));
 	
-	public static final DeferredBlock<AshFloraBlock> VARIA_SPROUT = register(blockWithItem("varia_sprout", () -> new AshFloraBlock(settings(MapColor.SNOW, SoundType.STEM, 0F).instabreak().lightLevel(state -> 11).offsetType(BlockBehaviour.OffsetType.XZ).dynamicShape().noCollission().hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
+	public static final DeferredBlock<AshFloraBlock> VARIA_SPROUT = registerBlockWithItem("varia_sprout", () -> new AshFloraBlock(settings(MapColor.SNOW, SoundType.STEM, 0F).instabreak().lightLevel(state -> 11).offsetType(BlockBehaviour.OffsetType.XZ).dynamicShape().noCollission().hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
 	
 	public static final ToIntFunction<BlockState> LANTERN_LIGHT_PROVIDER = (state -> state.getValue(RedstoneLampBlock.LIT) ? 15 : 0);
 	
 	public static DeferredBlock<FungusBlock> registerNoxshroom(String name, ResourceKey<ConfiguredFeature<?, ?>> feature, MapColor mapColor) {
-		return register(blockWithItem(name, () -> new FungusBlock(feature, SHIMMEL.get(), settings(mapColor, SoundType.FUNGUS, 0.0F).noCollission()))
-				);
+		return registerBlockWithItem(name, () -> new FungusBlock(feature, SHIMMEL.get(), settings(mapColor, SoundType.FUNGUS, 0.0F).noCollission()));
 	}
 	
 	public static final DeferredBlock<FungusBlock> SLATE_NOXSHROOM = registerNoxshroom("slate_noxshroom", SpectrumConfiguredFeatureKeys.SLATE_NOXFUNGUS, MapColor.COLOR_GRAY);
@@ -812,130 +793,129 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<FungusBlock> IVORY_NOXSHROOM = registerNoxshroom("ivory_noxshroom", SpectrumConfiguredFeatureKeys.IVORY_NOXFUNGUS, MapColor.QUARTZ);
 	public static final DeferredBlock<FungusBlock> CHESTNUT_NOXSHROOM = registerNoxshroom("chestnut_noxshroom", SpectrumConfiguredFeatureKeys.CHESTNUT_NOXFUNGUS, MapColor.CRIMSON_NYLIUM);
 	
-	public static final DeferredBlock<FlowerPotBlock> POTTED_SLATE_NOXSHROOM = register(block("potted_slate_noxshroom", () -> new FlowerPotBlock(SLATE_NOXSHROOM.get(), pottedPlant())));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_EBONY_NOXSHROOM = register(block("potted_ebony_noxshroom", () -> new FlowerPotBlock(EBONY_NOXSHROOM.get(), pottedPlant())));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_IVORY_NOXSHROOM = register(block("potted_ivory_noxshroom", () -> new FlowerPotBlock(IVORY_NOXSHROOM.get(), pottedPlant())));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_CHESTNUT_NOXSHROOM = register(block("potted_chestnut_noxshroom", () -> new FlowerPotBlock(CHESTNUT_NOXSHROOM.get(), pottedPlant())));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_SLATE_NOXSHROOM = REGISTRAR.register("potted_slate_noxshroom", () -> new FlowerPotBlock(SLATE_NOXSHROOM.get(), pottedPlant()));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_EBONY_NOXSHROOM = REGISTRAR.register("potted_ebony_noxshroom", () -> new FlowerPotBlock(EBONY_NOXSHROOM.get(), pottedPlant()));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_IVORY_NOXSHROOM = REGISTRAR.register("potted_ivory_noxshroom", () -> new FlowerPotBlock(IVORY_NOXSHROOM.get(), pottedPlant()));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_CHESTNUT_NOXSHROOM = REGISTRAR.register("potted_chestnut_noxshroom", () -> new FlowerPotBlock(CHESTNUT_NOXSHROOM.get(), pottedPlant()));
 	
 	public static BlockBehaviour.Properties noxcap(MapColor color) {
 		return settings(color, SoundType.STEM, 4.0F).instrument(NoteBlockInstrument.BASS);
 	}
 	
 	public static DeferredBlock<RotatedPillarBlock> registerNoxwoodLightBlock(String name, DeferredBlock<?> gillsBlock, MapColor color) {
-		BlockRegistrar<RotatedPillarBlock> registrar = blockWithItem(name, () -> new FlammableRotatedPillarBlock(noxcap(color).lightLevel(state -> 15)));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new FlammableRotatedPillarBlock(noxcap(color).lightLevel(state -> 15)));
 	}
 	
 	public static<T extends FlexLanternBlock> DeferredBlock<T> registerNoxwoodLantern(String name, Supplier<T> flexLanternBlock, InkColor color) {
-		return register(blockWithItem(name, flexLanternBlock));
+		return registerBlockWithItem(name, flexLanternBlock);
 	}
 	
 	private static final int NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS = 30;
 	
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SLATE_NOXCAP_STEM = register(blockWithItem("stripped_slate_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SLATE_NOXCAP_HYPHAE = register(blockWithItem("stripped_slate_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXCAP_STEM = register(blockWithItem("slate_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.COLOR_GRAY), STRIPPED_SLATE_NOXCAP_STEM, SpectrumLootTableKeys.SLATE_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> SLATE_NOXCAP_HYPHAE = register(blockWithItem("slate_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.COLOR_GRAY), STRIPPED_SLATE_NOXCAP_HYPHAE, SpectrumLootTableKeys.SLATE_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> SLATE_NOXCAP_BLOCK = register(blockWithItem("slate_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.COLOR_GRAY))));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SLATE_NOXCAP_STEM = registerBlockWithItem("stripped_slate_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_SLATE_NOXCAP_HYPHAE = registerBlockWithItem("stripped_slate_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXCAP_STEM = registerBlockWithItem("slate_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.COLOR_GRAY), STRIPPED_SLATE_NOXCAP_STEM, SpectrumLootTableKeys.SLATE_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> SLATE_NOXCAP_HYPHAE = registerBlockWithItem("slate_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.COLOR_GRAY), STRIPPED_SLATE_NOXCAP_HYPHAE, SpectrumLootTableKeys.SLATE_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> SLATE_NOXCAP_BLOCK = registerBlockWithItem("slate_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.COLOR_GRAY)));
 	
-	public static final DeferredBlock<Block> SLATE_NOXCAP_GILLS = register(blockWithItem("slate_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_PILLAR = register(blockWithItem("slate_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY))));
+	public static final DeferredBlock<Block> SLATE_NOXCAP_GILLS = registerBlockWithItem("slate_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_PILLAR = registerBlockWithItem("slate_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.COLOR_GRAY)));
 	
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_LAMP = register(blockWithItem("slate_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.COLOR_GRAY).lightLevel(LANTERN_LIGHT_PROVIDER))));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_LAMP = registerBlockWithItem("slate_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.COLOR_GRAY).lightLevel(LANTERN_LIGHT_PROVIDER)));
 	public static final DeferredBlock<RotatedPillarBlock> SLATE_NOXWOOD_LIGHT = registerNoxwoodLightBlock("slate_noxwood_light", SLATE_NOXCAP_GILLS, MapColor.COLOR_GRAY);
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_AMPHORA = register(blockWithItem("slate_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.COLOR_GRAY))));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_AMPHORA = registerBlockWithItem("slate_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.COLOR_GRAY)));
 	
 	public static final DeferredBlock<FlexLanternBlock> SLATE_NOXWOOD_LANTERN = registerNoxwoodLantern("slate_noxwood_lantern", () -> new FlexLanternBlock(BlockBehaviour.Properties.ofFullCopy(LANTERN).lightLevel(s -> 13).pushReaction(PushReaction.DESTROY)), InkColors.LIME);
 	
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_PLANKS = register(blockWithItem("slate_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_STAIRS = register(blockWithItem("slate_noxwood_stairs", () -> new FlammableStairBlock(SLATE_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_SLAB = register(blockWithItem("slate_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_FENCE = register(blockWithItem("slate_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_FENCE_GATE = register(blockWithItem("slate_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.SLATE_NOXWOOD, noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_DOOR = register(blockWithItem("slate_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_TRAPDOOR = register(blockWithItem("slate_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_BUTTON = register(blockWithItem("slate_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.COLOR_GRAY).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> SLATE_NOXWOOD_PRESSURE_PLATE = register(blockWithItem("slate_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY))));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_PLANKS = registerBlockWithItem("slate_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_STAIRS = registerBlockWithItem("slate_noxwood_stairs", () -> new FlammableStairBlock(SLATE_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_SLAB = registerBlockWithItem("slate_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_FENCE = registerBlockWithItem("slate_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_FENCE_GATE = registerBlockWithItem("slate_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.SLATE_NOXWOOD, noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_DOOR = registerBlockWithItem("slate_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_TRAPDOOR = registerBlockWithItem("slate_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_BUTTON = registerBlockWithItem("slate_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.COLOR_GRAY).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> SLATE_NOXWOOD_PRESSURE_PLATE = registerBlockWithItem("slate_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.COLOR_GRAY)));
 	
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_EBONY_NOXCAP_STEM = register(blockWithItem("stripped_ebony_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_EBONY_NOXCAP_HYPHAE = register(blockWithItem("stripped_ebony_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXCAP_STEM = register(blockWithItem("ebony_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK), STRIPPED_EBONY_NOXCAP_STEM, SpectrumLootTableKeys.EBONY_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> EBONY_NOXCAP_HYPHAE = register(blockWithItem("ebony_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK), STRIPPED_EBONY_NOXCAP_HYPHAE, SpectrumLootTableKeys.EBONY_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> EBONY_NOXCAP_BLOCK = register(blockWithItem("ebony_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_EBONY_NOXCAP_STEM = registerBlockWithItem("stripped_ebony_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_EBONY_NOXCAP_HYPHAE = registerBlockWithItem("stripped_ebony_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXCAP_STEM = registerBlockWithItem("ebony_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK), STRIPPED_EBONY_NOXCAP_STEM, SpectrumLootTableKeys.EBONY_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> EBONY_NOXCAP_HYPHAE = registerBlockWithItem("ebony_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK), STRIPPED_EBONY_NOXCAP_HYPHAE, SpectrumLootTableKeys.EBONY_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> EBONY_NOXCAP_BLOCK = registerBlockWithItem("ebony_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
 	
-	public static final DeferredBlock<Block> EBONY_NOXCAP_GILLS = register(blockWithItem("ebony_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_PILLAR = register(blockWithItem("ebony_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
+	public static final DeferredBlock<Block> EBONY_NOXCAP_GILLS = registerBlockWithItem("ebony_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_PILLAR = registerBlockWithItem("ebony_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
 	
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_LAMP = register(blockWithItem("ebony_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.TERRACOTTA_BLACK).lightLevel(LANTERN_LIGHT_PROVIDER))));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_LAMP = registerBlockWithItem("ebony_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.TERRACOTTA_BLACK).lightLevel(LANTERN_LIGHT_PROVIDER)));
 	public static final DeferredBlock<RotatedPillarBlock> EBONY_NOXWOOD_LIGHT = registerNoxwoodLightBlock("ebony_noxwood_light", EBONY_NOXCAP_GILLS, MapColor.TERRACOTTA_BLACK);
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_AMPHORA = register(blockWithItem("ebony_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_AMPHORA = registerBlockWithItem("ebony_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
 	
 	public static final DeferredBlock<FlexLanternBlock> EBONY_NOXWOOD_LANTERN = registerNoxwoodLantern("ebony_noxwood_lantern", () -> new FlexLanternBlock(BlockBehaviour.Properties.ofFullCopy(LANTERN).lightLevel(s -> 13).pushReaction(PushReaction.DESTROY)), InkColors.LIME);
 	
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_PLANKS = register(blockWithItem("ebony_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_STAIRS = register(blockWithItem("ebony_noxwood_stairs", () -> new FlammableStairBlock(EBONY_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_SLAB = register(blockWithItem("ebony_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_FENCE = register(blockWithItem("ebony_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_FENCE_GATE = register(blockWithItem("ebony_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.EBONY_NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_DOOR = register(blockWithItem("ebony_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_TRAPDOOR = register(blockWithItem("ebony_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_BUTTON = register(blockWithItem("ebony_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.TERRACOTTA_BLACK).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> EBONY_NOXWOOD_PRESSURE_PLATE = register(blockWithItem("ebony_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK))));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_PLANKS = registerBlockWithItem("ebony_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_STAIRS = registerBlockWithItem("ebony_noxwood_stairs", () -> new FlammableStairBlock(EBONY_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_SLAB = registerBlockWithItem("ebony_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_FENCE = registerBlockWithItem("ebony_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_FENCE_GATE = registerBlockWithItem("ebony_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.EBONY_NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_DOOR = registerBlockWithItem("ebony_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_TRAPDOOR = registerBlockWithItem("ebony_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_BUTTON = registerBlockWithItem("ebony_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.TERRACOTTA_BLACK).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> EBONY_NOXWOOD_PRESSURE_PLATE = registerBlockWithItem("ebony_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.TERRACOTTA_BLACK)));
 	
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_IVORY_NOXCAP_STEM = register(blockWithItem("stripped_ivory_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_IVORY_NOXCAP_HYPHAE = register(blockWithItem("stripped_ivory_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXCAP_STEM = register(blockWithItem("ivory_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_IVORY_NOXCAP_STEM, SpectrumLootTableKeys.IVORY_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> IVORY_NOXCAP_HYPHAE = register(blockWithItem("ivory_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_IVORY_NOXCAP_HYPHAE, SpectrumLootTableKeys.IVORY_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> IVORY_NOXCAP_BLOCK = register(blockWithItem("ivory_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.QUARTZ))));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_IVORY_NOXCAP_STEM = registerBlockWithItem("stripped_ivory_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_IVORY_NOXCAP_HYPHAE = registerBlockWithItem("stripped_ivory_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXCAP_STEM = registerBlockWithItem("ivory_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_IVORY_NOXCAP_STEM, SpectrumLootTableKeys.IVORY_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> IVORY_NOXCAP_HYPHAE = registerBlockWithItem("ivory_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_IVORY_NOXCAP_HYPHAE, SpectrumLootTableKeys.IVORY_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> IVORY_NOXCAP_BLOCK = registerBlockWithItem("ivory_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.QUARTZ)));
 	
-	public static final DeferredBlock<Block> IVORY_NOXCAP_GILLS = register(blockWithItem("ivory_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_PILLAR = register(blockWithItem("ivory_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ))));
+	public static final DeferredBlock<Block> IVORY_NOXCAP_GILLS = registerBlockWithItem("ivory_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_PILLAR = registerBlockWithItem("ivory_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ)));
 	
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_LAMP = register(blockWithItem("ivory_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.QUARTZ).lightLevel(LANTERN_LIGHT_PROVIDER))));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_LAMP = registerBlockWithItem("ivory_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.QUARTZ).lightLevel(LANTERN_LIGHT_PROVIDER)));
 	public static final DeferredBlock<RotatedPillarBlock> IVORY_NOXWOOD_LIGHT = registerNoxwoodLightBlock("ivory_noxwood_light", IVORY_NOXCAP_GILLS, MapColor.QUARTZ);
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_AMPHORA = register(blockWithItem("ivory_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.QUARTZ))));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_AMPHORA = registerBlockWithItem("ivory_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.QUARTZ)));
 	
 	public static final DeferredBlock<FlexLanternBlock> IVORY_NOXWOOD_LANTERN = registerNoxwoodLantern("ivory_noxwood_lantern", () -> new FlexLanternBlock(BlockBehaviour.Properties.ofFullCopy(LANTERN).lightLevel(s -> 13).pushReaction(PushReaction.DESTROY)), InkColors.LIME);
 	
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_PLANKS = register(blockWithItem("ivory_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_STAIRS = register(blockWithItem("ivory_noxwood_stairs", () -> new FlammableStairBlock(IVORY_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_SLAB = register(blockWithItem("ivory_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_FENCE = register(blockWithItem("ivory_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_FENCE_GATE = register(blockWithItem("ivory_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.CHESTNUT_NOXWOOD, noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_DOOR = register(blockWithItem("ivory_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_TRAPDOOR = register(blockWithItem("ivory_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_BUTTON = register(blockWithItem("ivory_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.QUARTZ).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> IVORY_NOXWOOD_PRESSURE_PLATE = register(blockWithItem("ivory_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ))));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_PLANKS = registerBlockWithItem("ivory_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_STAIRS = registerBlockWithItem("ivory_noxwood_stairs", () -> new FlammableStairBlock(IVORY_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_SLAB = registerBlockWithItem("ivory_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_FENCE = registerBlockWithItem("ivory_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_FENCE_GATE = registerBlockWithItem("ivory_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.CHESTNUT_NOXWOOD, noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_DOOR = registerBlockWithItem("ivory_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_TRAPDOOR = registerBlockWithItem("ivory_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_BUTTON = registerBlockWithItem("ivory_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.QUARTZ).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> IVORY_NOXWOOD_PRESSURE_PLATE = registerBlockWithItem("ivory_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.QUARTZ)));
 	
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CHESTNUT_NOXCAP_STEM = register(blockWithItem("stripped_chestnut_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CHESTNUT_NOXCAP_HYPHAE = register(blockWithItem("stripped_chestnut_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_STEM = register(blockWithItem("chestnut_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM), STRIPPED_CHESTNUT_NOXCAP_STEM, SpectrumLootTableKeys.CHESTNUT_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_HYPHAE = register(blockWithItem("chestnut_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_CHESTNUT_NOXCAP_HYPHAE, SpectrumLootTableKeys.CHESTNUT_NOXCAP_STRIPPING)));
-	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_BLOCK = register(blockWithItem("chestnut_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CHESTNUT_NOXCAP_STEM = registerBlockWithItem("stripped_chestnut_noxcap_stem", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_CHESTNUT_NOXCAP_HYPHAE = registerBlockWithItem("stripped_chestnut_noxcap_hyphae", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.QUARTZ)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_STEM = registerBlockWithItem("chestnut_noxcap_stem", () -> new StrippingLootPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM), STRIPPED_CHESTNUT_NOXCAP_STEM, SpectrumLootTableKeys.CHESTNUT_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_HYPHAE = registerBlockWithItem("chestnut_noxcap_hyphae", () -> new StrippingLootPillarBlock(noxcap(MapColor.QUARTZ), STRIPPED_CHESTNUT_NOXCAP_HYPHAE, SpectrumLootTableKeys.CHESTNUT_NOXCAP_STRIPPING));
+	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_BLOCK = registerBlockWithItem("chestnut_noxcap_block", () -> new FlammablePlankBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
 	
-	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_GILLS = register(blockWithItem("chestnut_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PILLAR = register(blockWithItem("chestnut_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
+	public static final DeferredBlock<Block> CHESTNUT_NOXCAP_GILLS = registerBlockWithItem("chestnut_noxcap_gills", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.DIAMOND).lightLevel(state -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PILLAR = registerBlockWithItem("chestnut_noxwood_pillar", () -> new FlammableRotatedPillarBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
 	
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_LAMP = register(blockWithItem("chestnut_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.CRIMSON_NYLIUM).lightLevel(LANTERN_LIGHT_PROVIDER))));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_LAMP = registerBlockWithItem("chestnut_noxwood_lamp", () -> new FlammableRedstoneLampBlock(noxcap(MapColor.CRIMSON_NYLIUM).lightLevel(LANTERN_LIGHT_PROVIDER)));
 	public static final DeferredBlock<RotatedPillarBlock> CHESTNUT_NOXWOOD_LIGHT = registerNoxwoodLightBlock("chestnut_noxwood_light", CHESTNUT_NOXCAP_GILLS, MapColor.CRIMSON_NYLIUM);
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_AMPHORA = register(blockWithItem("chestnut_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_AMPHORA = registerBlockWithItem("chestnut_noxwood_amphora", () -> new AmphoraBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
 	
 	public static final DeferredBlock<FlexLanternBlock> CHESTNUT_NOXWOOD_LANTERN = registerNoxwoodLantern("chestnut_noxwood_lantern", () -> new FlexLanternBlock(BlockBehaviour.Properties.ofFullCopy(LANTERN).lightLevel(s -> 13).pushReaction(PushReaction.DESTROY)), InkColors.LIME);
 	
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PLANKS = register(blockWithItem("chestnut_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_STAIRS = register(blockWithItem("chestnut_noxwood_stairs", () -> new FlammableStairBlock(CHESTNUT_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_SLAB = register(blockWithItem("chestnut_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_FENCE = register(blockWithItem("chestnut_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_FENCE_GATE = register(blockWithItem("chestnut_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.IVORY_NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_DOOR = register(blockWithItem("chestnut_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_TRAPDOOR = register(blockWithItem("chestnut_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_BUTTON = register(blockWithItem("chestnut_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.CRIMSON_NYLIUM).pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PRESSURE_PLATE = register(blockWithItem("chestnut_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM))));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PLANKS = registerBlockWithItem("chestnut_noxwood_planks", () -> new FlammablePlankBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_STAIRS = registerBlockWithItem("chestnut_noxwood_stairs", () -> new FlammableStairBlock(CHESTNUT_NOXWOOD_PLANKS.get().defaultBlockState(), noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_SLAB = registerBlockWithItem("chestnut_noxwood_slab", () -> new FlammableSlabBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_FENCE = registerBlockWithItem("chestnut_noxwood_fence", () -> new FlammableFenceBlock(noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_FENCE_GATE = registerBlockWithItem("chestnut_noxwood_fence_gate", () -> new FlammableFenceGateBlock(SpectrumWoodTypes.IVORY_NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_DOOR = registerBlockWithItem("chestnut_noxwood_door", () -> new DoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_TRAPDOOR = registerBlockWithItem("chestnut_noxwood_trapdoor", () -> new TrapDoorBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_BUTTON = registerBlockWithItem("chestnut_noxwood_button", () -> new ButtonBlock(SpectrumBlockSetTypes.NOXWOOD, NOXCAP_BUTTON_BLOCK_PRESS_TIME_TICKS, noxcap(MapColor.CRIMSON_NYLIUM).pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> CHESTNUT_NOXWOOD_PRESSURE_PLATE = registerBlockWithItem("chestnut_noxwood_pressure_plate", () -> new PressurePlateBlock(SpectrumBlockSetTypes.NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM)));
 	
 	public static Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> registerSign(String name, WoodType woodType, BlockBehaviour.Properties properties) {
 		BlockBehaviour.Properties signProperties = properties.forceSolidOn().noCollission().strength(1.0F);
-		DeferredBlock<StandingSignBlock> sign = register(block(name + "_sign", () -> new StandingSignBlock(woodType, signProperties)));
-		DeferredBlock<WallSignBlock> wallSign = register(block(name + "_wall_sign", () -> new WallSignBlock(woodType, signProperties.lootFrom(sign))));
+		DeferredBlock<StandingSignBlock> sign = REGISTRAR.register(name + "_sign", () -> new StandingSignBlock(woodType, signProperties));
+		DeferredBlock<WallSignBlock> wallSign = REGISTRAR.register(name + "_wall_sign", () -> new WallSignBlock(woodType, signProperties.lootFrom(sign)));
 		SpectrumItems.register(name + "_sign", () -> new SignItem(new Item.Properties().stacksTo(16), sign.get(), wallSign.get()));
 		return Pair.of(sign, wallSign);
 	}
@@ -946,8 +926,8 @@ public class SpectrumBlocks {
 	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> CHESTNUT_NOXWOOD_SIGN = registerSign("chestnut_noxwood", SpectrumWoodTypes.CHESTNUT_NOXWOOD, noxcap(MapColor.CRIMSON_NYLIUM));
 	
 	public static Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> registerHangingSign(String name, WoodType woodType, BlockBehaviour.Properties properties) {
-		DeferredBlock<CeilingHangingSignBlock> sign = register(block(name + "_hanging_sign", () -> new CeilingHangingSignBlock(woodType, properties)));
-		DeferredBlock<WallHangingSignBlock> wallSign = register(block(name + "_wall_hanging_sign", () -> new WallHangingSignBlock(woodType, BlockBehaviour.Properties.ofFullCopy(sign.get()).lootFrom(sign))));
+		DeferredBlock<CeilingHangingSignBlock> sign = REGISTRAR.register(name + "_hanging_sign", () -> new CeilingHangingSignBlock(woodType, properties));
+		DeferredBlock<WallHangingSignBlock> wallSign = REGISTRAR.register(name + "_wall_hanging_sign", () -> new WallHangingSignBlock(woodType, BlockBehaviour.Properties.ofFullCopy(sign.get()).lootFrom(sign)));
 		SpectrumItems.register(name + "_hanging_sign", () -> new HangingSignItem(sign.get(), wallSign.get(), new Item.Properties().stacksTo(16)));
 		return Pair.of(sign, wallSign);
 	}
@@ -961,39 +941,39 @@ public class SpectrumBlocks {
 		return settings(color, SoundType.CHERRY_WOOD, 30.0F).instrument(NoteBlockInstrument.BASS).ignitedByLava();
 	}
 	
-	public static final DeferredBlock<WeepingGalaSprigBlock> WEEPING_GALA_SPRIG = register(blockWithItem("weeping_gala_sprig", () -> new WeepingGalaSprigBlock(copyWithMapColor(Blocks.OAK_SAPLING, MapColor.WARPED_WART_BLOCK))));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_WEEPING_GALA_SPRIG = register(block("potted_weeping_gala_sprig", () -> new FlowerPotBlock(WEEPING_GALA_SPRIG.get(), pottedPlant())));
+	public static final DeferredBlock<WeepingGalaSprigBlock> WEEPING_GALA_SPRIG = registerBlockWithItem("weeping_gala_sprig", () -> new WeepingGalaSprigBlock(copyWithMapColor(Blocks.OAK_SAPLING, MapColor.WARPED_WART_BLOCK)));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_WEEPING_GALA_SPRIG = REGISTRAR.register("potted_weeping_gala_sprig", () -> new FlowerPotBlock(WEEPING_GALA_SPRIG.get(), pottedPlant()));
 	
-	public static final DeferredBlock<Block> WEEPING_GALA_LEAVES = register(blockWithItem("weeping_gala_leaves", () -> new FlammableLeavesBlock(copyWithMapColor(OAK_LEAVES, MapColor.WARPED_WART_BLOCK))));
+	public static final DeferredBlock<Block> WEEPING_GALA_LEAVES = registerBlockWithItem("weeping_gala_leaves", () -> new FlammableLeavesBlock(copyWithMapColor(OAK_LEAVES, MapColor.WARPED_WART_BLOCK)));
 	
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_LOG = register(blockWithItem("stripped_weeping_gala_log", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_WOOD = register(blockWithItem("stripped_weeping_gala_wood", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_LOG = register(blockWithItem("weeping_gala_log", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_LOG)));
-	public static final DeferredBlock<Block> WEEPING_GALA_WOOD = register(blockWithItem("weeping_gala_wood", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_WOOD)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_LOG = registerBlockWithItem("stripped_weeping_gala_log", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<RotatedPillarBlock> STRIPPED_WEEPING_GALA_WOOD = registerBlockWithItem("stripped_weeping_gala_wood", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_LOG = registerBlockWithItem("weeping_gala_log", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_LOG));
+	public static final DeferredBlock<Block> WEEPING_GALA_WOOD = registerBlockWithItem("weeping_gala_wood", () -> new FlammableLogBlock(galaWood(MapColor.COLOR_BROWN), STRIPPED_WEEPING_GALA_WOOD));
 	
-	public static final DeferredBlock<Block> WEEPING_GALA_FRONDS = register(block("weeping_gala_fronds", () -> new WeepingGalaFrondsBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission())));
-	public static final DeferredBlock<WeepingGalaFrondsTipBlock> WEEPING_GALA_FRONDS_PLANT = register(block("weeping_gala_fronds_plant", () -> new WeepingGalaFrondsTipBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission().lightLevel(s -> s.getValue(WeepingGalaFrondsTipBlock.FORM).getLuminance()))));
+	public static final DeferredBlock<Block> WEEPING_GALA_FRONDS = REGISTRAR.register("weeping_gala_fronds", () -> new WeepingGalaFrondsBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission()));
+	public static final DeferredBlock<WeepingGalaFrondsTipBlock> WEEPING_GALA_FRONDS_PLANT = REGISTRAR.register("weeping_gala_fronds_plant", () -> new WeepingGalaFrondsTipBlock(BlockBehaviour.Properties.ofFullCopy(WEEPING_GALA_LEAVES.get()).noCollission().lightLevel(s -> s.getValue(WeepingGalaFrondsTipBlock.FORM).getLuminance())));
 	
 	public static final BlockSetType GALA_BLOCK_SET_TYPE = new BlockSetType("spectrum_gala");
 	public static final WoodType GALA_WOOD_TYPE = new WoodType("spectrum_gala", GALA_BLOCK_SET_TYPE);
 	
-	public static final DeferredBlock<Block> WEEPING_GALA_PLANKS = register(blockWithItem("weeping_gala_planks", () -> new FlammablePlankBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_STAIRS = register(blockWithItem("weeping_gala_stairs", () -> new FlammableStairBlock(WEEPING_GALA_PLANKS.get().defaultBlockState(), galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_SLAB = register(blockWithItem("weeping_gala_slab", () -> new FlammableSlabBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_FENCE = register(blockWithItem("weeping_gala_fence", () -> new FlammableFenceBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_FENCE_GATE = register(blockWithItem("weeping_gala_fence_gate", () -> new FlammableFenceGateBlock(GALA_WOOD_TYPE, galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_DOOR = register(blockWithItem("weeping_gala_door", () -> new DoorBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_TRAPDOOR = register(blockWithItem("weeping_gala_trapdoor", () -> new TrapDoorBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_BUTTON = register(blockWithItem("weeping_gala_button", () -> woodenButton(GALA_BLOCK_SET_TYPE)));
-	public static final DeferredBlock<Block> WEEPING_GALA_PRESSURE_PLATE = register(blockWithItem("weeping_gala_pressure_plate", () -> new PressurePlateBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN))));
+	public static final DeferredBlock<Block> WEEPING_GALA_PLANKS = registerBlockWithItem("weeping_gala_planks", () -> new FlammablePlankBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_STAIRS = registerBlockWithItem("weeping_gala_stairs", () -> new FlammableStairBlock(WEEPING_GALA_PLANKS.get().defaultBlockState(), galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_SLAB = registerBlockWithItem("weeping_gala_slab", () -> new FlammableSlabBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_FENCE = registerBlockWithItem("weeping_gala_fence", () -> new FlammableFenceBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_FENCE_GATE = registerBlockWithItem("weeping_gala_fence_gate", () -> new FlammableFenceGateBlock(GALA_WOOD_TYPE, galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_DOOR = registerBlockWithItem("weeping_gala_door", () -> new DoorBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_TRAPDOOR = registerBlockWithItem("weeping_gala_trapdoor", () -> new TrapDoorBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_BUTTON = registerBlockWithItem("weeping_gala_button", () -> woodenButton(GALA_BLOCK_SET_TYPE));
+	public static final DeferredBlock<Block> WEEPING_GALA_PRESSURE_PLATE = registerBlockWithItem("weeping_gala_pressure_plate", () -> new PressurePlateBlock(GALA_BLOCK_SET_TYPE, galaWood(MapColor.COLOR_BROWN)));
 	
-	public static final DeferredBlock<Block> WEEPING_GALA_PILLAR = register(blockWithItem("weeping_gala_pillar", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_BARREL = register(blockWithItem("weeping_gala_barrel", () -> new BarrelBlock(galaWood(MapColor.COLOR_BROWN))));
-	public static final DeferredBlock<Block> WEEPING_GALA_AMPHORA = register(blockWithItem("weeping_gala_amphora", () -> new AmphoraBlock(galaWood(MapColor.COLOR_BROWN))));
+	public static final DeferredBlock<Block> WEEPING_GALA_PILLAR = registerBlockWithItem("weeping_gala_pillar", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_BARREL = registerBlockWithItem("weeping_gala_barrel", () -> new BarrelBlock(galaWood(MapColor.COLOR_BROWN)));
+	public static final DeferredBlock<Block> WEEPING_GALA_AMPHORA = registerBlockWithItem("weeping_gala_amphora", () -> new AmphoraBlock(galaWood(MapColor.COLOR_BROWN)));
 	
-	public static final DeferredBlock<WeepingGalaLanternBlock> WEEPING_GALA_LANTERN = register(blockWithItem("weeping_gala_lantern", () -> new WeepingGalaLanternBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 13).noOcclusion().pushReaction(PushReaction.DESTROY))));
-	public static final DeferredBlock<Block> WEEPING_GALA_LAMP = register(blockWithItem("weeping_gala_lamp", () -> new FlammableRedstoneLampBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(LANTERN_LIGHT_PROVIDER))));
-	public static final DeferredBlock<Block> WEEPING_GALA_LIGHT = register(blockWithItem("weeping_gala_light", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 15).noOcclusion())));
+	public static final DeferredBlock<WeepingGalaLanternBlock> WEEPING_GALA_LANTERN = registerBlockWithItem("weeping_gala_lantern", () -> new WeepingGalaLanternBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 13).noOcclusion().pushReaction(PushReaction.DESTROY)));
+	public static final DeferredBlock<Block> WEEPING_GALA_LAMP = registerBlockWithItem("weeping_gala_lamp", () -> new FlammableRedstoneLampBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(LANTERN_LIGHT_PROVIDER)));
+	public static final DeferredBlock<Block> WEEPING_GALA_LIGHT = registerBlockWithItem("weeping_gala_light", () -> new FlammableRotatedPillarBlock(galaWood(MapColor.COLOR_BROWN).lightLevel(state -> 15).noOcclusion()));
 	
 	public static final Pair<DeferredBlock<StandingSignBlock>, DeferredBlock<WallSignBlock>> WEEPING_GALA_SIGN = registerSign("weeping_gala", SpectrumWoodTypes.WEEPING_GALA, galaWood(MapColor.COLOR_BROWN));
 	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> WEEPING_GALA_HANGING_SIGN = registerHangingSign("weeping_gala", SpectrumWoodTypes.WEEPING_GALA, galaWood(MapColor.COLOR_BROWN));
@@ -1002,34 +982,33 @@ public class SpectrumBlocks {
 		return settings(MapColor.COLOR_GRAY, SoundType.DRIPSTONE_BLOCK, 8.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<Block> BASAL_MARBLE = register(blockWithItem("basal_marble", () -> new RotatedPillarBlock(basalMarble())));
+	public static final DeferredBlock<Block> BASAL_MARBLE = registerBlockWithItem("basal_marble", () -> new RotatedPillarBlock(basalMarble()));
 	
-	public static final DeferredBlock<Block> BASAL_MARBLE_STAIRS = register(blockWithItem("basal_marble_stairs", () -> new StairBlock(BASAL_MARBLE.get().defaultBlockState(), basalMarble())));
-	public static final DeferredBlock<Block> BASAL_MARBLE_SLAB = register(blockWithItem("basal_marble_slab", () -> new SlabBlock(basalMarble())));
-	public static final DeferredBlock<Block> BASAL_MARBLE_WALL = register(blockWithItem("basal_marble_wall", () -> new WallBlock(basalMarble())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_STAIRS = registerBlockWithItem("basal_marble_stairs", () -> new StairBlock(BASAL_MARBLE.get().defaultBlockState(), basalMarble()));
+	public static final DeferredBlock<Block> BASAL_MARBLE_SLAB = registerBlockWithItem("basal_marble_slab", () -> new SlabBlock(basalMarble()));
+	public static final DeferredBlock<Block> BASAL_MARBLE_WALL = registerBlockWithItem("basal_marble_wall", () -> new WallBlock(basalMarble()));
 	
-	public static final DeferredBlock<Block> BASAL_MARBLE_PILLAR = register(blockWithItem("basal_marble_pillar", () -> new RotatedPillarBlock(basalMarble())));
-	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE = register(blockWithItem("polished_basal_marble", () -> new SpectrumDirectionalBlock(basalMarble())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_PILLAR = registerBlockWithItem("basal_marble_pillar", () -> new RotatedPillarBlock(basalMarble()));
+	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE = registerBlockWithItem("polished_basal_marble", () -> new SpectrumDirectionalBlock(basalMarble()));
 	
-	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_STAIRS = register(blockWithItem("polished_basal_marble_stairs", () -> new StairBlock(POLISHED_BASAL_MARBLE.get().defaultBlockState(), basalMarble())));
-	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_SLAB = register(blockWithItem("polished_basal_marble_slab", () -> new SlabBlock(basalMarble())));
-	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_WALL = register(blockWithItem("polished_basal_marble_wall", () -> new WallBlock(basalMarble())));
+	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_STAIRS = registerBlockWithItem("polished_basal_marble_stairs", () -> new StairBlock(POLISHED_BASAL_MARBLE.get().defaultBlockState(), basalMarble()));
+	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_SLAB = registerBlockWithItem("polished_basal_marble_slab", () -> new SlabBlock(basalMarble()));
+	public static final DeferredBlock<Block> POLISHED_BASAL_MARBLE_WALL = registerBlockWithItem("polished_basal_marble_wall", () -> new WallBlock(basalMarble()));
 	
-	public static final DeferredBlock<Block> BASAL_MARBLE_TILES = register(blockWithItem("basal_marble_tiles", () -> new Block(basalMarble())));
-	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_STAIRS = register(blockWithItem("basal_marble_tile_stairs", () -> new StairBlock(BASAL_MARBLE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get()))));
-	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_SLAB = register(blockWithItem("basal_marble_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get()))));
-	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_WALL = register(blockWithItem("basal_marble_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get()))));
+	public static final DeferredBlock<Block> BASAL_MARBLE_TILES = registerBlockWithItem("basal_marble_tiles", () -> new Block(basalMarble()));
+	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_STAIRS = registerBlockWithItem("basal_marble_tile_stairs", () -> new StairBlock(BASAL_MARBLE_TILES.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_SLAB = registerBlockWithItem("basal_marble_tile_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_TILE_WALL = registerBlockWithItem("basal_marble_tile_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_TILES.get())));
 	
-	public static final DeferredBlock<Block> BASAL_MARBLE_BRICKS = register(blockWithItem("basal_marble_bricks", () -> new Block(basalMarble())));
-	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_STAIRS = register(blockWithItem("basal_marble_brick_stairs", () -> new StairBlock(BASAL_MARBLE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get()))));
-	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_SLAB = register(blockWithItem("basal_marble_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get()))));
-	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_WALL = register(blockWithItem("basal_marble_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get()))));
+	public static final DeferredBlock<Block> BASAL_MARBLE_BRICKS = registerBlockWithItem("basal_marble_bricks", () -> new Block(basalMarble()));
+	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_STAIRS = registerBlockWithItem("basal_marble_brick_stairs", () -> new StairBlock(BASAL_MARBLE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_SLAB = registerBlockWithItem("basal_marble_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get())));
+	public static final DeferredBlock<Block> BASAL_MARBLE_BRICK_WALL = registerBlockWithItem("basal_marble_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(BASAL_MARBLE_BRICKS.get())));
 	
-	public static final DeferredBlock<Block> LONGING_CHIMERA = register(blockWithItem("longing_chimera", () -> new GrotesqueBlock(basalMarble().noOcclusion(), 12, 15, "block.spectrum.longing_chimera.tooltip")));
+	public static final DeferredBlock<Block> LONGING_CHIMERA = registerBlockWithItem("longing_chimera", () -> new GrotesqueBlock(basalMarble().noOcclusion(), 12, 15, "block.spectrum.longing_chimera.tooltip"));
 	
 	public static DeferredBlock<SmallDragonjagBlock> registerSmallDragonjagBlock(String name, Dragonjag.Variant variant) {
-		BlockRegistrar<SmallDragonjagBlock> registrar = blockWithItem(name, () -> new SmallDragonjagBlock(settings(variant.getMapColor(), SoundType.GRASS, 1.0F), variant));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new SmallDragonjagBlock(settings(variant.getMapColor(), SoundType.GRASS, 1.0F), variant));
 	}
 	
 	public static final DeferredBlock<SmallDragonjagBlock> SMALL_RED_DRAGONJAG = registerSmallDragonjagBlock("small_red_dragonjag", Dragonjag.Variant.RED);
@@ -1039,7 +1018,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<SmallDragonjagBlock> SMALL_BLACK_DRAGONJAG = registerSmallDragonjagBlock("small_black_dragonjag", Dragonjag.Variant.BLACK);
 	
 	public static DeferredBlock<TallDragonjagBlock> registerTallDragonjagBlock(String name, Dragonjag.Variant variant) {
-		return register(block(name, () -> new TallDragonjagBlock(settings(variant.getMapColor(), SoundType.GRASS, 1.0F), variant)));
+		return REGISTRAR.register(name, () -> new TallDragonjagBlock(settings(variant.getMapColor(), SoundType.GRASS, 1.0F), variant));
 	}
 	
 	public static final DeferredBlock<TallDragonjagBlock> TALL_YELLOW_DRAGONJAG = registerTallDragonjagBlock("tall_yellow_dragonjag", Dragonjag.Variant.YELLOW);
@@ -1049,58 +1028,57 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<TallDragonjagBlock> TALL_BLACK_DRAGONJAG = registerTallDragonjagBlock("tall_black_dragonjag", Dragonjag.Variant.BLACK);
 	
 	//Flora
-	public static final DeferredBlock<AloeBlock> ALOE = register(block("aloe", () -> new AloeBlock(settings(MapColor.PLANT, SoundType.GRASS, 1.0F).noCollission().randomTicks().noOcclusion())));
-	public static final DeferredBlock<SawbladeHollyBushBlock> SAWBLADE_HOLLY_BUSH = register(block("sawblade_holly_bush", () -> new SawbladeHollyBushBlock(settings(MapColor.TERRACOTTA_GREEN, SoundType.GRASS, 0.0F).noCollission().randomTicks().noOcclusion().lightLevel(s -> s.getValue(SawbladeHollyBushBlock.AGE) == SawbladeHollyBushBlock.MAX_AGE ? 10 : 0))));
-	public static final DeferredBlock<BristleSproutsBlock> BRISTLE_SPROUTS = register(blockWithItem("bristle_sprouts", () -> new BristleSproutsBlock(settings(MapColor.GRASS, SoundType.GRASS, 0.0F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XZ).replaceable())));
-	public static final DeferredBlock<DoomBloomBlock> DOOMBLOOM = register(block("doombloom", () -> new DoomBloomBlock(SpectrumMobEffects.STIFFNESS, 8, settings(MapColor.GRASS, SoundType.GRASS, 0.0F).randomTicks().noCollission().lightLevel((state) -> state.getValue(DoomBloomBlock.AGE) * 2).noOcclusion())));
-	public static final DeferredBlock<SnappingIvyBlock> SNAPPING_IVY = register(blockWithItem("snapping_ivy", () -> new SnappingIvyBlock(settings(MapColor.GRASS, SoundType.GRASS, 3.0F).noCollission().noOcclusion())));
+	public static final DeferredBlock<AloeBlock> ALOE = REGISTRAR.register("aloe", () -> new AloeBlock(settings(MapColor.PLANT, SoundType.GRASS, 1.0F).noCollission().randomTicks().noOcclusion()));
+	public static final DeferredBlock<SawbladeHollyBushBlock> SAWBLADE_HOLLY_BUSH = REGISTRAR.register("sawblade_holly_bush", () -> new SawbladeHollyBushBlock(settings(MapColor.TERRACOTTA_GREEN, SoundType.GRASS, 0.0F).noCollission().randomTicks().noOcclusion().lightLevel(s -> s.getValue(SawbladeHollyBushBlock.AGE) == SawbladeHollyBushBlock.MAX_AGE ? 10 : 0)));
+	public static final DeferredBlock<BristleSproutsBlock> BRISTLE_SPROUTS = registerBlockWithItem("bristle_sprouts", () -> new BristleSproutsBlock(settings(MapColor.GRASS, SoundType.GRASS, 0.0F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XZ).replaceable()));
+	public static final DeferredBlock<DoomBloomBlock> DOOMBLOOM = REGISTRAR.register("doombloom", () -> new DoomBloomBlock(SpectrumMobEffects.STIFFNESS, 8, settings(MapColor.GRASS, SoundType.GRASS, 0.0F).randomTicks().noCollission().lightLevel((state) -> state.getValue(DoomBloomBlock.AGE) * 2).noOcclusion()));
+	public static final DeferredBlock<SnappingIvyBlock> SNAPPING_IVY = registerBlockWithItem("snapping_ivy", () -> new SnappingIvyBlock(settings(MapColor.GRASS, SoundType.GRASS, 3.0F).noCollission().noOcclusion()));
 	
-	public static final DeferredBlock<AbyssalVineBlock> ABYSSAL_VINES = register(block("abyssal_vines", () -> new AbyssalVineBlock(settings(MapColor.PLANT, SoundType.CAVE_VINES, 2.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().noOcclusion().lightLevel(state -> state.getValue(BlockStateProperties.BERRIES) ? 13 : 0)))
-			);
-	public static final DeferredBlock<NightdewBlock> NIGHTDEW = register(block("nightdew", () -> new NightdewBlock(settings(MapColor.WARPED_NYLIUM, SoundType.CAVE_VINES, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().noOcclusion().instabreak())));
-	public static final DeferredBlock<Block> SWEET_PEA = register(blockWithItem("sweet_pea", () -> new FlammableFlowerBlock(MobEffects.NIGHT_VISION, 5, settings(MapColor.COLOR_MAGENTA, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s2 -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> APRICOTTI = register(blockWithItem("apricotti", () -> new FlammableFlowerBlock(MobEffects.GLOWING, 5, settings(MapColor.COLOR_ORANGE, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s1 -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
-	public static final DeferredBlock<Block> HUMMING_BELL = register(blockWithItem("humming_bell", () -> new FlammableFlowerBlock(SpectrumMobEffects.LIGHTWEIGHT, 5, settings(MapColor.COLOR_LIGHT_BLUE, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s -> 9).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
+	public static final DeferredBlock<AbyssalVineBlock> ABYSSAL_VINES = REGISTRAR.register("abyssal_vines", () -> new AbyssalVineBlock(settings(MapColor.PLANT, SoundType.CAVE_VINES, 2.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().noOcclusion().lightLevel(state -> state.getValue(BlockStateProperties.BERRIES) ? 13 : 0)));
+	public static final DeferredBlock<NightdewBlock> NIGHTDEW = REGISTRAR.register("nightdew", () -> new NightdewBlock(settings(MapColor.WARPED_NYLIUM, SoundType.CAVE_VINES, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().noOcclusion().instabreak()));
+	public static final DeferredBlock<Block> SWEET_PEA = registerBlockWithItem("sweet_pea", () -> new FlammableFlowerBlock(MobEffects.NIGHT_VISION, 5, settings(MapColor.COLOR_MAGENTA, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s2 -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> APRICOTTI = registerBlockWithItem("apricotti", () -> new FlammableFlowerBlock(MobEffects.GLOWING, 5, settings(MapColor.COLOR_ORANGE, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s1 -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
+	public static final DeferredBlock<Block> HUMMING_BELL = registerBlockWithItem("humming_bell", () -> new FlammableFlowerBlock(SpectrumMobEffects.LIGHTWEIGHT, 5, settings(MapColor.COLOR_LIGHT_BLUE, SoundType.GRASS, 0.0F).offsetType(BlockBehaviour.OffsetType.XZ).noCollission().noOcclusion().lightLevel(s -> 9).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
 	
-	public static final DeferredBlock<Block> HUMMINGSTONE_GLASS = register(blockWithItem("hummingstone_glass", () -> new TransparentBlock(settings(MapColor.SAND, SoundType.GLASS, 5.0F, 100.0F).noOcclusion().requiresCorrectToolForDrops())));
-	public static final DeferredBlock<Block> HUMMINGSTONE_GLASS_PANE = register(blockWithItem("hummingstone_glass_pane", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE_GLASS.get()))));
-	public static final DeferredBlock<HummingstoneBlock> HUMMINGSTONE = register(blockWithItem("hummingstone", () -> new HummingstoneBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE_GLASS.get()).lightLevel((state) -> 14))));
-	public static final DeferredBlock<Block> WAXED_HUMMINGSTONE = register(blockWithItem("waxed_hummingstone", () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE.get()))));
+	public static final DeferredBlock<Block> HUMMINGSTONE_GLASS = registerBlockWithItem("hummingstone_glass", () -> new TransparentBlock(settings(MapColor.SAND, SoundType.GLASS, 5.0F, 100.0F).noOcclusion().requiresCorrectToolForDrops()));
+	public static final DeferredBlock<Block> HUMMINGSTONE_GLASS_PANE = registerBlockWithItem("hummingstone_glass_pane", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE_GLASS.get())));
+	public static final DeferredBlock<HummingstoneBlock> HUMMINGSTONE = registerBlockWithItem("hummingstone", () -> new HummingstoneBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE_GLASS.get()).lightLevel((state) -> 14)));
+	public static final DeferredBlock<Block> WAXED_HUMMINGSTONE = registerBlockWithItem("waxed_hummingstone", () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(HUMMINGSTONE.get())));
 	
-	public static final DeferredBlock<MossBallBlock> MOSS_BALL = register(blockWithItem("moss_ball", () -> new MossBallBlock(settings(MapColor.PLANT, SoundType.WET_GRASS, 1F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XYZ))));
-	public static final DeferredBlock<GiantMossBallBlock> GIANT_MOSS_BALL = register(blockWithItem("giant_moss_ball", () -> new GiantMossBallBlock(settings(MapColor.PLANT, SoundType.WET_GRASS, 10F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XYZ))));
+	public static final DeferredBlock<MossBallBlock> MOSS_BALL = registerBlockWithItem("moss_ball", () -> new MossBallBlock(settings(MapColor.PLANT, SoundType.WET_GRASS, 1F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XYZ)));
+	public static final DeferredBlock<GiantMossBallBlock> GIANT_MOSS_BALL = registerBlockWithItem("giant_moss_ball", () -> new GiantMossBallBlock(settings(MapColor.PLANT, SoundType.WET_GRASS, 10F).noCollission().noOcclusion().offsetType(BlockBehaviour.OffsetType.XYZ)));
 	
-	public static final DeferredBlock<Block> RESPLENDENT_BLOCK = register(blockWithItem("resplendent_block", () -> new CushionedDirectionalBlock(BlockBehaviour.Properties.ofFullCopy(RED_WOOL)), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> RESPLENDENT_CUSHION = register(blockWithItem("resplendent_cushion", () -> new CushionBlock(BlockBehaviour.Properties.ofFullCopy(RESPLENDENT_BLOCK.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never)), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> RESPLENDENT_CARPET = register(blockWithItem("resplendent_carpet", () -> new CushionedCarpetBlock(BlockBehaviour.Properties.ofFullCopy(RED_CARPET)), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> RESPLENDENT_BLOCK = registerBlockWithItem("resplendent_block", () -> new CushionedDirectionalBlock(BlockBehaviour.Properties.ofFullCopy(RED_WOOL)), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> RESPLENDENT_CUSHION = registerBlockWithItem("resplendent_cushion", () -> new CushionBlock(BlockBehaviour.Properties.ofFullCopy(RESPLENDENT_BLOCK.get()).noOcclusion().isValidSpawn(SpectrumBlocks::never)), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> RESPLENDENT_CARPET = registerBlockWithItem("resplendent_carpet", () -> new CushionedCarpetBlock(BlockBehaviour.Properties.ofFullCopy(RED_CARPET)), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<SpectrumBedBlock> RESPLENDENT_BED = register(blockWithItem("resplendent_bed", () -> new SpectrumBedBlock(DyeColor.RED, BlockBehaviour.Properties.ofFullCopy(Blocks.RED_BED)), () -> IS.of(1, Rarity.UNCOMMON)).withPredefinedItemModel());
+	public static final DeferredBlock<SpectrumBedBlock> RESPLENDENT_BED = registerBlockWithItem("resplendent_bed", () -> new SpectrumBedBlock(DyeColor.RED, BlockBehaviour.Properties.ofFullCopy(Blocks.RED_BED)), () -> IS.of(1, Rarity.UNCOMMON));
 	
 	// JADE VINES
 	public static BlockBehaviour.Properties jadeVine() {
 		return settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noOcclusion();
 	}
 	
-	public static final DeferredBlock<JadeVineRootsBlock> JADE_VINE_ROOTS = register(block("jade_vine_roots", () -> new JadeVineRootsBlock(jadeVine().randomTicks().lightLevel((state) -> state.getValue(JadeVineRootsBlock.DEAD) ? 0 : 4))));
-	public static final DeferredBlock<JadeVineBulbBlock> JADE_VINE_BULB = register(block("jade_vine_bulb", () -> new JadeVineBulbBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVineBulbBlock.DEAD) ? 0 : 5))));
-	public static final DeferredBlock<JadeVinePlantBlock> JADE_VINES = register(block("jade_vines", () -> new JadeVinePlantBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVinePlantBlock.AGE) == 0 ? 0 : 5))));
-	public static final DeferredBlock<Block> JADE_VINE_PETAL_BLOCK = register(blockWithItem("jade_vine_petal_block", () -> new JadeVinePetalBlock(jadeVine().lightLevel(state1 -> 3))));
-	public static final DeferredBlock<Block> JADE_VINE_PETAL_CARPET = register(blockWithItem("jade_vine_petal_carpet", () -> new FlammableCarpetBlock(jadeVine().lightLevel(state -> 3))));
+	public static final DeferredBlock<JadeVineRootsBlock> JADE_VINE_ROOTS = REGISTRAR.register("jade_vine_roots", () -> new JadeVineRootsBlock(jadeVine().randomTicks().lightLevel((state) -> state.getValue(JadeVineRootsBlock.DEAD) ? 0 : 4)));
+	public static final DeferredBlock<JadeVineBulbBlock> JADE_VINE_BULB = REGISTRAR.register("jade_vine_bulb", () -> new JadeVineBulbBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVineBulbBlock.DEAD) ? 0 : 5)));
+	public static final DeferredBlock<JadeVinePlantBlock> JADE_VINES = REGISTRAR.register("jade_vines", () -> new JadeVinePlantBlock(jadeVine().noCollission().lightLevel((state) -> state.getValue(JadeVinePlantBlock.AGE) == 0 ? 0 : 5)));
+	public static final DeferredBlock<Block> JADE_VINE_PETAL_BLOCK = registerBlockWithItem("jade_vine_petal_block", () -> new JadeVinePetalBlock(jadeVine().lightLevel(state1 -> 3)));
+	public static final DeferredBlock<Block> JADE_VINE_PETAL_CARPET = registerBlockWithItem("jade_vine_petal_carpet", () -> new FlammableCarpetBlock(jadeVine().lightLevel(state -> 3)));
 	
-	public static final DeferredBlock<NephriteBlossomStemBlock> NEPHRITE_BLOSSOM_STEM = register(blockWithItem("nephrite_blossom_stem", () -> new NephriteBlossomStemBlock(settings(MapColor.COLOR_PINK, SoundType.WOOL, 2.0F).noOcclusion().noCollission())));
-	public static final DeferredBlock<NephriteBlossomLeavesBlock> NEPHRITE_BLOSSOM_LEAVES = register(blockWithItem("nephrite_blossom_leaves", () -> new NephriteBlossomLeavesBlock(settings(MapColor.COLOR_PINK, SoundType.GRASS, 0.2F).noOcclusion().randomTicks().lightLevel(state -> 13))));
-	public static final DeferredBlock<NephriteBlossomBulbBlock> NEPHRITE_BLOSSOM_BULB = register(blockWithItem("nephrite_blossom_bulb", () -> new NephriteBlossomBulbBlock(BlockBehaviour.Properties.ofFullCopy(NEPHRITE_BLOSSOM_STEM.get()))));
+	public static final DeferredBlock<NephriteBlossomStemBlock> NEPHRITE_BLOSSOM_STEM = registerBlockWithItem("nephrite_blossom_stem", () -> new NephriteBlossomStemBlock(settings(MapColor.COLOR_PINK, SoundType.WOOL, 2.0F).noOcclusion().noCollission()));
+	public static final DeferredBlock<NephriteBlossomLeavesBlock> NEPHRITE_BLOSSOM_LEAVES = registerBlockWithItem("nephrite_blossom_leaves", () -> new NephriteBlossomLeavesBlock(settings(MapColor.COLOR_PINK, SoundType.GRASS, 0.2F).noOcclusion().randomTicks().lightLevel(state -> 13)));
+	public static final DeferredBlock<NephriteBlossomBulbBlock> NEPHRITE_BLOSSOM_BULB = registerBlockWithItem("nephrite_blossom_bulb", () -> new NephriteBlossomBulbBlock(BlockBehaviour.Properties.ofFullCopy(NEPHRITE_BLOSSOM_STEM.get())));
 	
 	public static BlockBehaviour.Properties jadeite() {
 		return settings(MapColor.WOOL, SoundType.WOOL, 0.1F).noCollission().noOcclusion().lightLevel(state -> 12).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always);
 	}
 	
-	public static final DeferredBlock<JadeiteLotusStemBlock> JADEITE_LOTUS_STEM = register(blockWithItem("jadeite_lotus_stem", () -> new JadeiteLotusStemBlock(settings(MapColor.COLOR_BLACK, SoundType.WOOL, 2.0F).noOcclusion().noCollission())));
-	public static final DeferredBlock<Block> JADEITE_LOTUS_FLOWER = register(blockWithItem("jadeite_lotus_flower", () -> new JadeiteLotusFlowerBlock(settings(MapColor.SNOW, SoundType.WOOL, 2.0F).lightLevel(state -> 14).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
+	public static final DeferredBlock<JadeiteLotusStemBlock> JADEITE_LOTUS_STEM = registerBlockWithItem("jadeite_lotus_stem", () -> new JadeiteLotusStemBlock(settings(MapColor.COLOR_BLACK, SoundType.WOOL, 2.0F).noOcclusion().noCollission()));
+	public static final DeferredBlock<Block> JADEITE_LOTUS_FLOWER = registerBlockWithItem("jadeite_lotus_flower", () -> new JadeiteLotusFlowerBlock(settings(MapColor.SNOW, SoundType.WOOL, 2.0F).lightLevel(state -> 14).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
 	
-	public static final DeferredBlock<JadeiteLotusBulbBlock> JADEITE_LOTUS_BULB = register(blockWithItem("jadeite_lotus_bulb", () -> new JadeiteLotusBulbBlock(BlockBehaviour.Properties.ofFullCopy(JADEITE_LOTUS_STEM.get()).noOcclusion())));
-	public static final DeferredBlock<Block> JADEITE_PETAL_BLOCK = register(blockWithItem("jadeite_petal_block", () -> new JadeVinePetalBlock(jadeite())));
-	public static final DeferredBlock<Block> JADEITE_PETAL_CARPET = register(blockWithItem("jadeite_petal_carpet", () -> new FlammableCarpetBlock(jadeite())));
+	public static final DeferredBlock<JadeiteLotusBulbBlock> JADEITE_LOTUS_BULB = registerBlockWithItem("jadeite_lotus_bulb", () -> new JadeiteLotusBulbBlock(BlockBehaviour.Properties.ofFullCopy(JADEITE_LOTUS_STEM.get()).noOcclusion()));
+	public static final DeferredBlock<Block> JADEITE_PETAL_BLOCK = registerBlockWithItem("jadeite_petal_block", () -> new JadeVinePetalBlock(jadeite()));
+	public static final DeferredBlock<Block> JADEITE_PETAL_CARPET = registerBlockWithItem("jadeite_petal_carpet", () -> new FlammableCarpetBlock(jadeite()));
 	
 	private static BlockBehaviour.Properties ore() {
 		return BlockBehaviour.Properties.ofFullCopy(IRON_ORE);
@@ -1122,190 +1100,190 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.ofFullCopy(END_STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<ShimmerstoneOreBlock> SHIMMERSTONE_ORE = register(blockWithItem("shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), ore().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<ShimmerstoneOreBlock> DEEPSLATE_SHIMMERSTONE_ORE = register(blockWithItem("deepslate_shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), deepslateOre().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<ShimmerstoneOreBlock> BLACKSLAG_SHIMMERSTONE_ORE = register(blockWithItem("blackslag_shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), blackslagOre().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, BLACKSLAG.get().defaultBlockState())));
+	public static final DeferredBlock<ShimmerstoneOreBlock> SHIMMERSTONE_ORE = registerBlockWithItem("shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), ore().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<ShimmerstoneOreBlock> DEEPSLATE_SHIMMERSTONE_ORE = registerBlockWithItem("deepslate_shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), deepslateOre().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<ShimmerstoneOreBlock> BLACKSLAG_SHIMMERSTONE_ORE = registerBlockWithItem("blackslag_shimmerstone_ore", () -> new ShimmerstoneOreBlock(UniformInt.of(2, 4), blackslagOre().randomTicks(), SpectrumAdvancements.REVEAL_SHIMMERSTONE, BLACKSLAG.get().defaultBlockState()));
 	
-	public static final DeferredBlock<ShimmerstoneBlock> SHIMMERSTONE_BLOCK = register(blockWithItem("shimmerstone_block", () -> new ShimmerstoneBlock(settings(MapColor.COLOR_YELLOW, SoundType.GLASS, 2.0F).lightLevel((state) -> 15))));
+	public static final DeferredBlock<ShimmerstoneBlock> SHIMMERSTONE_BLOCK = registerBlockWithItem("shimmerstone_block", () -> new ShimmerstoneBlock(settings(MapColor.COLOR_YELLOW, SoundType.GLASS, 2.0F).lightLevel((state) -> 15)));
 	
-	public static final DeferredBlock<AzuriteOreBlock> AZURITE_ORE = register(blockWithItem("azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), ore().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<Block> RAW_AZURITE_BLOCK = register(blockWithItem("raw_azurite_block", () -> new AzuriteBlock(ore().mapColor(MapColor.COLOR_BLUE))));
-	public static final DeferredBlock<AzuriteOreBlock> DEEPSLATE_AZURITE_ORE = register(blockWithItem("deepslate_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), deepslateOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<AzuriteOreBlock> BLACKSLAG_AZURITE_ORE = register(blockWithItem("blackslag_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), blackslagOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, BLACKSLAG.get().defaultBlockState())));
+	public static final DeferredBlock<AzuriteOreBlock> AZURITE_ORE = registerBlockWithItem("azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), ore().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<Block> RAW_AZURITE_BLOCK = registerBlockWithItem("raw_azurite_block", () -> new AzuriteBlock(ore().mapColor(MapColor.COLOR_BLUE)));
+	public static final DeferredBlock<AzuriteOreBlock> DEEPSLATE_AZURITE_ORE = registerBlockWithItem("deepslate_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), deepslateOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<AzuriteOreBlock> BLACKSLAG_AZURITE_ORE = registerBlockWithItem("blackslag_azurite_ore", () -> new AzuriteOreBlock(UniformInt.of(4, 7), blackslagOre().randomTicks(), SpectrumAdvancements.REVEAL_AZURITE, BLACKSLAG.get().defaultBlockState()));
 	
-	public static final DeferredBlock<Block> PURE_AZURITE_BLOCK = register(blockWithItem("pure_azurite_block", () -> new SpectrumDirectionalBlock(BlockBehaviour.Properties.ofFullCopy(LAPIS_BLOCK).mapColor(MapColor.COLOR_BLUE))));
+	public static final DeferredBlock<Block> PURE_AZURITE_BLOCK = registerBlockWithItem("pure_azurite_block", () -> new SpectrumDirectionalBlock(BlockBehaviour.Properties.ofFullCopy(LAPIS_BLOCK).mapColor(MapColor.COLOR_BLUE)));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> AZURITE_CLUSTER = register(blockWithItem("azurite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.SMALL_ONYX_BUD, 2), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of()));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_AZURITE_BUD = register(blockWithItem("large_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.LARGE_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of()));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_AZURITE_BUD = register(blockWithItem("small_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.ONYX_CLUSTER, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of()));
+	public static final DeferredBlock<SpectrumClusterBlock> AZURITE_CLUSTER = registerBlockWithItem("azurite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.SMALL_ONYX_BUD, 2), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of());
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_AZURITE_BUD = registerBlockWithItem("large_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.LARGE_ONYX_BUD, 3), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of());
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_AZURITE_BUD = registerBlockWithItem("small_azurite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_BLUE, SpectrumSoundTypes.ONYX_CLUSTER, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of());
 	
-	public static final DeferredBlock<Block> MALACHITE_ORE = register(blockWithItem("malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), ore(), SpectrumAdvancements.REVEAL_MALACHITE, Blocks.STONE.defaultBlockState()), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> RAW_MALACHITE_BLOCK = register(blockWithItem("raw_malachite_block", () -> new Block(ore().mapColor(MapColor.EMERALD))));
-	public static final DeferredBlock<Block> DEEPSLATE_MALACHITE_ORE = register(blockWithItem("deepslate_malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), deepslateOre(), SpectrumAdvancements.REVEAL_MALACHITE, Blocks.DEEPSLATE.defaultBlockState()), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> BLACKSLAG_MALACHITE_ORE = register(blockWithItem("blackslag_malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), blackslagOre(), SpectrumAdvancements.REVEAL_MALACHITE, BLACKSLAG.get().defaultBlockState()), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> MALACHITE_ORE = registerBlockWithItem("malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), ore(), SpectrumAdvancements.REVEAL_MALACHITE, Blocks.STONE.defaultBlockState()), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> RAW_MALACHITE_BLOCK = registerBlockWithItem("raw_malachite_block", () -> new Block(ore().mapColor(MapColor.EMERALD)));
+	public static final DeferredBlock<Block> DEEPSLATE_MALACHITE_ORE = registerBlockWithItem("deepslate_malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), deepslateOre(), SpectrumAdvancements.REVEAL_MALACHITE, Blocks.DEEPSLATE.defaultBlockState()), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> BLACKSLAG_MALACHITE_ORE = registerBlockWithItem("blackslag_malachite_ore", () -> new CloakedOreBlock(UniformInt.of(7, 11), blackslagOre(), SpectrumAdvancements.REVEAL_MALACHITE, BLACKSLAG.get().defaultBlockState()), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<Block> PURE_MALACHITE_BLOCK = register(blockWithItem("pure_malachite_block", () -> new SpectrumDirectionalBlock(gemstoneBlock(MapColor.EMERALD, SoundType.CHAIN)), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> PURE_MALACHITE_BLOCK = registerBlockWithItem("pure_malachite_block", () -> new SpectrumDirectionalBlock(gemstoneBlock(MapColor.EMERALD, SoundType.CHAIN)), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> MALACHITE_CLUSTER = register(blockWithItem("malachite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 9), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_MALACHITE_BUD = register(blockWithItem("large_malachite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 7), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_MALACHITE_BUD = register(blockWithItem("small_malachite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<SpectrumClusterBlock> MALACHITE_CLUSTER = registerBlockWithItem("malachite_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 9), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_MALACHITE_BUD = registerBlockWithItem("large_malachite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 7), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_MALACHITE_BUD = registerBlockWithItem("small_malachite_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.EMERALD, SoundType.CHAIN, 5), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<Block> RAW_BLOODSTONE_BLOCK = register(blockWithItem("raw_bloodstone_block", () -> new Block(ore().mapColor(MapColor.COLOR_RED).sound(SpectrumSoundTypes.ONYX_CLUSTER))));
-	public static final DeferredBlock<Block> PURE_BLOODSTONE_BLOCK = register(blockWithItem("pure_bloodstone_block", () -> new SpectrumDirectionalBlock(gemstoneBlock(MapColor.COLOR_RED, SpectrumSoundTypes.ONYX_CLUSTER)), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> RAW_BLOODSTONE_BLOCK = registerBlockWithItem("raw_bloodstone_block", () -> new Block(ore().mapColor(MapColor.COLOR_RED).sound(SpectrumSoundTypes.ONYX_CLUSTER)));
+	public static final DeferredBlock<Block> PURE_BLOODSTONE_BLOCK = registerBlockWithItem("pure_bloodstone_block", () -> new SpectrumDirectionalBlock(gemstoneBlock(MapColor.COLOR_RED, SpectrumSoundTypes.ONYX_CLUSTER)), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<SpectrumClusterBlock> BLOODSTONE_CLUSTER = register(blockWithItem("bloodstone_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.SMALL_ONYX_BUD, 6), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_BLOODSTONE_BUD = register(blockWithItem("large_bloodstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.SMALL_ONYX_BUD, 4), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of(Rarity.UNCOMMON)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_BLOODSTONE_BUD = register(blockWithItem("small_bloodstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.ONYX_CLUSTER, 3), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<SpectrumClusterBlock> BLOODSTONE_CLUSTER = registerBlockWithItem("bloodstone_cluster", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.SMALL_ONYX_BUD, 6), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_BLOODSTONE_BUD = registerBlockWithItem("large_bloodstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.SMALL_ONYX_BUD, 4), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of(Rarity.UNCOMMON));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_BLOODSTONE_BUD = registerBlockWithItem("small_bloodstone_bud", () -> new SpectrumClusterBlock(gemstone(MapColor.COLOR_RED, SpectrumSoundTypes.ONYX_CLUSTER, 3), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<CloakedOreBlock> STRATINE_ORE = register(blockWithItem("stratine_ore", () -> new CloakedOreBlock(UniformInt.of(3, 5), netherrackOre(), SpectrumAdvancements.REVEAL_STRATINE, Blocks.NETHERRACK.defaultBlockState()), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.GRAVITABLE, -0.01F)));
-	public static final DeferredBlock<CloakedOreBlock> PALTAERIA_ORE = register(blockWithItem("paltaeria_ore", () -> new CloakedOreBlock(UniformInt.of(2, 4), endstoneOre(), SpectrumAdvancements.REVEAL_PALTAERIA, Blocks.END_STONE.defaultBlockState()), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.01F)));
+	public static final DeferredBlock<CloakedOreBlock> STRATINE_ORE = registerBlockWithItem("stratine_ore", () -> new CloakedOreBlock(UniformInt.of(3, 5), netherrackOre(), SpectrumAdvancements.REVEAL_STRATINE, Blocks.NETHERRACK.defaultBlockState()), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.GRAVITABLE, -0.01F));
+	public static final DeferredBlock<CloakedOreBlock> PALTAERIA_ORE = registerBlockWithItem("paltaeria_ore", () -> new CloakedOreBlock(UniformInt.of(2, 4), endstoneOre(), SpectrumAdvancements.REVEAL_PALTAERIA, Blocks.END_STONE.defaultBlockState()), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.01F));
 	
 	private static BlockBehaviour.Properties gravityBlock(MapColor mapColor) {
 		return settings(mapColor, SoundType.METAL, 4.0F, 6.0F).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
 	}
 	
-	public static final DeferredBlock<FloatBlock> STRATINE_FLOATBLOCK = register(blockWithItem("stratine_floatblock", () -> new FloatBlock(gravityBlock(MapColor.NETHER), -0.2F), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.GRAVITABLE, -0.02F)));
-	public static final DeferredBlock<FloatBlock> PALTAERIA_FLOATBLOCK = register(blockWithItem("paltaeria_floatblock", () -> new FloatBlock(gravityBlock(MapColor.COLOR_LIGHT_BLUE), 0.2F), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.02F)));
-	public static final DeferredBlock<FloatBlock> HOVER_BLOCK = register(blockWithItem("hover_block", () -> new FloatBlock(gravityBlock(MapColor.DIAMOND), 0.0F), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.0F)));
+	public static final DeferredBlock<FloatBlock> STRATINE_FLOATBLOCK = registerBlockWithItem("stratine_floatblock", () -> new FloatBlock(gravityBlock(MapColor.NETHER), -0.2F), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.GRAVITABLE, -0.02F));
+	public static final DeferredBlock<FloatBlock> PALTAERIA_FLOATBLOCK = registerBlockWithItem("paltaeria_floatblock", () -> new FloatBlock(gravityBlock(MapColor.COLOR_LIGHT_BLUE), 0.2F), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.02F));
+	public static final DeferredBlock<FloatBlock> HOVER_BLOCK = registerBlockWithItem("hover_block", () -> new FloatBlock(gravityBlock(MapColor.DIAMOND), 0.0F), () -> IS.of().component(SpectrumDataComponentTypes.GRAVITABLE, 0.0F));
 	
-	public static final DeferredBlock<Block> BLACKSLAG_COAL_ORE = register(blockWithItem("blackslag_coal_ore", () -> new DropExperienceBlock(UniformInt.of(0, 2), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_COPPER_ORE = register(blockWithItem("blackslag_copper_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_IRON_ORE = register(blockWithItem("blackslag_iron_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_GOLD_ORE = register(blockWithItem("blackslag_gold_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_LAPIS_ORE = register(blockWithItem("blackslag_lapis_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_DIAMOND_ORE = register(blockWithItem("blackslag_diamond_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), blackslagOre())));
-	public static final DeferredBlock<Block> BLACKSLAG_REDSTONE_ORE = register(blockWithItem("blackslag_redstone_ore", () -> new RedStoneOreBlock(blackslagOre().randomTicks().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 9 : 0))));
-	public static final DeferredBlock<Block> BLACKSLAG_EMERALD_ORE = register(blockWithItem("blackslag_emerald_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), blackslagOre())));
+	public static final DeferredBlock<Block> BLACKSLAG_COAL_ORE = registerBlockWithItem("blackslag_coal_ore", () -> new DropExperienceBlock(UniformInt.of(0, 2), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_COPPER_ORE = registerBlockWithItem("blackslag_copper_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_IRON_ORE = registerBlockWithItem("blackslag_iron_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_GOLD_ORE = registerBlockWithItem("blackslag_gold_ore", () -> new DropExperienceBlock(ConstantInt.of(0), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_LAPIS_ORE = registerBlockWithItem("blackslag_lapis_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_DIAMOND_ORE = registerBlockWithItem("blackslag_diamond_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), blackslagOre()));
+	public static final DeferredBlock<Block> BLACKSLAG_REDSTONE_ORE = registerBlockWithItem("blackslag_redstone_ore", () -> new RedStoneOreBlock(blackslagOre().randomTicks().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 9 : 0)));
+	public static final DeferredBlock<Block> BLACKSLAG_EMERALD_ORE = registerBlockWithItem("blackslag_emerald_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), blackslagOre()));
 	
 	// FUNCTIONAL BLOCKS
-	public static final DeferredBlock<HeartboundChestBlock> HEARTBOUND_CHEST = register(blockWithItem("heartbound_chest", () -> new HeartboundChestBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.STONE, -1.0F, 3600000.0F).requiresCorrectToolForDrops().noOcclusion())));
-	public static final DeferredBlock<CompactingChestBlock> COMPACTING_CHEST = register(blockWithItem("compacting_chest", () -> new CompactingChestBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion())));
-	public static final DeferredBlock<FabricationChestBlock> FABRICATION_CHEST = register(blockWithItem("fabrication_chest", () -> new FabricationChestBlock(settings(MapColor.COLOR_ORANGE, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion())).withPredefinedItemModel());
-	public static final DeferredBlock<BlackHoleChestBlock> BLACK_HOLE_CHEST = register(blockWithItem("black_hole_chest", () -> new BlackHoleChestBlock(settings(MapColor.COLOR_BLACK, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion())));
+	public static final DeferredBlock<HeartboundChestBlock> HEARTBOUND_CHEST = registerBlockWithItem("heartbound_chest", () -> new HeartboundChestBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.STONE, -1.0F, 3600000.0F).requiresCorrectToolForDrops().noOcclusion()));
+	public static final DeferredBlock<CompactingChestBlock> COMPACTING_CHEST = registerBlockWithItem("compacting_chest", () -> new CompactingChestBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion()));
+	public static final DeferredBlock<FabricationChestBlock> FABRICATION_CHEST = registerBlockWithItem("fabrication_chest", () -> new FabricationChestBlock(settings(MapColor.COLOR_ORANGE, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion()));
+	public static final DeferredBlock<BlackHoleChestBlock> BLACK_HOLE_CHEST = registerBlockWithItem("black_hole_chest", () -> new BlackHoleChestBlock(settings(MapColor.COLOR_BLACK, SoundType.STONE, 4.0F, 4.0F).requiresCorrectToolForDrops().noOcclusion()));
 	
-	public static final DeferredBlock<ParticleSpawnerBlock> PARTICLE_SPAWNER = register(blockWithItem("particle_spawner", () -> new ParticleSpawnerBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.AMETHYST, 5.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion())));
-	public static final DeferredBlock<CreativeParticleSpawnerBlock> CREATIVE_PARTICLE_SPAWNER = register(blockWithItem("creative_particle_spawner", () -> new CreativeParticleSpawnerBlock(BlockBehaviour.Properties.ofFullCopy(PARTICLE_SPAWNER.get()).strength(-1.0F, 3600000.8F).noLootTable()), block1 -> new BlockItem(block1, IS.of(Rarity.EPIC))));
+	public static final DeferredBlock<ParticleSpawnerBlock> PARTICLE_SPAWNER = registerBlockWithItem("particle_spawner", () -> new ParticleSpawnerBlock(settings(MapColor.TERRACOTTA_WHITE, SoundType.AMETHYST, 5.0F, 6.0F).requiresCorrectToolForDrops().noOcclusion()));
+	public static final DeferredBlock<CreativeParticleSpawnerBlock> CREATIVE_PARTICLE_SPAWNER = registerBlockWithItem("creative_particle_spawner", () -> new CreativeParticleSpawnerBlock(BlockBehaviour.Properties.ofFullCopy(PARTICLE_SPAWNER.get()).strength(-1.0F, 3600000.8F).noLootTable()), block1 -> new BlockItem(block1, IS.of(Rarity.EPIC)));
 	
 	// SOLID LIQUID CRYSTAL
-	public static final DeferredBlock<BedrockAnvilBlock> BEDROCK_ANVIL = register(blockWithItem("bedrock_anvil", () -> new BedrockAnvilBlock(BlockBehaviour.Properties.ofFullCopy(ANVIL).requiresCorrectToolForDrops().strength(8.0F, 8.0F).sound(SoundType.METAL))));
-	public static final DeferredBlock<Block> FROSTBITE_CRYSTAL = register(blockWithItem("frostbite_crystal", () -> new CloakedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLOWSTONE).mapColor(MapColor.CLAY), SpectrumAdvancements.REVEAL_FROSTBITE_RESOURCES, Blocks.BLUE_ICE.defaultBlockState())));
+	public static final DeferredBlock<BedrockAnvilBlock> BEDROCK_ANVIL = registerBlockWithItem("bedrock_anvil", () -> new BedrockAnvilBlock(BlockBehaviour.Properties.ofFullCopy(ANVIL).requiresCorrectToolForDrops().strength(8.0F, 8.0F).sound(SoundType.METAL)));
+	public static final DeferredBlock<Block> FROSTBITE_CRYSTAL = registerBlockWithItem("frostbite_crystal", () -> new CloakedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLOWSTONE).mapColor(MapColor.CLAY), SpectrumAdvancements.REVEAL_FROSTBITE_RESOURCES, Blocks.BLUE_ICE.defaultBlockState()));
 	// TODO: rename to incandescent crystal (including advancements)
-	public static final DeferredBlock<Block> BLAZING_CRYSTAL = register(blockWithItem("blazing_crystal", () -> new CloakedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLOWSTONE).mapColor(MapColor.COLOR_ORANGE), SpectrumAdvancements.REVEAL_INCANDESCENT_RESOURCES, Blocks.MAGMA_BLOCK.defaultBlockState()), () -> IS.of().fireResistant()));
+	public static final DeferredBlock<Block> BLAZING_CRYSTAL = registerBlockWithItem("blazing_crystal", () -> new CloakedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLOWSTONE).mapColor(MapColor.COLOR_ORANGE), SpectrumAdvancements.REVEAL_INCANDESCENT_RESOURCES, Blocks.MAGMA_BLOCK.defaultBlockState()), () -> IS.of().fireResistant());
 	
-	public static final DeferredBlock<QuitoxicReedsBlock> QUITOXIC_REEDS = register(blockWithItem("quitoxic_reeds", () -> new QuitoxicReedsBlock(settings(MapColor.NONE, SoundType.GRASS, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(QuitoxicReedsBlock.LOGGED).getLuminance()))));
-	public static final DeferredBlock<MermaidsBrushBlock> MERMAIDS_BRUSH = register(block("mermaids_brush", () -> new MermaidsBrushBlock(settings(MapColor.NONE, SoundType.WET_GRASS, 0.0F).noCollission().randomTicks().lightLevel(state -> state.getValue(MermaidsBrushBlock.LOGGED).getLuminance()))));
-	public static final DeferredBlock<RadiatingEnderBlock> RADIATING_ENDER = register(blockWithItem("radiating_ender", () -> new RadiatingEnderBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_PURPLE))));
-	public static final DeferredBlock<AmaranthCropBlock> AMARANTH = register(block("amaranth", () -> new AmaranthCropBlock(settings(MapColor.NONE, SoundType.CROP, 0.0F).noCollission().randomTicks())));
+	public static final DeferredBlock<QuitoxicReedsBlock> QUITOXIC_REEDS = registerBlockWithItem("quitoxic_reeds", () -> new QuitoxicReedsBlock(settings(MapColor.NONE, SoundType.GRASS, 0.0F).noCollission().offsetType(BlockBehaviour.OffsetType.XYZ).randomTicks().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(QuitoxicReedsBlock.LOGGED).getLuminance())));
+	public static final DeferredBlock<MermaidsBrushBlock> MERMAIDS_BRUSH = REGISTRAR.register("mermaids_brush", () -> new MermaidsBrushBlock(settings(MapColor.NONE, SoundType.WET_GRASS, 0.0F).noCollission().randomTicks().lightLevel(state -> state.getValue(MermaidsBrushBlock.LOGGED).getLuminance())));
+	public static final DeferredBlock<RadiatingEnderBlock> RADIATING_ENDER = registerBlockWithItem("radiating_ender", () -> new RadiatingEnderBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_PURPLE)));
+	public static final DeferredBlock<AmaranthCropBlock> AMARANTH = REGISTRAR.register("amaranth", () -> new AmaranthCropBlock(settings(MapColor.NONE, SoundType.CROP, 0.0F).noCollission().randomTicks()));
 	
-	public static final DeferredBlock<MemoryBlock> MEMORY = register(blockWithItem("memory", () -> new MemoryBlock(settings(MapColor.NONE, SoundType.AMETHYST, 0.0F).isViewBlocking(SpectrumBlocks::never).noOcclusion().randomTicks()), block -> new MemoryItem(block, IS.of(1, Rarity.UNCOMMON))));
+	public static final DeferredBlock<MemoryBlock> MEMORY = registerBlockWithItem("memory", () -> new MemoryBlock(settings(MapColor.NONE, SoundType.AMETHYST, 0.0F).isViewBlocking(SpectrumBlocks::never).noOcclusion().randomTicks()), block -> new MemoryItem(block, IS.of(1, Rarity.UNCOMMON)));
 	
-	public static final DeferredBlock<CrackedEndPortalFrameBlock> CRACKED_END_PORTAL_FRAME = register(blockWithItem("cracked_end_portal_frame", () -> new CrackedEndPortalFrameBlock(settings(MapColor.ICE, SoundType.GLASS, -1.0F, 3600000.0F).instrument(NoteBlockInstrument.BASEDRUM).lightLevel((state) -> 1)), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_FIRE, DamageTypeTags.IS_EXPLOSION))));
-	public static final DeferredBlock<Block> LAVA_SPONGE = register(blockWithItem("lava_sponge", () -> new LavaSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE).mapColor(MapColor.COLOR_ORANGE)), () -> IS.of().fireResistant()));
-	public static final DeferredBlock<Block> WET_LAVA_SPONGE = register(blockWithItem("wet_lava_sponge", () -> new WetLavaSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WET_SPONGE).mapColor(MapColor.COLOR_ORANGE).lightLevel(s -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)), block -> new WetLavaSpongeItem(block, IS.of(1).fireResistant().craftRemainder(LAVA_SPONGE.asItem()))));
+	public static final DeferredBlock<CrackedEndPortalFrameBlock> CRACKED_END_PORTAL_FRAME = registerBlockWithItem("cracked_end_portal_frame", () -> new CrackedEndPortalFrameBlock(settings(MapColor.ICE, SoundType.GLASS, -1.0F, 3600000.0F).instrument(NoteBlockInstrument.BASEDRUM).lightLevel((state) -> 1)), () -> IS.of().fireResistant().component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_FIRE, DamageTypeTags.IS_EXPLOSION)));
+	public static final DeferredBlock<Block> LAVA_SPONGE = registerBlockWithItem("lava_sponge", () -> new LavaSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE).mapColor(MapColor.COLOR_ORANGE)), () -> IS.of().fireResistant());
+	public static final DeferredBlock<Block> WET_LAVA_SPONGE = registerBlockWithItem("wet_lava_sponge", () -> new WetLavaSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WET_SPONGE).mapColor(MapColor.COLOR_ORANGE).lightLevel(s -> 9).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)), block -> new WetLavaSpongeItem(block, IS.of(1).fireResistant().craftRemainder(LAVA_SPONGE.asItem())));
 	
-	public static final DeferredBlock<Block> LIGHT_LEVEL_DETECTOR = register(blockWithItem("light_level_detector", () -> new BlockLightDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR))));
-	public static final DeferredBlock<Block> WEATHER_DETECTOR = register(blockWithItem("weather_detector", () -> new WeatherDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR))));
-	public static final DeferredBlock<Block> ITEM_DETECTOR = register(blockWithItem("item_detector", () -> new ItemDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR))));
-	public static final DeferredBlock<Block> PLAYER_DETECTOR = register(blockWithItem("player_detector", () -> new PlayerDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR))));
-	public static final DeferredBlock<Block> CREATURE_DETECTOR = register(blockWithItem("creature_detector", () -> new EntityDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR))));
-	public static final DeferredBlock<RedstoneTimerBlock> REDSTONE_TIMER = register(blockWithItem("redstone_timer", () -> new RedstoneTimerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))).withPredefinedItemModel());
-	public static final DeferredBlock<RedstoneCalculatorBlock> REDSTONE_CALCULATOR = register(blockWithItem("redstone_calculator", () -> new RedstoneCalculatorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))).withPredefinedItemModel());
-	public static final DeferredBlock<RedstoneTransceiverBlock> REDSTONE_TRANSCEIVER = register(blockWithItem("redstone_transceiver", () -> new RedstoneTransceiverBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER))).withPredefinedItemModel());
-	public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = register(blockWithItem("block_placer", () -> new BlockPlacerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER))));
-	public static final DeferredBlock<BlockDetectorBlock> BLOCK_DETECTOR = register(blockWithItem("block_detector", () -> new BlockDetectorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER))));
-	public static final DeferredBlock<BlockBreakerBlock> BLOCK_BREAKER = register(blockWithItem("block_breaker", () -> new BlockBreakerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER))));
-	public static final DeferredBlock<EnderDropperBlock> ENDER_DROPPER = register(blockWithItem("ender_dropper", () -> new EnderDropperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DROPPER).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(15F, 60.0F))));
-	public static final DeferredBlock<EnderHopperBlock> ENDER_HOPPER = register(blockWithItem("ender_hopper", () -> new EnderHopperBlock(BlockBehaviour.Properties.ofFullCopy(HOPPER).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(15F, 60.0F))));
+	public static final DeferredBlock<Block> LIGHT_LEVEL_DETECTOR = registerBlockWithItem("light_level_detector", () -> new BlockLightDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR)));
+	public static final DeferredBlock<Block> WEATHER_DETECTOR = registerBlockWithItem("weather_detector", () -> new WeatherDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR)));
+	public static final DeferredBlock<Block> ITEM_DETECTOR = registerBlockWithItem("item_detector", () -> new ItemDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR)));
+	public static final DeferredBlock<Block> PLAYER_DETECTOR = registerBlockWithItem("player_detector", () -> new PlayerDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR)));
+	public static final DeferredBlock<Block> CREATURE_DETECTOR = registerBlockWithItem("creature_detector", () -> new EntityDetectorBlock(BlockBehaviour.Properties.ofFullCopy(DAYLIGHT_DETECTOR)));
+	public static final DeferredBlock<RedstoneTimerBlock> REDSTONE_TIMER = registerBlockWithItem("redstone_timer", () -> new RedstoneTimerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
+	public static final DeferredBlock<RedstoneCalculatorBlock> REDSTONE_CALCULATOR = registerBlockWithItem("redstone_calculator", () -> new RedstoneCalculatorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
+	public static final DeferredBlock<RedstoneTransceiverBlock> REDSTONE_TRANSCEIVER = registerBlockWithItem("redstone_transceiver", () -> new RedstoneTransceiverBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
+	public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = registerBlockWithItem("block_placer", () -> new BlockPlacerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER)));
+	public static final DeferredBlock<BlockDetectorBlock> BLOCK_DETECTOR = registerBlockWithItem("block_detector", () -> new BlockDetectorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER)));
+	public static final DeferredBlock<BlockBreakerBlock> BLOCK_BREAKER = registerBlockWithItem("block_breaker", () -> new BlockBreakerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DISPENSER)));
+	public static final DeferredBlock<EnderDropperBlock> ENDER_DROPPER = registerBlockWithItem("ender_dropper", () -> new EnderDropperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DROPPER).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(15F, 60.0F)));
+	public static final DeferredBlock<EnderHopperBlock> ENDER_HOPPER = registerBlockWithItem("ender_hopper", () -> new EnderHopperBlock(BlockBehaviour.Properties.ofFullCopy(HOPPER).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops().strength(15F, 60.0F)));
 	
-	public static final DeferredBlock<Block> OMINOUS_SAPLING = register(blockWithItem("ominous_sapling", () -> new OminousSaplingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)), block -> new OminousSaplingBlockItem(block, IS.of())));
-	public static final DeferredBlock<Block> SPIRIT_SALLOW_LEAVES = register(blockWithItem("spirit_sallow_leaves", () -> new SpiritSallowLeavesBlock(BlockBehaviour.Properties.ofFullCopy(OAK_LEAVES).mapColor(MapColor.QUARTZ).lightLevel((state) -> 8))));
+	public static final DeferredBlock<Block> OMINOUS_SAPLING = registerBlockWithItem("ominous_sapling", () -> new OminousSaplingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)), block -> new OminousSaplingBlockItem(block, IS.of()));
+	public static final DeferredBlock<Block> SPIRIT_SALLOW_LEAVES = registerBlockWithItem("spirit_sallow_leaves", () -> new SpiritSallowLeavesBlock(BlockBehaviour.Properties.ofFullCopy(OAK_LEAVES).mapColor(MapColor.QUARTZ).lightLevel((state) -> 8)));
 	
-	public static final DeferredBlock<Block> SPIRIT_SALLOW_LOG = register(blockWithItem("spirit_sallow_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<RotatedPillarBlock> SPIRIT_SALLOW_ROOTS = register(blockWithItem("spirit_sallow_roots", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(OAK_WOOD).mapColor(MapColor.COLOR_GRAY))));
-	public static final DeferredBlock<Block> SPIRIT_SALLOW_HEART = register(blockWithItem("spirit_sallow_heart", () -> new Block(BlockBehaviour.Properties.ofFullCopy(OAK_WOOD).mapColor(MapColor.COLOR_GRAY).lightLevel(s -> 11))));
+	public static final DeferredBlock<Block> SPIRIT_SALLOW_LOG = registerBlockWithItem("spirit_sallow_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<RotatedPillarBlock> SPIRIT_SALLOW_ROOTS = registerBlockWithItem("spirit_sallow_roots", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(OAK_WOOD).mapColor(MapColor.COLOR_GRAY)));
+	public static final DeferredBlock<Block> SPIRIT_SALLOW_HEART = registerBlockWithItem("spirit_sallow_heart", () -> new Block(BlockBehaviour.Properties.ofFullCopy(OAK_WOOD).mapColor(MapColor.COLOR_GRAY).lightLevel(s -> 11)));
 	
-	public static final DeferredBlock<ExtraTickFarmlandBlock> SACRED_SOIL = register(blockWithItem("sacred_soil", () -> new ExtraTickFarmlandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND).mapColor(MapColor.CLAY), Blocks.DIRT.defaultBlockState())));
+	public static final DeferredBlock<ExtraTickFarmlandBlock> SACRED_SOIL = registerBlockWithItem("sacred_soil", () -> new ExtraTickFarmlandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND).mapColor(MapColor.CLAY), Blocks.DIRT.defaultBlockState()));
 	
 	private static BlockBehaviour.Properties spiritVines(MapColor mapColor) {
 		return settings(mapColor, SoundType.CAVE_VINES, 0.0F).noCollission();
 	}
 	
-	public static final DeferredBlock<SpiritVinesPlantBlock> CYAN_SPIRIT_SALLOW_VINES_PLANT = register(block("cyan_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
-	public static final DeferredBlock<SpiritVinesPlantBlock> MAGENTA_SPIRIT_SALLOW_VINES_PLANT = register(block("magenta_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
-	public static final DeferredBlock<SpiritVinesPlantBlock> YELLOW_SPIRIT_SALLOW_VINES_PLANT = register(block("yellow_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
-	public static final DeferredBlock<SpiritVinesPlantBlock> BLACK_SPIRIT_SALLOW_VINES_PLANT = register(block("black_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.TERRACOTTA_BLACK), BuiltinGemstoneColor.BLACK)));
-	public static final DeferredBlock<SpiritVinesPlantBlock> WHITE_SPIRIT_SALLOW_VINES_PLANT = register(block("white_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.TERRACOTTA_WHITE), BuiltinGemstoneColor.WHITE)));
+	public static final DeferredBlock<SpiritVinesPlantBlock> CYAN_SPIRIT_SALLOW_VINES_PLANT = REGISTRAR.register("cyan_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN));
+	public static final DeferredBlock<SpiritVinesPlantBlock> MAGENTA_SPIRIT_SALLOW_VINES_PLANT = REGISTRAR.register("magenta_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA));
+	public static final DeferredBlock<SpiritVinesPlantBlock> YELLOW_SPIRIT_SALLOW_VINES_PLANT = REGISTRAR.register("yellow_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW));
+	public static final DeferredBlock<SpiritVinesPlantBlock> BLACK_SPIRIT_SALLOW_VINES_PLANT = REGISTRAR.register("black_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.TERRACOTTA_BLACK), BuiltinGemstoneColor.BLACK));
+	public static final DeferredBlock<SpiritVinesPlantBlock> WHITE_SPIRIT_SALLOW_VINES_PLANT = REGISTRAR.register("white_spirit_sallow_vines_body", () -> new SpiritVinesPlantBlock(spiritVines(MapColor.TERRACOTTA_WHITE), BuiltinGemstoneColor.WHITE));
 	
-	public static final DeferredBlock<SpiritVinesPlantStemBlock> CYAN_SPIRIT_SALLOW_VINES = register(block("cyan_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN)));
-	public static final DeferredBlock<SpiritVinesPlantStemBlock> MAGENTA_SPIRIT_SALLOW_VINES = register(block("magenta_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA)));
-	public static final DeferredBlock<SpiritVinesPlantStemBlock> YELLOW_SPIRIT_SALLOW_VINES = register(block("yellow_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW)));
-	public static final DeferredBlock<SpiritVinesPlantStemBlock> BLACK_SPIRIT_SALLOW_VINES = register(block("black_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.TERRACOTTA_BLACK), BuiltinGemstoneColor.BLACK)));
-	public static final DeferredBlock<SpiritVinesPlantStemBlock> WHITE_SPIRIT_SALLOW_VINES = register(block("white_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.TERRACOTTA_WHITE), BuiltinGemstoneColor.WHITE)));
+	public static final DeferredBlock<SpiritVinesPlantStemBlock> CYAN_SPIRIT_SALLOW_VINES = REGISTRAR.register("cyan_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_CYAN), BuiltinGemstoneColor.CYAN));
+	public static final DeferredBlock<SpiritVinesPlantStemBlock> MAGENTA_SPIRIT_SALLOW_VINES = REGISTRAR.register("magenta_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_MAGENTA), BuiltinGemstoneColor.MAGENTA));
+	public static final DeferredBlock<SpiritVinesPlantStemBlock> YELLOW_SPIRIT_SALLOW_VINES = REGISTRAR.register("yellow_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.COLOR_YELLOW), BuiltinGemstoneColor.YELLOW));
+	public static final DeferredBlock<SpiritVinesPlantStemBlock> BLACK_SPIRIT_SALLOW_VINES = REGISTRAR.register("black_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.TERRACOTTA_BLACK), BuiltinGemstoneColor.BLACK));
+	public static final DeferredBlock<SpiritVinesPlantStemBlock> WHITE_SPIRIT_SALLOW_VINES = REGISTRAR.register("white_spirit_sallow_vines_head", () -> new SpiritVinesPlantStemBlock(spiritVines(MapColor.TERRACOTTA_WHITE), BuiltinGemstoneColor.WHITE));
 	
-	public static final DeferredBlock<Block> STUCK_STORM_STONE = register(block("stuck_storm_stone", () -> new StuckStormStoneBlock(settings(MapColor.NONE, SoundType.SMALL_AMETHYST_BUD, 0.0F).noCollission().noOcclusion().isSuffocating(SpectrumBlocks::never).noTerrainParticles().isViewBlocking(SpectrumBlocks::never).replaceable())));
+	public static final DeferredBlock<Block> STUCK_STORM_STONE = REGISTRAR.register("stuck_storm_stone", () -> new StuckStormStoneBlock(settings(MapColor.NONE, SoundType.SMALL_AMETHYST_BUD, 0.0F).noCollission().noOcclusion().isSuffocating(SpectrumBlocks::never).noTerrainParticles().isViewBlocking(SpectrumBlocks::never).replaceable()));
 	
-	public static final DeferredBlock<DeeperDownPortalBlock> DEEPER_DOWN_PORTAL = register(block("deeper_down_portal", () -> new DeeperDownPortalBlock(settings(MapColor.COLOR_BLACK, SoundType.EMPTY, -1.0F, 3600000.0F).isValidSpawn(Blocks::never).pushReaction(PushReaction.BLOCK).lightLevel(state -> 8).noLootTable())));
-	public static final DeferredBlock<ConservatoryPortalBlock> CONSERVATORY_PORTAL = register(block("conservatory_portal", () -> new ConservatoryPortalBlock(settings(MapColor.COLOR_BLACK, SoundType.EMPTY, -1.0F, 3600000.0F).isValidSpawn(Blocks::never).pushReaction(PushReaction.BLOCK).lightLevel(state -> 8).noLootTable())));
+	public static final DeferredBlock<DeeperDownPortalBlock> DEEPER_DOWN_PORTAL = REGISTRAR.register("deeper_down_portal", () -> new DeeperDownPortalBlock(settings(MapColor.COLOR_BLACK, SoundType.EMPTY, -1.0F, 3600000.0F).isValidSpawn(Blocks::never).pushReaction(PushReaction.BLOCK).lightLevel(state -> 8).noLootTable()));
+	public static final DeferredBlock<ConservatoryPortalBlock> CONSERVATORY_PORTAL = REGISTRAR.register("conservatory_portal", () -> new ConservatoryPortalBlock(settings(MapColor.COLOR_BLACK, SoundType.EMPTY, -1.0F, 3600000.0F).isValidSpawn(Blocks::never).pushReaction(PushReaction.BLOCK).lightLevel(state -> 8).noLootTable()));
 	
 	private static BlockBehaviour.Properties upgrade() {
 		return BlockBehaviour.Properties.ofFullCopy(POLISHED_BASALT.get()).forceSolidOn();
 	}
 	
-	public static final DeferredBlock<Block> UPGRADE_SPEED = register(blockWithItem("upgrade_speed", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 1, InkColors.MAGENTA_COLOR, "upgrade_speed"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_SPEED2 = register(blockWithItem("upgrade_speed2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 2, InkColors.MAGENTA_COLOR, "upgrade_speed2"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_SPEED3 = register(blockWithItem("upgrade_speed3", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 8, InkColors.MAGENTA_COLOR, "upgrade_speed3"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_EFFICIENCY = register(blockWithItem("upgrade_efficiency", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EFFICIENCY, 1, InkColors.YELLOW_COLOR, "upgrade_efficiency"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_EFFICIENCY2 = register(blockWithItem("upgrade_efficiency2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EFFICIENCY, 4, InkColors.YELLOW_COLOR, "upgrade_efficiency2"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_YIELD = register(blockWithItem("upgrade_yield", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.YIELD, 1, InkColors.CYAN_COLOR, "upgrade_yield"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_YIELD2 = register(blockWithItem("upgrade_yield2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.YIELD, 4, InkColors.CYAN_COLOR, "upgrade_yield2"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_EXPERIENCE = register(blockWithItem("upgrade_experience", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EXPERIENCE, 1, InkColors.PURPLE_COLOR, "upgrade_experience"), () -> IS.of(16, Rarity.UNCOMMON)));
-	public static final DeferredBlock<Block> UPGRADE_EXPERIENCE2 = register(blockWithItem("upgrade_experience2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EXPERIENCE, 4, InkColors.PURPLE_COLOR, "upgrade_experience2"), () -> IS.of(16, Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> UPGRADE_SPEED = registerBlockWithItem("upgrade_speed", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 1, InkColors.MAGENTA_COLOR, "upgrade_speed"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_SPEED2 = registerBlockWithItem("upgrade_speed2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 2, InkColors.MAGENTA_COLOR, "upgrade_speed2"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_SPEED3 = registerBlockWithItem("upgrade_speed3", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.SPEED, 8, InkColors.MAGENTA_COLOR, "upgrade_speed3"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_EFFICIENCY = registerBlockWithItem("upgrade_efficiency", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EFFICIENCY, 1, InkColors.YELLOW_COLOR, "upgrade_efficiency"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_EFFICIENCY2 = registerBlockWithItem("upgrade_efficiency2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EFFICIENCY, 4, InkColors.YELLOW_COLOR, "upgrade_efficiency2"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_YIELD = registerBlockWithItem("upgrade_yield", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.YIELD, 1, InkColors.CYAN_COLOR, "upgrade_yield"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_YIELD2 = registerBlockWithItem("upgrade_yield2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.YIELD, 4, InkColors.CYAN_COLOR, "upgrade_yield2"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_EXPERIENCE = registerBlockWithItem("upgrade_experience", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EXPERIENCE, 1, InkColors.PURPLE_COLOR, "upgrade_experience"), () -> IS.of(16, Rarity.UNCOMMON));
+	public static final DeferredBlock<Block> UPGRADE_EXPERIENCE2 = registerBlockWithItem("upgrade_experience2", () -> new UpgradeBlock(upgrade(), Upgradeable.UpgradeType.EXPERIENCE, 4, InkColors.PURPLE_COLOR, "upgrade_experience2"), () -> IS.of(16, Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<RedstoneSandBlock> REDSTONE_SAND = register(blockWithItem("redstone_sand", () -> new RedstoneSandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.FIRE))));
-	public static final DeferredBlock<EnderGlassBlock> ENDER_GLASS = register(blockWithItem("ender_glass", () -> new EnderGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_PURPLE).noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isValidSpawn((state, world, pos, entityType) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID).isSuffocating((state, world, pos) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID).isViewBlocking((state, world, pos) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID))));
-	public static final DeferredBlock<CloverBlock> CLOVER = register(blockWithItem("clover", () -> new CloverBlock(BlockBehaviour.Properties.ofFullCopy(SHORT_GRASS).offsetType(BlockBehaviour.OffsetType.XZ))));
-	public static final DeferredBlock<FourLeafCloverBlock> FOUR_LEAF_CLOVER = register(blockWithItem("four_leaf_clover", () -> new FourLeafCloverBlock(BlockBehaviour.Properties.ofFullCopy(SHORT_GRASS).offsetType(BlockBehaviour.OffsetType.XZ)), block -> new FourLeafCloverItem(block, IS.of(), SpectrumAdvancements.REVEAL_FOUR_LEAF_CLOVER, CLOVER.asItem())));
+	public static final DeferredBlock<RedstoneSandBlock> REDSTONE_SAND = registerBlockWithItem("redstone_sand", () -> new RedstoneSandBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.FIRE)));
+	public static final DeferredBlock<EnderGlassBlock> ENDER_GLASS = registerBlockWithItem("ender_glass", () -> new EnderGlassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).mapColor(MapColor.COLOR_PURPLE).noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isValidSpawn((state, world, pos, entityType) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID).isSuffocating((state, world, pos) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID).isViewBlocking((state, world, pos) -> EnderGlassBlock.getTransparencyState(state) == EnderGlassBlock.TransparencyState.SOLID)));
+	public static final DeferredBlock<CloverBlock> CLOVER = registerBlockWithItem("clover", () -> new CloverBlock(BlockBehaviour.Properties.ofFullCopy(SHORT_GRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+	public static final DeferredBlock<FourLeafCloverBlock> FOUR_LEAF_CLOVER = registerBlockWithItem("four_leaf_clover", () -> new FourLeafCloverBlock(BlockBehaviour.Properties.ofFullCopy(SHORT_GRASS).offsetType(BlockBehaviour.OffsetType.XZ)), block -> new FourLeafCloverItem(block, IS.of(), SpectrumAdvancements.REVEAL_FOUR_LEAF_CLOVER, CLOVER.asItem()));
 	
 	private static final UniformInt gemOreExperienceProvider = UniformInt.of(1, 4);
-	public static final DeferredBlock<Block> TOPAZ_ORE = register(blockWithItem("topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<Block> AMETHYST_ORE = register(blockWithItem("amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<Block> CITRINE_ORE = register(blockWithItem("citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<Block> ONYX_ORE = register(blockWithItem("onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, Blocks.STONE.defaultBlockState())));
-	public static final DeferredBlock<Block> MOONSTONE_ORE = register(blockWithItem("moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, Blocks.STONE.defaultBlockState())));
+	public static final DeferredBlock<Block> TOPAZ_ORE = registerBlockWithItem("topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<Block> AMETHYST_ORE = registerBlockWithItem("amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<Block> CITRINE_ORE = registerBlockWithItem("citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<Block> ONYX_ORE = registerBlockWithItem("onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, Blocks.STONE.defaultBlockState()));
+	public static final DeferredBlock<Block> MOONSTONE_ORE = registerBlockWithItem("moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, ore(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, Blocks.STONE.defaultBlockState()));
 	
-	public static final DeferredBlock<Block> DEEPSLATE_TOPAZ_ORE = register(blockWithItem("deepslate_topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<Block> DEEPSLATE_AMETHYST_ORE = register(blockWithItem("deepslate_amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<Block> DEEPSLATE_CITRINE_ORE = register(blockWithItem("deepslate_citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<Block> DEEPSLATE_ONYX_ORE = register(blockWithItem("deepslate_onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, Blocks.DEEPSLATE.defaultBlockState())));
-	public static final DeferredBlock<Block> DEEPSLATE_MOONSTONE_ORE = register(blockWithItem("deepslate_moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, Blocks.DEEPSLATE.defaultBlockState())));
+	public static final DeferredBlock<Block> DEEPSLATE_TOPAZ_ORE = registerBlockWithItem("deepslate_topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<Block> DEEPSLATE_AMETHYST_ORE = registerBlockWithItem("deepslate_amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<Block> DEEPSLATE_CITRINE_ORE = registerBlockWithItem("deepslate_citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<Block> DEEPSLATE_ONYX_ORE = registerBlockWithItem("deepslate_onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, Blocks.DEEPSLATE.defaultBlockState()));
+	public static final DeferredBlock<Block> DEEPSLATE_MOONSTONE_ORE = registerBlockWithItem("deepslate_moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, deepslateOre(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, Blocks.DEEPSLATE.defaultBlockState()));
 	
-	public static final DeferredBlock<Block> BLACKSLAG_TOPAZ_ORE = register(blockWithItem("blackslag_topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, BLACKSLAG.get().defaultBlockState())));
-	public static final DeferredBlock<Block> BLACKSLAG_AMETHYST_ORE = register(blockWithItem("blackslag_amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, BLACKSLAG.get().defaultBlockState())));
-	public static final DeferredBlock<Block> BLACKSLAG_CITRINE_ORE = register(blockWithItem("blackslag_citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, BLACKSLAG.get().defaultBlockState())));
-	public static final DeferredBlock<Block> BLACKSLAG_ONYX_ORE = register(blockWithItem("blackslag_onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, BLACKSLAG.get().defaultBlockState())));
-	public static final DeferredBlock<Block> BLACKSLAG_MOONSTONE_ORE = register(blockWithItem("blackslag_moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, BLACKSLAG.get().defaultBlockState())));
+	public static final DeferredBlock<Block> BLACKSLAG_TOPAZ_ORE = registerBlockWithItem("blackslag_topaz_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.CYAN, SpectrumAdvancements.COLLECT_TOPAZ, BLACKSLAG.get().defaultBlockState()));
+	public static final DeferredBlock<Block> BLACKSLAG_AMETHYST_ORE = registerBlockWithItem("blackslag_amethyst_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.MAGENTA, SpectrumAdvancements.COLLECT_AMETHYST, BLACKSLAG.get().defaultBlockState()));
+	public static final DeferredBlock<Block> BLACKSLAG_CITRINE_ORE = registerBlockWithItem("blackslag_citrine_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.YELLOW, SpectrumAdvancements.COLLECT_CITRINE, BLACKSLAG.get().defaultBlockState()));
+	public static final DeferredBlock<Block> BLACKSLAG_ONYX_ORE = registerBlockWithItem("blackslag_onyx_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.BLACK, SpectrumAdvancements.CREATE_ONYX, BLACKSLAG.get().defaultBlockState()));
+	public static final DeferredBlock<Block> BLACKSLAG_MOONSTONE_ORE = registerBlockWithItem("blackslag_moonstone_ore", () -> new GemstoneOreBlock(gemOreExperienceProvider, blackslagOre(), BuiltinGemstoneColor.WHITE, SpectrumAdvancements.COLLECT_MOONSTONE, BLACKSLAG.get().defaultBlockState()));
 	
 	private static BlockBehaviour.Properties polishedGemBlock(MapColor mapColor, SoundType soundGroup) {
 		return settings(mapColor, soundGroup, 5.0F, 6.0F);
 	}
 	
-	public static final DeferredBlock<Block> POLISHED_TOPAZ = register(blockWithItem("polished_topaz", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))));
-	public static final DeferredBlock<Block> POLISHED_AMETHYST = register(blockWithItem("polished_amethyst", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))));
-	public static final DeferredBlock<Block> POLISHED_CITRINE = register(blockWithItem("polished_citrine", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))));
-	public static final DeferredBlock<Block> POLISHED_ONYX = register(blockWithItem("polished_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))));
-	public static final DeferredBlock<Block> POLISHED_MOONSTONE = register(blockWithItem("polished_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))));
+	public static final DeferredBlock<Block> POLISHED_TOPAZ = registerBlockWithItem("polished_topaz", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK)));
+	public static final DeferredBlock<Block> POLISHED_AMETHYST = registerBlockWithItem("polished_amethyst", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST)));
+	public static final DeferredBlock<Block> POLISHED_CITRINE = registerBlockWithItem("polished_citrine", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK)));
+	public static final DeferredBlock<Block> POLISHED_ONYX = registerBlockWithItem("polished_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)));
+	public static final DeferredBlock<Block> POLISHED_MOONSTONE = registerBlockWithItem("polished_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)));
 	
-	public static final DeferredBlock<Block> CHISELED_TOPAZ = register(blockWithItem("chiseled_topaz", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))));
-	public static final DeferredBlock<Block> CHISELED_AMETHYST = register(blockWithItem("chiseled_amethyst", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))));
-	public static final DeferredBlock<Block> CHISELED_CITRINE = register(blockWithItem("chiseled_citrine", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))));
-	public static final DeferredBlock<Block> CHISELED_ONYX = register(blockWithItem("chiseled_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))));
-	public static final DeferredBlock<Block> CHISELED_MOONSTONE = register(blockWithItem("chiseled_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))));
+	public static final DeferredBlock<Block> CHISELED_TOPAZ = registerBlockWithItem("chiseled_topaz", () -> new Block(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK)));
+	public static final DeferredBlock<Block> CHISELED_AMETHYST = registerBlockWithItem("chiseled_amethyst", () -> new Block(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST)));
+	public static final DeferredBlock<Block> CHISELED_CITRINE = registerBlockWithItem("chiseled_citrine", () -> new Block(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK)));
+	public static final DeferredBlock<Block> CHISELED_ONYX = registerBlockWithItem("chiseled_onyx", () -> new Block(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)));
+	public static final DeferredBlock<Block> CHISELED_MOONSTONE = registerBlockWithItem("chiseled_moonstone", () -> new Block(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)));
 	
-	public static final DeferredBlock<Block> TOPAZ_PILLAR = register(blockWithItem("topaz_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK))));
-	public static final DeferredBlock<Block> AMETHYST_PILLAR = register(blockWithItem("amethyst_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST))));
-	public static final DeferredBlock<Block> CITRINE_PILLAR = register(blockWithItem("citrine_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK))));
-	public static final DeferredBlock<Block> ONYX_PILLAR = register(blockWithItem("onyx_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK))));
-	public static final DeferredBlock<Block> MOONSTONE_PILLAR = register(blockWithItem("moonstone_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK))));
+	public static final DeferredBlock<Block> TOPAZ_PILLAR = registerBlockWithItem("topaz_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_CYAN, SpectrumSoundTypes.TOPAZ_BLOCK)));
+	public static final DeferredBlock<Block> AMETHYST_PILLAR = registerBlockWithItem("amethyst_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_MAGENTA, SoundType.AMETHYST)));
+	public static final DeferredBlock<Block> CITRINE_PILLAR = registerBlockWithItem("citrine_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_YELLOW, SpectrumSoundTypes.CITRINE_BLOCK)));
+	public static final DeferredBlock<Block> ONYX_PILLAR = registerBlockWithItem("onyx_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.COLOR_BLACK, SpectrumSoundTypes.ONYX_BLOCK)));
+	public static final DeferredBlock<Block> MOONSTONE_PILLAR = registerBlockWithItem("moonstone_pillar", () -> new SpectrumDirectionalBlock(polishedGemBlock(MapColor.SNOW, SpectrumSoundTypes.MOONSTONE_BLOCK)));
 	
 	private static BlockBehaviour.Properties copyWithMapColor(Block baseBlock, MapColor color) {
 		return BlockBehaviour.Properties.ofFullCopy(baseBlock).mapColor(color);
@@ -1315,27 +1293,27 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY);
 	}
 	
-	public static final DeferredBlock<AmaranthBushelBlock> AMARANTH_BUSHEL = register(blockWithItem("amaranth_bushel", () -> new AmaranthBushelBlock(SpectrumMobEffects.NOURISHING, 8, settings(MapColor.NONE, SoundType.CROP, 0.0F).noCollission())));
-	public static final DeferredBlock<PottedAmaranthBushelBlock> POTTED_AMARANTH_BUSHEL = register(block("potted_amaranth_bushel", () -> new PottedAmaranthBushelBlock(AMARANTH_BUSHEL.get(), pottedPlant())));
+	public static final DeferredBlock<AmaranthBushelBlock> AMARANTH_BUSHEL = registerBlockWithItem("amaranth_bushel", () -> new AmaranthBushelBlock(SpectrumMobEffects.NOURISHING, 8, settings(MapColor.NONE, SoundType.CROP, 0.0F).noCollission()));
+	public static final DeferredBlock<PottedAmaranthBushelBlock> POTTED_AMARANTH_BUSHEL = REGISTRAR.register("potted_amaranth_bushel", () -> new PottedAmaranthBushelBlock(AMARANTH_BUSHEL.get(), pottedPlant()));
 	
-	public static final DeferredBlock<ResonantLilyBlock> RESONANT_LILY = register(blockWithItem("resonant_lily", () -> new ResonantLilyBlock(MobEffects.REGENERATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).mapColor(MapColor.SNOW))));
-	public static final DeferredBlock<PottedResonantLilyBlock> POTTED_RESONANT_LILY = register(block("potted_resonant_lily", () -> new PottedResonantLilyBlock(RESONANT_LILY.get(), pottedPlant())));
+	public static final DeferredBlock<ResonantLilyBlock> RESONANT_LILY = registerBlockWithItem("resonant_lily", () -> new ResonantLilyBlock(MobEffects.REGENERATION, 5, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).mapColor(MapColor.SNOW)));
+	public static final DeferredBlock<PottedResonantLilyBlock> POTTED_RESONANT_LILY = REGISTRAR.register("potted_resonant_lily", () -> new PottedResonantLilyBlock(RESONANT_LILY.get(), pottedPlant()));
 	
-	public static final DeferredBlock<BloodOrchidBlock> BLOOD_ORCHID = register(blockWithItem("blood_orchid", () -> new BloodOrchidBlock(SpectrumMobEffects.FRENZY, 10, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).offsetType(BlockBehaviour.OffsetType.NONE).randomTicks())));
+	public static final DeferredBlock<BloodOrchidBlock> BLOOD_ORCHID = registerBlockWithItem("blood_orchid", () -> new BloodOrchidBlock(SpectrumMobEffects.FRENZY, 10, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).offsetType(BlockBehaviour.OffsetType.NONE).randomTicks()));
 	public static final DeferredBlock<Block> POTTED_BLOOD_ORCHID = registerPottedBloodOrchid();
 	
 	private static DeferredBlock<Block> registerPottedBloodOrchid() {
 		SpectrumTexturedModelProviders.flowerPotCross(b -> BLOOD_ORCHID.get(), "5", false);
-		return register(block("potted_blood_orchid", () -> new PottedBloodOrchidBlock(BLOOD_ORCHID.get(), pottedPlant())));
+		return REGISTRAR.register("potted_blood_orchid", () -> new PottedBloodOrchidBlock(BLOOD_ORCHID.get(), pottedPlant()));
 	}
 	
-	public static final DeferredBlock<FlowerPotBlock> POTTED_SWEET_PEA = register(block("potted_sweet_pea", () -> new FlowerPotBlock(SWEET_PEA.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_APRICOTTI = register(block("potted_apricotti", () -> new FlowerPotBlock(APRICOTTI.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_VARIA_SPROUT = register(block("potted_varia_sprout", () -> new FlowerPotBlock(VARIA_SPROUT.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
-	public static final DeferredBlock<FlowerPotBlock> POTTED_HUMMING_BELL = register(block("potted_humming_bell", () -> new FlowerPotBlock(HUMMING_BELL.get(), pottedPlant().lightLevel(s -> 9).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always))));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_SWEET_PEA = REGISTRAR.register("potted_sweet_pea", () -> new FlowerPotBlock(SWEET_PEA.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_APRICOTTI = REGISTRAR.register("potted_apricotti", () -> new FlowerPotBlock(APRICOTTI.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_VARIA_SPROUT = REGISTRAR.register("potted_varia_sprout", () -> new FlowerPotBlock(VARIA_SPROUT.get(), pottedPlant().lightLevel(s -> 11).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
+	public static final DeferredBlock<FlowerPotBlock> POTTED_HUMMING_BELL = REGISTRAR.register("potted_humming_bell", () -> new FlowerPotBlock(HUMMING_BELL.get(), pottedPlant().lightLevel(s -> 9).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always)));
 	
 	public static DeferredBlock<ColoredSaplingBlock> registerColoredSapling(String name, InkColor color, TreeGrower generator, TreeGrower tallGenerator) {
-		return register(blockWithItem(name, () -> new ColoredSaplingBlock(copyWithMapColor(Blocks.OAK_SAPLING, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color, generator, tallGenerator)));
+		return registerBlockWithItem(name, () -> new ColoredSaplingBlock(copyWithMapColor(Blocks.OAK_SAPLING, color.getDyeColor().orElse(DyeColor.LIME).getMapColor()), color, generator, tallGenerator));
 	}
 	public static final DeferredBlock<ColoredSaplingBlock> BLACK_SAPLING = registerColoredSapling("black_sapling", InkColors.BLACK, SpectrumTreeGrowers.BLACK_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_BLACK_COLORED_SAPLING_GENERATOR);
 	public static final DeferredBlock<ColoredSaplingBlock> BLUE_SAPLING = registerColoredSapling("blue_sapling", InkColors.BLUE, SpectrumTreeGrowers.BLUE_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_BLUE_COLORED_SAPLING_GENERATOR);
@@ -1355,8 +1333,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredSaplingBlock> YELLOW_SAPLING = registerColoredSapling("yellow_sapling", InkColors.YELLOW, SpectrumTreeGrowers.YELLOW_COLORED_SAPLING_GENERATOR, SpectrumTreeGrowers.TALL_YELLOW_COLORED_SAPLING_GENERATOR);
 	
 	public static DeferredBlock<PottedColoredSaplingBlock> registerPottedColoredSapling(String name, DeferredBlock<ColoredSaplingBlock> saplingBlock) {
-		BlockRegistrar<PottedColoredSaplingBlock> registrar = block(name, () -> new PottedColoredSaplingBlock(saplingBlock.get(), pottedPlant(), saplingBlock.get().getColor()));
-		return register(registrar);
+		return REGISTRAR.register(name, () -> new PottedColoredSaplingBlock(saplingBlock.get(), pottedPlant(), saplingBlock.get().getColor()));
 	}
 	
 	public static final DeferredBlock<PottedColoredSaplingBlock> POTTED_BLACK_SAPLING = registerPottedColoredSapling("potted_black_sapling", BLACK_SAPLING);
@@ -1377,7 +1354,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<PottedColoredSaplingBlock> POTTED_YELLOW_SAPLING = registerPottedColoredSapling("potted_yellow_sapling", YELLOW_SAPLING);
 	
 	public static DeferredBlock<ColoredStrippedLogBlock> registerColoredStrippedLog(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredStrippedLogBlock(copyWithMapColor(Blocks.STRIPPED_OAK_LOG, color.getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredStrippedLogBlock(copyWithMapColor(Blocks.STRIPPED_OAK_LOG, color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_BLACK_LOG = registerColoredStrippedLog("stripped_black_log", InkColors.BLACK);
@@ -1398,7 +1375,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStrippedLogBlock> STRIPPED_YELLOW_LOG = registerColoredStrippedLog("stripped_yellow_log", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredStrippedWoodBlock> registerColoredStrippedWood(String name, DeferredBlock<ColoredStrippedLogBlock> logBlock, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredStrippedWoodBlock(copyWithMapColor(STRIPPED_OAK_WOOD, logBlock.get().defaultMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredStrippedWoodBlock(copyWithMapColor(STRIPPED_OAK_WOOD, logBlock.get().defaultMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_BLACK_WOOD = registerColoredStrippedWood("stripped_black_wood", STRIPPED_BLACK_LOG, InkColors.BLACK);
@@ -1419,7 +1396,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredStrippedWoodBlock> STRIPPED_YELLOW_WOOD = registerColoredStrippedWood("stripped_yellow_wood", STRIPPED_YELLOW_LOG, InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredLogBlock> registerColoredLog(String name, Supplier<? extends ColoredStrippedLogBlock> strippedBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
-		return register(blockWithItem(name, () -> new ColoredLogBlock(copyWithMapColor(Blocks.OAK_LOG, color.getMapColor()), strippedBlock, color, strippingLootTableKey)));
+		return registerBlockWithItem(name, () -> new ColoredLogBlock(copyWithMapColor(Blocks.OAK_LOG, color.getMapColor()), strippedBlock, color, strippingLootTableKey));
 	}
 	
 	public static final DeferredBlock<ColoredLogBlock> BLACK_LOG = registerColoredLog("black_log", STRIPPED_BLACK_LOG, InkColors.BLACK, SpectrumLootTableKeys.BLACK_LOG_STRIPPING);
@@ -1440,7 +1417,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLogBlock> YELLOW_LOG = registerColoredLog("yellow_log", STRIPPED_YELLOW_LOG, InkColors.YELLOW, SpectrumLootTableKeys.YELLOW_LOG_STRIPPING);
 	
 	public static DeferredBlock<ColoredWoodBlock> registerColoredWood(String name, Supplier<? extends ColoredStrippedWoodBlock> strippedBlock, DeferredBlock<ColoredLogBlock> logBlock, InkColor color, ResourceKey<LootTable> strippingLootTableKey) {
-		return register(blockWithItem(name, () -> new ColoredWoodBlock(copyWithMapColor(OAK_WOOD, logBlock.get().defaultMapColor()), strippedBlock, color, strippingLootTableKey)));
+		return registerBlockWithItem(name, () -> new ColoredWoodBlock(copyWithMapColor(OAK_WOOD, logBlock.get().defaultMapColor()), strippedBlock, color, strippingLootTableKey));
 	}
 	
 	public static final DeferredBlock<ColoredWoodBlock> BLACK_WOOD = registerColoredWood("black_wood", STRIPPED_BLACK_WOOD, BLACK_LOG, InkColors.BLACK, SpectrumLootTableKeys.BLACK_LOG_STRIPPING);
@@ -1461,7 +1438,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredWoodBlock> YELLOW_WOOD = registerColoredWood("yellow_wood", STRIPPED_YELLOW_WOOD, YELLOW_LOG, InkColors.YELLOW, SpectrumLootTableKeys.YELLOW_LOG_STRIPPING);
 	
 	public static DeferredBlock<TrapDoorBlock> registerColoredTrapdoor(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new TrapDoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion())));
+		return registerBlockWithItem(name, () -> new TrapDoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion()));
 	}
 	
 	public static final DeferredBlock<TrapDoorBlock> BLACK_TRAPDOOR = registerColoredTrapdoor("black_trapdoor", InkColors.BLACK);
@@ -1482,7 +1459,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<TrapDoorBlock> YELLOW_TRAPDOOR = registerColoredTrapdoor("yellow_trapdoor", InkColors.YELLOW);
 	
 	public static DeferredBlock<DoorBlock> registerColoredDoor(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new DoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion())));
+		return registerBlockWithItem(name, () -> new DoorBlock(SpectrumBlockSetTypes.COLORED_WOOD, copyWithMapColor(OAK_WOOD, color.getMapColor()).noOcclusion()));
 	}
 	
 	public static final DeferredBlock<DoorBlock> BLACK_DOOR = registerColoredDoor("black_door", InkColors.BLACK);
@@ -1537,8 +1514,7 @@ public class SpectrumBlocks {
 	public static final Pair<DeferredBlock<CeilingHangingSignBlock>, DeferredBlock<WallHangingSignBlock>> YELLOW_HANGING_SIGN = registerHangingSign("yellow", SpectrumWoodTypes.YELLOW, copyWithMapColor(OAK_WOOD, InkColors.YELLOW.getMapColor()));
 	
 	public static DeferredBlock<ColoredLeavesBlock> registerColoredLeaves(String name, InkColor color) {
-		BlockRegistrar<ColoredLeavesBlock> registrar = blockWithItem(name, () -> new ColoredLeavesBlock(copyWithMapColor(OAK_LEAVES, color.getMapColor()), color));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new ColoredLeavesBlock(copyWithMapColor(OAK_LEAVES, color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredLeavesBlock> BLACK_LEAVES = registerColoredLeaves("black_leaves", InkColors.BLACK);
@@ -1559,7 +1535,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLeavesBlock> YELLOW_LEAVES = registerColoredLeaves("yellow_leaves", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredGrassBlock> registerColoredGrassBlock(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredGrassBlock(copyWithMapColor(GRASS_BLOCK, color.getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredGrassBlock(copyWithMapColor(GRASS_BLOCK, color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredGrassBlock> BLACK_GRASS_BLOCK = registerColoredGrassBlock("black_grass_block", InkColors.BLACK);
@@ -1580,7 +1556,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredGrassBlock> YELLOW_GRASS_BLOCK = registerColoredGrassBlock("yellow_grass_block", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredShortGrassBlock> registerColoredShortGrass(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredShortGrassBlock(copyWithMapColor(SHORT_GRASS, color.getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredShortGrassBlock(copyWithMapColor(SHORT_GRASS, color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredShortGrassBlock> BLACK_SHORT_GRASS = registerColoredShortGrass("black_short_grass", InkColors.BLACK);
@@ -1601,7 +1577,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredShortGrassBlock> YELLOW_SHORT_GRASS = registerColoredShortGrass("yellow_short_grass", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredTallGrassBlock> registerColoredTallGrass(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredTallGrassBlock(copyWithMapColor(TALL_GRASS, color.getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredTallGrassBlock(copyWithMapColor(TALL_GRASS, color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredTallGrassBlock> BLACK_TALL_GRASS = registerColoredTallGrass("black_tall_grass", InkColors.BLACK);
@@ -1622,7 +1598,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredTallGrassBlock> YELLOW_TALL_GRASS = registerColoredTallGrass("yellow_tall_grass", InkColors.YELLOW);
 	
 	public static DeferredBlock<GlowBlock> registerGlowBlock(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new GlowBlock(settings(color.getMapColor(), SoundType.BASALT, 2.5F).requiresCorrectToolForDrops().lightLevel(state -> 1).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always), color)));
+		return registerBlockWithItem(name, () -> new GlowBlock(settings(color.getMapColor(), SoundType.BASALT, 2.5F).requiresCorrectToolForDrops().lightLevel(state -> 1).hasPostProcess(SpectrumBlocks::always).emissiveRendering(SpectrumBlocks::always), color));
 	}
 	
 	public static final DeferredBlock<GlowBlock> BLACK_GLOWBLOCK = registerGlowBlock("black_glowblock", InkColors.BLACK);
@@ -1643,7 +1619,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<GlowBlock> YELLOW_GLOWBLOCK = registerGlowBlock("yellow_glowblock", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredLightBlock> registerColoredLightBlock(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new ColoredLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).mapColor(color.getMapColor()), color)));
+		return registerBlockWithItem(name, () -> new ColoredLightBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_LAMP).mapColor(color.getMapColor()), color));
 	}
 	
 	public static final DeferredBlock<ColoredLightBlock> BLACK_LAMP = registerColoredLightBlock("black_lamp", InkColors.BLACK);
@@ -1664,7 +1640,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredLightBlock> YELLOW_LAMP = registerColoredLightBlock("yellow_lamp", InkColors.YELLOW);
 	
 	public static DeferredBlock<PigmentBlock> registerPigmentBlock(String name, InkColor color) {
-		return register(blockWithItem(name, () -> new PigmentBlock(settings(color.getMapColor(), SoundType.WOOL, 1.0F), color)));
+		return registerBlockWithItem(name, () -> new PigmentBlock(settings(color.getMapColor(), SoundType.WOOL, 1.0F), color));
 	}
 	
 	public static final DeferredBlock<PigmentBlock> BLACK_BLOCK = registerPigmentBlock("black_block", InkColors.BLACK);
@@ -1685,8 +1661,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<PigmentBlock> YELLOW_BLOCK = registerPigmentBlock("yellow_block", InkColors.YELLOW);
 	
 	public static DeferredBlock<ColoredSporeBlossomBlock> registerColoredSporeBlossomBlock(String name, InkColor color, ColoredFallingSporeBlossomParticleEffect falling, ColoredSporeBlossomAirParticleEffect air) {
-		BlockRegistrar<ColoredSporeBlossomBlock> registrar = blockWithItem(name, () -> new ColoredSporeBlossomBlock(BlockBehaviour.Properties.ofFullCopy(SPORE_BLOSSOM).mapColor(color.getMapColor()), color, falling, air));
-		return register(registrar);
+		return registerBlockWithItem(name, () -> new ColoredSporeBlossomBlock(BlockBehaviour.Properties.ofFullCopy(SPORE_BLOSSOM).mapColor(color.getMapColor()), color, falling, air));
 	}
 	
 	public static final DeferredBlock<ColoredSporeBlossomBlock> BLACK_SPORE_BLOSSOM = registerColoredSporeBlossomBlock("black_spore_blossom", InkColors.BLACK, ColoredFallingSporeBlossomParticleEffect.BLACK, ColoredSporeBlossomAirParticleEffect.BLACK);
@@ -1707,7 +1682,7 @@ public class SpectrumBlocks {
 	public static final DeferredBlock<ColoredSporeBlossomBlock> YELLOW_SPORE_BLOSSOM = registerColoredSporeBlossomBlock("yellow_spore_blossom", InkColors.YELLOW, ColoredFallingSporeBlossomParticleEffect.YELLOW, ColoredSporeBlossomAirParticleEffect.YELLOW);
 	
 	public static DeferredBlock<ShimmerstoneLightBlock> registerShimmerstoneLight(String name, SoundType soundGroup, Supplier<ResourceLocation> outerSupplier) {
-		return register(blockWithItem(name, () -> new ShimmerstoneLightBlock(settings(MapColor.NONE, soundGroup, 1.0F).noOcclusion().requiresCorrectToolForDrops().lightLevel(state -> 15).pushReaction(PushReaction.DESTROY))));
+		return registerBlockWithItem(name, () -> new ShimmerstoneLightBlock(settings(MapColor.NONE, soundGroup, 1.0F).noOcclusion().requiresCorrectToolForDrops().lightLevel(state -> 15).pushReaction(PushReaction.DESTROY)));
 	}
 	
 	public static final DeferredBlock<ShimmerstoneLightBlock> STONE_SHIMMERSTONE_LIGHT = registerShimmerstoneLight("stone_shimmerstone_light", SoundType.STONE, () -> SpectrumTextures.STONE_FLAT_LIGHT);
@@ -1724,151 +1699,151 @@ public class SpectrumBlocks {
 		return BlockBehaviour.Properties.ofFullCopy(baseBlock).strength(1.5F).noOcclusion().forceSolidOn().requiresCorrectToolForDrops().pushReaction(PushReaction.DESTROY);
 	}
 	
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_COAL_BUD = register(blockWithItem("small_coal_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(COAL_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_COAL_BUD = register(blockWithItem("large_coal_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COAL_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> COAL_CLUSTER = register(blockWithItem("coal_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COAL_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_IRON_BUD = register(blockWithItem("small_iron_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(IRON_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_IRON_BUD = register(blockWithItem("large_iron_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_IRON_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> IRON_CLUSTER = register(blockWithItem("iron_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_IRON_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_GOLD_BUD = register(blockWithItem("small_gold_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(GOLD_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_GOLD_BUD = register(blockWithItem("large_gold_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GOLD_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> GOLD_CLUSTER = register(blockWithItem("gold_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GOLD_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_DIAMOND_BUD = register(blockWithItem("small_diamond_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(DIAMOND_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_DIAMOND_BUD = register(blockWithItem("large_diamond_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_DIAMOND_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> DIAMOND_CLUSTER = register(blockWithItem("diamond_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_DIAMOND_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_EMERALD_BUD = register(blockWithItem("small_emerald_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(EMERALD_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_EMERALD_BUD = register(blockWithItem("large_emerald_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_EMERALD_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> EMERALD_CLUSTER = register(blockWithItem("emerald_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_EMERALD_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_REDSTONE_BUD = register(blockWithItem("small_redstone_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(REDSTONE_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_REDSTONE_BUD = register(blockWithItem("large_redstone_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_REDSTONE_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> REDSTONE_CLUSTER = register(blockWithItem("redstone_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_REDSTONE_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_LAPIS_BUD = register(blockWithItem("small_lapis_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(LAPIS_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_LAPIS_BUD = register(blockWithItem("large_lapis_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_LAPIS_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> LAPIS_CLUSTER = register(blockWithItem("lapis_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_LAPIS_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_COPPER_BUD = register(blockWithItem("small_copper_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(COPPER_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_COPPER_BUD = register(blockWithItem("large_copper_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COPPER_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> COPPER_CLUSTER = register(blockWithItem("copper_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COPPER_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_QUARTZ_BUD = register(blockWithItem("small_quartz_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(QUARTZ_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_QUARTZ_BUD = register(blockWithItem("large_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> QUARTZ_CLUSTER = register(blockWithItem("quartz_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_NETHERITE_SCRAP_BUD = register(blockWithItem("small_netherite_scrap_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(ANCIENT_DEBRIS), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of().fireResistant()));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_NETHERITE_SCRAP_BUD = register(blockWithItem("large_netherite_scrap_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_NETHERITE_SCRAP_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of().fireResistant()));
-	public static final DeferredBlock<SpectrumClusterBlock> NETHERITE_SCRAP_CLUSTER = register(blockWithItem("netherite_scrap_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_NETHERITE_SCRAP_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of().fireResistant()));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_ECHO_BUD = register(blockWithItem("small_echo_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(SCULK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_ECHO_BUD = register(blockWithItem("large_echo_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ECHO_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> ECHO_CLUSTER = register(blockWithItem("echo_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ECHO_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_GLOWSTONE_BUD = register(blockWithItem("small_glowstone_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(GLOWSTONE).lightLevel(state -> 4), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_GLOWSTONE_BUD = register(blockWithItem("large_glowstone_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOWSTONE_BUD.get()).lightLevel(state -> 8), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> GLOWSTONE_CLUSTER = register(blockWithItem("glowstone_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOWSTONE_BUD.get()).lightLevel(state -> 14), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static final DeferredBlock<SpectrumClusterBlock> SMALL_PRISMARINE_BUD = register(blockWithItem("small_prismarine_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(SCULK), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static final DeferredBlock<SpectrumClusterBlock> LARGE_PRISMARINE_BUD = register(blockWithItem("large_prismarine_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_PRISMARINE_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static final DeferredBlock<SpectrumClusterBlock> PRISMARINE_CLUSTER = register(blockWithItem("prismarine_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_PRISMARINE_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_COAL_BUD = registerBlockWithItem("small_coal_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(COAL_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_COAL_BUD = registerBlockWithItem("large_coal_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COAL_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> COAL_CLUSTER = registerBlockWithItem("coal_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COAL_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_IRON_BUD = registerBlockWithItem("small_iron_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(IRON_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_IRON_BUD = registerBlockWithItem("large_iron_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_IRON_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> IRON_CLUSTER = registerBlockWithItem("iron_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_IRON_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_GOLD_BUD = registerBlockWithItem("small_gold_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(GOLD_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_GOLD_BUD = registerBlockWithItem("large_gold_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GOLD_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> GOLD_CLUSTER = registerBlockWithItem("gold_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GOLD_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_DIAMOND_BUD = registerBlockWithItem("small_diamond_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(DIAMOND_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_DIAMOND_BUD = registerBlockWithItem("large_diamond_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_DIAMOND_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> DIAMOND_CLUSTER = registerBlockWithItem("diamond_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_DIAMOND_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_EMERALD_BUD = registerBlockWithItem("small_emerald_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(EMERALD_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_EMERALD_BUD = registerBlockWithItem("large_emerald_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_EMERALD_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> EMERALD_CLUSTER = registerBlockWithItem("emerald_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_EMERALD_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_REDSTONE_BUD = registerBlockWithItem("small_redstone_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(REDSTONE_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_REDSTONE_BUD = registerBlockWithItem("large_redstone_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_REDSTONE_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> REDSTONE_CLUSTER = registerBlockWithItem("redstone_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_REDSTONE_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_LAPIS_BUD = registerBlockWithItem("small_lapis_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(LAPIS_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_LAPIS_BUD = registerBlockWithItem("large_lapis_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_LAPIS_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> LAPIS_CLUSTER = registerBlockWithItem("lapis_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_LAPIS_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_COPPER_BUD = registerBlockWithItem("small_copper_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(COPPER_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_COPPER_BUD = registerBlockWithItem("large_copper_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COPPER_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> COPPER_CLUSTER = registerBlockWithItem("copper_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_COPPER_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_QUARTZ_BUD = registerBlockWithItem("small_quartz_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(QUARTZ_BLOCK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_QUARTZ_BUD = registerBlockWithItem("large_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> QUARTZ_CLUSTER = registerBlockWithItem("quartz_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_NETHERITE_SCRAP_BUD = registerBlockWithItem("small_netherite_scrap_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(ANCIENT_DEBRIS), SpectrumClusterBlock.GrowthStage.SMALL), () -> IS.of().fireResistant());
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_NETHERITE_SCRAP_BUD = registerBlockWithItem("large_netherite_scrap_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_NETHERITE_SCRAP_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE), () -> IS.of().fireResistant());
+	public static final DeferredBlock<SpectrumClusterBlock> NETHERITE_SCRAP_CLUSTER = registerBlockWithItem("netherite_scrap_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_NETHERITE_SCRAP_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER), () -> IS.of().fireResistant());
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_ECHO_BUD = registerBlockWithItem("small_echo_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(SCULK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_ECHO_BUD = registerBlockWithItem("large_echo_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ECHO_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> ECHO_CLUSTER = registerBlockWithItem("echo_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_ECHO_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_GLOWSTONE_BUD = registerBlockWithItem("small_glowstone_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(GLOWSTONE).lightLevel(state -> 4), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_GLOWSTONE_BUD = registerBlockWithItem("large_glowstone_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOWSTONE_BUD.get()).lightLevel(state -> 8), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> GLOWSTONE_CLUSTER = registerBlockWithItem("glowstone_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_GLOWSTONE_BUD.get()).lightLevel(state -> 14), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static final DeferredBlock<SpectrumClusterBlock> SMALL_PRISMARINE_BUD = registerBlockWithItem("small_prismarine_bud", () -> new SpectrumClusterBlock(crystallarieumGrowable(SCULK), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static final DeferredBlock<SpectrumClusterBlock> LARGE_PRISMARINE_BUD = registerBlockWithItem("large_prismarine_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_PRISMARINE_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static final DeferredBlock<SpectrumClusterBlock> PRISMARINE_CLUSTER = registerBlockWithItem("prismarine_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_PRISMARINE_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
 	
 	private static BlockBehaviour.Properties pureResourceBlockSettings(Block original) {
 		return BlockBehaviour.Properties.ofFullCopy(original).strength(8.0F, 25.0F);
 	}
 	
-	public static final DeferredBlock<Block> PURE_COAL_BLOCK = register(blockWithItem("pure_coal_block", () -> new Block(pureResourceBlockSettings(Blocks.COAL_BLOCK))));
-	public static final DeferredBlock<Block> PURE_IRON_BLOCK = register(blockWithItem("pure_iron_block", () -> new Block(pureResourceBlockSettings(Blocks.IRON_BLOCK))));
-	public static final DeferredBlock<Block> PURE_GOLD_BLOCK = register(blockWithItem("pure_gold_block", () -> new Block(pureResourceBlockSettings(Blocks.GOLD_BLOCK))));
-	public static final DeferredBlock<Block> PURE_DIAMOND_BLOCK = register(blockWithItem("pure_diamond_block", () -> new Block(pureResourceBlockSettings(Blocks.DIAMOND_BLOCK))));
-	public static final DeferredBlock<Block> PURE_EMERALD_BLOCK = register(blockWithItem("pure_emerald_block", () -> new Block(pureResourceBlockSettings(Blocks.EMERALD_BLOCK))));
-	public static final DeferredBlock<Block> PURE_REDSTONE_BLOCK = register(blockWithItem("pure_redstone_block", () -> new PureRedstoneBlock(pureResourceBlockSettings(Blocks.REDSTONE_BLOCK))));
-	public static final DeferredBlock<Block> PURE_LAPIS_BLOCK = register(blockWithItem("pure_lapis_block", () -> new Block(pureResourceBlockSettings(Blocks.LAPIS_BLOCK))));
-	public static final DeferredBlock<Block> PURE_COPPER_BLOCK = register(blockWithItem("pure_copper_block", () -> new Block(pureResourceBlockSettings(Blocks.COPPER_BLOCK))));
-	public static final DeferredBlock<Block> PURE_QUARTZ_BLOCK = register(blockWithItem("pure_quartz_block", () -> new Block(pureResourceBlockSettings(Blocks.QUARTZ_BLOCK))));
-	public static final DeferredBlock<Block> PURE_GLOWSTONE_BLOCK = register(blockWithItem("pure_glowstone_block", () -> new Block(pureResourceBlockSettings(Blocks.GLOWSTONE))));
-	public static final DeferredBlock<Block> PURE_PRISMARINE_BLOCK = register(blockWithItem("pure_prismarine_block", () -> new Block(pureResourceBlockSettings(Blocks.PRISMARINE))));
-	public static final DeferredBlock<Block> PURE_NETHERITE_SCRAP_BLOCK = register(blockWithItem("pure_netherite_scrap_block", () -> new Block(pureResourceBlockSettings(Blocks.ANCIENT_DEBRIS)), () -> IS.of().fireResistant()));
-	public static final DeferredBlock<Block> PURE_ECHO_BLOCK = register(blockWithItem("pure_echo_block", () -> new Block(pureResourceBlockSettings(Blocks.DIAMOND_BLOCK))));
+	public static final DeferredBlock<Block> PURE_COAL_BLOCK = registerBlockWithItem("pure_coal_block", () -> new Block(pureResourceBlockSettings(Blocks.COAL_BLOCK)));
+	public static final DeferredBlock<Block> PURE_IRON_BLOCK = registerBlockWithItem("pure_iron_block", () -> new Block(pureResourceBlockSettings(Blocks.IRON_BLOCK)));
+	public static final DeferredBlock<Block> PURE_GOLD_BLOCK = registerBlockWithItem("pure_gold_block", () -> new Block(pureResourceBlockSettings(Blocks.GOLD_BLOCK)));
+	public static final DeferredBlock<Block> PURE_DIAMOND_BLOCK = registerBlockWithItem("pure_diamond_block", () -> new Block(pureResourceBlockSettings(Blocks.DIAMOND_BLOCK)));
+	public static final DeferredBlock<Block> PURE_EMERALD_BLOCK = registerBlockWithItem("pure_emerald_block", () -> new Block(pureResourceBlockSettings(Blocks.EMERALD_BLOCK)));
+	public static final DeferredBlock<Block> PURE_REDSTONE_BLOCK = registerBlockWithItem("pure_redstone_block", () -> new PureRedstoneBlock(pureResourceBlockSettings(Blocks.REDSTONE_BLOCK)));
+	public static final DeferredBlock<Block> PURE_LAPIS_BLOCK = registerBlockWithItem("pure_lapis_block", () -> new Block(pureResourceBlockSettings(Blocks.LAPIS_BLOCK)));
+	public static final DeferredBlock<Block> PURE_COPPER_BLOCK = registerBlockWithItem("pure_copper_block", () -> new Block(pureResourceBlockSettings(Blocks.COPPER_BLOCK)));
+	public static final DeferredBlock<Block> PURE_QUARTZ_BLOCK = registerBlockWithItem("pure_quartz_block", () -> new Block(pureResourceBlockSettings(Blocks.QUARTZ_BLOCK)));
+	public static final DeferredBlock<Block> PURE_GLOWSTONE_BLOCK = registerBlockWithItem("pure_glowstone_block", () -> new Block(pureResourceBlockSettings(Blocks.GLOWSTONE)));
+	public static final DeferredBlock<Block> PURE_PRISMARINE_BLOCK = registerBlockWithItem("pure_prismarine_block", () -> new Block(pureResourceBlockSettings(Blocks.PRISMARINE)));
+	public static final DeferredBlock<Block> PURE_NETHERITE_SCRAP_BLOCK = registerBlockWithItem("pure_netherite_scrap_block", () -> new Block(pureResourceBlockSettings(Blocks.ANCIENT_DEBRIS)), () -> IS.of().fireResistant());
+	public static final DeferredBlock<Block> PURE_ECHO_BLOCK = registerBlockWithItem("pure_echo_block", () -> new Block(pureResourceBlockSettings(Blocks.DIAMOND_BLOCK)));
 	
 	private static BlockBehaviour.Properties preservationBlock() {
 		return settings(MapColor.CLAY, SoundType.STONE, -1.0F, 3600000.0F).instrument(NoteBlockInstrument.BASEDRUM).noLootTable().isValidSpawn(SpectrumBlocks::never).forceSolidOn();
 	}
 	
-	public static final DeferredBlock<Block> DOWNSTONE = register(blockWithItem("downstone", () -> new Block(preservationBlock()))); // "raw" preservation stone, used in the Deeper Down bottom in place of bedrock
-	public static final DeferredBlock<Block> PRESERVATION_GLASS = register(blockWithItem("preservation_glass", () -> new TransparentBlock(preservationBlock().sound(SoundType.GLASS).noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never))));
-	public static final DeferredBlock<Block> TINTED_PRESERVATION_GLASS = register(blockWithItem("tinted_preservation_glass", () -> new TintedGlassBlock(BlockBehaviour.Properties.ofFullCopy(PRESERVATION_GLASS.get()).pushReaction(PushReaction.NORMAL))));
-	public static final DeferredBlock<DikeGateBlock> DIKE_GATE = register(blockWithItem("dike_gate", () -> new DikeGateBlock(preservationBlock().lightLevel(state2 -> 3).sound(SoundType.GLASS).noOcclusion().emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always).isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never))));
-	public static final DeferredBlock<DreamGateBlock> DREAM_GATE = register(blockWithItem("dream_gate", () -> new DreamGateBlock(preservationBlock().lightLevel(state1 -> 3).sound(SoundType.GLASS).noOcclusion().emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always).isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never))));
-	public static final DeferredBlock<InvisibleWallBlock> INVISIBLE_WALL = register(blockWithItem("invisible_wall", () -> new InvisibleWallBlock(preservationBlock().lightLevel(state -> 3).sound(SoundType.GLASS).noOcclusion().isViewBlocking(SpectrumBlocks::never))));
+	public static final DeferredBlock<Block> DOWNSTONE = registerBlockWithItem("downstone", () -> new Block(preservationBlock())); // "raw" preservation stone, used in the Deeper Down bottom in place of bedrock
+	public static final DeferredBlock<Block> PRESERVATION_GLASS = registerBlockWithItem("preservation_glass", () -> new TransparentBlock(preservationBlock().sound(SoundType.GLASS).noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)));
+	public static final DeferredBlock<Block> TINTED_PRESERVATION_GLASS = registerBlockWithItem("tinted_preservation_glass", () -> new TintedGlassBlock(BlockBehaviour.Properties.ofFullCopy(PRESERVATION_GLASS.get()).pushReaction(PushReaction.NORMAL)));
+	public static final DeferredBlock<DikeGateBlock> DIKE_GATE = registerBlockWithItem("dike_gate", () -> new DikeGateBlock(preservationBlock().lightLevel(state2 -> 3).sound(SoundType.GLASS).noOcclusion().emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always).isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)));
+	public static final DeferredBlock<DreamGateBlock> DREAM_GATE = registerBlockWithItem("dream_gate", () -> new DreamGateBlock(preservationBlock().lightLevel(state1 -> 3).sound(SoundType.GLASS).noOcclusion().emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always).isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)));
+	public static final DeferredBlock<InvisibleWallBlock> INVISIBLE_WALL = registerBlockWithItem("invisible_wall", () -> new InvisibleWallBlock(preservationBlock().lightLevel(state -> 3).sound(SoundType.GLASS).noOcclusion().isViewBlocking(SpectrumBlocks::never)));
 	
-	public static final DeferredBlock<Block> PRESERVATION_STONE = register(blockWithItem("preservation_stone", () -> new Block(preservationBlock())));
-	public static final DeferredBlock<Block> PRESERVATION_STAIRS = register(blockWithItem("preservation_stairs", () -> new StairBlock(PRESERVATION_STONE.get().defaultBlockState(), preservationBlock())));
-	public static final DeferredBlock<Block> PRESERVATION_SLAB = register(blockWithItem("preservation_slab", () -> new SlabBlock(preservationBlock())));
-	public static final DeferredBlock<Block> PRESERVATION_WALL = register(blockWithItem("preservation_wall", () -> new WallBlock(preservationBlock())));
+	public static final DeferredBlock<Block> PRESERVATION_STONE = registerBlockWithItem("preservation_stone", () -> new Block(preservationBlock()));
+	public static final DeferredBlock<Block> PRESERVATION_STAIRS = registerBlockWithItem("preservation_stairs", () -> new StairBlock(PRESERVATION_STONE.get().defaultBlockState(), preservationBlock()));
+	public static final DeferredBlock<Block> PRESERVATION_SLAB = registerBlockWithItem("preservation_slab", () -> new SlabBlock(preservationBlock()));
+	public static final DeferredBlock<Block> PRESERVATION_WALL = registerBlockWithItem("preservation_wall", () -> new WallBlock(preservationBlock()));
 	
-	public static final DeferredBlock<Block> POWDER_CHISELED_PRESERVATION_STONE = register(blockWithItem("powder_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state -> 2))));
+	public static final DeferredBlock<Block> POWDER_CHISELED_PRESERVATION_STONE = registerBlockWithItem("powder_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state -> 2)));
 	
-	public static final DeferredBlock<Block> DIKE_CHISELED_PRESERVATION_STONE = register(blockWithItem("dike_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state2 -> 6))));
-	public static final DeferredBlock<Block> DREAM_CHISELED_PRESERVATION_STONE = register(blockWithItem("dream_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state1 -> 6))));
-	public static final DeferredBlock<Block> DEEP_LIGHT_CHISELED_PRESERVATION_STONE = register(blockWithItem("deep_light_chiseled_preservation_stone", () -> new DeepLightBlock(preservationBlock().lightLevel(state -> 2))));
-	public static final DeferredBlock<Block> PRESERVATION_ITEM_BOWL = register(blockWithItem("preservation_item_bowl", () -> new PreservationItemBowlBlock(preservationBlock().noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never))));
+	public static final DeferredBlock<Block> DIKE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("dike_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state2 -> 6)));
+	public static final DeferredBlock<Block> DREAM_CHISELED_PRESERVATION_STONE = registerBlockWithItem("dream_chiseled_preservation_stone", () -> new Block(preservationBlock().lightLevel(state1 -> 6)));
+	public static final DeferredBlock<Block> DEEP_LIGHT_CHISELED_PRESERVATION_STONE = registerBlockWithItem("deep_light_chiseled_preservation_stone", () -> new DeepLightBlock(preservationBlock().lightLevel(state -> 2)));
+	public static final DeferredBlock<Block> PRESERVATION_ITEM_BOWL = registerBlockWithItem("preservation_item_bowl", () -> new PreservationItemBowlBlock(preservationBlock().noOcclusion().isRedstoneConductor(SpectrumBlocks::never).isSuffocating(SpectrumBlocks::never).isViewBlocking(SpectrumBlocks::never)));
 	
-	public static final DeferredBlock<Block> DIKE_GATE_FOUNTAIN = register(blockWithItem("dike_gate_fountain", () -> new SpectrumDirectionalBlock(preservationBlock())));
+	public static final DeferredBlock<Block> DIKE_GATE_FOUNTAIN = registerBlockWithItem("dike_gate_fountain", () -> new SpectrumDirectionalBlock(preservationBlock()));
 	
-	public static final DeferredBlock<Block> PRESERVATION_BRICKS = register(blockWithItem("preservation_bricks", () -> new Block(preservationBlock())));
-	public static final DeferredBlock<Block> SHIMMERING_PRESERVATION_BRICKS = register(blockWithItem("shimmering_preservation_bricks", () -> new Block(preservationBlock().lightLevel(s -> 5))));
+	public static final DeferredBlock<Block> PRESERVATION_BRICKS = registerBlockWithItem("preservation_bricks", () -> new Block(preservationBlock()));
+	public static final DeferredBlock<Block> SHIMMERING_PRESERVATION_BRICKS = registerBlockWithItem("shimmering_preservation_bricks", () -> new Block(preservationBlock().lightLevel(s -> 5)));
 	
-	public static final DeferredBlock<ManxiBlock> MANXI = register(block("manxi", () -> new ManxiBlock(preservationBlock().noOcclusion().noCollission().noLootTable())));
+	public static final DeferredBlock<ManxiBlock> MANXI = REGISTRAR.register("manxi", () -> new ManxiBlock(preservationBlock().noOcclusion().noCollission().noLootTable()));
 	
 	// Preservation Actors
-	public static final DeferredBlock<PreservationBlockDetectorBlock> PRESERVATION_BLOCK_DETECTOR = register(blockWithItem("preservation_block_detector", () -> new PreservationBlockDetectorBlock(preservationBlock())));
-	public static final DeferredBlock<PreservationRoundelBlock> PRESERVATION_ROUNDEL = register(blockWithItem("preservation_roundel", () -> new PreservationRoundelBlock(preservationBlock().noOcclusion().forceSolidOn())));
+	public static final DeferredBlock<PreservationBlockDetectorBlock> PRESERVATION_BLOCK_DETECTOR = registerBlockWithItem("preservation_block_detector", () -> new PreservationBlockDetectorBlock(preservationBlock()));
+	public static final DeferredBlock<PreservationRoundelBlock> PRESERVATION_ROUNDEL = registerBlockWithItem("preservation_roundel", () -> new PreservationRoundelBlock(preservationBlock().noOcclusion().forceSolidOn()));
 	
-	public static final DeferredBlock<PreservationChestBlock> PRESERVATION_CHEST = register(blockWithItem("preservation_chest", () -> new PreservationChestBlock(preservationBlock())));
+	public static final DeferredBlock<PreservationChestBlock> PRESERVATION_CHEST = registerBlockWithItem("preservation_chest", () -> new PreservationChestBlock(preservationBlock()));
 	
-	public static final DeferredBlock<PreservationRedstoneDetectorBlock> PRESERVATION_REDSTONE_DETECTOR = register(blockWithItem("preservation_redstone_detector", () -> new PreservationRedstoneDetectorBlock(preservationBlock())));
+	public static final DeferredBlock<PreservationRedstoneDetectorBlock> PRESERVATION_REDSTONE_DETECTOR = registerBlockWithItem("preservation_redstone_detector", () -> new PreservationRedstoneDetectorBlock(preservationBlock()));
 	
 	// Preservation Reactors
-	public static final DeferredBlock<PreservationControllerBlock> PRESERVATION_CONTROLLER = register(blockWithItem("preservation_controller", () -> new PreservationControllerBlock(preservationBlock().lightLevel(state -> 1).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always))).withPredefinedItemModel());
+	public static final DeferredBlock<PreservationControllerBlock> PRESERVATION_CONTROLLER = registerBlockWithItem("preservation_controller", () -> new PreservationControllerBlock(preservationBlock().lightLevel(state -> 1).emissiveRendering(SpectrumBlocks::always).hasPostProcess(SpectrumBlocks::always)));
 	
-	public static final DeferredBlock<PreservationRedstoneEmitterBlock> PRESERVATION_REDSTONE_EMITTER = register(blockWithItem("preservation_redstone_emitter", () -> new PreservationRedstoneEmitterBlock(preservationBlock())));
+	public static final DeferredBlock<PreservationRedstoneEmitterBlock> PRESERVATION_REDSTONE_EMITTER = registerBlockWithItem("preservation_redstone_emitter", () -> new PreservationRedstoneEmitterBlock(preservationBlock()));
 	
-	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_CHISELED_PRESERVATION_STONE = register(blockWithItem("black_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_CHISELED_PRESERVATION_STONE = register(blockWithItem("blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_CHISELED_PRESERVATION_STONE = register(blockWithItem("brown_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_CHISELED_PRESERVATION_STONE = register(blockWithItem("cyan_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_CHISELED_PRESERVATION_STONE = register(blockWithItem("gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_CHISELED_PRESERVATION_STONE = register(blockWithItem("green_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_CHISELED_PRESERVATION_STONE = register(blockWithItem("light_blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_CHISELED_PRESERVATION_STONE = register(blockWithItem("light_gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> LIME_CHISELED_PRESERVATION_STONE = register(blockWithItem("lime_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_CHISELED_PRESERVATION_STONE = register(blockWithItem("magenta_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_CHISELED_PRESERVATION_STONE = register(blockWithItem("orange_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PINK_CHISELED_PRESERVATION_STONE = register(blockWithItem("pink_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_CHISELED_PRESERVATION_STONE = register(blockWithItem("purple_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> RED_CHISELED_PRESERVATION_STONE = register(blockWithItem("red_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_CHISELED_PRESERVATION_STONE = register(blockWithItem("white_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
-	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_CHISELED_PRESERVATION_STONE = register(blockWithItem("yellow_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock())));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLACK_CHISELED_PRESERVATION_STONE = registerBlockWithItem("black_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BLUE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> BROWN_CHISELED_PRESERVATION_STONE = registerBlockWithItem("brown_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> CYAN_CHISELED_PRESERVATION_STONE = registerBlockWithItem("cyan_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GRAY_CHISELED_PRESERVATION_STONE = registerBlockWithItem("gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> GREEN_CHISELED_PRESERVATION_STONE = registerBlockWithItem("green_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_BLUE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("light_blue_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIGHT_GRAY_CHISELED_PRESERVATION_STONE = registerBlockWithItem("light_gray_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> LIME_CHISELED_PRESERVATION_STONE = registerBlockWithItem("lime_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> MAGENTA_CHISELED_PRESERVATION_STONE = registerBlockWithItem("magenta_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> ORANGE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("orange_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PINK_CHISELED_PRESERVATION_STONE = registerBlockWithItem("pink_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> PURPLE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("purple_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> RED_CHISELED_PRESERVATION_STONE = registerBlockWithItem("red_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> WHITE_CHISELED_PRESERVATION_STONE = registerBlockWithItem("white_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
+	public static final DeferredBlock<GlazedTerracottaBlock> YELLOW_CHISELED_PRESERVATION_STONE = registerBlockWithItem("yellow_chiseled_preservation_stone", () -> new GlazedTerracottaBlock(preservationBlock()));
 	
 	private static BlockBehaviour.Properties shootingStar() {
 		return BlockBehaviour.Properties.ofFullCopy(STONE).noOcclusion();
 	}
 	
-	public static final DeferredBlock<ShootingStarBlock> GLISTERING_SHOOTING_STAR = register(blockWithItem("glistering_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.GLISTERING), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON))));
-	public static final DeferredBlock<ShootingStarBlock> FIERY_SHOOTING_STAR = register(blockWithItem("fiery_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.FIERY), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON))));
-	public static final DeferredBlock<ShootingStarBlock> COLORFUL_SHOOTING_STAR = register(blockWithItem("colorful_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.COLORFUL), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON))));
-	public static final DeferredBlock<ShootingStarBlock> PRISTINE_SHOOTING_STAR = register(blockWithItem("pristine_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.PRISTINE), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON))));
-	public static final DeferredBlock<ShootingStarBlock> GEMSTONE_SHOOTING_STAR = register(blockWithItem("gemstone_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.GEMSTONE), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON))));
+	public static final DeferredBlock<ShootingStarBlock> GLISTERING_SHOOTING_STAR = registerBlockWithItem("glistering_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.GLISTERING), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON)));
+	public static final DeferredBlock<ShootingStarBlock> FIERY_SHOOTING_STAR = registerBlockWithItem("fiery_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.FIERY), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON)));
+	public static final DeferredBlock<ShootingStarBlock> COLORFUL_SHOOTING_STAR = registerBlockWithItem("colorful_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.COLORFUL), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON)));
+	public static final DeferredBlock<ShootingStarBlock> PRISTINE_SHOOTING_STAR = registerBlockWithItem("pristine_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.PRISTINE), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON)));
+	public static final DeferredBlock<ShootingStarBlock> GEMSTONE_SHOOTING_STAR = registerBlockWithItem("gemstone_shooting_star", () -> new ShootingStarBlock(shootingStar(), ShootingStar.Variant.GEMSTONE), block -> new ShootingStarItem(block, IS.of(1, Rarity.UNCOMMON)));
 	
-	public static final DeferredBlock<Block> STARDUST_BLOCK = register(blockWithItem("stardust_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.PURPLE.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_PURPLE)), () -> IS.of(Rarity.UNCOMMON)));
+	public static final DeferredBlock<Block> STARDUST_BLOCK = registerBlockWithItem("stardust_block", () -> new ColoredFallingBlock(new ColorRGBA(DyeColor.PURPLE.getFireworkColor()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_PURPLE)), () -> IS.of(Rarity.UNCOMMON));
 	
-	public static final DeferredBlock<IncandescentAmalgamBlock> INCANDESCENT_AMALGAM = register(blockWithItem("incandescent_amalgam", () -> new IncandescentAmalgamBlock(BlockBehaviour.Properties.of().instabreak().noOcclusion()), block -> new IncandescentAmalgamItem(block, IS.of().food(SpectrumFoodComponents.INCANDESCENT_AMALGAM))));
+	public static final DeferredBlock<IncandescentAmalgamBlock> INCANDESCENT_AMALGAM = registerBlockWithItem("incandescent_amalgam", () -> new IncandescentAmalgamBlock(BlockBehaviour.Properties.of().instabreak().noOcclusion()), block -> new IncandescentAmalgamItem(block, IS.of().food(SpectrumFoodComponents.INCANDESCENT_AMALGAM)));
 	
 	private static BlockBehaviour.Properties idol(SoundType soundGroup) {
 		return settings(MapColor.TERRACOTTA_WHITE, soundGroup, 3.0F).requiresCorrectToolForDrops().noOcclusion();
 	}
 	
-	public static final DeferredBlock<Block> AXOLOTL_IDOL = register(blockWithItem("axolotl_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.AXOLOTL_IDOL), ParticleTypes.HEART, MobEffects.REGENERATION, 0, 100))); // heals 2 hp / 1 hear
-	public static final DeferredBlock<Block> BAT_IDOL = register(blockWithItem("bat_idol", () -> new AoEStatusEffectIdolBlock(idol(SpectrumSoundTypes.BAT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.GLOWING, 0, 200, 8)));
-	public static final DeferredBlock<Block> BEE_IDOL = register(blockWithItem("bee_idol", () -> new BonemealingIdolBlock(idol(SpectrumSoundTypes.BEE_IDOL), ParticleTypes.DRIPPING_HONEY)));
-	public static final DeferredBlock<Block> BLAZE_IDOL = register(blockWithItem("blaze_idol", () -> new FirestarterIdolBlock(idol(SpectrumSoundTypes.BLAZE_IDOL), ParticleTypes.FLAME)));
-	public static final DeferredBlock<Block> CAT_IDOL = register(blockWithItem("cat_idol", () -> new FallDamageNegatingIdolBlock(idol(SpectrumSoundTypes.CAT_IDOL), ParticleTypes.ENCHANTED_HIT)));
-	public static final DeferredBlock<Block> CHICKEN_IDOL = register(blockWithItem("chicken_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.CHICKEN_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.SLOW_FALLING, 0, 100)));
-	public static final DeferredBlock<Block> COW_IDOL = register(blockWithItem("cow_idol", () -> new MilkingIdolBlock(idol(SpectrumSoundTypes.COW_IDOL), ParticleTypes.ENCHANTED_HIT, 6)));
-	public static final DeferredBlock<Block> CREEPER_IDOL = register(blockWithItem("creeper_idol", () -> new ExplosionIdolBlock(idol(SpectrumSoundTypes.CREEPER_IDOL), ParticleTypes.EXPLOSION, 3, false, Explosion.BlockInteraction.DESTROY)));
-	public static final DeferredBlock<Block> ENDER_DRAGON_IDOL = register(blockWithItem("ender_dragon_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.ENDER_DRAGON_IDOL), ParticleTypes.DRAGON_BREATH, EntityType.DRAGON_FIREBALL, SoundEvents.ENDER_DRAGON_SHOOT, 6.0F, 1.1F) {
+	public static final DeferredBlock<Block> AXOLOTL_IDOL = registerBlockWithItem("axolotl_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.AXOLOTL_IDOL), ParticleTypes.HEART, MobEffects.REGENERATION, 0, 100)); // heals 2 hp / 1 hear
+	public static final DeferredBlock<Block> BAT_IDOL = registerBlockWithItem("bat_idol", () -> new AoEStatusEffectIdolBlock(idol(SpectrumSoundTypes.BAT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.GLOWING, 0, 200, 8));
+	public static final DeferredBlock<Block> BEE_IDOL = registerBlockWithItem("bee_idol", () -> new BonemealingIdolBlock(idol(SpectrumSoundTypes.BEE_IDOL), ParticleTypes.DRIPPING_HONEY));
+	public static final DeferredBlock<Block> BLAZE_IDOL = registerBlockWithItem("blaze_idol", () -> new FirestarterIdolBlock(idol(SpectrumSoundTypes.BLAZE_IDOL), ParticleTypes.FLAME));
+	public static final DeferredBlock<Block> CAT_IDOL = registerBlockWithItem("cat_idol", () -> new FallDamageNegatingIdolBlock(idol(SpectrumSoundTypes.CAT_IDOL), ParticleTypes.ENCHANTED_HIT));
+	public static final DeferredBlock<Block> CHICKEN_IDOL = registerBlockWithItem("chicken_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.CHICKEN_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.SLOW_FALLING, 0, 100));
+	public static final DeferredBlock<Block> COW_IDOL = registerBlockWithItem("cow_idol", () -> new MilkingIdolBlock(idol(SpectrumSoundTypes.COW_IDOL), ParticleTypes.ENCHANTED_HIT, 6));
+	public static final DeferredBlock<Block> CREEPER_IDOL = registerBlockWithItem("creeper_idol", () -> new ExplosionIdolBlock(idol(SpectrumSoundTypes.CREEPER_IDOL), ParticleTypes.EXPLOSION, 3, false, Explosion.BlockInteraction.DESTROY));
+	public static final DeferredBlock<Block> ENDER_DRAGON_IDOL = registerBlockWithItem("ender_dragon_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.ENDER_DRAGON_IDOL), ParticleTypes.DRAGON_BREATH, EntityType.DRAGON_FIREBALL, SoundEvents.ENDER_DRAGON_SHOOT, 6.0F, 1.1F) {
 		@Override
 		public Projectile createProjectile(ServerLevel world, BlockPos mobBlockPos, Position position, Direction side) {
 			LivingMarkerEntity markerEntity = new LivingMarkerEntity(SpectrumEntityTypes.LIVING_MARKER.get(), world);
@@ -1882,18 +1857,18 @@ public class SpectrumBlocks {
 			markerEntity.discard();
 			return entity;
 		}
-	}));
-	public static final DeferredBlock<Block> ENDERMAN_IDOL = register(blockWithItem("enderman_idol", () -> new RandomTeleportingIdolBlock(idol(SpectrumSoundTypes.ENDERMAN_IDOL), ParticleTypes.REVERSE_PORTAL, 16, 16)));
-	public static final DeferredBlock<Block> ENDERMITE_IDOL = register(blockWithItem("endermite_idol", () -> new LineTeleportingIdolBlock(idol(SpectrumSoundTypes.ENDERMITE_IDOL), ParticleTypes.REVERSE_PORTAL, 16)));
-	public static final DeferredBlock<Block> EVOKER_IDOL = register(blockWithItem("evoker_idol", () -> new EntitySummoningIdolBlock(idol(SpectrumSoundTypes.EVOKER_IDOL), ParticleTypes.ANGRY_VILLAGER, EntityType.VEX) {
+	});
+	public static final DeferredBlock<Block> ENDERMAN_IDOL = registerBlockWithItem("enderman_idol", () -> new RandomTeleportingIdolBlock(idol(SpectrumSoundTypes.ENDERMAN_IDOL), ParticleTypes.REVERSE_PORTAL, 16, 16));
+	public static final DeferredBlock<Block> ENDERMITE_IDOL = registerBlockWithItem("endermite_idol", () -> new LineTeleportingIdolBlock(idol(SpectrumSoundTypes.ENDERMITE_IDOL), ParticleTypes.REVERSE_PORTAL, 16));
+	public static final DeferredBlock<Block> EVOKER_IDOL = registerBlockWithItem("evoker_idol", () -> new EntitySummoningIdolBlock(idol(SpectrumSoundTypes.EVOKER_IDOL), ParticleTypes.ANGRY_VILLAGER, EntityType.VEX) {
 		@Override
 		public void afterSummon(ServerLevel world, Entity entity) {
 			((Vex) entity).setLimitedLife(20 * (30 + world.getRandom().nextInt(90)));
 		}
-	}));
-	public static final DeferredBlock<Block> FISH_IDOL = register(blockWithItem("fish_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.FISH_IDOL), ParticleTypes.SPLASH, MobEffects.WATER_BREATHING, 0, 200)));
-	public static final DeferredBlock<Block> FOX_IDOL = register(blockWithItem("fox_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.FOX_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.DIG_SPEED, 0, 200)));
-	public static final DeferredBlock<Block> GHAST_IDOL = register(blockWithItem("ghast_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.GHAST_IDOL), ParticleTypes.SMOKE, EntityType.FIREBALL, SoundEvents.GHAST_SHOOT, 6.0F, 1.1F) {
+	});
+	public static final DeferredBlock<Block> FISH_IDOL = registerBlockWithItem("fish_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.FISH_IDOL), ParticleTypes.SPLASH, MobEffects.WATER_BREATHING, 0, 200));
+	public static final DeferredBlock<Block> FOX_IDOL = registerBlockWithItem("fox_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.FOX_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.DIG_SPEED, 0, 200));
+	public static final DeferredBlock<Block> GHAST_IDOL = registerBlockWithItem("ghast_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.GHAST_IDOL), ParticleTypes.SMOKE, EntityType.FIREBALL, SoundEvents.GHAST_SHOOT, 6.0F, 1.1F) {
 		@Override
 		public Projectile createProjectile(ServerLevel world, BlockPos mobBlockPos, Position position, Direction side) {
 			LivingMarkerEntity markerEntity = new LivingMarkerEntity(SpectrumEntityTypes.LIVING_MARKER.get(), world);
@@ -1907,73 +1882,73 @@ public class SpectrumBlocks {
 			markerEntity.discard();
 			return entity;
 		}
-	}));
-	public static final DeferredBlock<Block> GLOW_SQUID_IDOL = register(blockWithItem("glow_squid_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.GLOW_SQUID_IDOL), ParticleTypes.GLOW_SQUID_INK, MobEffects.GLOWING, 0, 200)));
-	public static final DeferredBlock<Block> GOAT_IDOL = register(blockWithItem("goat_idol", () -> new KnockbackIdolBlock(idol(SpectrumSoundTypes.GOAT_IDOL), ParticleTypes.ENCHANTED_HIT, 5.0F, 0.5F))); // knocks mostly sideways
-	public static final DeferredBlock<Block> GUARDIAN_IDOL = register(blockWithItem("guardian_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.GUARDIAN_IDOL), ParticleTypes.BUBBLE, MobEffects.DIG_SLOWDOWN, 2, 200)));
-	public static final DeferredBlock<Block> HORSE_IDOL = register(blockWithItem("horse_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.HORSE_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.DAMAGE_BOOST, 0, 100)));
-	public static final DeferredBlock<Block> ILLUSIONER_IDOL = register(blockWithItem("illusioner_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.ILLUSIONER_IDOL), ParticleTypes.ANGRY_VILLAGER, MobEffects.INVISIBILITY, 0, 100)));
-	public static final DeferredBlock<Block> OCELOT_IDOL = register(blockWithItem("ocelot_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.OCELOT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.NIGHT_VISION, 0, 100)));
-	public static final DeferredBlock<Block> PARROT_IDOL = register(blockWithItem("parrot_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.PARROT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.ABSORPTION, 0, 100)));
-	public static final DeferredBlock<Block> PHANTOM_IDOL = register(blockWithItem("phantom_idol", () -> new InsomniaIdolBlock(idol(SpectrumSoundTypes.PHANTOM_IDOL), ParticleTypes.POOF, 24000))); // +1 ingame day without sleep
-	public static final DeferredBlock<Block> PIG_IDOL = register(blockWithItem("pig_idol", () -> new FeedingIdolBlock(idol(SpectrumSoundTypes.PIG_IDOL), ParticleTypes.INSTANT_EFFECT, 6)));
-	public static final DeferredBlock<Block> PIGLIN_IDOL = register(blockWithItem("piglin_idol", () -> new PiglinTradeIdolBlock(idol(SpectrumSoundTypes.PIGLIN_IDOL), ParticleTypes.HEART)));
-	public static final DeferredBlock<Block> POLAR_BEAR_IDOL = register(blockWithItem("polar_bear_idol", () -> new FreezingIdolBlock(idol(SpectrumSoundTypes.POLAR_BEAR_IDOL), ParticleTypes.SNOWFLAKE)));
-	public static final DeferredBlock<Block> PUFFERFISH_IDOL = register(blockWithItem("pufferfish_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.PUFFERFISH_IDOL), ParticleTypes.SPLASH, MobEffects.CONFUSION, 0, 200)));
-	public static final DeferredBlock<Block> RABBIT_IDOL = register(blockWithItem("rabbit_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.RABBIT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.JUMP, 3, 100)));
-	public static final DeferredBlock<Block> SHEEP_IDOL = register(blockWithItem("sheep_idol", () -> new ShearingIdolBlock(idol(SpectrumSoundTypes.SHEEP_IDOL), ParticleTypes.ENCHANTED_HIT, 6)));
-	public static final DeferredBlock<Block> SHULKER_IDOL = register(blockWithItem("shulker_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SHULKER_IDOL), ParticleTypes.END_ROD, MobEffects.LEVITATION, 0, 100)));
-	public static final DeferredBlock<Block> SILVERFISH_IDOL = register(blockWithItem("silverfish_idol", () -> new SilverfishInsertingIdolBlock(idol(SpectrumSoundTypes.SILVERFISH_IDOL), ParticleTypes.EXPLOSION)));
-	public static final DeferredBlock<Block> SKELETON_IDOL = register(blockWithItem("skeleton_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.SKELETON_IDOL), ParticleTypes.INSTANT_EFFECT, EntityType.ARROW, SoundEvents.ARROW_SHOOT, 6.0F, 1.1F) {
+	});
+	public static final DeferredBlock<Block> GLOW_SQUID_IDOL = registerBlockWithItem("glow_squid_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.GLOW_SQUID_IDOL), ParticleTypes.GLOW_SQUID_INK, MobEffects.GLOWING, 0, 200));
+	public static final DeferredBlock<Block> GOAT_IDOL = registerBlockWithItem("goat_idol", () -> new KnockbackIdolBlock(idol(SpectrumSoundTypes.GOAT_IDOL), ParticleTypes.ENCHANTED_HIT, 5.0F, 0.5F)); // knocks mostly sideways
+	public static final DeferredBlock<Block> GUARDIAN_IDOL = registerBlockWithItem("guardian_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.GUARDIAN_IDOL), ParticleTypes.BUBBLE, MobEffects.DIG_SLOWDOWN, 2, 200));
+	public static final DeferredBlock<Block> HORSE_IDOL = registerBlockWithItem("horse_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.HORSE_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.DAMAGE_BOOST, 0, 100));
+	public static final DeferredBlock<Block> ILLUSIONER_IDOL = registerBlockWithItem("illusioner_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.ILLUSIONER_IDOL), ParticleTypes.ANGRY_VILLAGER, MobEffects.INVISIBILITY, 0, 100));
+	public static final DeferredBlock<Block> OCELOT_IDOL = registerBlockWithItem("ocelot_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.OCELOT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.NIGHT_VISION, 0, 100));
+	public static final DeferredBlock<Block> PARROT_IDOL = registerBlockWithItem("parrot_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.PARROT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.ABSORPTION, 0, 100));
+	public static final DeferredBlock<Block> PHANTOM_IDOL = registerBlockWithItem("phantom_idol", () -> new InsomniaIdolBlock(idol(SpectrumSoundTypes.PHANTOM_IDOL), ParticleTypes.POOF, 24000)); // +1 ingame day without sleep
+	public static final DeferredBlock<Block> PIG_IDOL = registerBlockWithItem("pig_idol", () -> new FeedingIdolBlock(idol(SpectrumSoundTypes.PIG_IDOL), ParticleTypes.INSTANT_EFFECT, 6));
+	public static final DeferredBlock<Block> PIGLIN_IDOL = registerBlockWithItem("piglin_idol", () -> new PiglinTradeIdolBlock(idol(SpectrumSoundTypes.PIGLIN_IDOL), ParticleTypes.HEART));
+	public static final DeferredBlock<Block> POLAR_BEAR_IDOL = registerBlockWithItem("polar_bear_idol", () -> new FreezingIdolBlock(idol(SpectrumSoundTypes.POLAR_BEAR_IDOL), ParticleTypes.SNOWFLAKE));
+	public static final DeferredBlock<Block> PUFFERFISH_IDOL = registerBlockWithItem("pufferfish_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.PUFFERFISH_IDOL), ParticleTypes.SPLASH, MobEffects.CONFUSION, 0, 200));
+	public static final DeferredBlock<Block> RABBIT_IDOL = registerBlockWithItem("rabbit_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.RABBIT_IDOL), ParticleTypes.INSTANT_EFFECT, MobEffects.JUMP, 3, 100));
+	public static final DeferredBlock<Block> SHEEP_IDOL = registerBlockWithItem("sheep_idol", () -> new ShearingIdolBlock(idol(SpectrumSoundTypes.SHEEP_IDOL), ParticleTypes.ENCHANTED_HIT, 6));
+	public static final DeferredBlock<Block> SHULKER_IDOL = registerBlockWithItem("shulker_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SHULKER_IDOL), ParticleTypes.END_ROD, MobEffects.LEVITATION, 0, 100));
+	public static final DeferredBlock<Block> SILVERFISH_IDOL = registerBlockWithItem("silverfish_idol", () -> new SilverfishInsertingIdolBlock(idol(SpectrumSoundTypes.SILVERFISH_IDOL), ParticleTypes.EXPLOSION));
+	public static final DeferredBlock<Block> SKELETON_IDOL = registerBlockWithItem("skeleton_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.SKELETON_IDOL), ParticleTypes.INSTANT_EFFECT, EntityType.ARROW, SoundEvents.ARROW_SHOOT, 6.0F, 1.1F) {
 		@Override
 		public Projectile createProjectile(ServerLevel world, BlockPos mobBlockPos, Position position, Direction side) {
 			Arrow arrowEntity = new Arrow(world, position.x(), position.y(), position.z(), ItemStack.EMPTY, null);
 			arrowEntity.pickup = AbstractArrow.Pickup.DISALLOWED;
 			return arrowEntity;
 		}
-	}));
-	public static final DeferredBlock<Block> SLIME_IDOL = register(blockWithItem("slime_idol", () -> new SlimeSizingIdolBlock(idol(SpectrumSoundTypes.SLIME_IDOL), ParticleTypes.ITEM_SLIME, 6, 8)));
-	public static final DeferredBlock<Block> SNOW_GOLEM_IDOL = register(blockWithItem("snow_golem_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.SNOW_GOLEM_IDOL), ParticleTypes.SNOWFLAKE, EntityType.SNOWBALL, SoundEvents.ARROW_SHOOT, 3.0F, 1.1F) {
+	});
+	public static final DeferredBlock<Block> SLIME_IDOL = registerBlockWithItem("slime_idol", () -> new SlimeSizingIdolBlock(idol(SpectrumSoundTypes.SLIME_IDOL), ParticleTypes.ITEM_SLIME, 6, 8));
+	public static final DeferredBlock<Block> SNOW_GOLEM_IDOL = registerBlockWithItem("snow_golem_idol", () -> new ProjectileIdolBlock(idol(SpectrumSoundTypes.SNOW_GOLEM_IDOL), ParticleTypes.SNOWFLAKE, EntityType.SNOWBALL, SoundEvents.ARROW_SHOOT, 3.0F, 1.1F) {
 		@Override
 		public Projectile createProjectile(ServerLevel world, BlockPos mobBlockPos, Position position, Direction side) {
 			world.playSound(null, mobBlockPos.getX(), mobBlockPos.getY(), mobBlockPos.getZ(), SoundEvents.SNOW_GOLEM_SHOOT, SoundSource.BLOCKS, 1.0F, 0.4F / world.getRandom().nextFloat() * 0.4F + 0.8F);
 			return new Snowball(world, position.x(), position.y(), position.z());
 		}
-	}));
-	public static final DeferredBlock<Block> SPIDER_IDOL = register(blockWithItem("spider_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SPIDER_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.POISON, 0, 100)));
-	public static final DeferredBlock<Block> SQUID_IDOL = register(blockWithItem("squid_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SQUID_IDOL), ParticleTypes.SQUID_INK, MobEffects.BLINDNESS, 0, 200)));
-	public static final DeferredBlock<Block> STRAY_IDOL = register(blockWithItem("stray_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.STRAY_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.MOVEMENT_SLOWDOWN, 2, 100)));
-	public static final DeferredBlock<Block> STRIDER_IDOL = register(blockWithItem("strider_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.STRIDER_IDOL), ParticleTypes.DRIPPING_LAVA, MobEffects.FIRE_RESISTANCE, 0, 200)));
-	public static final DeferredBlock<Block> TURTLE_IDOL = register(blockWithItem("turtle_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.TURTLE_IDOL), ParticleTypes.DRIPPING_WATER, MobEffects.DAMAGE_RESISTANCE, 1, 200)));
-	public static final DeferredBlock<Block> WITCH_IDOL = register(blockWithItem("witch_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.WITCH_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.WEAKNESS, 0, 200)));
-	public static final DeferredBlock<Block> WITHER_IDOL = register(blockWithItem("wither_idol", () -> new ExplosionIdolBlock(idol(SpectrumSoundTypes.WITHER_IDOL), ParticleTypes.EXPLOSION, 7.0F, true, Explosion.BlockInteraction.DESTROY)));
-	public static final DeferredBlock<Block> WITHER_SKELETON_IDOL = register(blockWithItem("wither_skeleton_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.WITHER_SKELETON_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.WITHER, 0, 100)));
-	public static final DeferredBlock<Block> ZOMBIE_IDOL = register(blockWithItem("zombie_idol", () -> new VillagerConvertingIdolBlock(idol(SpectrumSoundTypes.ZOMBIE_IDOL), ParticleTypes.ENCHANTED_HIT)));
+	});
+	public static final DeferredBlock<Block> SPIDER_IDOL = registerBlockWithItem("spider_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SPIDER_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.POISON, 0, 100));
+	public static final DeferredBlock<Block> SQUID_IDOL = registerBlockWithItem("squid_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.SQUID_IDOL), ParticleTypes.SQUID_INK, MobEffects.BLINDNESS, 0, 200));
+	public static final DeferredBlock<Block> STRAY_IDOL = registerBlockWithItem("stray_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.STRAY_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.MOVEMENT_SLOWDOWN, 2, 100));
+	public static final DeferredBlock<Block> STRIDER_IDOL = registerBlockWithItem("strider_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.STRIDER_IDOL), ParticleTypes.DRIPPING_LAVA, MobEffects.FIRE_RESISTANCE, 0, 200));
+	public static final DeferredBlock<Block> TURTLE_IDOL = registerBlockWithItem("turtle_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.TURTLE_IDOL), ParticleTypes.DRIPPING_WATER, MobEffects.DAMAGE_RESISTANCE, 1, 200));
+	public static final DeferredBlock<Block> WITCH_IDOL = registerBlockWithItem("witch_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.WITCH_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.WEAKNESS, 0, 200));
+	public static final DeferredBlock<Block> WITHER_IDOL = registerBlockWithItem("wither_idol", () -> new ExplosionIdolBlock(idol(SpectrumSoundTypes.WITHER_IDOL), ParticleTypes.EXPLOSION, 7.0F, true, Explosion.BlockInteraction.DESTROY));
+	public static final DeferredBlock<Block> WITHER_SKELETON_IDOL = registerBlockWithItem("wither_skeleton_idol", () -> new StatusEffectIdolBlock(idol(SpectrumSoundTypes.WITHER_SKELETON_IDOL), ParticleTypes.ENCHANTED_HIT, MobEffects.WITHER, 0, 100));
+	public static final DeferredBlock<Block> ZOMBIE_IDOL = registerBlockWithItem("zombie_idol", () -> new VillagerConvertingIdolBlock(idol(SpectrumSoundTypes.ZOMBIE_IDOL), ParticleTypes.ENCHANTED_HIT));
 	
 	// FLUIDS
 	private static BlockBehaviour.Properties fluid(MapColor mapColor) {
 		return settings(mapColor, SoundType.EMPTY, 100.0F).replaceable().noCollission().pushReaction(PushReaction.DESTROY).noLootTable().liquid();
 	}
 	
-	public static final DeferredBlock<Block> LIQUID_CRYSTAL = register(block("liquid_crystal", () -> new LiquidCrystalFluidBlock(SpectrumFluids.LIQUID_CRYSTAL.get(), BLAZING_CRYSTAL.get().defaultBlockState(), fluid(MapColor.CRIMSON_STEM).lightLevel((state) -> SpectrumFluids.LIQUID_CRYSTAL_LIGHT_LEVEL).replaceable())));
-	public static final DeferredBlock<Block> MIDNIGHT_SOLUTION = register(block("midnight_solution", () -> new MidnightSolutionFluidBlock(SpectrumFluids.MIDNIGHT_SOLUTION.get(), BLACK_MATERIA.get().defaultBlockState(), fluid(MapColor.WARPED_STEM).replaceable())));
-	public static final DeferredBlock<Block> DRAGONROT = register(block("dragonrot", () -> new DragonrotFluidBlock(SpectrumFluids.DRAGONROT.get(), BLACKSTONE.defaultBlockState(), fluid(MapColor.ICE).lightLevel((state) -> SpectrumFluids.DRAGONROT_LIGHT_LEVEL).replaceable())));
+	public static final DeferredBlock<Block> LIQUID_CRYSTAL = REGISTRAR.register("liquid_crystal", () -> new LiquidCrystalFluidBlock(SpectrumFluids.LIQUID_CRYSTAL.get(), BLAZING_CRYSTAL.get().defaultBlockState(), fluid(MapColor.CRIMSON_STEM).lightLevel((state) -> SpectrumFluids.LIQUID_CRYSTAL_LIGHT_LEVEL).replaceable()));
+	public static final DeferredBlock<Block> MIDNIGHT_SOLUTION = REGISTRAR.register("midnight_solution", () -> new MidnightSolutionFluidBlock(SpectrumFluids.MIDNIGHT_SOLUTION.get(), BLACK_MATERIA.get().defaultBlockState(), fluid(MapColor.WARPED_STEM).replaceable()));
+	public static final DeferredBlock<Block> DRAGONROT = REGISTRAR.register("dragonrot", () -> new DragonrotFluidBlock(SpectrumFluids.DRAGONROT.get(), BLACKSTONE.defaultBlockState(), fluid(MapColor.ICE).lightLevel((state) -> SpectrumFluids.DRAGONROT_LIGHT_LEVEL).replaceable()));
 	
-	public static final DeferredBlock<Block> LIQUID_CRYSTAL_CAULDRON = register(block("liquid_crystal_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.LIQUID_CRYSTAL, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.LIQUID_CRYSTAL_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON))));
-	public static final DeferredBlock<Block> MIDNIGHT_SOLUTION_CAULDRON = register(block("midnight_solution_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.MIDNIGHT_SOLUTION, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.MIDNIGHT_SOLUTION_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON))));
-	public static final DeferredBlock<Block> DRAGONROT_CAULDRON = register(block("dragonrot_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.DRAGONROT, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.DRAGONROT_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON))));
+	public static final DeferredBlock<Block> LIQUID_CRYSTAL_CAULDRON = REGISTRAR.register("liquid_crystal_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.LIQUID_CRYSTAL, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.LIQUID_CRYSTAL_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+	public static final DeferredBlock<Block> MIDNIGHT_SOLUTION_CAULDRON = REGISTRAR.register("midnight_solution_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.MIDNIGHT_SOLUTION, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.MIDNIGHT_SOLUTION_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+	public static final DeferredBlock<Block> DRAGONROT_CAULDRON = REGISTRAR.register("dragonrot_cauldron", () -> new SpectrumCauldronBlock(SpectrumFluids.DRAGONROT, CauldronInteraction.newInteractionMap(SpectrumCauldronInteractions.DRAGONROT_INTERACTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
 	
-	public static final DeferredBlock<Block> TOPAZ_BRICKS = register(blockWithItem("topaz_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_TOPAZ.get()))));
-	public static final DeferredBlock<Block> AMETHYST_BRICKS = register(blockWithItem("amethyst_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get()))));
-	public static final DeferredBlock<Block> CITRINE_BRICKS = register(blockWithItem("citrine_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CITRINE.get()))));
-	public static final DeferredBlock<Block> ONYX_BRICKS = register(blockWithItem("onyx_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_ONYX.get()))));
-	public static final DeferredBlock<Block> MOONSTONE_BRICKS = register(blockWithItem("moonstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_MOONSTONE.get()))));
-	public static final DeferredBlock<Block> MIXED_GEMSTONE_BRICKS = register(blockWithItem("mixed_gemstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get()))));
+	public static final DeferredBlock<Block> TOPAZ_BRICKS = registerBlockWithItem("topaz_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_TOPAZ.get())));
+	public static final DeferredBlock<Block> AMETHYST_BRICKS = registerBlockWithItem("amethyst_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
+	public static final DeferredBlock<Block> CITRINE_BRICKS = registerBlockWithItem("citrine_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_CITRINE.get())));
+	public static final DeferredBlock<Block> ONYX_BRICKS = registerBlockWithItem("onyx_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_ONYX.get())));
+	public static final DeferredBlock<Block> MOONSTONE_BRICKS = registerBlockWithItem("moonstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_MOONSTONE.get())));
+	public static final DeferredBlock<Block> MIXED_GEMSTONE_BRICKS = registerBlockWithItem("mixed_gemstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(POLISHED_AMETHYST.get())));
 	
-	public static final DeferredBlock<Block> AZURITE_BRICKS = register(blockWithItem("azurite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_AZURITE_BLOCK.get()))));
-	public static final DeferredBlock<Block> MALACHITE_BRICKS = register(blockWithItem("malachite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_MALACHITE_BLOCK.get()))));
-	public static final DeferredBlock<Block> BLOODSTONE_BRICKS = register(blockWithItem("bloodstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_BLOODSTONE_BLOCK.get()))));
-	public static final DeferredBlock<Block> MIXED_REFINED_CRYSTAL_BRICKS = register(blockWithItem("mixed_refined_crystal_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_AZURITE_BLOCK.get()))));
+	public static final DeferredBlock<Block> AZURITE_BRICKS = registerBlockWithItem("azurite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_AZURITE_BLOCK.get())));
+	public static final DeferredBlock<Block> MALACHITE_BRICKS = registerBlockWithItem("malachite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_MALACHITE_BLOCK.get())));
+	public static final DeferredBlock<Block> BLOODSTONE_BRICKS = registerBlockWithItem("bloodstone_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_BLOODSTONE_BLOCK.get())));
+	public static final DeferredBlock<Block> MIXED_REFINED_CRYSTAL_BRICKS = registerBlockWithItem("mixed_refined_crystal_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(PURE_AZURITE_BLOCK.get())));
 	
 	private static Supplier<BrushableBlock> suspiciousBlock(Supplier<? extends Block> original) {
 		return () -> new BrushableBlock(original.get(),
@@ -1982,10 +1957,10 @@ public class SpectrumBlocks {
 		);
 	}
 	
-	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_SLUSH = register(blockWithItem("suspicious_slush", suspiciousBlock(SLUSH)));
-	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_BLACK_SLUDGE = register(blockWithItem("suspicious_black_sludge", suspiciousBlock(BLACK_SLUDGE)));
-	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ASH = register(blockWithItem("suspicious_ash", suspiciousBlock(ASH)));
-	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ROTTEN_GROUND = register(blockWithItem("suspicious_rotten_ground", suspiciousBlock(ROTTEN_GROUND)));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_SLUSH = registerBlockWithItem("suspicious_slush", suspiciousBlock(SLUSH));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_BLACK_SLUDGE = registerBlockWithItem("suspicious_black_sludge", suspiciousBlock(BLACK_SLUDGE));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ASH = registerBlockWithItem("suspicious_ash", suspiciousBlock(ASH));
+	public static final DeferredBlock<BrushableBlock> SUSPICIOUS_ROTTEN_GROUND = registerBlockWithItem("suspicious_rotten_ground", suspiciousBlock(ROTTEN_GROUND));
 	
 	static boolean never(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
 		return false;
@@ -2001,82 +1976,37 @@ public class SpectrumBlocks {
 	
 	public static void register(IEventBus eventBus) {
 		for (SpectrumSkullType type : SpectrumSkullType.values()) {
-			BlockRegistrar<SpectrumSkullBlock> head = block(type.getSerializedName() + "_head", () -> new SpectrumSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).instrument(NoteBlockInstrument.CUSTOM_HEAD)));
-			DeferredBlock<SpectrumWallSkullBlock> wallHead = register(block(type.getSerializedName() + "_wall_head", () -> new SpectrumWallSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).dropsLike(head.holder.get()))));
+			DeferredBlock<SpectrumSkullBlock> head = REGISTRAR.register(type.getSerializedName() + "_head", () -> new SpectrumSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).instrument(NoteBlockInstrument.CUSTOM_HEAD)));
+			DeferredBlock<SpectrumWallSkullBlock> wallHead = REGISTRAR.register(type.getSerializedName() + "_wall_head", () -> new SpectrumWallSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).dropsLike(head.get())));
 			
-			register(head.withItem(block -> {
+			SpectrumItems.REGISTRAR.register(type.getSerializedName() + "_head", () -> {
 				Item.Properties itemProperies = IS.of();
 				if (type == SpectrumSkullType.WITHER) {
 					itemProperies = itemProperies.component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION));
 				}
-				return new SpectrumSkullBlockItem(block, wallHead.get(), itemProperies, type);
-			}));
+				return new SpectrumSkullBlockItem(head.get(), wallHead.get(), itemProperies, type);
+			});
 		}
 		
 		REGISTRAR.register(eventBus);
 	}
 	
-	public static<T extends Block> DeferredBlock<T> register(BlockRegistrar<T> registrar) {
-		if(registrar.hasItem) {
-			SpectrumItems.REGISTRAR.register(registrar.id.getPath(), () -> registrar.callback.apply(registrar.holder.get()));
-		}
-		return Objects.requireNonNull(registrar.holder(), "Attempted to register a null block");
+	public static <T extends Block> DeferredBlock<T> registerBlockWithItem(String name, Supplier<T> blockFactory) {
+		DeferredBlock<T> block = REGISTRAR.register(name, blockFactory);
+		SpectrumItems.REGISTRAR.registerSimpleBlockItem(block);
+		return block;
 	}
 	
-	public static <T extends Block> BlockRegistrar<T> block(String name, Supplier<T> blockFactory) {
-		return new BlockRegistrar<T>(name).withBlock(blockFactory);
+	public static <T extends Block> DeferredBlock<T> registerBlockWithItem(String name, Supplier<T> blockFactory, Supplier<Item.Properties> itemProperties) {
+		DeferredBlock<T> block = REGISTRAR.register(name, blockFactory);
+		SpectrumItems.REGISTRAR.register(name, () -> new BlockItem(block.get(), itemProperties.get()));
+		return block;
 	}
 	
-	public static <T extends Block> BlockRegistrar<T> blockWithItem(String name, Supplier<T> block) {
-		return blockWithItem(name, block, () -> IS.of());
-	}
-	
-	public static <T extends Block> BlockRegistrar<T> blockWithItem(String name, Supplier<T> block, Supplier<Item.Properties> itemProperties) {
-		return blockWithItem(name, block, b -> new BlockItem(b, itemProperties.get()));
-	}
-	
-	public static <T extends Block> BlockRegistrar<T> blockWithItem(String name, Supplier<T> block, Function<T, Item> itemFactory) {
-		return block(name, block).withItem(itemFactory);
-	}
-	
-	
-	public static class BlockRegistrar<T extends Block> {
-		
-		private final ResourceLocation id;
-		private boolean hasBlock = false;
-		private boolean hasItem = false;
-		@Nullable
-		private DeferredBlock<T> holder = null;
-		@Nullable
-		private final Item item = null;
-		private Function<T, Item> callback = null;
-		
-		public BlockRegistrar(String name) {
-			this.id = locate(name);
-		}
-		
-		public BlockRegistrar<T> withBlock(Supplier<T> blockFactory) {
-			holder = REGISTRAR.register(id.getPath(), blockFactory);
-			return this;
-		}
-		
-		public BlockRegistrar<T> withItem(Function<T, Item> callback) {
-			this.callback = callback;
-			return this;
-		}
-		
-		public BlockRegistrar<T> withPredefinedItemModel() {
-			return this;
-		}
-
-		public @Nullable DeferredBlock<T> holder() {
-			return holder;
-		}
-
-		public @Nullable Item item() {
-			return item;
-		}
-		
+	public static <T extends Block> DeferredBlock<T> registerBlockWithItem(String name, Supplier<T> blockFactory, Function<T, Item> itemFactory) {
+		DeferredBlock<T> block = REGISTRAR.register(name, blockFactory);
+		SpectrumItems.REGISTRAR.register(name, () -> itemFactory.apply(block.get()));
+		return block;
 	}
 	
 }

@@ -160,7 +160,9 @@ public class SpectrumBlockStateProvider extends BlockStateProvider {
 
 			String modelName = modelId.getPath().substring("block/".length());
 			String renderType = renderTypeForModel(modelName, blockRenderTypes);
-			entry.getValue().renderType(mcLoc(renderType));
+			if (renderType != null) {
+				entry.getValue().renderType(mcLoc(renderType));
+			}
 		}
 	}
 

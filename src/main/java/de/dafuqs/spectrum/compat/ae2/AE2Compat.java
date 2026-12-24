@@ -21,21 +21,16 @@ import static de.dafuqs.spectrum.registries.SpectrumBlocks.*;
 
 public class AE2Compat extends SpectrumIntegrationPacks.ModIntegrationPack {
 	
-	public static DeferredBlock<SpectrumClusterBlock> SMALL_CERTUS_QUARTZ_BUD = SpectrumBlocks.register(blockWithItem("small_certus_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).destroyTime(1.0f).mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().noOcclusion(), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static DeferredBlock<SpectrumClusterBlock> LARGE_CERTUS_QUARTZ_BUD = SpectrumBlocks.register(blockWithItem("large_certus_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_CERTUS_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static DeferredBlock<SpectrumClusterBlock> CERTUS_QUARTZ_CLUSTER = SpectrumBlocks.register(blockWithItem("certus_quartz_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_CERTUS_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
-	public static DeferredBlock<SpectrumClusterBlock> SMALL_FLUIX_BUD = SpectrumBlocks.register(blockWithItem("small_fluix_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).destroyTime(1.0f).mapColor(Blocks.PURPLE_CONCRETE.defaultMapColor()).requiresCorrectToolForDrops().noOcclusion(), SpectrumClusterBlock.GrowthStage.SMALL)));
-	public static DeferredBlock<SpectrumClusterBlock> LARGE_FLUIX_BUD = SpectrumBlocks.register(blockWithItem("large_fluix_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE)));
-	public static DeferredBlock<SpectrumClusterBlock> FLUIX_CLUSTER = SpectrumBlocks.register(blockWithItem("fluix_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER)));
+	public static DeferredBlock<SpectrumClusterBlock> SMALL_CERTUS_QUARTZ_BUD = SpectrumBlocks.registerBlockWithItem("small_certus_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).destroyTime(1.0f).mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().noOcclusion(), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static DeferredBlock<SpectrumClusterBlock> LARGE_CERTUS_QUARTZ_BUD = SpectrumBlocks.registerBlockWithItem("large_certus_quartz_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_CERTUS_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static DeferredBlock<SpectrumClusterBlock> CERTUS_QUARTZ_CLUSTER = SpectrumBlocks.registerBlockWithItem("certus_quartz_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_CERTUS_QUARTZ_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
+	public static DeferredBlock<SpectrumClusterBlock> SMALL_FLUIX_BUD = SpectrumBlocks.registerBlockWithItem("small_fluix_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).destroyTime(1.0f).mapColor(Blocks.PURPLE_CONCRETE.defaultMapColor()).requiresCorrectToolForDrops().noOcclusion(), SpectrumClusterBlock.GrowthStage.SMALL));
+	public static DeferredBlock<SpectrumClusterBlock> LARGE_FLUIX_BUD = SpectrumBlocks.registerBlockWithItem("large_fluix_bud", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.LARGE));
+	public static DeferredBlock<SpectrumClusterBlock> FLUIX_CLUSTER = SpectrumBlocks.registerBlockWithItem("fluix_cluster", () -> new SpectrumClusterBlock(BlockBehaviour.Properties.ofFullCopy(SMALL_FLUIX_BUD.get()), SpectrumClusterBlock.GrowthStage.CLUSTER));
 	
-	public static DeferredBlock<Block> PURE_CERTUS_QUARTZ_BLOCK;
-	public static DeferredBlock<Block> PURE_FLUIX_BLOCK;
-	
-	static {
-		PURE_CERTUS_QUARTZ_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_certus_quartz_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS))));
-		PURE_FLUIX_BLOCK = SpectrumBlocks.register(SpectrumBlocks.blockWithItem("pure_fluix_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS))));
-	}
-	
+	public static DeferredBlock<Block> PURE_CERTUS_QUARTZ_BLOCK = SpectrumBlocks.registerBlockWithItem("pure_certus_quartz_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS)));
+	public static DeferredBlock<Block> PURE_FLUIX_BLOCK = SpectrumBlocks.registerBlockWithItem("pure_fluix_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.3F).sound(SoundType.GLASS)));
+
 	public static DeferredItem<Item> PURE_CERTUS_QUARTZ = SpectrumItems.register("pure_certus_quartz", () -> new Item(IS.of()));
 	public static DeferredItem<Item> PURE_FLUIX = SpectrumItems.register("pure_fluix", () -> new Item(IS.of()));
 	

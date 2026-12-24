@@ -1,5 +1,6 @@
 {
 
+  "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
     "5": "spectrum:block/onyx_block",

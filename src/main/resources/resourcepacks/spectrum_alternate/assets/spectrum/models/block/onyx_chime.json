@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:translucent",
   "parent": "spectrum:templates/chime",
   "textures": {
     "gemstone": "spectrum:block/onyx_chime",

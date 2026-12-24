@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "spectrum:templates/base_bowl",
   "textures": {
     "top": "spectrum:block/enlightenment_preservation_bowl_top",

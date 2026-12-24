@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:translucent",
   "parent": "spectrum:templates/noxwood_lamp_hanging_diagonal_tall",
   "textures": {
     "all": "spectrum:block/weeping_gala_lantern"

@@ -1,5 +1,6 @@
 {
 
+  "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
     "6": "minecraft:block/redstone_torch",

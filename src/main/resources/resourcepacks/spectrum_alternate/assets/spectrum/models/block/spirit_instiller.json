@@ -1,5 +1,6 @@
 {
 
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/block",
   "textures": {
     "2": "spectrum:block/spirit_instiller_top",

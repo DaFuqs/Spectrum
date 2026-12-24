@@ -1,5 +1,6 @@
 {
 
+  "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
     "3": "spectrum:block/lime_block"

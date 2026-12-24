@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/door_top_left_open",
   "textures": {
     "bottom": "spectrum:block/ivory_noxwood_door_bottom",

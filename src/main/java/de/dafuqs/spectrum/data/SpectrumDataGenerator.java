@@ -16,12 +16,10 @@ public class SpectrumDataGenerator {
 		ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 		
 		if (event.includeServer()) {
-			event.createDatapackRegistryObjects(
-					new RegistrySetBuilder()
+			event.createDatapackRegistryObjects(new RegistrySetBuilder()
 							.add(Registries.DAMAGE_TYPE, SpectrumDamageTypeBootstrap::bootstrap)
 							.add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap)
-							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap),
-					SpectrumBiomeModifierBootstrap::addConditions);
+							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap), SpectrumBiomeModifierBootstrap::addConditions);
 
 			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));

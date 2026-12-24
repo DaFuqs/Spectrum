@@ -1,7 +1,0 @@
-{
-  "variants": {
-    "": {
-      "model": "spectrum:block/fluid_gather_node"
-    }
-  }
-}

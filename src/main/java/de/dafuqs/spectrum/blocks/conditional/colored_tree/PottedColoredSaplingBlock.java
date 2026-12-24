@@ -2,6 +2,7 @@ package de.dafuqs.spectrum.blocks.conditional.colored_tree;
 
 import de.dafuqs.revelationary.api.revelations.*;
 import de.dafuqs.spectrum.api.ink.color.*;
+import it.unimi.dsi.fastutil.objects.*;
 import net.minecraft.resources.*;
 import net.minecraft.util.*;
 import net.minecraft.world.item.*;
@@ -14,19 +15,15 @@ import java.util.function.*;
 
 public class PottedColoredSaplingBlock extends FlowerPotBlock implements RevelationAware, ColoredTree {
 	
+	private static final Map<InkColor, PottedColoredSaplingBlock> BLOCKS = new Object2ObjectArrayMap<>();
 	protected final InkColor color;
 	
 	public PottedColoredSaplingBlock(ColoredSaplingBlock content, Properties settings, InkColor color) {
 		super(content, settings);
 		this.color = color;
 		RevelationAware.register(this);
+		BLOCKS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends PottedColoredSaplingBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	@Override
 	public ResourceLocation getCloakAdvancementIdentifier() {
@@ -48,6 +45,10 @@ public class PottedColoredSaplingBlock extends FlowerPotBlock implements Revelat
 	@Override
 	public InkColor getColor() {
 		return this.color;
+	}
+	
+	public static PottedColoredSaplingBlock byColor(InkColor color) {
+		return BLOCKS.get(color);
 	}
 	
 }

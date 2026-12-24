@@ -1,7 +1,6 @@
 package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.api.ink.color.*;
-import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullType;
 import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import net.minecraft.data.PackOutput;
@@ -37,7 +36,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		registerColorModels();
 		registerClusterModels();
 		registerMediumBudModels();
-		registerSkullModels();
 	}
 
 	private void registerGemstoneModels() {
@@ -235,12 +233,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		SpectrumItems.DEEP_LIGHT_BANNER_PATTERN
 		)) {
 			withExistingParent(item.getId().toString(), mcLoc("item/creeper_banner_pattern"));
-		}
-	}
-
-	private void registerSkullModels() {
-		for (SpectrumSkullType type : SpectrumSkullType.values()) {
-			withExistingParent(modLoc(type.getSerializedName() + "_head").toString(), mcLoc("item/template_skull"));
 		}
 	}
 
@@ -921,6 +913,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.GLOW_PHANTOM_FRAME.get());
 		basicItem(SpectrumItems.GLOW_VISION_GOGGLES.get());
 		basicItem(SpectrumItems.GOLDEN_BRISTLE_TEA.get());
+		basicItem(SpectrumItems.GUIDEBOOK.get());
 		basicItem(SpectrumItems.HARE_ROAST.get());
 		basicItem(SpectrumItems.HEARTSINGERS_REWARD.get());
 		basicItem(SpectrumItems.HIBERNATING_JADE_VINE_BULB.get());
@@ -1424,7 +1417,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.POLAR_BEAR_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent("polished_amethyst_block", modLoc("block/amethyst_pillar"));
 		withExistingParent(SpectrumBlocks.PRESENT.getId().toString(), modLoc("block/present_red"));
-		withExistingParent("preservation_sensor", modLoc("block/preservation_sensor"));
 		withExistingParent(SpectrumBlocks.PUFFERFISH_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent("pure_certus_quartz", mcLoc("item/generated")).texture("layer0", "item/pure_certus_quartz");
 		withExistingParent("pure_certus_quartz_block", modLoc("block/pure_certus_quartz_block"));
@@ -1442,7 +1434,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.RADIANT_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/radiant_glass");
 		withExistingParent(SpectrumBlocks.RADIANT_SEMI_PERMEABLE_GLASS.getId().toString(), modLoc("block/radiant_glass"));
 		withExistingParent(SpectrumBlocks.RESONANT_LILY.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/resonant_lily");
-		withExistingParent("semi_permeable_glass", ResourceLocation.parse("minecraft:block/glass"));
 		withExistingParent(SpectrumBlocks.SHEEP_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.SHULKER_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.SILVERFISH_IDOL.getId().toString(), modLoc("block/mob_block"));
@@ -1473,7 +1464,6 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.TILLED_SHALE_CLAY.getId().toString(), modLoc("block/tilled_shale_clay"));
 		withExistingParent(SpectrumBlocks.TILLED_SLUSH.getId().toString(), modLoc("block/tilled_slush"));
 		withExistingParent(SpectrumBlocks.TINTED_PRESERVATION_GLASS.getId().toString(), modLoc("block/tinted_preservation_glass"));
-		withExistingParent("tinted_semi_permeable_glass", ResourceLocation.parse("minecraft:block/tinted_glass"));
 		withExistingParent(SpectrumBlocks.TINTING_STATION.getId().toString(), modLoc("block/tinting_station"));
 		withExistingParent(SpectrumBlocks.TITRATION_BARREL.getId().toString(), modLoc("block/titration_barrel"));
 		withExistingParent(SpectrumBlocks.TURTLE_IDOL.getId().toString(), modLoc("block/mob_block"));

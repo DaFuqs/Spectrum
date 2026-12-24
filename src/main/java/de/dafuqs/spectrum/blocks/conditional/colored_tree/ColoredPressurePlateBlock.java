@@ -18,18 +18,12 @@ public class ColoredPressurePlateBlock extends PressurePlateBlock {
 		this.color = color;
 		BLOCKS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends ColoredPressurePlateBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	public InkColor getColor() {
 		return this.color;
 	}
 
-	public static @Nullable ColoredPressurePlateBlock byColor(InkColor color) {
+	public static ColoredPressurePlateBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

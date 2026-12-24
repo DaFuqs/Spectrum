@@ -2,22 +2,21 @@ package de.dafuqs.spectrum.data;
 
 import de.dafuqs.spectrum.api.ink.color.*;
 
-import net.minecraft.data.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.*;
-import net.neoforged.neoforge.common.data.*;
 
 import java.util.List;
 
-public class SpectrumBlockModelProvider extends BlockModelProvider {
+public class SpectrumBlockModelProvider {
 
-	public SpectrumBlockModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-		super(output, "spectrum", existingFileHelper);
+	private final BlockModelProvider models;
+
+	public SpectrumBlockModelProvider(BlockModelProvider models) {
+		this.models = models;
 	}
 
-	@Override
-	protected void registerModels() {
+	public void registerModels() {
 		registerColorModels();
 		registerGemstoneModels();
 		registerNoxwoodModels();
@@ -50,8 +49,92 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		paltaeriaOreGroundTransform.end();
 	}
 
+	private BlockModelBuilder cubeAll(String name, ResourceLocation texture) {
+		return models.cubeAll(name, texture);
+	}
+
+	private BlockModelBuilder cubeColumn(String name, ResourceLocation side, ResourceLocation end) {
+		return models.cubeColumn(name, side, end);
+	}
+
+	private BlockModelBuilder cubeColumnHorizontal(String name, ResourceLocation side, ResourceLocation end) {
+		return models.cubeColumnHorizontal(name, side, end);
+	}
+
+	private BlockModelBuilder cubeBottomTop(String name, ResourceLocation side, ResourceLocation bottom, ResourceLocation top) {
+		return models.cubeBottomTop(name, side, bottom, top);
+	}
+
+	private BlockModelBuilder cross(String name, ResourceLocation texture) {
+		return models.cross(name, texture);
+	}
+
+	private BlockModelBuilder orientable(String name, ResourceLocation side, ResourceLocation front, ResourceLocation top) {
+		return models.orientable(name, side, front, top);
+	}
+
+	private BlockModelBuilder orientableVertical(String name, ResourceLocation side, ResourceLocation front) {
+		return models.orientableVertical(name, side, front);
+	}
+
+	private BlockModelBuilder carpet(String name, ResourceLocation texture) {
+		return models.carpet(name, texture);
+	}
+
+	private BlockModelBuilder leaves(String name, ResourceLocation texture) {
+		return models.leaves(name, texture);
+	}
+
+	private BlockModelBuilder flowerPotCross(String name, ResourceLocation texture) {
+		return models.flowerPotCross(name, texture);
+	}
+
+	private BlockModelBuilder singleTexture(String name, ResourceLocation parent, String key, ResourceLocation texture) {
+		return models.singleTexture(name, parent, key, texture);
+	}
+
+	private BlockModelBuilder doorBottomLeft(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorBottomLeft(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorBottomLeftOpen(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorBottomLeftOpen(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorBottomRight(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorBottomRight(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorBottomRightOpen(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorBottomRightOpen(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorTopLeft(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorTopLeft(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorTopLeftOpen(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorTopLeftOpen(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorTopRight(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorTopRight(name, bottom, top);
+	}
+
+	private BlockModelBuilder doorTopRightOpen(String name, ResourceLocation bottom, ResourceLocation top) {
+		return models.doorTopRightOpen(name, bottom, top);
+	}
+
+	private ResourceLocation modLoc(String path) {
+		return ResourceLocation.fromNamespaceAndPath("spectrum", path);
+	}
+
+	private ResourceLocation mcLoc(String path) {
+		return ResourceLocation.withDefaultNamespace(path);
+	}
+
 	private void withExistingParent(String name, String parent, String... textures) {
-		var model = withExistingParent(name, ResourceLocation.parse(parent));
+		var model = models.withExistingParent(name, ResourceLocation.parse(parent));
 		for (int index = 0; index < textures.length; index += 2) {
 			model.texture(textures[index], ResourceLocation.parse(textures[index + 1]));
 		}
@@ -165,125 +248,42 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		cubeAll("ash2", ResourceLocation.parse("spectrum:block/ash2"));
 		cubeAll("ash3", ResourceLocation.parse("spectrum:block/ash3"));
 		cubeAll("ash4", ResourceLocation.parse("spectrum:block/ash4"));
-		cubeAll("azurite_bricks", ResourceLocation.parse("spectrum:block/azurite_bricks"));
 		cubeAll("azurite_ore", ResourceLocation.parse("spectrum:block/azurite_ore"));
-		cubeAll("basal_marble_bricks", ResourceLocation.parse("spectrum:block/basal_marble_bricks"));
-		cubeAll("basal_marble_tiles", ResourceLocation.parse("spectrum:block/basal_marble_tiles"));
-		cubeAll("basalt_bricks", ResourceLocation.parse("spectrum:block/basalt_bricks"));
-		cubeAll("basalt_tiles", ResourceLocation.parse("spectrum:block/basalt_tiles"));
-		cubeAll("bedrock_dust_block", ResourceLocation.parse("spectrum:block/bedrock_dust_block"));
-		cubeAll("bismuth_block", ResourceLocation.parse("spectrum:block/bismuth_block"));
-		cubeAll("bismuth_bricks", ResourceLocation.parse("spectrum:block/bismuth_bricks"));
-		cubeAll("black_materia", ResourceLocation.parse("spectrum:block/black_materia"));
-		cubeAll("black_sludge", ResourceLocation.parse("spectrum:block/black_sludge"));
-		cubeAll("blackslag_azurite_ore", ResourceLocation.parse("spectrum:block/blackslag_azurite_ore"));
-		cubeAll("blackslag_bricks", ResourceLocation.parse("spectrum:block/blackslag_bricks"));
-		cubeAll("blackslag_tiles", ResourceLocation.parse("spectrum:block/blackslag_tiles"));
-		cubeAll("blazing_crystal", ResourceLocation.parse("spectrum:block/blazing_crystal"));
-		cubeAll("block_flooder", ResourceLocation.parse("spectrum:block/block_flooder"));
-		cubeAll("bloodstone_bricks", ResourceLocation.parse("spectrum:block/bloodstone_bricks"));
-		cubeAll("bone_ash_bricks", ResourceLocation.parse("spectrum:block/bone_ash_bricks"));
-		cubeAll("bone_ash_tiles", ResourceLocation.parse("spectrum:block/bone_ash_tiles"));
 		cubeAll("bottomless_bundle_locked", ResourceLocation.parse("spectrum:block/bottomless_bundle_particle_locked"));
 		cubeAll("bottomless_bundle_unlocked", ResourceLocation.parse("spectrum:block/bottomless_bundle_particle_unlocked"));
-		cubeAll("calcite_bricks", ResourceLocation.parse("spectrum:block/calcite_bricks"));
-		cubeAll("calcite_tiles", ResourceLocation.parse("spectrum:block/calcite_tiles"));
 		cubeAll("chiseled_amethyst", ResourceLocation.parse("spectrum:block/chiseled_amethyst"));
-		cubeAll("chiseled_amethyst_glass", ResourceLocation.parse("spectrum:block/chiseled_amethyst_glass"));
 		cubeAll("chiseled_citrine", ResourceLocation.parse("spectrum:block/chiseled_citrine"));
-		cubeAll("chiseled_citrine_glass", ResourceLocation.parse("spectrum:block/chiseled_citrine_glass"));
 		cubeAll("chiseled_moonstone", ResourceLocation.parse("spectrum:block/chiseled_moonstone"));
-		cubeAll("chiseled_moonstone_glass", ResourceLocation.parse("spectrum:block/chiseled_moonstone_glass"));
 		cubeAll("chiseled_onyx", ResourceLocation.parse("spectrum:block/chiseled_onyx"));
-		cubeAll("chiseled_onyx_glass", ResourceLocation.parse("spectrum:block/chiseled_onyx_glass"));
 		cubeAll("chiseled_polished_blackslag", ResourceLocation.parse("spectrum:block/chiseled_polished_blackslag"));
 		cubeAll("chiseled_topaz", ResourceLocation.parse("spectrum:block/chiseled_topaz"));
-		cubeAll("chiseled_topaz_glass", ResourceLocation.parse("spectrum:block/chiseled_topaz_glass"));
-		cubeAll("cobbled_blackslag", ResourceLocation.parse("spectrum:block/cobbled_blackslag"));
-		cubeAll("cracked_basalt_bricks", ResourceLocation.parse("spectrum:block/cracked_basalt_bricks"));
-		cubeAll("cracked_basalt_tiles", ResourceLocation.parse("spectrum:block/cracked_basalt_tiles"));
-		cubeAll("cracked_blackslag_bricks", ResourceLocation.parse("spectrum:block/cracked_blackslag_bricks"));
-		cubeAll("cracked_blackslag_tiles", ResourceLocation.parse("spectrum:block/cracked_blackslag_tiles"));
-		cubeAll("cracked_calcite_bricks", ResourceLocation.parse("spectrum:block/cracked_calcite_bricks"));
-		cubeAll("cracked_calcite_tiles", ResourceLocation.parse("spectrum:block/cracked_calcite_tiles"));
-		cubeAll("decay_away", ResourceLocation.parse("spectrum:block/decay_away"));
-		cubeAll("deepslate_amethyst_ore", ResourceLocation.parse("spectrum:block/deepslate_amethyst_ore"));
 		cubeAll("deepslate_azurite_ore", ResourceLocation.parse("spectrum:block/deepslate_azurite_ore"));
-		cubeAll("deepslate_citrine_ore", ResourceLocation.parse("spectrum:block/deepslate_citrine_ore"));
-		cubeAll("deepslate_malachite_ore", ResourceLocation.parse("spectrum:block/deepslate_malachite_ore"));
-		cubeAll("deepslate_moonstone_ore", ResourceLocation.parse("spectrum:block/deepslate_moonstone_ore"));
-		cubeAll("deepslate_onyx_ore", ResourceLocation.parse("spectrum:block/deepslate_onyx_ore"));
-		cubeAll("deepslate_shimmerstone_ore", ResourceLocation.parse("spectrum:block/deepslate_shimmerstone_ore"));
-		cubeAll("deepslate_topaz_ore", ResourceLocation.parse("spectrum:block/deepslate_topaz_ore"));
 		cubeAll("dike_gate", ResourceLocation.parse("spectrum:block/dike_gate"));
-		cubeAll("downstone", ResourceLocation.parse("spectrum:block/downstone"));
 		cubeAll("dream_gate", ResourceLocation.parse("spectrum:block/dream_gate"));
 		cubeAll("ender_glass_no_collision", ResourceLocation.parse("spectrum:block/ender_glass_no_collision"));
 		cubeAll("ender_glass_solid", ResourceLocation.parse("spectrum:block/ender_glass_solid"));
 		cubeAll("ender_glass_translucent", ResourceLocation.parse("spectrum:block/ender_glass_translucent"));
-		cubeAll("ethereal_platform", ResourceLocation.parse("spectrum:block/ethereal_platform"));
-		cubeAll("exposed_polished_shale_clay", ResourceLocation.parse("spectrum:block/exposed_polished_shale_clay"));
-		cubeAll("exposed_shale_clay_bricks", ResourceLocation.parse("spectrum:block/exposed_shale_clay_bricks"));
-		cubeAll("exposed_shale_clay_tiles", ResourceLocation.parse("spectrum:block/exposed_shale_clay_tiles"));
 		cubeAll("fading_default", ResourceLocation.parse("spectrum:block/fading_default"));
 		cubeAll("fading_none", ResourceLocation.parse("spectrum:block/fading_none"));
 		cubeAll("failing_default", ResourceLocation.parse("spectrum:block/failing_default"));
 		cubeAll("failing_none", ResourceLocation.parse("spectrum:block/failing_none"));
 		cubeAll("forfeiture_default", ResourceLocation.parse("spectrum:block/forfeiture_default"));
 		cubeAll("forfeiture_none", ResourceLocation.parse("spectrum:block/forfeiture_none"));
-		cubeAll("frostbite_crystal", ResourceLocation.parse("spectrum:block/frostbite_crystal"));
 		cubeAll("hummingstone", ResourceLocation.parse("spectrum:block/hummingstone"));
 		cubeAll("hummingstone_glass", ResourceLocation.parse("spectrum:block/hummingstone_glass"));
 		cubeAll("hummingstone_humming", ResourceLocation.parse("spectrum:block/hummingstone_humming"));
-		cubeAll("jade_vine_petal_block", ResourceLocation.parse("spectrum:block/jade_vine_petal_block"));
-		cubeAll("jadeite_petal_block", ResourceLocation.parse("spectrum:block/jadeite_petal_block"));
-		cubeAll("lava_sponge", ResourceLocation.parse("spectrum:block/lava_sponge"));
-		cubeAll("malachite_bricks", ResourceLocation.parse("spectrum:block/malachite_bricks"));
-		cubeAll("malachite_ore", ResourceLocation.parse("spectrum:block/malachite_ore"));
-		cubeAll("mixed_gemstone_bricks", ResourceLocation.parse("spectrum:block/mixed_gemstone_bricks"));
-		cubeAll("mixed_refined_crystal_bricks", ResourceLocation.parse("spectrum:block/mixed_refined_crystal_bricks"));
-		cubeAll("notched_polished_basalt", ResourceLocation.parse("spectrum:block/notched_polished_basalt"));
-		cubeAll("notched_polished_calcite", ResourceLocation.parse("spectrum:block/notched_polished_calcite"));
-		cubeAll("polished_basalt", ResourceLocation.parse("spectrum:block/polished_basalt"));
-		cubeAll("polished_blackslag", ResourceLocation.parse("spectrum:block/polished_blackslag"));
-		cubeAll("polished_bone_ash", ResourceLocation.parse("spectrum:block/polished_bone_ash"));
-		cubeAll("polished_calcite", ResourceLocation.parse("spectrum:block/polished_calcite"));
-		cubeAll("polished_shale_clay", ResourceLocation.parse("spectrum:block/polished_shale_clay"));
-		cubeAll("preservation_bricks", ResourceLocation.parse("spectrum:block/preservation_bricks"));
-		cubeAll("preservation_glass", ResourceLocation.parse("spectrum:block/preservation_glass"));
 		cubeAll("preservation_redstone_detector", ResourceLocation.parse("spectrum:block/preservation_redstone_detector"));
 		cubeAll("preservation_redstone_detector_lit", ResourceLocation.parse("spectrum:block/preservation_redstone_detector_lit"));
 		cubeAll("preservation_redstone_emitter", ResourceLocation.parse("spectrum:block/preservation_redstone_emitter"));
 		cubeAll("preservation_redstone_emitter_lit", ResourceLocation.parse("spectrum:block/preservation_redstone_emitter_lit"));
-		cubeAll("preservation_sensor", ResourceLocation.parse("spectrum:block/preservation_sensor"));
-		cubeAll("preservation_sensor_on", ResourceLocation.parse("spectrum:block/preservation_sensor_on"));
 		cubeAll("pure_certus_quartz_block", ResourceLocation.parse("spectrum:block/pure_certus_quartz_block"));
-		cubeAll("pure_coal_block", ResourceLocation.parse("spectrum:block/pure_coal_block"));
-		cubeAll("pure_copper_block", ResourceLocation.parse("spectrum:block/pure_copper_block"));
-		cubeAll("pure_diamond_block", ResourceLocation.parse("spectrum:block/pure_diamond_block"));
-		cubeAll("pure_echo_block", ResourceLocation.parse("spectrum:block/pure_echo_block"));
-		cubeAll("pure_emerald_block", ResourceLocation.parse("spectrum:block/pure_emerald_block"));
 		cubeAll("pure_fluix_block", ResourceLocation.parse("spectrum:block/pure_fluix_block"));
 		cubeAll("pure_globette_block", ResourceLocation.parse("spectrum:block/pure_globette_block"));
 		cubeAll("pure_globette_end_block", ResourceLocation.parse("spectrum:block/pure_globette_end_block"));
 		cubeAll("pure_globette_nether_block", ResourceLocation.parse("spectrum:block/pure_globette_nether_block"));
-		cubeAll("pure_glowstone_block", ResourceLocation.parse("spectrum:block/pure_glowstone_block"));
-		cubeAll("pure_gold_block", ResourceLocation.parse("spectrum:block/pure_gold_block"));
-		cubeAll("pure_iron_block", ResourceLocation.parse("spectrum:block/pure_iron_block"));
-		cubeAll("pure_lapis_block", ResourceLocation.parse("spectrum:block/pure_lapis_block"));
-		cubeAll("pure_netherite_scrap_block", ResourceLocation.parse("spectrum:block/pure_netherite_scrap_block"));
-		cubeAll("pure_prismarine_block", ResourceLocation.parse("spectrum:block/pure_prismarine_block"));
-		cubeAll("pure_quartz_block", ResourceLocation.parse("spectrum:block/pure_quartz_block"));
-		cubeAll("pure_redstone_block", ResourceLocation.parse("spectrum:block/pure_redstone_block"));
 		cubeAll("pure_zinc_block", ResourceLocation.parse("spectrum:block/pure_zinc_block"));
-		cubeAll("pyrite_plating", ResourceLocation.parse("spectrum:block/pyrite_plating"));
 		cubeAll("pyrite_stack", ResourceLocation.parse("spectrum:block/pyrite_stack"));
-		cubeAll("pyrite_tiles", ResourceLocation.parse("spectrum:block/pyrite_tiles"));
-		cubeAll("radiant_glass", ResourceLocation.parse("spectrum:block/radiant_glass"));
 		cubeAll("radiating_ender", ResourceLocation.parse("spectrum:block/radiating_ender"));
-		cubeAll("raw_azurite_block", ResourceLocation.parse("spectrum:block/raw_azurite_block"));
-		cubeAll("raw_bloodstone_block", ResourceLocation.parse("spectrum:block/raw_bloodstone_block"));
-		cubeAll("raw_malachite_block", ResourceLocation.parse("spectrum:block/raw_malachite_block"));
 		cubeAll("redstone_sand", ResourceLocation.parse("spectrum:block/redstone_sand"));
 		cubeAll("redstone_sand_1", ResourceLocation.parse("spectrum:block/redstone_sand_1"));
 		cubeAll("redstone_sand_10", ResourceLocation.parse("spectrum:block/redstone_sand_10"));
@@ -306,16 +306,10 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		cubeAll("rotten_ground_bony", ResourceLocation.parse("spectrum:block/rotten_ground_bony"));
 		cubeAll("ruin_default", ResourceLocation.parse("spectrum:block/ruin_default"));
 		cubeAll("ruin_none", ResourceLocation.parse("spectrum:block/ruin_none"));
-		cubeAll("shale_clay_bricks", ResourceLocation.parse("spectrum:block/shale_clay_bricks"));
-		cubeAll("shale_clay_tiles", ResourceLocation.parse("spectrum:block/shale_clay_tiles"));
 		cubeAll("shimmering_preservation_bricks", ResourceLocation.parse("spectrum:block/shimmering_preservation_bricks"));
 		cubeAll("shimmering_preservation_bricks_fast", ResourceLocation.parse("spectrum:block/shimmering_preservation_bricks_fast"));
 		cubeAll("shimmering_preservation_bricks_slow", ResourceLocation.parse("spectrum:block/shimmering_preservation_bricks_slow"));
-		cubeAll("shimmerstone_block", ResourceLocation.parse("spectrum:block/shimmerstone_block"));
-		cubeAll("shimmerstone_ore", ResourceLocation.parse("spectrum:block/shimmerstone_ore"));
 		cubeAll("slush", ResourceLocation.parse("spectrum:block/slush"));
-		cubeAll("stardust_block", ResourceLocation.parse("spectrum:block/stardust_block"));
-		cubeAll("stratine_ore", ResourceLocation.parse("spectrum:block/stratine_ore"));
 		cubeAll("suspicious_ash_0", ResourceLocation.parse("spectrum:block/suspicious_ash_0"));
 		cubeAll("suspicious_ash_1", ResourceLocation.parse("spectrum:block/suspicious_ash_1"));
 		cubeAll("suspicious_ash_2", ResourceLocation.parse("spectrum:block/suspicious_ash_2"));
@@ -332,36 +326,14 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		cubeAll("suspicious_slush_1", ResourceLocation.parse("spectrum:block/suspicious_slush_1"));
 		cubeAll("suspicious_slush_2", ResourceLocation.parse("spectrum:block/suspicious_slush_2"));
 		cubeAll("suspicious_slush_3", ResourceLocation.parse("spectrum:block/suspicious_slush_3"));
-		cubeAll("tinted_preservation_glass", ResourceLocation.parse("spectrum:block/tinted_preservation_glass"));
-		cubeAll("universe_spyhole", ResourceLocation.parse("spectrum:block/universe_spyhole"));
-		cubeAll("weathered_polished_shale_clay", ResourceLocation.parse("spectrum:block/weathered_polished_shale_clay"));
-		cubeAll("weathered_shale_clay_bricks", ResourceLocation.parse("spectrum:block/weathered_shale_clay_bricks"));
-		cubeAll("weathered_shale_clay_tiles", ResourceLocation.parse("spectrum:block/weathered_shale_clay_tiles"));
 		cubeAll("weeping_gala_lamp_off", ResourceLocation.parse("spectrum:block/weeping_gala_lamp_off"));
 		cubeAll("weeping_gala_lamp_on", ResourceLocation.parse("spectrum:block/weeping_gala_lamp_on"));
-		cubeAll("weeping_gala_planks", ResourceLocation.parse("spectrum:block/weeping_gala_planks"));
-		cubeAll("wet_lava_sponge", ResourceLocation.parse("spectrum:block/wet_lava_sponge"));
 	}
 
 	private void registerCubeColumnModels() {
 		cubeColumn("basal_marble", ResourceLocation.parse("spectrum:block/basal_marble"), ResourceLocation.parse("spectrum:block/basal_marble_top"));
 		cubeColumn("basal_marble_pillar", ResourceLocation.parse("spectrum:block/basal_marble_pillar_side"), ResourceLocation.parse("spectrum:block/basal_marble_pillar_top"));
 		cubeColumn("blackslag", ResourceLocation.parse("spectrum:block/blackslag"), ResourceLocation.parse("spectrum:block/blackslag_top"));
-		cubeColumn("blackslag_amethyst_ore", ResourceLocation.parse("spectrum:block/blackslag_amethyst_ore"), ResourceLocation.parse("spectrum:block/blackslag_amethyst_ore_top"));
-		cubeColumn("blackslag_citrine_ore", ResourceLocation.parse("spectrum:block/blackslag_citrine_ore"), ResourceLocation.parse("spectrum:block/blackslag_citrine_ore_top"));
-		cubeColumn("blackslag_coal_ore", ResourceLocation.parse("spectrum:block/blackslag_coal_ore"), ResourceLocation.parse("spectrum:block/blackslag_coal_ore_top"));
-		cubeColumn("blackslag_copper_ore", ResourceLocation.parse("spectrum:block/blackslag_copper_ore"), ResourceLocation.parse("spectrum:block/blackslag_copper_ore_top"));
-		cubeColumn("blackslag_diamond_ore", ResourceLocation.parse("spectrum:block/blackslag_diamond_ore"), ResourceLocation.parse("spectrum:block/blackslag_diamond_ore_top"));
-		cubeColumn("blackslag_emerald_ore", ResourceLocation.parse("spectrum:block/blackslag_emerald_ore"), ResourceLocation.parse("spectrum:block/blackslag_emerald_ore_top"));
-		cubeColumn("blackslag_gold_ore", ResourceLocation.parse("spectrum:block/blackslag_gold_ore"), ResourceLocation.parse("spectrum:block/blackslag_gold_ore_top"));
-		cubeColumn("blackslag_iron_ore", ResourceLocation.parse("spectrum:block/blackslag_iron_ore"), ResourceLocation.parse("spectrum:block/blackslag_iron_ore_top"));
-		cubeColumn("blackslag_lapis_ore", ResourceLocation.parse("spectrum:block/blackslag_lapis_ore"), ResourceLocation.parse("spectrum:block/blackslag_lapis_ore_top"));
-		cubeColumn("blackslag_malachite_ore", ResourceLocation.parse("spectrum:block/blackslag_malachite_ore"), ResourceLocation.parse("spectrum:block/blackslag_malachite_ore_top"));
-		cubeColumn("blackslag_moonstone_ore", ResourceLocation.parse("spectrum:block/blackslag_moonstone_ore"), ResourceLocation.parse("spectrum:block/blackslag_moonstone_ore_top"));
-		cubeColumn("blackslag_onyx_ore", ResourceLocation.parse("spectrum:block/blackslag_onyx_ore"), ResourceLocation.parse("spectrum:block/blackslag_onyx_ore_top"));
-		cubeColumn("blackslag_redstone_ore", ResourceLocation.parse("spectrum:block/blackslag_redstone_ore"), ResourceLocation.parse("spectrum:block/blackslag_redstone_ore_top"));
-		cubeColumn("blackslag_shimmerstone_ore", ResourceLocation.parse("spectrum:block/blackslag_shimmerstone_ore"), ResourceLocation.parse("spectrum:block/blackslag_shimmerstone_ore_top"));
-		cubeColumn("blackslag_topaz_ore", ResourceLocation.parse("spectrum:block/blackslag_topaz_ore"), ResourceLocation.parse("spectrum:block/blackslag_topaz_ore_top"));
 		cubeColumn("cracked_dragonbone", ResourceLocation.parse("spectrum:block/cracked_dragonbone_side"), ResourceLocation.parse("spectrum:block/cracked_dragonbone_top"));
 		cubeColumn("deep_light_chiseled_preservation_stone", ResourceLocation.parse("spectrum:block/deep_light_chiseled_preservation_stone"), ResourceLocation.parse("spectrum:block/preservation_stone_top_generic"));
 		cubeColumn("dike_chiseled_preservation_stone", ResourceLocation.parse("spectrum:block/dike_chiseled_preservation_stone"), ResourceLocation.parse("spectrum:block/preservation_stone_top_generic"));
@@ -479,7 +451,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		withExistingParent("basalt_shimmerstone_light", "spectrum:templates/shimmerstone_light", "inner", "spectrum:block/shimmerstone_light", "outer", "spectrum:block/basalt_flat_light", "particle", "spectrum:block/basalt_flat_light");
 		withExistingParent("basalt_shimmerstone_light_mirrored", "spectrum:templates/shimmerstone_light_mirrored", "inner", "spectrum:block/shimmerstone_light", "outer", "spectrum:block/basalt_flat_light", "particle", "spectrum:block/basalt_flat_light");
 		withExistingParent("bismuth_cluster", "spectrum:templates/crystallarieum_farmable", "cross", "spectrum:block/bismuth_cluster");
-		withExistingParent("blackslag_azurite_ore_mirrored", "minecraft:block/cube_mirrored_all", "all", "spectrum:block/blackslag_azurite_ore");
 		withExistingParent("blackslag_mirrored", "minecraft:block/cube_column_mirrored", "end", "spectrum:block/blackslag_top", "side", "spectrum:block/blackslag");
 		withExistingParent("blackslag_shimmerstone_light", "spectrum:templates/shimmerstone_light", "inner", "spectrum:block/shimmerstone_light", "outer", "spectrum:block/blackslag_flat_light", "particle", "spectrum:block/blackslag_flat_light");
 		withExistingParent("blackslag_shimmerstone_light_mirrored", "spectrum:templates/shimmerstone_light_mirrored", "inner", "spectrum:block/shimmerstone_light", "outer", "spectrum:block/blackslag_flat_light", "particle", "spectrum:block/blackslag_flat_light");
@@ -721,11 +692,6 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		orientableVertical("ender_dropper_vertical", modLoc("block/ender_dropper_top"), modLoc("block/ender_dropper_front_vertical"));
 	}
 
-
-
-
-
-
 	private void registerCarpetModels() {
 		carpet("jade_vine_petal_carpet", ResourceLocation.parse("spectrum:block/jade_vine_petal_block"));
 		carpet("jadeite_petal_carpet", ResourceLocation.parse("spectrum:block/jadeite_petal_block"));
@@ -858,26 +824,16 @@ public class SpectrumBlockModelProvider extends BlockModelProvider {
 		for (String gemstone : List.of("amethyst", "citrine", "topaz", "onyx", "moonstone")) {
 			ResourceLocation block = gemstone.equals("amethyst") ? mcLoc("block/amethyst_block") : modLoc("block/" + gemstone + "_block");
 			withExistingParent(gemstone + "_basalt_light", "spectrum:templates/multilayer_light", "inside", block.toString(), "side", "spectrum:block/" + gemstone + "_basalt_light", "top", "spectrum:block/basalt_cap");
-			cubeAll(gemstone + "_bricks", modLoc("block/" + gemstone + "_bricks"));
 			withExistingParent(gemstone + "_calcite_light", "spectrum:templates/multilayer_light", "inside", block.toString(), "side", "spectrum:block/" + gemstone + "_calcite_light", "top", "spectrum:block/calcite_cap");
 			withExistingParent(gemstone + "_chime", "spectrum:templates/chime", "base", "spectrum:block/balcite_chime_base", "gemstone", "spectrum:block/" + gemstone + "_chime");
 			withExistingParent(gemstone + "_chime_muted", "spectrum:templates/chime", "base", "spectrum:block/balcite_chime_base", "gemstone", "spectrum:block/" + gemstone + "_chime_muted");
-			cubeAll(gemstone + "_chiseled_basalt", modLoc("block/" + gemstone + "_chiseled_basalt"));
-			cubeAll(gemstone + "_chiseled_calcite", modLoc("block/" + gemstone + "_chiseled_calcite"));
-			ResourceLocation glass = modLoc("block/" + gemstone + "_glass");
-			cubeAll(gemstone + "_glass", glass);
-			cubeAll(gemstone + "_ore", modLoc("block/" + gemstone + "_ore"));
 			cubeBottomTop(gemstone + "_pillar", modLoc("block/" + gemstone + "_pillar"), modLoc("block/" + gemstone + "_pillar_bottom"), modLoc("block/" + gemstone + "_pillar_top"));
-			cubeAll(gemstone + "_powder_block", modLoc("block/" + gemstone + "_powder_block"));
 			for (String pylonPart : List.of("body", "foot", "head", "waist")) {
 				withExistingParent(gemstone + "_pylon_" + pylonPart, "spectrum:templates/base_pylon_body", "end", "spectrum:block/" + gemstone + "_pylon_end", "side", "spectrum:block/" + gemstone + "_pylon_" + pylonPart);
 			}
-			cubeAll("polished_" + gemstone, modLoc("block/polished_" + gemstone));
 		}
 
 		for (String gemstone : List.of("citrine", "topaz", "onyx", "moonstone")) {
-			cubeAll("budding_" + gemstone, modLoc("block/budding_" + gemstone));
-			cubeAll(gemstone + "_block", modLoc("block/" + gemstone + "_block"));
 			cross(gemstone + "_cluster", modLoc("block/" + gemstone + "_cluster"));
 			cross("small_" + gemstone + "_bud", modLoc("block/small_" + gemstone + "_bud"));
 			cross("large_" + gemstone + "_bud", modLoc("block/large_" + gemstone + "_bud"));

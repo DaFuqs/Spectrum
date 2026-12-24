@@ -27,18 +27,12 @@ public class ColoredSporeBlossomBlock extends SporeBlossomBlock {
 		this.airParticleType = airParticleType;
 		BLOSSOMS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends ColoredSporeBlossomBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	public InkColor getColor() {
 		return this.color;
 	}
 
-	public static @Nullable ColoredSporeBlossomBlock byColor(InkColor color) {
+	public static ColoredSporeBlossomBlock byColor(InkColor color) {
 		return BLOSSOMS.get(color);
 	}
 	

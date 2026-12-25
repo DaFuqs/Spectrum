@@ -48,7 +48,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			simpleBlockItem(modLoc(gemstone + "_chiseled_calcite"));
 			simpleBlockItem(modLoc(gemstone + "_glass"));
 			basicItem(modLoc(gemstone + "_glass_arrow"));
-			withExistingParent(modLoc(gemstone + "_glass_pane").toString(), mcLoc("item/generated")).texture("layer0", modLoc("block/" + gemstone + "_glass"));
+			registerGlassPaneItemModel(gemstone + "_glass_pane", modLoc("block/" + gemstone + "_glass"));
 			simpleBlockItem(modLoc(gemstone + "_ore"));
 			simpleBlockItem(modLoc(gemstone + "_pillar"));
 			basicItem(modLoc(gemstone + "_powder"));
@@ -59,7 +59,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			basicItem(modLoc(gemstone + "_sugar_stick"));
 			simpleBlockItem(modLoc("chiseled_" + gemstone));
 			simpleBlockItem(modLoc("chiseled_" + gemstone + "_glass"));
-			withExistingParent(modLoc("chiseled_" + gemstone + "_glass_pane").toString(), mcLoc("item/generated")).texture("layer0", modLoc("block/chiseled_" + gemstone + "_glass"));
+			registerGlassPaneItemModel("chiseled_" + gemstone + "_glass_pane", modLoc("block/chiseled_" + gemstone + "_glass"));
 			simpleBlockItem(modLoc("polished_" + gemstone));
 			simpleBlockItem(modLoc("deepslate_" + gemstone + "_ore"));
 			simpleBlockItem(modLoc("blackslag_" + gemstone + "_ore"));
@@ -73,6 +73,12 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 
 		registerGemstoneArrowLoadedCrossbowModels("glass_crest_crossbow");
 		registerGemstoneArrowLoadedCrossbowModels("malachite_crossbow");
+	}
+
+	private void registerGlassPaneItemModel(String name, ResourceLocation texture) {
+		withExistingParent(modLoc(name).toString(), mcLoc("item/generated"))
+			.texture("layer0", texture)
+			.renderType(mcLoc("translucent"));
 	}
 
 	private void registerGemstoneArrowLoadedCrossbowModels(String crossbow) {
@@ -844,6 +850,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		basicItem(SpectrumItems.BERLINER.get());
 		basicItem(SpectrumItems.BISMUTH_CRYSTAL.get());
 		basicItem(SpectrumItems.BISMUTH_FLAKE.get());
+		basicItem(SpectrumItems.BITTER_OILS.get());
 		basicItem(SpectrumItems.BLOCK_FLOODER.get());
 		basicItem(SpectrumItems.BLOOD_ORCHID_PETAL.get());
 		basicItem(SpectrumItems.BLOODBOIL_SYRUP.get());
@@ -1325,7 +1332,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.HUMMING_BELL.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/humming_bell");
 		withExistingParent(SpectrumBlocks.HUMMINGSTONE.getId().toString(), modLoc("block/hummingstone"));
 		withExistingParent(SpectrumBlocks.HUMMINGSTONE_GLASS.getId().toString(), modLoc("block/hummingstone_glass"));
-		withExistingParent(SpectrumBlocks.HUMMINGSTONE_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/hummingstone_glass");
+		registerGlassPaneItemModel(SpectrumBlocks.HUMMINGSTONE_GLASS_PANE.getId().getPath(), modLoc("block/hummingstone_glass"));
 		withExistingParent(SpectrumBlocks.ILLUSIONER_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.INCANDESCENT_AMALGAM.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/incandescent_amalgam");
 		withExistingParent(SpectrumBlocks.INFESTED_BLACKSLAG.getId().toString(), modLoc("block/blackslag"));
@@ -1359,6 +1366,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		model539.texture("layer0", ResourceLocation.parse("spectrum:item/memory_base"));
 		model539.texture("layer1", ResourceLocation.parse("spectrum:item/memory_overlay"));
 		model539.texture("layer2", ResourceLocation.parse("spectrum:item/memory_brighten"));
+		model539.renderType(mcLoc("translucent"));
 		withExistingParent("mysterious_compass_00", mcLoc("item/generated")).texture("layer0", "item/mysterious_compass_00");
 		withExistingParent("mysterious_compass_01", mcLoc("item/generated")).texture("layer0", "item/mysterious_compass_01");
 		withExistingParent("mysterious_compass_02", mcLoc("item/generated")).texture("layer0", "item/mysterious_compass_02");
@@ -1431,7 +1439,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent("pure_zinc", mcLoc("item/generated")).texture("layer0", "item/pure_zinc");
 		withExistingParent("pure_zinc_block", modLoc("block/pure_zinc_block"));
 		withExistingParent(SpectrumBlocks.RABBIT_IDOL.getId().toString(), modLoc("block/mob_block"));
-		withExistingParent(SpectrumBlocks.RADIANT_GLASS_PANE.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/radiant_glass");
+		registerGlassPaneItemModel(SpectrumBlocks.RADIANT_GLASS_PANE.getId().getPath(), modLoc("block/radiant_glass"));
 		withExistingParent(SpectrumBlocks.RADIANT_SEMI_PERMEABLE_GLASS.getId().toString(), modLoc("block/radiant_glass"));
 		withExistingParent(SpectrumBlocks.RESONANT_LILY.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/resonant_lily");
 		withExistingParent(SpectrumBlocks.SHEEP_IDOL.getId().toString(), modLoc("block/mob_block"));

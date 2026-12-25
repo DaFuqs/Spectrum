@@ -178,7 +178,7 @@ public class PotionWorkshopBrewingRecipe extends PotionWorkshopRecipe {
 			if (potionMod.flags().makeLingering()) {
 				itemStack = new ItemStack(Items.LINGERING_POTION);
 				if (potionMod.flags().negateDecreasingDuration()) {
-					builder.durationMultiplier(builder.durationMultiplier + 3);
+					builder.addDurationMultiplier(3);
 				}
 			} else {
 				itemStack = new ItemStack(Items.SPLASH_POTION);

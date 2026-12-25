@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_moonstone"
+    }
+  },
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 4,
+    "id": "spectrum:chiseled_moonstone"
+  }
+}

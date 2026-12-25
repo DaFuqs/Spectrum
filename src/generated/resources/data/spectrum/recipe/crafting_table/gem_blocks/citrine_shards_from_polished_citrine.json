@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:polished_citrine"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/citrine",
+  "result": {
+    "count": 9,
+    "id": "spectrum:citrine_shard"
+  }
+}

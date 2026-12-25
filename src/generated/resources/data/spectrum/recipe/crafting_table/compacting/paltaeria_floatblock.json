@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "#": {
+      "item": "spectrum:paltaeria_fragments"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "required_advancement": "spectrum:lategame/carry_too_many_low_gravity_blocks",
+  "result": {
+    "count": 1,
+    "id": "spectrum:paltaeria_floatblock"
+  }
+}

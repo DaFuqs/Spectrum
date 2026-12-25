@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "T": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "WTW",
+    "CRC"
+  ],
+  "required_advancement": "spectrum:spectrum",
+  "result": {
+    "count": 1,
+    "id": "spectrum:pedestal_basic_amethyst"
+  }
+}

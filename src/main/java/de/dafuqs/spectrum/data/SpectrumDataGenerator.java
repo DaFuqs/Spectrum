@@ -23,10 +23,8 @@ public class SpectrumDataGenerator {
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap), SpectrumBiomeModifierBootstrap::addConditions);
 			
 			// Recipes
-			generator.addProvider(true, new SpectrumCookingRecipeProvider(output, event.getLookupProvider()));
-			generator.addProvider(true, new SpectrumShapedRecipeProvider(output, event.getLookupProvider()));
-			generator.addProvider(true, new SpectrumShapelessRecipeProvider(output, event.getLookupProvider()));
-			generator.addProvider(true, new SpectrumStonecuttingRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumGatedCraftingIntegrationRecipeProvider(output));
 
 			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:polished_topaz"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/topaz",
+  "result": {
+    "count": 9,
+    "id": "spectrum:topaz_shard"
+  }
+}

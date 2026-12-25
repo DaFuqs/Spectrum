@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:polished_amethyst"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/amethyst",
+  "result": {
+    "count": 9,
+    "id": "minecraft:amethyst_shard"
+  }
+}

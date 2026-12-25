@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:polished_onyx"
+    }
+  ],
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 9,
+    "id": "spectrum:onyx_shard"
+  }
+}

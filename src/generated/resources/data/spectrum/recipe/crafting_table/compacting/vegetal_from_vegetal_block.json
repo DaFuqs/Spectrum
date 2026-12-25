@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:vegetal_block"
+    }
+  ],
+  "required_advancement": "spectrum:collect_vegetal",
+  "result": {
+    "count": 9,
+    "id": "spectrum:vegetal"
+  }
+}

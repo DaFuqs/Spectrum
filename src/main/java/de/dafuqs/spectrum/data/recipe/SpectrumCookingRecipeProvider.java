@@ -1,6 +1,6 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.data.SpectrumRecipeProvider;
+import de.dafuqs.spectrum.data.SpectrumRecipeProviderBase;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
@@ -15,7 +15,7 @@ import org.jspecify.annotations.*;
 import java.util.concurrent.*;
 import java.util.function.*;
 
-public class SpectrumCookingRecipeProvider extends SpectrumRecipeProvider {
+public class SpectrumCookingRecipeProvider extends SpectrumRecipeProviderBase {
 	public SpectrumCookingRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
@@ -103,7 +103,7 @@ public class SpectrumCookingRecipeProvider extends SpectrumRecipeProvider {
 		buildRecipes(output);
 	}
 
-	public void generate(RecipeOutput output, String id, RecipeCategory category, @Nullable String group, ItemLike result, float experience, int cookingTime, SpectrumRecipeProvider.CookingType type, Ingredient ingredient, Consumer<RecipeBuilder> addUnlocks) {
+	public void generate(RecipeOutput output, String id, RecipeCategory category, @Nullable String group, ItemLike result, float experience, int cookingTime, SpectrumRecipeProviderBase.CookingType type, Ingredient ingredient, Consumer<RecipeBuilder> addUnlocks) {
 		SimpleCookingRecipeBuilder builder = switch (type) {
 			case SMELTING -> SimpleCookingRecipeBuilder.smelting(ingredient, category, result, experience, cookingTime);
 			case BLASTING -> SimpleCookingRecipeBuilder.blasting(ingredient, category, result, experience, cookingTime);

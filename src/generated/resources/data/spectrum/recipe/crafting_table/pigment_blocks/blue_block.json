@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "pigment_compacting",
+  "key": {
+    "G": {
+      "item": "spectrum:blue_pigment"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_pigment/blue",
+  "result": {
+    "count": 1,
+    "id": "spectrum:blue_block"
+  }
+}

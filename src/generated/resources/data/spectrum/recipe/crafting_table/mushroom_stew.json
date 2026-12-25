@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "spectrum:noxshrooms"
+    },
+    {
+      "tag": "spectrum:noxshrooms"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 1,
+    "id": "minecraft:mushroom_stew"
+  }
+}

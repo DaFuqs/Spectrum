@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "A": {
+      "item": "spectrum:stardust"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:hidden/collect_stardust",
+  "result": {
+    "count": 1,
+    "id": "spectrum:stardust_block"
+  }
+}

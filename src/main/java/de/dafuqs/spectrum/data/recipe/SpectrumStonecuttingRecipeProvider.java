@@ -1,6 +1,6 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.data.SpectrumRecipeProvider;
+import de.dafuqs.spectrum.data.SpectrumRecipeProviderBase;
 import de.dafuqs.spectrum.registries.*;
 
 import net.minecraft.data.*;
@@ -15,7 +15,7 @@ import org.jspecify.annotations.*;
 import java.util.concurrent.*;
 import java.util.function.*;
 
-public class SpectrumStonecuttingRecipeProvider extends SpectrumRecipeProvider {
+public class SpectrumStonecuttingRecipeProvider extends SpectrumRecipeProviderBase {
 	public SpectrumStonecuttingRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}

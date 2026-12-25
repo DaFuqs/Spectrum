@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "A": {
+      "item": "spectrum:amethyst_powder"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/amethyst",
+  "result": {
+    "count": 1,
+    "id": "spectrum:amethyst_powder_block"
+  }
+}

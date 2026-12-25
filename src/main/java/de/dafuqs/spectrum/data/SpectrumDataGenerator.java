@@ -24,7 +24,10 @@ public class SpectrumDataGenerator {
 			
 			// Recipes
 			generator.addProvider(true, new SpectrumRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumCinderhearthConditionalRecipeProvider(output));
 			generator.addProvider(true, new SpectrumGatedCraftingIntegrationRecipeProvider(output));
+			generator.addProvider(true, new SpectrumFluidConvertingConditionalRecipeProvider(output));
+			generator.addProvider(true, new SpectrumInkConvertingIntegrationRecipeProvider(output));
 
 			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));

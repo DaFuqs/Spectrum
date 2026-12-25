@@ -1,0 +1,10 @@
+{
+  "type": "spectrum:midnight_solution_converting",
+  "ingredient": {
+    "item": "minecraft:copper_door"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:exposed_copper_door"
+  }
+}

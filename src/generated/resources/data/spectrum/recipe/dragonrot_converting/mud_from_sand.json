@@ -1,0 +1,10 @@
+{
+  "type": "spectrum:dragonrot_converting",
+  "ingredient": {
+    "tag": "minecraft:sand"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:mud"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.5,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:end_stone"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 1,
+    "id": "minecraft:sand"
+  },
+  "soundEventIdentifier": "minecraft:block.stone.break"
+}

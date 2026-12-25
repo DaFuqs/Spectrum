@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:potion_workshop_reacting",
+  "item": "spectrum:nectardew_burgeon",
+  "modifiers": [
+    {
+      "additional_effects": [
+        {
+          "base_duration_ticks": 800,
+          "chance": 0.334,
+          "effect": "spectrum:somnolence",
+          "ink_color": "spectrum:purple",
+          "ink_cost": 8,
+          "potency_modifier": 0.0
+        },
+        {
+          "chance": 0.125,
+          "effect": "spectrum:eternal_slumber",
+          "ink_color": "spectrum:purple",
+          "ink_cost": 32,
+          "potency_modifier": 0.0
+        },
+        {
+          "base_duration_ticks": 100,
+          "chance": 0.01,
+          "effect": "spectrum:fatal_slumber",
+          "ink_color": "spectrum:purple",
+          "ink_cost": 256,
+          "potency_modifier": 0.0
+        }
+      ],
+      "duration_multiplier": 2.0,
+      "flat_yield_bonus": -3.0,
+      "potency_multiplier": 2.0
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/reagents/nectardew_burgeon"
+}

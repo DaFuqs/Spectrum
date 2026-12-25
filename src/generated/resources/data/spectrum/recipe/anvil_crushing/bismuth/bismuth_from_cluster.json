@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.75,
+  "experience": 1.0,
+  "group": "bismuth_crushing",
+  "ingredient": {
+    "item": "spectrum:bismuth_cluster"
+  },
+  "particleCount": 10,
+  "particleEffectIdentifier": "minecraft:enchanted_hit",
+  "required_advancement": "spectrum:lategame/collect_bismuth",
+  "result": {
+    "count": 4,
+    "id": "spectrum:bismuth_crystal"
+  },
+  "soundEventIdentifier": "minecraft:block.chain.break"
+}

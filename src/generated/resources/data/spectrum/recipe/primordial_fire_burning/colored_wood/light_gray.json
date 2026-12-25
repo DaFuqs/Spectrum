@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:light_gray_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/light_gray",
+  "result": {
+    "count": 3,
+    "id": "spectrum:light_gray_pigment"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 2.0,
+  "group": "crystallarieum_growable_crushing",
+  "ingredient": [
+    {
+      "item": "spectrum:small_diamond_bud"
+    },
+    {
+      "item": "spectrum:large_diamond_bud"
+    }
+  ],
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:unlocks/blocks/crystallarieum",
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond"
+  },
+  "soundEventIdentifier": "minecraft:block.amethyst_cluster.break"
+}

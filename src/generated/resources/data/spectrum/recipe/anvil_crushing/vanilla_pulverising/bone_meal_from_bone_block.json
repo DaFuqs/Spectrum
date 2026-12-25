@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.5,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:bone_block"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 9,
+    "id": "minecraft:bone_meal"
+  },
+  "soundEventIdentifier": "minecraft:block.bone_block.break"
+}

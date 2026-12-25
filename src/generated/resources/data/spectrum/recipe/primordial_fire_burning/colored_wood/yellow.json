@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:yellow_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/yellow",
+  "result": {
+    "count": 3,
+    "id": "spectrum:yellow_pigment"
+  }
+}

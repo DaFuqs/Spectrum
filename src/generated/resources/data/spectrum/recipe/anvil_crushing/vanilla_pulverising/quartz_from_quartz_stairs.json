@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.8,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:quartz_stairs"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 2,
+    "id": "minecraft:quartz"
+  },
+  "soundEventIdentifier": "minecraft:block.stone.break"
+}

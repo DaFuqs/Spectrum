@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 0.01,
+  "ingredient": {
+    "item": "spectrum:white_leaves"
+  },
+  "particleCount": 10,
+  "particleEffectIdentifier": "minecraft:enchanted_hit",
+  "required_advancement": "spectrum:hidden/collect_pigment/white",
+  "result": {
+    "count": 1,
+    "id": "spectrum:white_pigment"
+  },
+  "soundEventIdentifier": "minecraft:block.moss.break"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.6,
+  "experience": 0.4,
+  "group": "gemstone_crushing",
+  "ingredient": {
+    "item": "spectrum:large_onyx_bud"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 8,
+    "id": "spectrum:onyx_powder"
+  },
+  "soundEventIdentifier": "spectrum:block.large_onyx_bud.break"
+}

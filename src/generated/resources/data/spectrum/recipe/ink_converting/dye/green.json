@@ -1,0 +1,9 @@
+{
+  "type": "spectrum:ink_converting",
+  "amount": 5,
+  "ingredient": {
+    "item": "minecraft:green_dye"
+  },
+  "ink_color": "spectrum:green",
+  "required_advancement": "spectrum:hidden/collect_pigment/green"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 3.0,
+  "group": "crystallarieum_growable_crushing",
+  "ingredient": {
+    "item": "spectrum:glowstone_cluster"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:unlocks/blocks/crystallarieum",
+  "result": {
+    "count": 12,
+    "id": "minecraft:glowstone_dust"
+  },
+  "soundEventIdentifier": "minecraft:block.amethyst_cluster.break"
+}

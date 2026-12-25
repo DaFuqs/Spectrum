@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:green_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/green",
+  "result": {
+    "count": 3,
+    "id": "spectrum:green_pigment"
+  }
+}

@@ -29,6 +29,7 @@ public class SpectrumItemTags {
 	public static final TagKey<Item> CHISELED_GEMSTONE_BLOCKS = spectrum("chiseled_gemstone_blocks");
 	public static final TagKey<Item> CITRINE_CRYSTALS = spectrum("citrine_crystals");
 	public static final TagKey<Item> CITRINE_ORES = spectrum("citrine_ores");
+	public static final TagKey<Item> GEMS_CITRINE = conventional("gems/citrine");
 	public static final TagKey<Item> CLOVERS = spectrum("clovers");
 	public static final TagKey<Item> COLORED_BUTTONS = spectrum("colored_buttons");
 	public static final TagKey<Item> COLORED_DOORS = spectrum("colored_doors");
@@ -106,6 +107,7 @@ public class SpectrumItemTags {
 	public static final TagKey<Item> GREEN_LOGS = spectrum("green_logs");
 	public static final TagKey<Item> HOES = spectrum("hoes");
 	public static final TagKey<Item> HUMMINGSTONES = spectrum("hummingstones");
+	public static final TagKey<Item> ICES = conventional("ices");
 	public static final TagKey<Item> IDOLS = spectrum("idols");
 	public static final TagKey<Item> INK_CONTAINERS = spectrum("ink_containers");
 	public static final TagKey<Item> IVORY_NOXCAP_STEMS = spectrum("ivory_noxcap_stems");
@@ -207,6 +209,7 @@ public class SpectrumItemTags {
 	public static final TagKey<Item> TAG_FILTERING_ITEMS = spectrum("tag_filtering_items");
 	public static final TagKey<Item> TOPAZ_CRYSTALS = spectrum("topaz_crystals");
 	public static final TagKey<Item> TOPAZ_ORES = spectrum("topaz_ores");
+	public static final TagKey<Item> GEMS_TOPAZ = conventional("gems/topaz");
 	public static final TagKey<Item> TRINKETS = spectrum("trinkets");
 	public static final TagKey<Item> TWILLS = spectrum("twills");
 	public static final TagKey<Item> UNBREAKABLE_STRUCTURE_BLOCKS = spectrum("unbreakable_structure_blocks");

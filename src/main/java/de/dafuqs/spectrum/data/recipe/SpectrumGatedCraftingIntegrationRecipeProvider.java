@@ -1,5 +1,7 @@
 package de.dafuqs.spectrum.data.recipe;
 
+import de.dafuqs.spectrum.registries.SpectrumAdvancements;
+
 import com.google.gson.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
@@ -8,7 +10,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public class SpectrumGatedCraftingIntegrationRecipeProvider implements DataProvider {
-	private static final String REQUIRED_ADVANCEMENT = "spectrum:lategame/collect_pure_resource";
+	private static final ResourceLocation REQUIRED_ADVANCEMENT = SpectrumAdvancements.LATEGAME_COLLECT_PURE_RESOURCE;
 	private final PackOutput.PathProvider pathProvider;
 
 	public SpectrumGatedCraftingIntegrationRecipeProvider(PackOutput output) {
@@ -27,6 +29,7 @@ public class SpectrumGatedCraftingIntegrationRecipeProvider implements DataProvi
 		return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
 	}
 
+	// TODO: refactor
 	private void generatePureResourceBlock(CachedOutput output, List<CompletableFuture<?>> writes, String itemPath, String integrationPack) {
 		String itemId = "spectrum:" + itemPath;
 		String blockPath = itemPath + "_block";
@@ -34,7 +37,7 @@ public class SpectrumGatedCraftingIntegrationRecipeProvider implements DataProvi
 
 		JsonObject shaped = recipe("spectrum:gated_crafting_shaped", integrationPack);
 		shaped.addProperty("group", "compacting");
-		shaped.addProperty("required_advancement", REQUIRED_ADVANCEMENT);
+		shaped.addProperty("required_advancement", REQUIRED_ADVANCEMENT.toString());
 		JsonArray pattern = new JsonArray();
 		pattern.add("GGG");
 		pattern.add("GGG");
@@ -48,7 +51,7 @@ public class SpectrumGatedCraftingIntegrationRecipeProvider implements DataProvi
 
 		JsonObject shapeless = recipe("spectrum:gated_crafting_shapeless", integrationPack);
 		shapeless.addProperty("group", "compacting");
-		shapeless.addProperty("required_advancement", REQUIRED_ADVANCEMENT);
+		shapeless.addProperty("required_advancement", REQUIRED_ADVANCEMENT.toString());
 		JsonArray ingredients = new JsonArray();
 		ingredients.add(itemIngredient(blockId));
 		shapeless.add("ingredients", ingredients);

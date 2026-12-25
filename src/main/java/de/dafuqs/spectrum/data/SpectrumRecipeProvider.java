@@ -25,6 +25,9 @@ public class SpectrumRecipeProvider extends SpectrumRecipeProviderBase {
 	private final SpectrumFusionShrineRecipeProvider fusionShrineRecipes;
 	private final SpectrumCrystallarieumRecipeProvider crystallarieumRecipes;
 	private final SpectrumCinderhearthRecipeProvider cinderhearthRecipes;
+	private final SpectrumEnchanterRecipeProvider enchanterRecipes;
+	private final SpectrumTitrationBarrelRecipeProvider titrationBarrelRecipes;
+	private final SpectrumPedestalRecipeProvider pedestalRecipes;
 
 	public SpectrumRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
@@ -45,6 +48,9 @@ public class SpectrumRecipeProvider extends SpectrumRecipeProviderBase {
 		fusionShrineRecipes = new SpectrumFusionShrineRecipeProvider(output, registries);
 		crystallarieumRecipes = new SpectrumCrystallarieumRecipeProvider(output, registries);
 		cinderhearthRecipes = new SpectrumCinderhearthRecipeProvider(output, registries);
+		enchanterRecipes = new SpectrumEnchanterRecipeProvider(output, registries);
+		titrationBarrelRecipes = new SpectrumTitrationBarrelRecipeProvider(output, registries);
+		pedestalRecipes = new SpectrumPedestalRecipeProvider(output, registries);
 	}
 
 	@Override
@@ -64,6 +70,9 @@ public class SpectrumRecipeProvider extends SpectrumRecipeProviderBase {
 		fusionShrineRecipes.generateRecipes(output);
 		crystallarieumRecipes.generateRecipes(output);
 		cinderhearthRecipes.generateRecipes(output);
+		enchanterRecipes.generateRecipes(output);
+		titrationBarrelRecipes.generateRecipes(output);
+		pedestalRecipes.generateRecipes(output);
 		SpectrumSpiritInstillerRecipeProvider.generateRecipes(output);
 	}
 }

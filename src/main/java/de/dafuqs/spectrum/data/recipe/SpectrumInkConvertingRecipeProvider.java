@@ -1,8 +1,11 @@
 package de.dafuqs.spectrum.data.recipe;
 
 import de.dafuqs.spectrum.api.ink.color.*;
+import de.dafuqs.spectrum.blocks.decoration.*;
 import de.dafuqs.spectrum.data.*;
+import de.dafuqs.spectrum.items.*;
 import de.dafuqs.spectrum.recipe.color_picker.*;
+import de.dafuqs.spectrum.registries.SpectrumAdvancements;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
@@ -31,11 +34,11 @@ public class SpectrumInkConvertingRecipeProvider extends SpectrumRecipeProviderB
 	private static void generateInkConvertingRecipes(RecipeOutput output) {
 		for (InkColor color : orderedColors()) {
 			String colorName = color.getID().getPath();
-			ResourceLocation requiredAdvancement = ResourceLocation.parse("spectrum:hidden/collect_pigment/" + colorName);
-
-			add(output, "dye/" + colorName, "minecraft:" + colorName + "_dye", color, 5, requiredAdvancement);
-			add(output, "pigment/" + colorName, "spectrum:" + colorName + "_pigment", color, 100, requiredAdvancement);
-			add(output, "pigment_blocks/" + colorName, "spectrum:" + colorName + "_block", color, 900, requiredAdvancement);
+			ResourceLocation requiredAdvancement = SpectrumAdvancements.hiddenCollectPigment(colorName);
+			
+			add(output, "dye/" + colorName, DyeItem.byColor(color.getDyeColor().get()), color, 5, requiredAdvancement);
+			add(output, "pigment/" + colorName, PigmentItem.byColor(color), color, 100, requiredAdvancement);
+			add(output, "pigment_blocks/" + colorName, PigmentBlock.byColor(color).asItem(), color, 900, requiredAdvancement);
 		}
 	}
 
@@ -53,10 +56,10 @@ public class SpectrumInkConvertingRecipeProvider extends SpectrumRecipeProviderB
 		return List.copyOf(colors);
 	}
 
-	private static void add(RecipeOutput output, String path, String ingredientId, InkColor color, long amount, ResourceLocation requiredAdvancement) {
+	private static void add(RecipeOutput output, String path, Item item, InkColor color, long amount, ResourceLocation requiredAdvancement) {
 		InkConvertingRecipe recipe = new InkConvertingRecipe(
 				"", Optional.of(requiredAdvancement), Optional.empty(), List.of(),
-				Ingredient.of(item(ingredientId)), color, amount
+				Ingredient.of(item), color, amount
 		);
 		output.accept(ResourceLocation.parse("spectrum:ink_converting/" + path), recipe, null);
 	}

@@ -385,6 +385,7 @@ public class SpectrumShapedRecipeProvider extends SpectrumRecipeProviderBase {
 		builder.save(output, ResourceLocation.parse(id));
 	}
 
+	// TODO: cleanup
 	@Nullable
 	private static RecipeBuilder standardShapedBuilder(RecipeCategory category, @Nullable String group, ItemLike result, int count, String[] pattern, Map<Character, Ingredient> keys) {
 		if (group != null) {

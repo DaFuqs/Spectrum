@@ -1979,7 +1979,7 @@ public class SpectrumBlocks {
 			DeferredBlock<SpectrumSkullBlock> head = REGISTRAR.register(type.getSerializedName() + "_head", () -> new SpectrumSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).instrument(NoteBlockInstrument.CUSTOM_HEAD)));
 			DeferredBlock<SpectrumWallSkullBlock> wallHead = REGISTRAR.register(type.getSerializedName() + "_wall_head", () -> new SpectrumWallSkullBlock(type, BlockBehaviour.Properties.ofFullCopy(SKELETON_SKULL).dropsLike(head.get())));
 			
-			SpectrumItems.REGISTRAR.register(type.getSerializedName() + "_head", () -> {
+			SpectrumItems.registerSkullItem(type, () -> {
 				Item.Properties itemProperies = IS.of();
 				if (type == SpectrumSkullType.WITHER) {
 					itemProperies = itemProperies.component(SpectrumDataComponentTypes.DAMAGE_IMMUNE, List.of(DamageTypeTags.IS_EXPLOSION));

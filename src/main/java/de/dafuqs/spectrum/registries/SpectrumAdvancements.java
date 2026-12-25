@@ -899,6 +899,28 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation UNLOCKS_WEATHER_RAIN = SpectrumCommon.locate("unlocks/weather/rain");
 	public static final ResourceLocation UNLOCKS_WEATHER_THUNDER = SpectrumCommon.locate("unlocks/weather/thunder");
 
+	public static ResourceLocation hiddenCollectPigment(String color) {
+		return switch (color) {
+			case "black" -> HIDDEN_COLLECT_PIGMENT_BLACK;
+			case "blue" -> HIDDEN_COLLECT_PIGMENT_BLUE;
+			case "brown" -> HIDDEN_COLLECT_PIGMENT_BROWN;
+			case "cyan" -> HIDDEN_COLLECT_PIGMENT_CYAN;
+			case "gray" -> HIDDEN_COLLECT_PIGMENT_GRAY;
+			case "green" -> HIDDEN_COLLECT_PIGMENT_GREEN;
+			case "light_blue" -> HIDDEN_COLLECT_PIGMENT_LIGHT_BLUE;
+			case "light_gray" -> HIDDEN_COLLECT_PIGMENT_LIGHT_GRAY;
+			case "lime" -> HIDDEN_COLLECT_PIGMENT_LIME;
+			case "magenta" -> HIDDEN_COLLECT_PIGMENT_MAGENTA;
+			case "orange" -> HIDDEN_COLLECT_PIGMENT_ORANGE;
+			case "pink" -> HIDDEN_COLLECT_PIGMENT_PINK;
+			case "purple" -> HIDDEN_COLLECT_PIGMENT_PURPLE;
+			case "red" -> HIDDEN_COLLECT_PIGMENT_RED;
+			case "white" -> HIDDEN_COLLECT_PIGMENT_WHITE;
+			case "yellow" -> HIDDEN_COLLECT_PIGMENT_YELLOW;
+			default -> throw new IllegalArgumentException("Unknown pigment color: " + color);
+		};
+	}
+
 	public static List<ResourceLocation> all() {
 		return List.of(
 			ASCEND_KINDLING,

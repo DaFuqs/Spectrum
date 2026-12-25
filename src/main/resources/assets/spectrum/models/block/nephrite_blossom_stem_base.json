@@ -1,4 +1,5 @@
 {
+	"render_type": "minecraft:cutout",
 	"parent": "minecraft:block/block",
 	"textures": {
 		"0": "spectrum:block/nephrite_blossom_base_base",

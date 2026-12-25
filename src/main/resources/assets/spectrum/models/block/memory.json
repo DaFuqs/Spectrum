@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+    "parent": "minecraft:block/block",
   "textures": {
     "0": "spectrum:block/memory_inner",
     "1": "spectrum:block/memory_outer",

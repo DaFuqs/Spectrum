@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_collect_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_quitoxic_reeds"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_midgame_collect_jade_jelly": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_jade_jelly"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_jade_vine_petals": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_jade_vine_petals"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_harvest_moonstruck_nectar": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_harvest_moonstruck_nectar"
+    ],
+    [
+      "has_midgame_collect_jade_vine_petals"
+    ],
+    [
+      "has_midgame_collect_jade_jelly"
+    ]
+  ]
+}

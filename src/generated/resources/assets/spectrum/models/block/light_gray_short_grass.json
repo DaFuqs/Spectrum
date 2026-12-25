@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "spectrum:block/light_gray_short_grass",
+    "particle": "spectrum:block/light_gray_short_grass"
+  }
+}

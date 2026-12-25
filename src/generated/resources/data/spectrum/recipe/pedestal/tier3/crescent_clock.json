@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "O": {
+      "item": "spectrum:onyx_shard"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " O ",
+    "ORO",
+    " C "
+  ],
+  "required_advancement": "spectrum:unlocks/items/crescent_clock",
+  "result": {
+    "count": 1,
+    "id": "spectrum:crescent_clock"
+  },
+  "tier": "advanced",
+  "time": 400
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_advanced_pedestal_structure"
+    ]
+  ]
+}

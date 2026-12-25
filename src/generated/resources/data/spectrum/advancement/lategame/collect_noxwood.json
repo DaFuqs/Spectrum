@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:lategame/collect_dd_resources",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_noxwood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:noxwood"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_noxwood.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:slate_noxcap_stem"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_noxwood.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_noxwood"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "S": [
+      {
+        "item": "minecraft:amethyst_shard"
+      },
+      {
+        "tag": "c:gems/citrine"
+      },
+      {
+        "tag": "c:gems/topaz"
+      }
+    ]
+  },
+  "pattern": [
+    " S ",
+    "SBS",
+    " S "
+  ],
+  "required_advancement": "spectrum:spectrum",
+  "result": {
+    "count": 1,
+    "id": "spectrum:guidebook"
+  }
+}

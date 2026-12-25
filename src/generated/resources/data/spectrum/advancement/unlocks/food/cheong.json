@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_unlocks_blocks_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_titration_barrel"
+    ]
+  ]
+}

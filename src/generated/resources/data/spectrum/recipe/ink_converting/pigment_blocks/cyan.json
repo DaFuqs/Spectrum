@@ -1,0 +1,9 @@
+{
+  "type": "spectrum:ink_converting",
+  "amount": 900,
+  "ingredient": {
+    "item": "spectrum:cyan_block"
+  },
+  "ink_color": "spectrum:cyan",
+  "required_advancement": "spectrum:hidden/collect_pigment/cyan"
+}

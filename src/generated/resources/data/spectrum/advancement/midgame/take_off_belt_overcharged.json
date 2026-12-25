@@ -1,0 +1,38 @@
+{
+  "parent": "spectrum:midgame/high_jump_with_take_off_belt",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "high_jump": {
+      "conditions": {
+        "charges": 9
+      },
+      "trigger": "spectrum:take_off_belt_jump"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.take_off_belt_overcharged.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:take_off_belt"
+    },
+    "title": {
+      "translate": "advancements.spectrum.take_off_belt_overcharged.title"
+    }
+  },
+  "requirements": [
+    [
+      "high_jump"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

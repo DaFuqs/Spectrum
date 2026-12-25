@@ -1,0 +1,43 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.egg_laying_wooly_pig_head"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:single_visual_explosion_on_shrine",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:cow_head"
+    },
+    {
+      "item": "spectrum:sheep_head"
+    },
+    {
+      "item": "spectrum:pig_head"
+    },
+    {
+      "item": "spectrum:chicken_head"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:vegetal"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/egg_laying_wooly_pig_head",
+  "result": {
+    "count": 1,
+    "id": "spectrum:egg_laying_wooly_pig_head"
+  },
+  "time": 1200
+}

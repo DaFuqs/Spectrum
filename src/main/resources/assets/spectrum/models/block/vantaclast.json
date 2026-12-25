@@ -1,7 +1,7 @@
 {
+	"render_type": "minecraft:cutout",
 	"format_version": "1.9.0",
-	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/block",
+		"parent": "minecraft:block/block",
 	"texture_size": [32, 32],
 	"textures": {
 		"0": "spectrum:block/vantaclast",

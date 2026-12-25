@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 1800,
+  "effect": "minecraft:slow_falling",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:phantom_membrane"
+  },
+  "ink_color": "spectrum:brown",
+  "ink_cost": 2,
+  "potency_modifier": 0.0
+}

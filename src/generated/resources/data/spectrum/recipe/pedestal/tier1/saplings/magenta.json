@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 6
+  },
+  "experience": 1.0,
+  "group": "colored_saplings",
+  "key": {
+    "D": {
+      "item": "minecraft:magenta_dye"
+    },
+    "S": {
+      "tag": "minecraft:saplings"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "VSV",
+    "DDD"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_saplings/magenta_sapling",
+  "result": {
+    "count": 1,
+    "id": "spectrum:magenta_sapling"
+  },
+  "time": 160
+}

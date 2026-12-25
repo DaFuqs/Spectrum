@@ -1,0 +1,60 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 1,
+        "id": "minecraft:instant_health"
+      },
+      {
+        "base_duration": 4800,
+        "id": "spectrum:nourishing",
+        "potency": [
+          {
+            "potency": 1
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:unluck",
+        "potency": [
+          {
+            "potency": 1
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.0
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "spectrum:clover"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:birch_log"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:sugar"
+    }
+  ],
+  "min_fermentation_time_hours": 6,
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 45289259,
+        "variant": "sarsaparilla"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

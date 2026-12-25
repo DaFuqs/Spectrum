@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_exposed_shale_clay_brick_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:exposed_shale_clay_brick_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_exposed_shale_clay_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:exposed_shale_clay_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_exposed_shale_clay_tile_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:exposed_shale_clay_tile_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_exposed_shale_clay_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:exposed_shale_clay_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_shale_clay_brick_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:shale_clay_brick_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_shale_clay_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:shale_clay_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_shale_clay_tile_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:shale_clay_tile_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_shale_clay_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:shale_clay_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_weathered_shale_clay_brick_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:weathered_shale_clay_brick_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_weathered_shale_clay_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:weathered_shale_clay_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_weathered_shale_clay_tile_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:weathered_shale_clay_tile_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_weathered_shale_clay_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:weathered_shale_clay_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:smelting/polished_shale_clay_unsmelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_shale_clay_brick_stairs",
+      "has_spectrum_shale_clay_bricks",
+      "has_spectrum_shale_clay_tile_stairs",
+      "has_spectrum_shale_clay_tiles",
+      "has_spectrum_exposed_shale_clay_brick_stairs",
+      "has_spectrum_exposed_shale_clay_bricks",
+      "has_spectrum_exposed_shale_clay_tile_stairs",
+      "has_spectrum_exposed_shale_clay_tiles",
+      "has_spectrum_weathered_shale_clay_brick_stairs",
+      "has_spectrum_weathered_shale_clay_bricks",
+      "has_spectrum_weathered_shale_clay_tile_stairs",
+      "has_spectrum_weathered_shale_clay_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:smelting/polished_shale_clay_unsmelting"
+    ]
+  }
+}

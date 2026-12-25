@@ -1,0 +1,23 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "applicable_to_potions": false,
+  "applicable_to_tipped_arrows": false,
+  "base_duration_ticks": 600,
+  "base_yield": 1.0,
+  "effect": "spectrum:fatal_slumber",
+  "group": "sleep_potions",
+  "ingredient1": {
+    "item": "spectrum:nectardew_burgeon"
+  },
+  "ingredient2": {
+    "item": "spectrum:evernectar"
+  },
+  "ingredient3": {
+    "item": "spectrum:moonstone_powder"
+  },
+  "ink_color": "spectrum:purple",
+  "ink_cost": 64,
+  "potency_hard_cap": 0,
+  "potency_modifier": 0.1,
+  "required_advancement": "spectrum:unlocks/potions/fatal_slumber"
+}

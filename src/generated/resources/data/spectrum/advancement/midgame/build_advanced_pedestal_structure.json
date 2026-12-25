@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:midgame/spectrum_midgame",
+  "criteria": {
+    "built_complex_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:pedestal_complex"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:pedestal_advanced"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/spectrum_midgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_advanced_pedestal_structure.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:chiseled_polished_basalt"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_advanced_pedestal_structure.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure",
+      "built_complex_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

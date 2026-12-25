@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "tag": "spectrum:mob_heads/parrot_heads"
+  },
+  "ingredient2": {
+    "item": "spectrum:red_pigment"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/basic_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:parrot_red_blue_head"
+  },
+  "time": 800
+}

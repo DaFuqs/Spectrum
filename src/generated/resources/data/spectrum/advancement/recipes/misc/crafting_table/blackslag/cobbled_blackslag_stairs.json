@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_cobbled_blackslag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:cobbled_blackslag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/blackslag/cobbled_blackslag_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_cobbled_blackslag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/blackslag/cobbled_blackslag_stairs"
+    ]
+  }
+}

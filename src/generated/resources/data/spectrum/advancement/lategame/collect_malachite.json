@@ -1,0 +1,49 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "collected_malachite": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:raw_malachite",
+              "spectrum:malachite_ore",
+              "spectrum:pure_malachite_block",
+              "spectrum:raw_malachite_block",
+              "spectrum:deepslate_malachite_ore",
+              "spectrum:blackslag_malachite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_malachite.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:deepslate_malachite_ore"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_malachite.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_malachite"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

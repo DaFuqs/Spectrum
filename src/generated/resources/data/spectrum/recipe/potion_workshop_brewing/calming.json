@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 3600,
+  "effect": "spectrum:calming",
+  "group": "sleep_potions",
+  "ingredient1": {
+    "item": "spectrum:nightdew_sprout"
+  },
+  "ingredient2": {
+    "item": "spectrum:moonstruck_nectar"
+  },
+  "ingredient3": {
+    "item": "spectrum:frostbite_essence"
+  },
+  "ink_color": "spectrum:purple",
+  "ink_cost": 4,
+  "potency_modifier": 1.5,
+  "required_advancement": "spectrum:unlocks/potions/calming"
+}

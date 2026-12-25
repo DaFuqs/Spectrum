@@ -66,7 +66,7 @@ public class ColoredSaplingBlock extends SaplingBlock implements RevelationAware
 		return this.color;
 	}
 
-	public static @Nullable ColoredSaplingBlock byColor(InkColor color) {
+	public static ColoredSaplingBlock byColor(InkColor color) {
 		return SAPLINGS.get(color);
 	}
 	

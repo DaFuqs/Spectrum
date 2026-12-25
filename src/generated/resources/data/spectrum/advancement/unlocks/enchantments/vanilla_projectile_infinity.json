@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_radiating_ender": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_radiating_ender"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_enchanting_structure"
+    ],
+    [
+      "has_midgame_collect_neolith"
+    ],
+    [
+      "has_collect_radiating_ender"
+    ]
+  ]
+}

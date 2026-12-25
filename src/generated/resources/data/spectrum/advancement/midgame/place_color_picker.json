@@ -1,0 +1,49 @@
+{
+  "parent": "spectrum:midgame/spectrum_midgame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/spectrum_midgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "placed_color_picker": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": [
+                  "spectrum:color_picker",
+                  "spectrum:vintage_color_picker"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.place_color_picker.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:color_picker"
+    },
+    "title": {
+      "translate": "advancements.spectrum.place_color_picker.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_color_picker"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

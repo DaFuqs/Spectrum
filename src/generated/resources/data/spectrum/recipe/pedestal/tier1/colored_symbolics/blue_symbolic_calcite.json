@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 3,
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 1
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:blue_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/blue",
+  "result": {
+    "count": 4,
+    "id": "spectrum:blue_symbolic_calcite"
+  },
+  "time": 40
+}

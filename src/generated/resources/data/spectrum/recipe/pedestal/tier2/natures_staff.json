@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 6,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "L": {
+      "item": "spectrum:lime_pigment"
+    },
+    "M": {
+      "item": "minecraft:moss_block"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " LM",
+    " SL",
+    "S  "
+  ],
+  "required_advancement": "spectrum:unlocks/items/natures_staff",
+  "result": {
+    "count": 1,
+    "id": "spectrum:natures_staff"
+  },
+  "tier": "simple",
+  "time": 1200
+}

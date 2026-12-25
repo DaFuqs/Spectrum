@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:block/block",
-  "credit": "~ XOXO Azzyypaaras ~",
-	"texture_size": [128, 128],
+  	"texture_size": [128, 128],
 	"textures": {
 		"1": "spectrum:block/spirit_instiller"
 	},

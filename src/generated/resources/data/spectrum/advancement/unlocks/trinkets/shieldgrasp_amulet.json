@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_midgame_collect_azurite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ],
+    [
+      "has_midgame_collect_azurite"
+    ]
+  ]
+}

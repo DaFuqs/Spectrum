@@ -30,12 +30,6 @@ public class ColoredLogBlock extends StrippingLootPillarBlock implements Revelat
 		LOGS.put(color, this);
 		RevelationAware.register(this);
 	}
-
-	@Override
-	public @Nullable MapCodec<? extends ColoredLogBlock> codec() {
-		// TODO: make the codec
-		return null;
-	}
 	
 	// sneakily turn into vanilla log if stripped
 	@Override
@@ -74,7 +68,7 @@ public class ColoredLogBlock extends StrippingLootPillarBlock implements Revelat
 		return this.color;
 	}
 
-	public static @Nullable ColoredLogBlock byColor(InkColor color) {
+	public static ColoredLogBlock byColor(InkColor color) {
 		return LOGS.get(color);
 	}
 	

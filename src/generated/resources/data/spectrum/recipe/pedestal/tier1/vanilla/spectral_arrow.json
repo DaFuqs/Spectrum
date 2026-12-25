@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.25,
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SAS",
+    " S "
+  ],
+  "required_advancement": "spectrum:collect_shimmerstone",
+  "result": {
+    "count": 2,
+    "id": "minecraft:spectral_arrow"
+  },
+  "time": 40
+}

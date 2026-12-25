@@ -1,0 +1,11 @@
+{
+  "parent": "spectrum:templates/overgrown_grass",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "bottom": "minecraft:block/dirt",
+    "fronds": "spectrum:block/black_grass_block_fronds",
+    "overlay": "spectrum:block/black_grass_block_side_overlay",
+    "side": "minecraft:block/dirt",
+    "top": "spectrum:block/black_grass_block_top"
+  }
+}

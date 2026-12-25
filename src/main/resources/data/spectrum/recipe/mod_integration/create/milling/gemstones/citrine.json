@@ -2,7 +2,7 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "spectrum:citrine_shard"
+      "tag": "c:gems/citrine"
     }
   ],
   "results": [

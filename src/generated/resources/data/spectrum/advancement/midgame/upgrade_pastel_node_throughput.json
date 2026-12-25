@@ -1,0 +1,62 @@
+{
+  "parent": "spectrum:midgame/upgrade_pastel_node",
+  "criteria": {
+    "applied_pure_bloodstone": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_bloodstone"
+        }
+      },
+      "trigger": "spectrum:pastel_node_upgrade"
+    },
+    "applied_pure_malachite": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_malachite"
+        }
+      },
+      "trigger": "spectrum:pastel_node_upgrade"
+    },
+    "applied_resonance_shard": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:resonance_shard"
+        }
+      },
+      "trigger": "spectrum:pastel_node_upgrade"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_pastel_network"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.upgrade_pastel_node_throughput.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:sender_node"
+    },
+    "title": {
+      "translate": "advancements.spectrum.upgrade_pastel_node_throughput.title"
+    }
+  },
+  "requirements": [
+    [
+      "applied_resonance_shard"
+    ],
+    [
+      "applied_pure_malachite"
+    ],
+    [
+      "applied_pure_bloodstone"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

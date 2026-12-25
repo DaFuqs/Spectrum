@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/manifest_memory",
+  "criteria": {
+    "fail_to_craft_boss_memory": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_blacklisted_memory_fail.description"
+    },
+    "hidden": true,
+    "icon": {
+      "components": {
+        "minecraft:entity_data": {
+          "id": "minecraft:wither"
+        }
+      },
+      "count": 1,
+      "id": "spectrum:memory"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_blacklisted_memory_fail.title"
+    }
+  },
+  "requirements": [
+    [
+      "fail_to_craft_boss_memory"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

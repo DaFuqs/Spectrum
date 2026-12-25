@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_collect_amaranth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_myceylon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_myceylon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_collect_myceylon"
+    ],
+    [
+      "has_collect_amaranth"
+    ]
+  ]
+}

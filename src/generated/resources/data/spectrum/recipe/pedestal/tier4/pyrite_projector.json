@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4,
+    "spectrum:yellow": 16
+  },
+  "experience": 2.0,
+  "key": {
+    "G": {
+      "item": "minecraft:glow_lichen"
+    },
+    "M": {
+      "item": "spectrum:moonstone_core"
+    },
+    "P": {
+      "item": "spectrum:pyrite"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "PMP",
+    "PPP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/pyrite_projector",
+  "result": {
+    "count": 4,
+    "id": "spectrum:pyrite_projector"
+  },
+  "tier": "complex",
+  "time": 800
+}

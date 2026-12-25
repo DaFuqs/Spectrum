@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_bumblezone"
+    }
+  ],
+  "type": "spectrum:ink_converting",
+  "amount": 25000,
+  "ingredient": {
+    "item": "the_bumblezone:essence_calming"
+  },
+  "ink_color": "spectrum:light_blue",
+  "required_advancement": "spectrum:mod_integration/the_bumblezone/light_blue_calming"
+}

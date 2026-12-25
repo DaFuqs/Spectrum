@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "has_hidden_collect_cookbooks_poisoners_handbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/poisoners_handbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_jadeite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_jadeite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_nectardew_burgeon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_nectardew_burgeon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pluck_resplendent_feather": {
+      "conditions": {
+        "advancement_identifier": "spectrum:pluck_resplendent_feather"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_milestones_unlock_complex_reagents"
+    ],
+    [
+      "has_hidden_collect_cookbooks_poisoners_handbook"
+    ],
+    [
+      "has_hidden_collect_jadeite"
+    ],
+    [
+      "has_pluck_resplendent_feather"
+    ],
+    [
+      "has_hidden_collect_nectardew_burgeon"
+    ]
+  ]
+}

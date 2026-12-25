@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:honeycomb_block"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 4,
+    "id": "minecraft:honeycomb"
+  },
+  "soundEventIdentifier": "minecraft:block.coral_block.break"
+}

@@ -1,0 +1,62 @@
+{
+  "parent": "spectrum:spectrum",
+  "criteria": {
+    "broken_cracked_dragonbone": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:cracked_dragonbone"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_broken"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:spectrum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_dragonbone": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:dragonbone",
+              "spectrum:cracked_dragonbone",
+              "spectrum:dragonbone_chunk"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.break_cracked_dragonbone.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:dragonbone_chunk"
+    },
+    "title": {
+      "translate": "advancements.spectrum.break_cracked_dragonbone.title"
+    }
+  },
+  "requirements": [
+    [
+      "broken_cracked_dragonbone",
+      "has_dragonbone"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

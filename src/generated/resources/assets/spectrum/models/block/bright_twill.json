@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:block/twill",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "spectrum:block/bright_twill"
+  }
+}

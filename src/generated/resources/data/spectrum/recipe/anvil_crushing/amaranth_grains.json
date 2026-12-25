@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.25,
+  "ingredient": {
+    "item": "spectrum:amaranth_bushel"
+  },
+  "particleCount": 10,
+  "particleEffectIdentifier": "minecraft:enchanted_hit",
+  "required_advancement": "spectrum:collect_amaranth_bushel",
+  "result": {
+    "count": 2,
+    "id": "spectrum:amaranth_grains"
+  },
+  "soundEventIdentifier": "minecraft:block.moss.break"
+}

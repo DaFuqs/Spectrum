@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.8,
+  "experience": 0.0,
+  "group": "cobbled_blackslag",
+  "ingredient": {
+    "item": "spectrum:infested_blackslag"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "required_advancement": "spectrum:hidden/collect_blackslag",
+  "result": {
+    "count": 1,
+    "id": "spectrum:cobbled_blackslag"
+  },
+  "soundEventIdentifier": "minecraft:block.deepslate.break"
+}

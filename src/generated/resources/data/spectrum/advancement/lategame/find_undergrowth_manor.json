@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "in_manor": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "#spectrum:undergrowth_manor"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.find_undergrowth_manor.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:longing_chimera"
+    },
+    "title": {
+      "translate": "advancements.spectrum.find_undergrowth_manor.title"
+    }
+  },
+  "requirements": [
+    [
+      "in_manor"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

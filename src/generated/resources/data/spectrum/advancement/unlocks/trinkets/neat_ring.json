@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_bismuth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_resonant_lily": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_resonant_lily"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_midgame_collect_resonant_lily"
+    ],
+    [
+      "has_lategame_collect_bismuth"
+    ],
+    [
+      "has_lategame_collect_pure_resource"
+    ]
+  ]
+}

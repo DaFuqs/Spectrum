@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 3,
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "group": "colored_saplings",
+  "key": {
+    "D": {
+      "item": "minecraft:purple_dye"
+    },
+    "S": {
+      "tag": "minecraft:saplings"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "VSV",
+    "DDD"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_saplings/purple_sapling",
+  "result": {
+    "count": 1,
+    "id": "spectrum:purple_sapling"
+  },
+  "time": 160
+}

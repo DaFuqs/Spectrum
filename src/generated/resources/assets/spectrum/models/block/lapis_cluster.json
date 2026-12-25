@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:templates/crystallarieum_farmable",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "spectrum:block/lapis_cluster"
+  }
+}

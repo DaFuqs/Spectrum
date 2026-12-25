@@ -1,0 +1,9 @@
+{
+  "type": "spectrum:ink_converting",
+  "amount": 5,
+  "ingredient": {
+    "item": "minecraft:purple_dye"
+  },
+  "ink_color": "spectrum:purple",
+  "required_advancement": "spectrum:hidden/collect_pigment/purple"
+}

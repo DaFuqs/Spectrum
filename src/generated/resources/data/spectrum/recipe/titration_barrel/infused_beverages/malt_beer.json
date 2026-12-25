@@ -1,0 +1,42 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 9600,
+        "id": "minecraft:haste"
+      },
+      {
+        "base_duration": 9600,
+        "id": "spectrum:nourishing"
+      }
+    ],
+    "fermentation_speed_mod": 0.0
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:wheat"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:sugar"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 8272724,
+        "variant": "malt_beer"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

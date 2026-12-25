@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_circlet"
+    },
+    {
+      "item": "spectrum:paltaeria_gem"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_azurite"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:moonstone_shard"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:white_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/puff_circlet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:puff_circlet"
+  },
+  "time": 600
+}

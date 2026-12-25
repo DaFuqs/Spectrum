@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "experience": 0.2,
+  "ingredients": [
+    {
+      "item": "spectrum:meatloaf"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "spectrum:clotted_cream"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1",
+  "result": {
+    "count": 4,
+    "id": "spectrum:meatloaf_sandwich"
+  },
+  "time": 80
+}

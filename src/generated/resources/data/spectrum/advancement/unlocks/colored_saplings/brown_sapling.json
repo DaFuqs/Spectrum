@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_collect_vegetal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_create_onyx_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:create_onyx_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_amethyst": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/amethyst"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_citrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_vegetal"
+    ],
+    [
+      "has_hidden_collect_shards_amethyst"
+    ],
+    [
+      "has_hidden_collect_shards_citrine"
+    ],
+    [
+      "has_create_onyx_shard"
+    ]
+  ]
+}

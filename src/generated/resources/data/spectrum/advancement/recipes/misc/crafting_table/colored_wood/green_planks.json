@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_green_logs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:green_logs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/colored_wood/green_planks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_green_logs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/colored_wood/green_planks"
+    ]
+  }
+}

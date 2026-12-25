@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "created_2_node_pastel_network": {
+      "conditions": {
+        "total_nodes": {
+          "min": 2
+        }
+      },
+      "trigger": "spectrum:pastel_network_creation"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_pastel_network.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:connection_node"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_pastel_network.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_2_node_pastel_network"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

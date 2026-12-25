@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:downstone_fragments"
+    },
+    {
+      "item": "spectrum:pure_netherite_scrap"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:downstone_fragments"
+    },
+    {
+      "item": "spectrum:pure_netherite_scrap"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/indestructible",
+  "required_experience": 1000,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:indestructible": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 1000
+}

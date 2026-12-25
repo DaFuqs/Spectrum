@@ -1,0 +1,9 @@
+{
+  "type": "spectrum:ink_converting",
+  "amount": 900,
+  "ingredient": {
+    "item": "spectrum:white_block"
+  },
+  "ink_color": "spectrum:white",
+  "required_advancement": "spectrum:hidden/collect_pigment/white"
+}

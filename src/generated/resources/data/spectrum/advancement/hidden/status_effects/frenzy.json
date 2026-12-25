@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "frenzy": {
+      "conditions": {
+        "effects": {
+          "spectrum:frenzy": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "frenzy"
+    ]
+  ]
+}

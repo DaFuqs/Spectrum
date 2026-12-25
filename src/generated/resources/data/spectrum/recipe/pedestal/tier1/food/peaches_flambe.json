@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:peach_jam"
+    },
+    "E": {
+      "item": "spectrum:clotted_cream"
+    },
+    "F": {
+      "item": "spectrum:myceylon"
+    },
+    "K": {
+      "item": "spectrum:incandescent_essence"
+    },
+    "P": {
+      "item": "spectrum:glass_peach"
+    },
+    "V": {
+      "item": "spectrum:nectered_viognier"
+    }
+  },
+  "pattern": [
+    "KVK",
+    "AEA",
+    "FPF"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imperial_cookbook",
+  "result": {
+    "count": 1,
+    "id": "spectrum:peaches_flambe"
+  },
+  "time": 160
+}

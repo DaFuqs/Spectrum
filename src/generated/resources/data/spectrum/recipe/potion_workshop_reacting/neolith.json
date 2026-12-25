@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:potion_workshop_reacting",
+  "item": "spectrum:neolith",
+  "modifiers": [
+    {
+      "color": -13083194,
+      "unidentifiable": true
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/reagents/neolith"
+}

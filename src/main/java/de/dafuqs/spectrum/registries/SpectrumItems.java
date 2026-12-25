@@ -6,6 +6,7 @@ import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.api.item.*;
 import de.dafuqs.spectrum.blocks.conditional.*;
 import de.dafuqs.spectrum.blocks.jade_vines.*;
+import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullType;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.config.*;
 import de.dafuqs.spectrum.items.*;
@@ -49,6 +50,7 @@ import static net.minecraft.world.item.Items.*;
 public class SpectrumItems {
 	
 	public static final DeferredRegister.Items REGISTRAR = DeferredRegister.createItems(SpectrumCommon.MOD_ID);
+	private static final Map<SpectrumSkullType, DeferredItem<Item>> SKULL_ITEMS = new EnumMap<>(SpectrumSkullType.class);
 	
 	// Main items
 	public static final DeferredItem<GuidebookItem> GUIDEBOOK = register("guidebook", () -> new GuidebookItem(IS.of(1).component(DataComponentRegistry.BOOK_ID, GuidebookItem.GUIDEBOOK_ID)));
@@ -521,6 +523,16 @@ public class SpectrumItems {
 	
 	public static<I extends Item> DeferredItem<I> register(String name, Supplier<I> entry) {
 		return REGISTRAR.register(name, entry);
+	}
+
+	public static DeferredItem<Item> registerSkullItem(SpectrumSkullType type, Supplier<Item> entry) {
+		DeferredItem<Item> item = register(type.getSerializedName() + "_head", entry);
+		SKULL_ITEMS.put(type, item);
+		return item;
+	}
+
+	public static DeferredItem<Item> skullItem(SpectrumSkullType type) {
+		return Objects.requireNonNull(SKULL_ITEMS.get(type));
 	}
 	
 	public static void register(IEventBus eventBus) {

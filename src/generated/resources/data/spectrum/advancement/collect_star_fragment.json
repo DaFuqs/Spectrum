@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:collect_all_basic_pigments",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_star_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:star_fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_star_fragment.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:star_fragment"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_star_fragment.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_star_fragment"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

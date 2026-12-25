@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 6,
+    "spectrum:magenta": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "item": "spectrum:cyan_pigment"
+    },
+    "G": {
+      "item": "spectrum:green_pigment"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "CMC",
+    "GCG"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/block_flooder",
+  "result": {
+    "count": 4,
+    "id": "spectrum:block_flooder"
+  },
+  "tier": "simple",
+  "time": 600
+}

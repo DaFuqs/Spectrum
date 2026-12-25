@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/template_cauldron_full",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "bottom": "minecraft:block/cauldron_bottom",
+    "content": "spectrum:block/liquid_crystal_still",
+    "inside": "minecraft:block/cauldron_inner",
+    "particle": "minecraft:block/cauldron_side",
+    "side": "minecraft:block/cauldron_side",
+    "top": "minecraft:block/cauldron_top"
+  }
+}

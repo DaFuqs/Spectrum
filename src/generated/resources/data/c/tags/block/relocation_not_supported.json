@@ -1,0 +1,9 @@
+{
+  "remove": [
+    "spectrum:tinted_preservation_glass"
+  ],
+  "values": [
+    "#spectrum:unbreakable",
+    "spectrum:ruin"
+  ]
+}

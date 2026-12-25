@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "C": {
+      "item": "spectrum:midnight_chip"
+    },
+    "G": {
+      "item": "spectrum:doombloom_seed"
+    },
+    "M": {
+      "item": "spectrum:moonstone_core"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "GMG",
+    "CGC"
+  ],
+  "required_advancement": "spectrum:unlocks/items/pipe_bomb",
+  "result": {
+    "count": 1,
+    "id": "spectrum:pipe_bomb"
+  },
+  "tier": "advanced",
+  "time": 400
+}

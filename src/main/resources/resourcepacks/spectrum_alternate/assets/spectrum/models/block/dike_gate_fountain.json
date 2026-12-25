@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:translucent",
   "parent": "minecraft:block/cube_all",
   "textures": {
     "particle": "spectrum:block/preservation_stone",

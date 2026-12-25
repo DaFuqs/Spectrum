@@ -1,0 +1,9 @@
+{
+  "type": "spectrum:ink_converting",
+  "amount": 5,
+  "ingredient": {
+    "item": "minecraft:black_dye"
+  },
+  "ink_color": "spectrum:black",
+  "required_advancement": "spectrum:hidden/collect_pigment/black"
+}

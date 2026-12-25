@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_collect_star_fragment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_star_fragment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_stardust": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stardust"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_midgame_build_advanced_pedestal_structure"
+    ],
+    [
+      "has_collect_star_fragment"
+    ],
+    [
+      "has_hidden_collect_stardust"
+    ]
+  ]
+}

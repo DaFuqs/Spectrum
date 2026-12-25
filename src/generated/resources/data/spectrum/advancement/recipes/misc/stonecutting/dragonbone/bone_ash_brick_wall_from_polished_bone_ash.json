@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_polished_bone_ash": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_bone_ash"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/dragonbone/bone_ash_brick_wall_from_polished_bone_ash"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_polished_bone_ash"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/dragonbone/bone_ash_brick_wall_from_polished_bone_ash"
+    ]
+  }
+}

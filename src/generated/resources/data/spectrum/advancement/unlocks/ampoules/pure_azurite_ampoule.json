@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_hidden_collect_paltaeria_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_grow_azurite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/grow_azurite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_ampoules_raw_azurite_ampoule": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/ampoules/raw_azurite_ampoule"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_ampoules_raw_azurite_ampoule"
+    ],
+    [
+      "has_hidden_collect_paltaeria_gem"
+    ],
+    [
+      "has_midgame_grow_azurite_in_crystallarieum"
+    ]
+  ]
+}

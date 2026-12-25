@@ -1,0 +1,29 @@
+{
+  "parent": "spectrum:enter_conservatory_remnant",
+  "criteria": {
+    "yeet": {
+      "conditions": {
+        "check_passed": false
+      },
+      "trigger": "spectrum:preservation_check"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fail_to_glitch_into_conservatory_remnant.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:dead_bush"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fail_to_glitch_into_conservatory_remnant.title"
+    }
+  },
+  "requirements": [
+    [
+      "yeet"
+    ]
+  ]
+}

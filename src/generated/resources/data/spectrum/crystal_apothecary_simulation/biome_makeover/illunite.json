@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomemakeover"
+    }
+  ],
+  "budding_block": "biomemakeover:budding_illunite",
+  "compensated_loot": {
+    "count": 4,
+    "id": "biomemakeover:illunite_shard"
+  },
+  "valid_neighbor_blocks": [
+    "biomemakeover:small_illunite_bud",
+    "biomemakeover:medium_illunite_bud",
+    "biomemakeover:large_illunite_bud",
+    "biomemakeover:illunite_cluster",
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:water"
+  ]
+}

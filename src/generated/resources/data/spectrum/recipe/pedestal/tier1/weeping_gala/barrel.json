@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "weeping_gala_deco",
+  "key": {
+    "P": {
+      "item": "spectrum:weeping_gala_planks"
+    },
+    "S": {
+      "item": "spectrum:weeping_gala_slab"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "P P",
+    "PSP"
+  ],
+  "required_advancement": "spectrum:hidden/collect_weeping_gala",
+  "result": {
+    "count": 1,
+    "id": "spectrum:weeping_gala_barrel"
+  },
+  "time": 80
+}

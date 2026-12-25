@@ -1,0 +1,36 @@
+{
+  "parent": "spectrum:midgame/collect_stratine",
+  "criteria": {
+    "code_triggered": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.replace_block_with_itself.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:constructors_staff"
+    },
+    "title": {
+      "translate": "advancements.spectrum.replace_block_with_itself.title"
+    }
+  },
+  "requirements": [
+    [
+      "code_triggered"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

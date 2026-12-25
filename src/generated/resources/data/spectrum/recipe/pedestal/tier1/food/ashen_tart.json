@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "B": {
+      "item": "minecraft:sweet_berries"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    }
+  },
+  "pattern": [
+    "JBJ",
+    "EME",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/tarts",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ashen_tart"
+  },
+  "time": 160
+}

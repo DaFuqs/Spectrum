@@ -1,0 +1,47 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "placed_incandescent_amalgam": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:incandescent_amalgam"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.place_incandescent_amalgam.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:incandescent_amalgam"
+    },
+    "title": {
+      "translate": "advancements.spectrum.place_incandescent_amalgam.title"
+    }
+  },
+  "requirements": [
+    [
+      "placed_incandescent_amalgam"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

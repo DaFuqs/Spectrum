@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:deepslate_tiles"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 1,
+    "id": "minecraft:cracked_deepslate_tiles"
+  },
+  "soundEventIdentifier": "minecraft:block.deepslate.break"
+}

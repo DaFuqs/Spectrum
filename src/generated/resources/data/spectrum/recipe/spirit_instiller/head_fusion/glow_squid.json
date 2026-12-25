@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "spectrum:squid_head"
+  },
+  "ingredient2": {
+    "count": 4,
+    "item": "spectrum:shimmerstone_gem"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/basic_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glow_squid_head"
+  },
+  "time": 800
+}

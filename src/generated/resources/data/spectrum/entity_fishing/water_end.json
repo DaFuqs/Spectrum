@@ -1,0 +1,27 @@
+{
+  "chance": 0.02,
+  "dimension": "minecraft:the_end",
+  "entities": [
+    {
+      "entity_type": "minecraft:cod",
+      "weight": 10
+    },
+    {
+      "entity_type": "minecraft:salmon",
+      "weight": 10
+    },
+    {
+      "entity_type": "minecraft:pufferfish"
+    },
+    {
+      "entity_type": "minecraft:shulker"
+    },
+    {
+      "entity_type": "minecraft:enderman"
+    }
+  ],
+  "fluids": [
+    "minecraft:water",
+    "minecraft:flowing_water"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    },
+    "P": {
+      "item": "minecraft:apple"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "Y": {
+      "item": "spectrum:myceylon"
+    }
+  },
+  "pattern": [
+    "YPY",
+    "SMS",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/myceylon_pastries",
+  "result": {
+    "count": 1,
+    "id": "spectrum:myceylon_apple_pie"
+  },
+  "time": 120
+}

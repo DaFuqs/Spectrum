@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_lategame_collect_moonstone_core": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_grow_malachite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/grow_malachite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_collect_moonstone_core"
+    ],
+    [
+      "has_lategame_grow_malachite_in_crystallarieum"
+    ],
+    [
+      "has_unlocks_blocks_crystallarieum"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

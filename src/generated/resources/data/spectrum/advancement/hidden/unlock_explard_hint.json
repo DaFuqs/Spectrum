@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_hidden_status_effects_somnolence": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/somnolence"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_remember_kindling": {
+      "conditions": {
+        "advancement_identifier": "spectrum:remember_kindling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_remember_kindling"
+    ],
+    [
+      "has_hidden_status_effects_somnolence"
+    ]
+  ]
+}

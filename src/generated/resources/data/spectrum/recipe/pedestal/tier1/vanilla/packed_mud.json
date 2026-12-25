@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "experience": 0.1,
+  "ingredients": [
+    {
+      "item": "minecraft:mud"
+    },
+    {
+      "item": "spectrum:amaranth_bushel"
+    }
+  ],
+  "required_advancement": "spectrum:collect_amaranth_bushel",
+  "result": {
+    "count": 1,
+    "id": "minecraft:packed_mud"
+  },
+  "time": 40
+}

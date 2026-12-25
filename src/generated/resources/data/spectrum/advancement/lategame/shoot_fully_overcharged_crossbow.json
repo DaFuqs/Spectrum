@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:lategame/create_glass_crest_tool",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/create_glass_crest_tool"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "shot_fully_overcharged_crossbow": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.shoot_fully_overcharged_crossbow.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:glass_crest_crossbow"
+    },
+    "title": {
+      "translate": "advancements.spectrum.shoot_fully_overcharged_crossbow.title"
+    }
+  },
+  "requirements": [
+    [
+      "shot_fully_overcharged_crossbow"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

@@ -84,7 +84,7 @@ public class EntityFishingDataLoader extends SimpleJsonResourceReloadListener {
 			
 			if (r.isSuccess()) {
 				EntityFishingEntry entry = r.getOrThrow().getFirst();
-				if (entry.dimension.isPresent()) {
+				if (entry.dimension().isPresent()) {
 					ENTITY_FISHING_ENTRIES_WITH_DIMENSION.add(entry);
 				} else {
 					ENTITY_FISHING_ENTRIES.add(entry);
@@ -102,7 +102,7 @@ public class EntityFishingDataLoader extends SimpleJsonResourceReloadListener {
 		// we test entries with a dimension set first
 		// to make sure those are selected over the more generic "just the fluid" ones
 		for (EntityFishingEntry entry : ENTITY_FISHING_ENTRIES_WITH_DIMENSION) {
-			if (!entry.dimension.get().equals(world.dimension())) {
+			if (entry.dimension().filter(world.dimension()::equals).isEmpty()) {
 				continue;
 			}
 			if (entry.matchesFluid(fluid)) {

@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/colored_lamp_on",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "inner": "spectrum:block/blue_lamp_on",
+    "outer": "spectrum:block/blue_lamp_outer"
+  }
+}

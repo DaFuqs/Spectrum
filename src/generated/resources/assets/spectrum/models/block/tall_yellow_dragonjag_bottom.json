@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:templates/double_cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "spectrum:block/tall_yellow_dragonjag_bottom"
+  }
+}

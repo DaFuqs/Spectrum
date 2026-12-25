@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_mermaids_gem"
+    ]
+  ]
+}

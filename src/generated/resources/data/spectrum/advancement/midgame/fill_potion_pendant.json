@@ -1,0 +1,61 @@
+{
+  "parent": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent",
+  "criteria": {
+    "filled_potion_pendant": {
+      "conditions": {
+        "effect_count": {
+          "min": 1
+        },
+        "item": {
+          "items": "#spectrum:potion_pendants"
+        },
+        "reagent": {
+          "items": "#spectrum:potion_pendants"
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fill_potion_pendant.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:potion_contents": {
+          "custom_color": 14981690,
+          "custom_effects": [
+            {
+              "duration": 3600,
+              "id": "minecraft:absorption",
+              "neoforge:cures": [
+                "milk",
+                "protected_by_totem"
+              ],
+              "show_icon": true
+            }
+          ]
+        }
+      },
+      "count": 1,
+      "id": "spectrum:lesser_potion_pendant"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fill_potion_pendant.title"
+    }
+  },
+  "requirements": [
+    [
+      "filled_potion_pendant"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.3,
+  "ingredient": {
+    "tag": "minecraft:logs_that_burn"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:charcoal"
+    }
+  ],
+  "time": 100
+}

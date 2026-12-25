@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:lategame/collect_bismuth_crystal",
+  "criteria": {
+    "fully_grown_bismuth": {
+      "conditions": {
+        "grown_block": {
+          "blocks": "spectrum:bismuth_cluster"
+        }
+      },
+      "trigger": "spectrum:crystallarieum_growing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.grow_bismuth_in_crystallarieum.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:crystallarieum"
+    },
+    "title": {
+      "translate": "advancements.spectrum.grow_bismuth_in_crystallarieum.title"
+    }
+  },
+  "requirements": [
+    [
+      "fully_grown_bismuth"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,7 +1,7 @@
 {
-	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "format_version": "1.21.11",
+		"parent": "minecraft:block/block",
 	"textures": {
 		"0": "spectrum:block/clover",
 		"particle": "spectrum:block/clover"

@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "unlocked_fanciful_belt": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_belt"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_fanciful_bismuth_ring": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_bismuth_ring"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_fanciful_circlet": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_circlet"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_fanciful_gloves": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_gloves"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_fanciful_pendant": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_pendant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_fanciful_tuff_ring": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/fanciful_tuff_ring"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_fanciful_tuff_ring",
+      "unlocked_fanciful_circlet",
+      "unlocked_fanciful_belt",
+      "unlocked_fanciful_pendant",
+      "unlocked_fanciful_gloves",
+      "unlocked_fanciful_bismuth_ring"
+    ]
+  ]
+}

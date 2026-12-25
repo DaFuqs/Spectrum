@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "toughness": {
+      "conditions": {
+        "effects": {
+          "spectrum:toughness": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "toughness"
+    ]
+  ]
+}

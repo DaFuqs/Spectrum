@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "ae2"
+    }
+  ],
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:pure_fluix_block"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "result": {
+    "count": 9,
+    "id": "spectrum:pure_fluix"
+  }
+}

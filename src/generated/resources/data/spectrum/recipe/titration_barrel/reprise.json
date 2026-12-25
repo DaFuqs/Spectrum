@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "fermentation_speed_mod": 0.5
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:frostbite_essence"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "required_advancement": "spectrum:unlocks/food/reprise",
+  "result": {
+    "count": 4,
+    "id": "spectrum:reprise"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

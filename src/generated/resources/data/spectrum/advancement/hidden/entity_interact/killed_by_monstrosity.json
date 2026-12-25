@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "killed_by_monstrosity": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spectrum:monstrosity"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:entity_killed_player"
+    }
+  },
+  "requirements": [
+    [
+      "killed_by_monstrosity"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

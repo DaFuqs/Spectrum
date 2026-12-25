@@ -1,0 +1,9 @@
+{
+  "parent": "spectrum:templates/upgrade",
+  "textures": {
+    "base": "spectrum:block/upgrade_base",
+    "inner": "spectrum:block/upgrade_speed_inner",
+    "outer": "spectrum:block/upgrade_speed_outer",
+    "particle": "spectrum:block/upgrade_speed_inner"
+  }
+}

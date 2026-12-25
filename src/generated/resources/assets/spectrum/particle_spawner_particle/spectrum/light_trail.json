@@ -1,0 +1,5 @@
+{
+  "gui_texture": "spectrum:light_trail_0",
+  "particle_type": "spectrum:light_trail",
+  "unlock_identifier": "spectrum:unlocks/items/glass_ampoules"
+}

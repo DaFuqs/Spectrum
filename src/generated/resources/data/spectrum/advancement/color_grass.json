@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:collect_pigment",
+  "criteria": {
+    "colored_grass": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#spectrum:colored_grass_blocks"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_colored"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.color_grass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:green_grass_block"
+    },
+    "title": {
+      "translate": "advancements.spectrum.color_grass.title"
+    }
+  },
+  "requirements": [
+    [
+      "colored_grass"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

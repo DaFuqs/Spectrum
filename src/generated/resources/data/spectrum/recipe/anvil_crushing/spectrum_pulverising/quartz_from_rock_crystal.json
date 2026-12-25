@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.2,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "spectrum:rock_crystal"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 7,
+    "id": "minecraft:quartz"
+  },
+  "soundEventIdentifier": "minecraft:block.glass.break"
+}

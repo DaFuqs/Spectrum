@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "group": "resplendent_decorations",
+  "key": {
+    "F": {
+      "item": "spectrum:resplendent_feather"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FFF"
+  ],
+  "required_advancement": "spectrum:pluck_resplendent_feather",
+  "result": {
+    "count": 1,
+    "id": "spectrum:resplendent_cushion"
+  },
+  "time": 40
+}

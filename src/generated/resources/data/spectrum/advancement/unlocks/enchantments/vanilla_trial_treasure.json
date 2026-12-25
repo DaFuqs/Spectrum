@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_unlocks_enchantments_vanilla_treasure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_treasure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_enchantments_vanilla_trial": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/enchantments/vanilla_trial"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_enchantments_vanilla_trial"
+    ],
+    [
+      "has_unlocks_enchantments_vanilla_treasure"
+    ]
+  ]
+}

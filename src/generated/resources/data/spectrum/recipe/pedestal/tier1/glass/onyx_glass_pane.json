@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "spectrum:onyx_glass"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 16,
+    "id": "spectrum:onyx_glass_pane"
+  },
+  "tier": "advanced",
+  "time": 20
+}

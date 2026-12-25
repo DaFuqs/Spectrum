@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "used_tip": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "used_tip"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_hidden_collect_pigment_green": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/green"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_hidden_collect_pigment_green"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "key": {
+    "G": {
+      "item": "spectrum:hummingstone_glass"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:lategame/collect_hummingstone",
+  "result": {
+    "count": 16,
+    "id": "spectrum:hummingstone_glass_pane"
+  },
+  "time": 20
+}

@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_brewers_handbook": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:brewers_handbook"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_brewers_handbook"
+    ]
+  ]
+}

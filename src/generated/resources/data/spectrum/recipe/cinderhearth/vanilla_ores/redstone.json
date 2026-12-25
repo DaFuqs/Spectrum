@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "tag": "minecraft:redstone_ores"
+  },
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.5,
+      "count": 1,
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.1,
+      "count": 1,
+      "id": "minecraft:glowstone_dust"
+    }
+  ],
+  "time": 100
+}

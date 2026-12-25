@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "item": "spectrum:onyx_block"
+  },
+  "experience": 4.0,
+  "ingredient1": {
+    "item": "spectrum:midnight_aberration"
+  },
+  "ingredient2": {
+    "item": "spectrum:moonstruck_nectar"
+  },
+  "required_advancement": "spectrum:unlocks/blocks/budding_onyx",
+  "result": {
+    "count": 1,
+    "id": "spectrum:budding_onyx"
+  },
+  "time": 800
+}

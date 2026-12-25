@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_bismuth_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_enchanting_structure"
+    ],
+    [
+      "has_collect_mermaids_gem"
+    ],
+    [
+      "has_lategame_collect_bismuth_crystal"
+    ]
+  ]
+}

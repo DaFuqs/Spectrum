@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4
+  },
+  "experience": 0.3,
+  "group": "onyx_lights",
+  "key": {
+    "B": {
+      "item": "spectrum:onyx_block"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "T": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BSB",
+    "TTT"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_lights/onyx",
+  "result": {
+    "count": 4,
+    "id": "spectrum:onyx_calcite_light"
+  },
+  "tier": "advanced",
+  "time": 40
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/enter_liquid_crystal",
+  "criteria": {
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:enchanter"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_enchanting_structure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:enchanter"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_enchanting_structure.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

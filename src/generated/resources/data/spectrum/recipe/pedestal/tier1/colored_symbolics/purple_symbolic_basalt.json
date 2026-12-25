@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 3,
+    "spectrum:yellow": 1
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:purple_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/purple",
+  "result": {
+    "count": 4,
+    "id": "spectrum:purple_symbolic_basalt"
+  },
+  "time": 40
+}

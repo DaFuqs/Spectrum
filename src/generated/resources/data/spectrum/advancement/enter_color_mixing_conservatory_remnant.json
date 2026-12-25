@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:enter_conservatory_remnant",
+  "criteria": {
+    "color_mixing_vibe_check_passed": {
+      "conditions": {
+        "check_name": "enter_color_mixing_puzzle_structure",
+        "check_passed": true
+      },
+      "trigger": "spectrum:preservation_check"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enter_color_mixing_conservatory_remnant.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:powder_chiseled_preservation_stone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enter_color_mixing_conservatory_remnant.title"
+    }
+  },
+  "requirements": [
+    [
+      "color_mixing_vibe_check_passed"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

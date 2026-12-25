@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:white": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "C": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "G": {
+      "item": "spectrum:paltaeria_gem"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "P": {
+      "item": "spectrum:paltaeria_fragments"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "MPM",
+    "MPM"
+  ],
+  "required_advancement": "spectrum:hidden/collect_paltaeria_gem",
+  "result": {
+    "count": 1,
+    "id": "minecraft:elytra"
+  },
+  "tier": "complex",
+  "time": 1200
+}

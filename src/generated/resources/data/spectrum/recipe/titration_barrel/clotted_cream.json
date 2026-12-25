@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "minecraft:milk"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:sugar"
+    }
+  ],
+  "min_fermentation_time_hours": 1,
+  "result": {
+    "count": 4,
+    "id": "spectrum:clotted_cream"
+  }
+}

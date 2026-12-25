@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 15853164,
+  "group": "deserts",
+  "ingredient1": {
+    "item": "spectrum:sawblade_holly_berry"
+  },
+  "ingredient2": {
+    "tag": "c:drinks/honey"
+  },
+  "ingredient3": {
+    "tag": "c:drinks/milk"
+  },
+  "required_advancement": "spectrum:hidden/collect_cookbooks/brewers_handbook",
+  "result": {
+    "components": {
+      "spectrum:with_milk": {}
+    },
+    "count": 1,
+    "id": "spectrum:golden_bristle_tea"
+  },
+  "reveal_secret_advancement": "spectrum:midgame/drink_tea_with_milk"
+}

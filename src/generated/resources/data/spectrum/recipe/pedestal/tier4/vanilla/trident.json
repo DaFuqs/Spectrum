@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:white": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "P": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " PP",
+    " MP",
+    "S  "
+  ],
+  "required_advancement": "spectrum:lategame/build_complex_pedestal_structure",
+  "result": {
+    "count": 1,
+    "id": "minecraft:trident"
+  },
+  "tier": "complex",
+  "time": 1200
+}

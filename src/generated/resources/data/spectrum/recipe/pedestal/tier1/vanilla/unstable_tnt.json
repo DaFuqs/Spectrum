@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    }
+  },
+  "pattern": [
+    "QSQ",
+    "SQS",
+    "QSQ"
+  ],
+  "required_advancement": "spectrum:collect_quitoxic_reeds",
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "unstable": "true"
+      },
+      "minecraft:lore": [
+        "\"unstable\""
+      ]
+    },
+    "count": 2,
+    "id": "minecraft:tnt"
+  },
+  "time": 80
+}

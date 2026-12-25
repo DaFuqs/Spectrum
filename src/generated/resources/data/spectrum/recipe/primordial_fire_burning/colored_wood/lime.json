@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:lime_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/lime",
+  "result": {
+    "count": 3,
+    "id": "spectrum:lime_pigment"
+  }
+}

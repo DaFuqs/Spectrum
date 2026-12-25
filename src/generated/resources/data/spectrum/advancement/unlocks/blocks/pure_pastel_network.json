@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_midgame_grow_azurite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/grow_azurite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_grow_azurite_in_crystallarieum"
+    ]
+  ]
+}

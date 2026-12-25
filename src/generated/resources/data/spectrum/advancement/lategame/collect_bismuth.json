@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:lategame/collect_dd_resources",
+  "criteria": {
+    "collected_small_bismuth_bud": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:bismuth_flake",
+              "spectrum:small_bismuth_bud",
+              "spectrum:large_bismuth_bud",
+              "spectrum:bismuth_cluster",
+              "spectrum:bismuth_crystal"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_bismuth.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:small_bismuth_bud"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_bismuth.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_small_bismuth_bud"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_tuff_ring"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:four_leaf_clover"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:pink_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/heartsingers_reward",
+  "result": {
+    "count": 1,
+    "id": "spectrum:heartsingers_reward"
+  },
+  "time": 600
+}

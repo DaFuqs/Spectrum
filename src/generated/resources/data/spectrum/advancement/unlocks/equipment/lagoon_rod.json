@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_topaz": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_place_pedestal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:place_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_place_pedestal"
+    ],
+    [
+      "has_hidden_collect_shards_topaz"
+    ],
+    [
+      "has_collect_mermaids_gem"
+    ]
+  ]
+}

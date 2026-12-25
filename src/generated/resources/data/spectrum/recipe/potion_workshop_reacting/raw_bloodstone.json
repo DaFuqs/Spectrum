@@ -1,0 +1,12 @@
+{
+  "type": "spectrum:potion_workshop_reacting",
+  "item": "spectrum:raw_bloodstone",
+  "modifiers": [
+    {
+      "additional_drink_duration_ticks": 54,
+      "flat_yield_bonus": -2.0,
+      "potency_multiplier": 2.0
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/reagents/raw_bloodstone"
+}

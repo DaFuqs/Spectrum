@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_midnight_chip",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bottle_of_ruin"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_midnight_chip"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_bottle_of_ruin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bottle_of_ruin"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_bottle_of_ruin.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

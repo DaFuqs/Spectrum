@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:lategame/collect_paltaeria",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gravity": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.carry_too_many_low_gravity_blocks.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:paltaeria_floatblock"
+    },
+    "title": {
+      "translate": "advancements.spectrum.carry_too_many_low_gravity_blocks.title"
+    }
+  },
+  "requirements": [
+    [
+      "gravity"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

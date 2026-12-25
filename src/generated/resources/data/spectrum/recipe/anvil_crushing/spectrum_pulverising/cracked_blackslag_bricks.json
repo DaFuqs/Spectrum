@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 0.0,
+  "group": "block_cracking",
+  "ingredient": {
+    "item": "spectrum:blackslag_bricks"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 1,
+    "id": "spectrum:cracked_blackslag_bricks"
+  },
+  "soundEventIdentifier": "minecraft:block.deepslate.break"
+}

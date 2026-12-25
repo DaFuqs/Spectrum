@@ -1,0 +1,22 @@
+{
+  "parent": "spectrum:templates_item/handheld_oversized",
+  "overrides": [
+    {
+      "model": "spectrum:item/malachite_bident_oversized",
+      "predicate": {
+        "minecraft:bident_throwing": 0.0,
+        "minecraft:oversized": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_bident_oversized_throwing",
+      "predicate": {
+        "minecraft:bident_throwing": 0.5,
+        "minecraft:oversized": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/malachite_bident"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "spectrum:jadeite_lotus_flower"
+  },
+  "color": 9753087,
+  "group": "deserts",
+  "ingredient1": {
+    "item": "spectrum:aloe_leaf"
+  },
+  "ingredient2": {
+    "count": 2,
+    "item": "spectrum:frostbite_essence"
+  },
+  "ingredient3": {
+    "item": "spectrum:nightdew_sprout"
+  },
+  "required_advancement": "spectrum:hidden/collect_cookbooks/brewers_handbook",
+  "result": {
+    "count": 1,
+    "id": "spectrum:sedatives"
+  },
+  "use_up_base_ingredient": false
+}

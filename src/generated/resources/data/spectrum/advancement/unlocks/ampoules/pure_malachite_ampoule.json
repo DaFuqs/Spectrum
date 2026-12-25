@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_lategame_collect_malachite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_malachite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_grow_malachite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/grow_malachite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_ampoules_raw_malachite_ampoule": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/ampoules/raw_malachite_ampoule"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_ampoules_raw_malachite_ampoule"
+    ],
+    [
+      "has_lategame_collect_malachite"
+    ],
+    [
+      "has_lategame_grow_malachite_in_crystallarieum"
+    ]
+  ]
+}

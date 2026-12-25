@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4,
+    "spectrum:cyan": 8,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "M": {
+      "item": "spectrum:midnight_solution_bucket"
+    },
+    "P": {
+      "item": "spectrum:polished_calcite"
+    },
+    "X": {
+      "item": "spectrum:midnight_chip"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "PMP",
+    "PBP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/vantaclast",
+  "result": {
+    "count": 1,
+    "id": "spectrum:vantaclast"
+  },
+  "tier": "advanced",
+  "time": 600
+}

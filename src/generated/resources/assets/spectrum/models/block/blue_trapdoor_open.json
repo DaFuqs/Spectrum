@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:improved_vanilla/colored_trapdoor_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "spectrum:block/blue_trapdoor"
+  }
+}

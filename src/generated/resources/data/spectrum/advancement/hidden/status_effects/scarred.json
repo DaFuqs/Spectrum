@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "scarred": {
+      "conditions": {
+        "effects": {
+          "spectrum:scarred": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "scarred"
+    ]
+  ]
+}

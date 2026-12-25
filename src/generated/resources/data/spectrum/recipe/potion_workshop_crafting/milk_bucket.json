@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:bucket"
+  },
+  "color": 16774110,
+  "ingredient1": {
+    "item": "spectrum:milky_resin"
+  },
+  "required_advancement": "spectrum:hidden/collect_milky_resin",
+  "result": {
+    "count": 1,
+    "id": "minecraft:milk_bucket"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has___wip": {
+      "conditions": {
+        "advancement_identifier": "spectrum:__wip"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has___wip"
+    ]
+  ]
+}

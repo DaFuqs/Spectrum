@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_bismuth_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:bismuth_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/bismuth/bismuth_bricks_from_bismuth_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_bismuth_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/bismuth/bismuth_bricks_from_bismuth_block"
+    ]
+  }
+}

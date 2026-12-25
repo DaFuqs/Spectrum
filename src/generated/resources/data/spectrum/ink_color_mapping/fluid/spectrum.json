@@ -1,0 +1,14 @@
+{
+  "spectrum:black": [
+    "spectrum:midnight_solution",
+    "spectrum:flowing_midnight_solution"
+  ],
+  "spectrum:orange": [
+    "spectrum:dragonrot",
+    "spectrum:flowing_dragonrot"
+  ],
+  "spectrum:pink": [
+    "spectrum:liquid_crystal",
+    "spectrum:flowing_liquid_crystal"
+  ]
+}

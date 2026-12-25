@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "spectrum:ink_converting",
+  "amount": 25,
+  "ingredient": {
+    "item": "botania:pink_mystical_petal"
+  },
+  "ink_color": "spectrum:pink",
+  "required_advancement": "spectrum:hidden/collect_pigment/pink"
+}

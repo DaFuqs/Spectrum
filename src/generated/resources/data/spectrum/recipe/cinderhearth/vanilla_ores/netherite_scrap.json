@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "item": "minecraft:ancient_debris"
+  },
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:netherite_scrap"
+    },
+    {
+      "chance": 0.5,
+      "count": 1,
+      "id": "minecraft:netherite_scrap"
+    }
+  ],
+  "time": 100
+}

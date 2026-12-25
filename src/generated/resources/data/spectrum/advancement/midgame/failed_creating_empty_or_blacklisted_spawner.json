@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:midgame/build_spirit_instiller_structure",
+  "criteria": {
+    "failed_creating_empty_or_blacklisted_spawner": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.failed_creating_empty_or_blacklisted_spawner.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancements.spectrum.failed_creating_empty_or_blacklisted_spawner.title"
+    }
+  },
+  "requirements": [
+    [
+      "failed_creating_empty_or_blacklisted_spawner"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

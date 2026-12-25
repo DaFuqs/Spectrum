@@ -1,0 +1,5 @@
+{
+  "gui_texture": "minecraft:sculk_soul_6",
+  "particle_type": "minecraft:sculk_soul",
+  "unlock_identifier": "spectrum:hidden/collect_vanilla/echo_shard"
+}

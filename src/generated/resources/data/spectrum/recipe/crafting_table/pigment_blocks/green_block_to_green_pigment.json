@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:gated_crafting_shapeless",
+  "group": "pigment_compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:green_block"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_pigment/green",
+  "result": {
+    "count": 9,
+    "id": "spectrum:green_pigment"
+  }
+}

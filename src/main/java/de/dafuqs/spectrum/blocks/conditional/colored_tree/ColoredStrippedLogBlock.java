@@ -62,7 +62,7 @@ public class ColoredStrippedLogBlock extends FlammableRotatedPillarBlock impleme
 		return this.color;
 	}
 	
-	public static @Nullable ColoredStrippedLogBlock byColor(InkColor color) {
+	public static ColoredStrippedLogBlock byColor(InkColor color) {
 		return LOGS.get(color);
 	}
 	

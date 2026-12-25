@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:place_pedestal",
+  "criteria": {
+    "craft": {
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:place_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_using_pedestal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:paintbrush"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_using_pedestal.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/build_cinderhearth_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_cinderhearth_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "smelted_in_cinderhearth_with_yield_upgrades": {
+      "conditions": {
+        "yield_multiplier": {
+          "min": 1
+        }
+      },
+      "trigger": "spectrum:cinderhearth_smelting"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.smelt_in_cinderhearth_with_yield_upgrades.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.spectrum.smelt_in_cinderhearth_with_yield_upgrades.title"
+    }
+  },
+  "requirements": [
+    [
+      "smelted_in_cinderhearth_with_yield_upgrades"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

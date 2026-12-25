@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 3.0,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:melon"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 8,
+    "id": "minecraft:melon_seeds"
+  },
+  "soundEventIdentifier": "minecraft:block.wood.break"
+}

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "collected_moonstone_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_previous_upgrade": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:upgrade_experience"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_previous_upgrade"
+    ],
+    [
+      "collected_moonstone_shard"
+    ]
+  ]
+}

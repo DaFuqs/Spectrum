@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:templates/particle_spawner",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "top": "spectrum:block/particle_spawner_top"
+  }
+}

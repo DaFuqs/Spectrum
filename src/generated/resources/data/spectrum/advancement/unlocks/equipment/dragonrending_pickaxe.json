@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_break_cracked_dragonbone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_pluck_resplendent_feather": {
+      "conditions": {
+        "advancement_identifier": "spectrum:pluck_resplendent_feather"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_break_cracked_dragonbone"
+    ],
+    [
+      "has_pluck_resplendent_feather"
+    ]
+  ]
+}

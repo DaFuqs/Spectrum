@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:midgame/drink_jade_wine",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_chrysocolla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:chrysocolla"
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_chrysocolla.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:chrysocolla"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_chrysocolla.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_chrysocolla"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

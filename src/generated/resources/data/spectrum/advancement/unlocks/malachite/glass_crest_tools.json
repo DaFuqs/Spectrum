@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_hidden_collect_pigment_white": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/white"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_moonstone_core": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_malachite_malachite_tools": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/malachite/malachite_tools"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_malachite_malachite_tools"
+    ],
+    [
+      "has_lategame_collect_moonstone_core"
+    ],
+    [
+      "has_hidden_collect_pigment_white"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

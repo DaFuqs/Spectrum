@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "spectrum:item/paintbrush_tinted",
+      "predicate": {
+        "minecraft:has_ink_color": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/paintbrush"
+  }
+}

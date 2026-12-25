@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "fatal_slumber": {
+      "conditions": {
+        "effects": {
+          "spectrum:fatal_slumber": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "fatal_slumber"
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "bone_ash_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_bone_ash"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WWW"
+  ],
+  "required_advancement": "spectrum:break_cracked_dragonbone",
+  "result": {
+    "count": 6,
+    "id": "spectrum:polished_bone_ash_wall"
+  }
+}

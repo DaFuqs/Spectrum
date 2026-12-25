@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "another_roll": {
+      "conditions": {
+        "effects": {
+          "spectrum:effect_prolonging": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "another_roll"
+    ]
+  ]
+}

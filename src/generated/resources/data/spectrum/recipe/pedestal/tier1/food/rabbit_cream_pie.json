@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.2,
+  "key": {
+    "C": {
+      "item": "spectrum:clotted_cream"
+    },
+    "E": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "M": {
+      "item": "spectrum:jade_wine"
+    },
+    "S": {
+      "item": "spectrum:myceylon"
+    },
+    "X": {
+      "item": "spectrum:jadeite_petals"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "CMC",
+    "EEE"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2",
+  "result": {
+    "count": 2,
+    "id": "spectrum:rabbit_cream_pie"
+  },
+  "time": 80
+}

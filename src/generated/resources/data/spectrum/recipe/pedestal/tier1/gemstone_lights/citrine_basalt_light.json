@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 4
+  },
+  "experience": 0.3,
+  "group": "citrine_lights",
+  "key": {
+    "B": {
+      "item": "spectrum:citrine_block"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "T": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BSB",
+    "TTT"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_lights/citrine",
+  "result": {
+    "count": 4,
+    "id": "spectrum:citrine_basalt_light"
+  },
+  "time": 40
+}

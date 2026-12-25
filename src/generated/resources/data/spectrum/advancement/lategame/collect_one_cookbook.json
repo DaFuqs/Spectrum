@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:lategame/find_forgotten_city",
+  "criteria": {
+    "collect_one_cookbook": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:cookbooks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_one_cookbook.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:brewers_handbook"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_one_cookbook.title"
+    }
+  },
+  "requirements": [
+    [
+      "collect_one_cookbook"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

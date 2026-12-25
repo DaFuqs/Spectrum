@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "collected_blackslag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:blackslags"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_blackslag"
+    ]
+  ]
+}

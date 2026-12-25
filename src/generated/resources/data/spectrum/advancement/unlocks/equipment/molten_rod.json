@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "collected_blaze_rod": {
+      "conditions": {
+        "advancement_identifier": "minecraft:nether/obtain_blaze_rod"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_orange_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/orange"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_orange_pigment"
+    ],
+    [
+      "collected_blaze_rod"
+    ]
+  ]
+}

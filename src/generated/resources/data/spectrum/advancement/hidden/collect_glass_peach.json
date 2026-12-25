@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "has_glass_peach": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:glass_peach"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "reached_lategame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "reached_lategame"
+    ],
+    [
+      "has_glass_peach"
+    ]
+  ]
+}

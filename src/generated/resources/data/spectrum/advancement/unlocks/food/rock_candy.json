@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_midgame_enter_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_enter_liquid_crystal"
+    ]
+  ]
+}

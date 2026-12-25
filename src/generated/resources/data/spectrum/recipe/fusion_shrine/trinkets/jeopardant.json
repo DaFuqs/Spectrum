@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_tuff_ring"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    },
+    {
+      "count": 6,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:red_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/jeopardant",
+  "result": {
+    "count": 1,
+    "id": "spectrum:jeopardant"
+  },
+  "time": 600
+}

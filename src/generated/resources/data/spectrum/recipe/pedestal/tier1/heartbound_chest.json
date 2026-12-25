@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "WGW",
+    "WWW"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/heartbound_chest",
+  "result": {
+    "count": 1,
+    "id": "spectrum:heartbound_chest"
+  },
+  "time": 120
+}

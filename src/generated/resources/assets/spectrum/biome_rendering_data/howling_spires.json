@@ -1,0 +1,17 @@
+{
+  "biome": "spectrum:howling_spires",
+  "color_grading": {
+    "bloom": 0.425,
+    "rubedo": 0.0,
+    "saturation": 1.0,
+    "temperature": 60.0,
+    "threshold": 0.9
+  },
+  "environmental_data": {
+    "environmental_lighting_multiplier": 0.9,
+    "fog_brightness_multiplier": 1.0,
+    "fog_far_multiplier": 0.4,
+    "fog_near_multiplier": 0.2,
+    "ultradark": true
+  }
+}

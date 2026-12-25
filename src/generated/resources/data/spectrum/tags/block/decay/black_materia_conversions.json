@@ -1,0 +1,8 @@
+{
+  "remove": [
+    "spectrum:rotten_ground"
+  ],
+  "values": [
+    "#minecraft:mineable/shovel"
+  ]
+}

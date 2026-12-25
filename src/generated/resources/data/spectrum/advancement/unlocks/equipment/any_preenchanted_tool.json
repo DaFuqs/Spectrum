@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "unlocked_dragonrending_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/dragonrending_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_lucky_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/lucky_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_oblivion_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/oblivion_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_razor_falchion": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/razor_falchion"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_resonant_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/resonant_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_tender_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/tender_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_tender_pickaxe",
+      "unlocked_lucky_pickaxe",
+      "unlocked_razor_falchion",
+      "unlocked_oblivion_pickaxe",
+      "unlocked_resonant_pickaxe",
+      "unlocked_dragonrending_pickaxe"
+    ]
+  ]
+}

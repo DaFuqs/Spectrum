@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_stratine",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bottle_of_failing"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_bottle_of_failing.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bottle_of_failing"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_bottle_of_failing.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

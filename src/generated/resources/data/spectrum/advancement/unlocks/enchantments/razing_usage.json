@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "unlocked_dragonrending_pickaxe": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/equipment/dragonrending_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_razing_crafting": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/enchantments/razing_crafting"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_razing_crafting",
+      "unlocked_dragonrending_pickaxe"
+    ]
+  ]
+}

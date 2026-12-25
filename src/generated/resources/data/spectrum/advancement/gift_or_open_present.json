@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:collect_shimmerstone",
+  "criteria": {
+    "gifted_or_opened_present": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.gift_or_open_present.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:present"
+    },
+    "title": {
+      "translate": "advancements.spectrum.gift_or_open_present.title"
+    }
+  },
+  "requirements": [
+    [
+      "gifted_or_opened_present"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

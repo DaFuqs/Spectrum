@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "group": "gemstone_chimes",
+  "key": {
+    "G": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "S": {
+      "tag": "c:gems/citrine"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " Y ",
+    "SGS",
+    "PXP"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_chimes/citrine_chime",
+  "result": {
+    "count": 1,
+    "id": "spectrum:citrine_chime"
+  },
+  "tier": "advanced",
+  "time": 60
+}

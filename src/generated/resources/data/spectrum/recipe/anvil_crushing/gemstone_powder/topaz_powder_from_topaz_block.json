@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.4,
+  "experience": 0.2,
+  "group": "gemstone_crushing",
+  "ingredient": {
+    "item": "spectrum:topaz_block"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:hidden/collect_shards/topaz",
+  "result": {
+    "count": 1,
+    "id": "spectrum:topaz_powder"
+  },
+  "soundEventIdentifier": "spectrum:block.topaz_cluster.break"
+}

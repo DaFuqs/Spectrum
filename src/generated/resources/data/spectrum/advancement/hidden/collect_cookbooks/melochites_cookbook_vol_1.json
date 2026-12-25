@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_melochites_cookbook_vol_1": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:melochites_cookbook_vol_1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_melochites_cookbook_vol_1"
+    ]
+  ]
+}

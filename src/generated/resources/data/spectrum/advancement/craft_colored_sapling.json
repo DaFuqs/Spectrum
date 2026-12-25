@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:collect_vegetal",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "item": {
+          "items": "#spectrum:colored_saplings"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_colored_sapling.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:orange_sapling"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_colored_sapling.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

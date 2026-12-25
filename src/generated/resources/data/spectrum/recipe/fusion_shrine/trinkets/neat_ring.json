@@ -1,0 +1,43 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:lightning_on_shrine",
+      "spectrum:nothing",
+      "spectrum:explosions_and_lightning_around_shrine",
+      "spectrum:explosions_and_lightning_around_shrine",
+      "spectrum:explosions_and_lightning_around_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:ridiculously_squeaky_fart",
+    "start": "spectrum:play_glass_breaking_sound"
+  },
+  "experience": 8.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_bismuth_ring"
+    },
+    {
+      "count": 64,
+      "item": "spectrum:pure_gold_block"
+    },
+    {
+      "count": 64,
+      "item": "spectrum:moonstone_shard"
+    },
+    {
+      "item": "spectrum:resonant_lily"
+    }
+  ],
+  "play_crafting_finished_effects": false,
+  "required_advancement": "spectrum:unlocks/trinkets/neat_ring",
+  "result": {
+    "count": 1,
+    "id": "spectrum:neat_ring"
+  },
+  "time": 12000
+}

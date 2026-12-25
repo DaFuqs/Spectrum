@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 8
+  },
+  "experience": 8.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "F": {
+      "item": "spectrum:stratine_fragments"
+    },
+    "G": {
+      "item": "spectrum:stratine_gem"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CGC",
+    "BFB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/cinderhearth",
+  "result": {
+    "count": 1,
+    "id": "spectrum:cinderhearth"
+  },
+  "tier": "advanced",
+  "time": 600
+}

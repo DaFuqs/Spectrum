@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/collect_bismuth",
+  "criteria": {
+    "collected_bismuth_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:bismuth_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_bismuth_crystal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bismuth_crystal"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_bismuth_crystal.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_bismuth_crystal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

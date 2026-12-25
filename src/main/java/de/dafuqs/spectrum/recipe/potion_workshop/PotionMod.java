@@ -158,22 +158,22 @@ public record PotionMod(
 	}
 	
 	public static class Builder {
-		public int flatDurationBonusTicks = 0;
-		public float flatPotencyBonus = 0.0F;
-		public float durationMultiplier = 1.0F;
-		public float potencyMultiplier = 1.0F;
-		public float flatPotencyBonusPositiveEffects = 0.0F;
-		public float flatPotencyBonusNegativeEffects = 0.0F;
-		public int flatDurationBonusPositiveEffects = 0;
-		public int flatDurationBonusNegativeEffects = 0;
-		public float additionalRandomPositiveEffectCount = 0;
-		public float additionalRandomNegativeEffectCount = 0;
-		public float chanceToAddLastEffect = 0.0F;
-		public float lastEffectDurationMultiplier = 1.0F;
-		public float lastEffectPotencyMultiplier = 1.0F;
-		public float yield = 0;
-		public int additionalDrinkDurationTicks = 0;
-		public PotionFlags flags = new PotionFlags(
+		private int flatDurationBonusTicks = 0;
+		private float flatPotencyBonus = 0.0F;
+		private float durationMultiplier = 1.0F;
+		private float potencyMultiplier = 1.0F;
+		private float flatPotencyBonusPositiveEffects = 0.0F;
+		private float flatPotencyBonusNegativeEffects = 0.0F;
+		private int flatDurationBonusPositiveEffects = 0;
+		private int flatDurationBonusNegativeEffects = 0;
+		private float additionalRandomPositiveEffectCount = 0;
+		private float additionalRandomNegativeEffectCount = 0;
+		private float chanceToAddLastEffect = 0.0F;
+		private float lastEffectDurationMultiplier = 1.0F;
+		private float lastEffectPotencyMultiplier = 1.0F;
+		private float yield = 0;
+		private int additionalDrinkDurationTicks = 0;
+		private PotionFlags flags = new PotionFlags(
 				false, false, false, false, false, false,
 				false, false, false, List.of(), Optional.empty()
 		);
@@ -183,6 +183,170 @@ public record PotionMod(
 		
 		public Builder(PotionMod potionMod) {
 			combine(potionMod);
+		}
+
+		public Builder splashing() {
+			return enable(Flag.SPLASHING);
+		}
+
+		public Builder lingering() {
+			return enable(Flag.LINGERING);
+		}
+
+		public Builder noParticles() {
+			return enable(Flag.NO_PARTICLES);
+		}
+
+		public Builder unidentifiable() {
+			return enable(Flag.UNIDENTIFIABLE);
+		}
+
+		public Builder makeEffectsBeneficial() {
+			return enable(Flag.EFFECTS_BENEFICIAL);
+		}
+
+		public Builder makeEffectsHarmful() {
+			return enable(Flag.EFFECTS_HARMFUL);
+		}
+
+		public Builder potentDecreasingEffect() {
+			return enable(Flag.POTENT_DECREASING_EFFECT);
+		}
+
+		public Builder negateDecreasingDuration() {
+			return enable(Flag.NEGATE_DECREASING_DURATION);
+		}
+
+		public Builder randomColor() {
+			return enable(Flag.RANDOM_COLOR);
+		}
+
+		public Builder additionalEffect(Tuple<PotionRecipeEffect, Float> effect) {
+			List<Tuple<PotionRecipeEffect, Float>> additionalEffects = new ArrayList<>(this.flags.additionalEffects());
+			additionalEffects.add(effect);
+			this.flags = new PotionFlags(
+					this.flags.makeSplashing(), this.flags.makeLingering(), this.flags.noParticles(), this.flags.unidentifiable(),
+					this.flags.makeEffectsBeneficial(), this.flags.makeEffectsHarmful(), this.flags.potentDecreasingEffect(),
+					this.flags.negateDecreasingDuration(), this.flags.randomColor(), additionalEffects, this.flags.color()
+			);
+			return this;
+		}
+
+		public Builder color(int color) {
+			this.flags = new PotionFlags(
+					this.flags.makeSplashing(), this.flags.makeLingering(), this.flags.noParticles(), this.flags.unidentifiable(),
+					this.flags.makeEffectsBeneficial(), this.flags.makeEffectsHarmful(), this.flags.potentDecreasingEffect(),
+					this.flags.negateDecreasingDuration(), this.flags.randomColor(), this.flags.additionalEffects(), Optional.of(color)
+			);
+			return this;
+		}
+
+		private Builder enable(Flag flag) {
+			this.flags = new PotionFlags(
+					this.flags.makeSplashing() || flag == Flag.SPLASHING,
+					this.flags.makeLingering() || flag == Flag.LINGERING,
+					this.flags.noParticles() || flag == Flag.NO_PARTICLES,
+					this.flags.unidentifiable() || flag == Flag.UNIDENTIFIABLE,
+					this.flags.makeEffectsBeneficial() || flag == Flag.EFFECTS_BENEFICIAL,
+					this.flags.makeEffectsHarmful() || flag == Flag.EFFECTS_HARMFUL,
+					this.flags.potentDecreasingEffect() || flag == Flag.POTENT_DECREASING_EFFECT,
+					this.flags.negateDecreasingDuration() || flag == Flag.NEGATE_DECREASING_DURATION,
+					this.flags.randomColor() || flag == Flag.RANDOM_COLOR,
+					this.flags.additionalEffects(), this.flags.color()
+			);
+			return this;
+		}
+
+		private enum Flag {
+			SPLASHING,
+			LINGERING,
+			NO_PARTICLES,
+			UNIDENTIFIABLE,
+			EFFECTS_BENEFICIAL,
+			EFFECTS_HARMFUL,
+			POTENT_DECREASING_EFFECT,
+			NEGATE_DECREASING_DURATION,
+			RANDOM_COLOR
+		}
+
+		public Builder flatDurationBonusTicks(int flatDurationBonusTicks) {
+			this.flatDurationBonusTicks = flatDurationBonusTicks;
+			return this;
+		}
+
+		public Builder flatPotencyBonus(float flatPotencyBonus) {
+			this.flatPotencyBonus = flatPotencyBonus;
+			return this;
+		}
+
+		public Builder durationMultiplier(float durationMultiplier) {
+			this.durationMultiplier = durationMultiplier;
+			return this;
+		}
+
+		public Builder addDurationMultiplier(float amount) {
+			this.durationMultiplier += amount;
+			return this;
+		}
+
+		public Builder potencyMultiplier(float potencyMultiplier) {
+			this.potencyMultiplier = potencyMultiplier;
+			return this;
+		}
+
+		public Builder flatPotencyBonusPositiveEffects(float flatPotencyBonusPositiveEffects) {
+			this.flatPotencyBonusPositiveEffects = flatPotencyBonusPositiveEffects;
+			return this;
+		}
+
+		public Builder flatPotencyBonusNegativeEffects(float flatPotencyBonusNegativeEffects) {
+			this.flatPotencyBonusNegativeEffects = flatPotencyBonusNegativeEffects;
+			return this;
+		}
+
+		public Builder flatDurationBonusPositiveEffects(int flatDurationBonusPositiveEffects) {
+			this.flatDurationBonusPositiveEffects = flatDurationBonusPositiveEffects;
+			return this;
+		}
+
+		public Builder flatDurationBonusNegativeEffects(int flatDurationBonusNegativeEffects) {
+			this.flatDurationBonusNegativeEffects = flatDurationBonusNegativeEffects;
+			return this;
+		}
+
+		public Builder additionalRandomPositiveEffectCount(float additionalRandomPositiveEffectCount) {
+			this.additionalRandomPositiveEffectCount = additionalRandomPositiveEffectCount;
+			return this;
+		}
+
+		public Builder additionalRandomNegativeEffectCount(float additionalRandomNegativeEffectCount) {
+			this.additionalRandomNegativeEffectCount = additionalRandomNegativeEffectCount;
+			return this;
+		}
+
+		public Builder chanceToAddLastEffect(float chanceToAddLastEffect) {
+			this.chanceToAddLastEffect = chanceToAddLastEffect;
+			return this;
+		}
+
+		public Builder lastEffectDurationMultiplier(float lastEffectDurationMultiplier) {
+			this.lastEffectDurationMultiplier = lastEffectDurationMultiplier;
+			return this;
+		}
+
+		public Builder lastEffectPotencyMultiplier(float lastEffectPotencyMultiplier) {
+			this.lastEffectPotencyMultiplier = lastEffectPotencyMultiplier;
+			return this;
+		}
+
+		public Builder yield(float yield) {
+			this.yield = yield;
+			return this;
+		}
+
+		public Builder additionalDrinkDurationTicks(int additionalDrinkDurationTicks) {
+			this.additionalDrinkDurationTicks = additionalDrinkDurationTicks;
+			return this;
 		}
 		
 		public Builder combine(PotionMod potionMod) {
@@ -214,16 +378,6 @@ public record PotionMod(
 					Stream.concat(this.flags.additionalEffects.stream(), potionMod.flags.additionalEffects.stream()).toList(),
 					SpectrumColorHelper.blendColors(this.flags.color, potionMod.flags.color)
 			);
-			return this;
-		}
-		
-		public Builder potencyMultiplier(float potencyMultiplier) {
-			this.potencyMultiplier = potencyMultiplier;
-			return this;
-		}
-		
-		public Builder durationMultiplier(float durationMultiplier) {
-			this.durationMultiplier = durationMultiplier;
 			return this;
 		}
 		

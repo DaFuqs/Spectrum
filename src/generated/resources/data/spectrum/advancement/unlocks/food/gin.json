@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_amaranth_bushel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth_bushel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_triggers_confirmed_drinking_age": {
+      "conditions": {
+        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_titration_barrel"
+    ],
+    [
+      "has_triggers_confirmed_drinking_age"
+    ],
+    [
+      "has_collect_amaranth_bushel"
+    ]
+  ]
+}

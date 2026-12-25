@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "bone_ash_blocks",
+  "key": {
+    "#": {
+      "item": "spectrum:polished_bone_ash"
+    },
+    "B": {
+      "item": "spectrum:dragonbone_chunk"
+    }
+  },
+  "pattern": [
+    "#  ",
+    "#B ",
+    "##B"
+  ],
+  "required_advancement": "spectrum:break_cracked_dragonbone",
+  "result": {
+    "count": 6,
+    "id": "spectrum:bone_ash_shingles"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_belt"
+    },
+    {
+      "item": "minecraft:rabbit_foot"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:storm_stone"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:yellow_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/take_off_belt",
+  "result": {
+    "count": 1,
+    "id": "spectrum:take_off_belt"
+  },
+  "time": 600
+}

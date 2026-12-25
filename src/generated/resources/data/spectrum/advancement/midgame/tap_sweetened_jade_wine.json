@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:midgame/drink_jade_wine",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_sweetened_jade_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:jade_wine",
+            "predicates": {
+              "spectrum:sweetened": true
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_sweetened_jade_wine.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:jade_wine"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_sweetened_jade_wine.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_sweetened_jade_wine"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_collect_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_items_basic_ink_storage_items": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/items/basic_ink_storage_items"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_items_basic_ink_storage_items"
+    ],
+    [
+      "has_collect_four_leaf_clover"
+    ]
+  ]
+}

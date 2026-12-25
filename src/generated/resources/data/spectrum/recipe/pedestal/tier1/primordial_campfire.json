@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "#": {
+      "item": "spectrum:doombloom_seed"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " S ",
+    "S#S",
+    "LLL"
+  ],
+  "required_advancement": "spectrum:hidden/interact_with_doombloom",
+  "result": {
+    "count": 1,
+    "id": "spectrum:primordial_campfire"
+  },
+  "time": 400
+}

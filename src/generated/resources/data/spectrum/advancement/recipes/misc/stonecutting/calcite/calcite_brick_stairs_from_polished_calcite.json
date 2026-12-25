@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_polished_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/calcite/calcite_brick_stairs_from_polished_calcite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_polished_calcite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/calcite/calcite_brick_stairs_from_polished_calcite"
+    ]
+  }
+}

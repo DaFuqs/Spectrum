@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:resin_clump"
+    }
+  ],
+  "type": "spectrum:cinderhearth",
+  "experience": 1.0,
+  "ingredient": "minecraft:resin_clump",
+  "results": [
+    {
+      "count": 3,
+      "id": "minecraft:resin_brick"
+    }
+  ],
+  "time": 20
+}

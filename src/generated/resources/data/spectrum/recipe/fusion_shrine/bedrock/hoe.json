@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "group": "bedrock_tools",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_hoe"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:bedrock_dust"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:black_pigment"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:onyx_powder"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:stratine_fragments"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/bedrock_tools",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:fortune": 4
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:bedrock_hoe"
+  },
+  "time": 1200
+}

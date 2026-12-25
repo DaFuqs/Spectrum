@@ -1,4 +1,5 @@
 {
+	"render_type": "minecraft:cutout_mipped",
 	"parent": "minecraft:block/block",
 	"textures": {
 		"base": "spectrum:block/polished_basalt",

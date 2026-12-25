@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 1
+  },
+  "experience": 1.0,
+  "group": "gemstone_chiseled_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_basalt"
+    },
+    "X": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "WXW",
+    "XXX",
+    "WXW"
+  ],
+  "required_advancement": "spectrum:build_basic_pedestal_structure",
+  "result": {
+    "count": 1,
+    "id": "spectrum:amethyst_chiseled_basalt"
+  },
+  "tier": "simple",
+  "time": 80
+}

@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:lategame/craft_moonstone_pedestal",
+  "criteria": {
+    "built_complete_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:pedestal_complex_structure_check"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:pedestal_complex_without_engravings"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/craft_moonstone_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_complex_pedestal_structure_without_moonstone.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:moonstone_engraved_calcite"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_complex_pedestal_structure_without_moonstone.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure",
+      "built_complete_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

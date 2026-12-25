@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4,
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "B": {
+      "item": "minecraft:dragon_breath"
+    },
+    "F": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "M": {
+      "item": "spectrum:midnight_chip"
+    }
+  },
+  "pattern": [
+    "FMF",
+    "ABA",
+    "FMF"
+  ],
+  "required_advancement": "spectrum:unlocks/items/bottle_of_ruin",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bottle_of_ruin"
+  },
+  "skip_recipe_remainders": true,
+  "tier": "advanced",
+  "time": 1200
+}

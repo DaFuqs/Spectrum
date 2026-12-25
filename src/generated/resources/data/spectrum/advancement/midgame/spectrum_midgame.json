@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "get_pedestal_all_basic": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_onyx_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "background": "spectrum:textures/gui/advancement_background_midgame.png",
+    "description": {
+      "translate": "advancements.spectrum.spectrum_midgame.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_onyx"
+    },
+    "title": {
+      "translate": "advancements.spectrum.spectrum_midgame.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_pedestal_all_basic"
+    ]
+  ]
+}

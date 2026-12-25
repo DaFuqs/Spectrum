@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,short=false": {
+      "model": "spectrum:block/tinting_station",
+      "y": 90
+    },
+    "facing=east,short=true": {
+      "model": "spectrum:block/tinting_station_slab",
+      "y": 90
+    },
+    "facing=north,short=false": {
+      "model": "spectrum:block/tinting_station"
+    },
+    "facing=north,short=true": {
+      "model": "spectrum:block/tinting_station_slab"
+    },
+    "facing=south,short=false": {
+      "model": "spectrum:block/tinting_station",
+      "y": 180
+    },
+    "facing=south,short=true": {
+      "model": "spectrum:block/tinting_station_slab",
+      "y": 180
+    },
+    "facing=west,short=false": {
+      "model": "spectrum:block/tinting_station",
+      "y": 270
+    },
+    "facing=west,short=true": {
+      "model": "spectrum:block/tinting_station_slab",
+      "y": 270
+    }
+  }
+}

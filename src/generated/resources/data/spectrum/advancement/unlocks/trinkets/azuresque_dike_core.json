@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "has_hidden_get_substantial_azure_dike_charge": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/get_substantial_azure_dike_charge"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_aether_vestiges": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_aether_vestiges"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_downstone_fragments": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_downstone_fragments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_moonstone_core": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_grow_azurite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/grow_azurite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_collect_aether_vestiges"
+    ],
+    [
+      "has_lategame_collect_moonstone_core"
+    ],
+    [
+      "has_lategame_collect_downstone_fragments"
+    ],
+    [
+      "has_midgame_grow_azurite_in_crystallarieum"
+    ],
+    [
+      "has_hidden_get_substantial_azure_dike_charge"
+    ]
+  ]
+}

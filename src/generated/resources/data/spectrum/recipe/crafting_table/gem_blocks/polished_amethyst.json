@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/amethyst",
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_amethyst"
+  }
+}

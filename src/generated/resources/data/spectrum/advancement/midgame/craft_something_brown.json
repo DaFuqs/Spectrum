@@ -1,0 +1,44 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "crafted_something_brown": {
+      "conditions": {
+        "item": {
+          "items": [
+            "spectrum:brown_spore_blossom",
+            "spectrum:brown_sapling",
+            "spectrum:brown_lamp",
+            "spectrum:brown_glowblock"
+          ]
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_something_brown.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:brown_sapling"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_something_brown.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_something_brown"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_any_basic_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_any_basic_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collect_shimmerstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_advanced_pedestal_structure"
+    ],
+    [
+      "has_collect_shimmerstone"
+    ],
+    [
+      "has_collect_any_basic_shard"
+    ]
+  ]
+}

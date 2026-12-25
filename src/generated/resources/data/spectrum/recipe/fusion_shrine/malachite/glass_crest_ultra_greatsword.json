@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:malachite_ultra_greatsword"
+    },
+    {
+      "item": "spectrum:moonstone_core"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_netherite_scrap"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:white_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/malachite/glass_crest_ultra_greatsword",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glass_crest_ultra_greatsword"
+  },
+  "time": 1200
+}

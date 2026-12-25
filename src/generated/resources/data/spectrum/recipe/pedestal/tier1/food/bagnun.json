@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:crawfish"
+    },
+    "B": {
+      "item": "spectrum:clotted_cream"
+    },
+    "E": {
+      "item": "spectrum:myceylon"
+    },
+    "J": {
+      "tag": "c:mushrooms"
+    },
+    "M": {
+      "item": "spectrum:jade_wine"
+    }
+  },
+  "pattern": [
+    "EBE",
+    "JMJ",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imbrifer_cookbook",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bagnun"
+  },
+  "time": 160
+}

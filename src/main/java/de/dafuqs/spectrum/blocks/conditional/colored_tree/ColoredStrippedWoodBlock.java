@@ -62,7 +62,7 @@ public class ColoredStrippedWoodBlock extends FlammableRotatedPillarBlock implem
 		return this.color;
 	}
 	
-	public static @Nullable ColoredStrippedWoodBlock byColor(InkColor color) {
+	public static ColoredStrippedWoodBlock byColor(InkColor color) {
 		return WOOD.get(color);
 	}
 	

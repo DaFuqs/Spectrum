@@ -2,7 +2,7 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "spectrum:topaz_shard"
+      "tag": "c:gems/topaz"
     }
   ],
   "results": [

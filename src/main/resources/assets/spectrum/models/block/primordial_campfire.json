@@ -1,4 +1,5 @@
 {
+	"render_type": "minecraft:cutout",
 	"parent": "minecraft:block/template_campfire",
   "comment": "Unlike the vanilla campfire texture, does not stretch the fire texture",
 	"textures": {

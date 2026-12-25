@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 900,
+  "effect": "minecraft:hunger",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "tag": "c:gems/citrine"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:lime",
+  "ink_cost": 2
+}

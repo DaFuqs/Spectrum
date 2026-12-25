@@ -30,12 +30,6 @@ public class ColoredWoodBlock extends StrippingLootPillarBlock implements Revela
 		WOOD.put(color, this);
 		RevelationAware.register(this);
 	}
-
-	@Override
-	public @Nullable MapCodec<? extends ColoredLogBlock> codec() {
-		// TODO: make the codec
-		return null;
-	}
 	
 	// sneakily turn into vanilla wood if stripped
 	@Override
@@ -75,7 +69,7 @@ public class ColoredWoodBlock extends StrippingLootPillarBlock implements Revela
 		return this.color;
 	}
 
-	public static @Nullable ColoredWoodBlock byColor(InkColor color) {
+	public static ColoredWoodBlock byColor(InkColor color) {
 		return WOOD.get(color);
 	}
 	

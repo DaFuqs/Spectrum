@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.netherite_ingot"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine"
+    ],
+    "finish": "spectrum:single_visual_explosion_on_shrine",
+    "start": "spectrum:nothing"
+  },
+  "experience": 4.0,
+  "fluid": {
+    "fluid": "minecraft:lava"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "spectrum:midnight_aberration"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/resources/netherite_ingot",
+  "result": {
+    "count": 1,
+    "id": "minecraft:netherite_ingot"
+  },
+  "time": 1200
+}

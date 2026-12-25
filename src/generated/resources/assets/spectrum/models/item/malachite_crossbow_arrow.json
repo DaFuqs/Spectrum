@@ -1,0 +1,6 @@
+{
+  "parent": "spectrum:templates_item/crossbow_oversized",
+  "textures": {
+    "layer0": "spectrum:item/malachite_crossbow_arrow"
+  }
+}

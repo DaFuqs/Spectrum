@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 1800,
+  "effect": "minecraft:weaving",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:cobweb"
+  },
+  "ink_color": "spectrum:blue",
+  "ink_cost": 8,
+  "potency_modifier": 0.0
+}

@@ -1,0 +1,137 @@
+{
+  "parent": "spectrum:collect_pigment",
+  "criteria": {
+    "collected_blue_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/blue"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_brown_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/brown"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_cyan_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_green_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/green"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_light_blue_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/light_blue"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_lime_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/lime"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_magenta_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/magenta"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_orange_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/orange"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_pink_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/pink"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_purple_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_red_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/red"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_yellow_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/yellow"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_all_basic_pigments.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:magenta_pigment"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_all_basic_pigments.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_blue_pigment"
+    ],
+    [
+      "collected_cyan_pigment"
+    ],
+    [
+      "collected_green_pigment"
+    ],
+    [
+      "collected_light_blue_pigment"
+    ],
+    [
+      "collected_lime_pigment"
+    ],
+    [
+      "collected_magenta_pigment"
+    ],
+    [
+      "collected_orange_pigment"
+    ],
+    [
+      "collected_pink_pigment"
+    ],
+    [
+      "collected_purple_pigment"
+    ],
+    [
+      "collected_red_pigment"
+    ],
+    [
+      "collected_yellow_pigment"
+    ],
+    [
+      "collected_brown_pigment"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

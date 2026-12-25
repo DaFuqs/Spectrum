@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_stardust": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stardust"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_mob_head_using_treasure_hunter": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_mob_head_using_treasure_hunter"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_collect_mob_head_using_treasure_hunter"
+    ],
+    [
+      "has_hidden_collect_stardust"
+    ],
+    [
+      "has_collect_quitoxic_reeds"
+    ]
+  ]
+}

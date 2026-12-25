@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "eternal_slumber": {
+      "conditions": {
+        "effects": {
+          "spectrum:eternal_slumber": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "eternal_slumber"
+    ]
+  ]
+}

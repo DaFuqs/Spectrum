@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "G": {
+      "item": "spectrum:green_pigment"
+    },
+    "N": {
+      "item": "spectrum:neolith"
+    }
+  },
+  "pattern": [
+    "GAG",
+    "NBN",
+    "GAG"
+  ],
+  "required_advancement": "spectrum:unlocks/items/bottle_of_decay_away",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bottle_of_decay_away"
+  },
+  "tier": "advanced"
+}

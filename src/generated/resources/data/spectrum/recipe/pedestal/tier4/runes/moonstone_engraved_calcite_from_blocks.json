@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 1
+  },
+  "experience": 1.0,
+  "group": "moonstone_engraved_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_calcite"
+    },
+    "X": {
+      "item": "spectrum:moonstone_block"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "XXX",
+    "WWW"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 1,
+    "id": "spectrum:moonstone_engraved_calcite"
+  },
+  "tier": "complex",
+  "time": 320
+}

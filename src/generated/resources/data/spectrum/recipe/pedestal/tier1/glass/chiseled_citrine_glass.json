@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "c:gems/citrine"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PGP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/citrine",
+  "result": {
+    "count": 8,
+    "id": "spectrum:chiseled_citrine_glass"
+  },
+  "time": 20
+}

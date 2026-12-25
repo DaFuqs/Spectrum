@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_lategame_collect_paltaeria": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_collect_paltaeria"
+    ]
+  ]
+}

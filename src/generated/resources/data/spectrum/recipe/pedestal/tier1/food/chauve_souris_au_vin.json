@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:glass_peach"
+    },
+    "E": {
+      "item": "spectrum:jadeite_petals"
+    },
+    "F": {
+      "item": "spectrum:lizard_meat"
+    },
+    "P": {
+      "item": "spectrum:fresh_chocolate"
+    },
+    "V": {
+      "item": "spectrum:jade_wine"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "APA",
+    "FVF"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imperial_cookbook",
+  "result": {
+    "count": 1,
+    "id": "spectrum:chauve_souris_au_vin"
+  },
+  "time": 160
+}

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.5,
+  "experience": 4.0,
+  "ingredient": {
+    "item": "spectrum:blazing_crystal"
+  },
+  "particleCount": 10,
+  "particleEffectIdentifier": "minecraft:enchanted_hit",
+  "required_advancement": "spectrum:hidden/collect_blazing_crystal",
+  "result": {
+    "count": 16,
+    "id": "spectrum:incandescent_essence"
+  },
+  "soundEventIdentifier": "minecraft:block.glass.break"
+}

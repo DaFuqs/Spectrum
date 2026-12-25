@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spelunkery"
+    }
+  ],
+  "type": "spectrum:liquid_crystal_converting",
+  "ingredient": [
+    {
+      "item": "spelunkery:rough_emerald"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/liquid_crystal",
+  "result": {
+    "count": 1,
+    "id": "minecraft:emerald"
+  }
+}

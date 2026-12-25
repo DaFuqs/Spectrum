@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.1,
+  "ingredient": {
+    "item": "spectrum:slush"
+  },
+  "required_advancement": "spectrum:hidden/collect_slush",
+  "results": [
+    {
+      "count": 2,
+      "id": "spectrum:ash_flakes"
+    }
+  ],
+  "time": 20
+}

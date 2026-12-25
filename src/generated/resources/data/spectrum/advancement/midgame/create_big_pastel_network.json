@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/create_pastel_network",
+  "criteria": {
+    "created_16_node_pastel_network": {
+      "conditions": {
+        "total_nodes": {
+          "min": 32
+        }
+      },
+      "trigger": "spectrum:pastel_network_creation"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_pastel_network"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_big_pastel_network.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:provider_node"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_big_pastel_network.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_16_node_pastel_network"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -34,7 +34,7 @@ public class ColoredSlabBlock extends FlammableSlabBlock {
 		return this.color;
 	}
 
-	public static @Nullable ColoredSlabBlock byColor(InkColor color) {
+	public static ColoredSlabBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

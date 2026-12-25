@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_azurite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_advanced_pedestal_structure"
+    ],
+    [
+      "has_midgame_collect_neolith"
+    ],
+    [
+      "has_midgame_collect_azurite"
+    ]
+  ]
+}

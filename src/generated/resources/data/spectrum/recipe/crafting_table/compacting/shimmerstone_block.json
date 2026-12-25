@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "required_advancement": "spectrum:collect_shimmerstone",
+  "result": {
+    "count": 1,
+    "id": "spectrum:shimmerstone_block"
+  }
+}

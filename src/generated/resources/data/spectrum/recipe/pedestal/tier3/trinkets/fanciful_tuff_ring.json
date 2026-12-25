@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.5,
+  "key": {
+    "L": {
+      "item": "minecraft:tuff"
+    }
+  },
+  "pattern": [
+    " L ",
+    "L L",
+    " L "
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/fanciful_tuff_ring",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fanciful_tuff_ring"
+  },
+  "tier": "advanced"
+}

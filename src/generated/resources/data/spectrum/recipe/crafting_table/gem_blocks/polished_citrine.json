@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "G": {
+      "tag": "c:gems/citrine"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/citrine",
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_citrine"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    }
+  },
+  "pattern": [
+    "JKJ",
+    "EME",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/tarts",
+  "result": {
+    "count": 1,
+    "id": "spectrum:weeping_tart"
+  },
+  "time": 160
+}

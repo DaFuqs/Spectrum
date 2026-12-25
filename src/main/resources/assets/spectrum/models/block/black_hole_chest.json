@@ -1,6 +1,6 @@
 {
-	"credit": "~ XOXO Azzyypaaras ~",
-	"texture_size": [128, 128],
+	"render_type": "minecraft:translucent",
+		"texture_size": [128, 128],
 	"textures": {
 		"1": "spectrum:block/black_hole_chest",
 		"particle": "spectrum:block/black_hole_chest_particle"

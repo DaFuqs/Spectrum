@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:breeze_rod"
+  },
+  "particleCount": 3,
+  "particleEffectIdentifier": "minecraft:gust_emitter_small",
+  "result": {
+    "count": 8,
+    "id": "minecraft:wind_charge"
+  },
+  "soundEventIdentifier": "minecraft:entity.wind_charge.wind_burst"
+}

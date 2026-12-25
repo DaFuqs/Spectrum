@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "has_any_advanced_pastel_network_advancement": {
+      "conditions": {
+        "advancement_identifiers": [
+          "spectrum:midgame/create_big_pastel_network",
+          "spectrum:midgame/create_pastel_network_using_every_node_type",
+          "spectrum:midgame/upgrade_pastel_node_throughput"
+        ],
+        "count": {
+          "min": 1
+        }
+      },
+      "trigger": "revelationary:advancement_count"
+    },
+    "unlocked_pastel_network": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/pastel_network/base"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_pastel_network"
+    ],
+    [
+      "has_any_advanced_pastel_network_advancement"
+    ]
+  ]
+}

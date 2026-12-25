@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "spectrum:shimmerstone_ores"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:shimmerstone_gem"
+  }
+}

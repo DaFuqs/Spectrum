@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_hidden_collect_pigment_yellow": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/yellow"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_hidden_collect_pigment_yellow"
+    ]
+  ]
+}

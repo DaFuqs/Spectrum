@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.5,
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:tuff"
+    }
+  },
+  "pattern": [
+    " L ",
+    "L L",
+    "T T"
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/fanciful_gloves",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fanciful_gloves"
+  },
+  "tier": "advanced"
+}

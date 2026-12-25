@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "collected_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "crafted_previous_upgrade": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:upgrade_efficiency"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_previous_upgrade"
+    ],
+    [
+      "collected_pure_resource"
+    ]
+  ]
+}

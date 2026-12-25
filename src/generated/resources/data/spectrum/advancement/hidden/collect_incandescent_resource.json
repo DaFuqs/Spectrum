@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "collected_blazing_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_blazing_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_incandescent_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:incandescent_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_blazing_crystal",
+      "has_incandescent_essence"
+    ]
+  ]
+}

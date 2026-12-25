@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_mysterious_locket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:mysterious_locket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_mysterious_locket.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:gray_spore_blossom"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_mysterious_locket.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_mysterious_locket"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

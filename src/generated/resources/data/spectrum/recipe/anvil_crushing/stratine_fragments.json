@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "spectrum:stratine_gem"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:hidden/collect_stratine_gem",
+  "result": {
+    "count": 8,
+    "id": "spectrum:stratine_fragments"
+  },
+  "soundEventIdentifier": "minecraft:block.glass.break"
+}

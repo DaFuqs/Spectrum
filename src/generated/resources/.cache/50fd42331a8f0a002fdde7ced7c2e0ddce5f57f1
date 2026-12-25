@@ -1,0 +1,10 @@
+// 1.21.1	2026-12-18T21:06:05.8702116	Tags for minecraft:fluid mod id spectrum
+757867f02b96b90ae6fdca9262fd28ee2703c087 data/c/tags/fluid/milk.json
+dbdb3098fe7eba59c8c21ea52bedc84e1de9c0ca data/spectrum/tags/fluid/bedrock_rod_fishable_in.json
+c39a4b66522ad4a457b3549b262854ed7639a2b6 data/spectrum/tags/fluid/dragonrot.json
+d94242b154fe87674c6b7ca6648c60fab3b3334a data/spectrum/tags/fluid/lagoon_rod_fishable_in.json
+8e605707c9ffd8fadf4640c5728616dfc51ccc94 data/spectrum/tags/fluid/liquid_crystal.json
+2d68331e6cdb988b8833787c25f7bda3bf5a32e4 data/spectrum/tags/fluid/midnight_solution.json
+08a401a1cf575f9c58ee2b8d1467f213ea632bfc data/spectrum/tags/fluid/midnight_solution_converted.json
+8ca81fcefd293b8f4f541c1afce9d04241128a8f data/spectrum/tags/fluid/molten_rod_fishable_in.json
+d94242b154fe87674c6b7ca6648c60fab3b3334a data/spectrum/tags/fluid/water_path_nodes.json

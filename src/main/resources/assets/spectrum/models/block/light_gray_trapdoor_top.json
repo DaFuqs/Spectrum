@@ -1,6 +1,0 @@
-{
-  "parent": "spectrum:improved_vanilla/colored_trapdoor_top",
-  "textures": {
-    "texture": "spectrum:block/light_gray_trapdoor"
-  }
-}

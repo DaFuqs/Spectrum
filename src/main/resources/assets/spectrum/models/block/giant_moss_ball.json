@@ -1,7 +1,6 @@
 {
 	"parent": "block/block",
-	"credit": "~ XOXO Azzyypaaras ~",
-	"texture_size": [32, 32],
+		"texture_size": [32, 32],
 	"textures": {
 		"0": "spectrum:block/giant_moss_ball_side",
 		"1": "spectrum:block/giant_moss_ball_top",

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.3,
+  "experience": 5.0,
+  "ingredient": {
+    "tag": "spectrum:shooting_stars"
+  },
+  "particleCount": 2,
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:collect_star_fragment",
+  "result": {
+    "count": 2,
+    "id": "spectrum:star_fragment"
+  },
+  "soundEventIdentifier": "minecraft:block.stone.break"
+}

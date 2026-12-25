@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_minecraft_smooth_basalt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:smooth_basalt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/basalt/smooth_basalt_stairs_from_smooth_basalt"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_minecraft_smooth_basalt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/basalt/smooth_basalt_stairs_from_smooth_basalt"
+    ]
+  }
+}

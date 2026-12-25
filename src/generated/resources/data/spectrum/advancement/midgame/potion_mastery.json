@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:midgame/brew_powerful_potion_in_potion_workshop",
+  "criteria": {
+    "brewed_lasting_potion_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_lasting_potion_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "brewed_potion_with_four_effects_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_with_four_effects_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_powerful_potion_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.potion_mastery.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:potion_workshop"
+    },
+    "title": {
+      "translate": "advancements.spectrum.potion_mastery.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_lasting_potion_in_potion_workshop"
+    ],
+    [
+      "brewed_potion_with_four_effects_in_potion_workshop"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

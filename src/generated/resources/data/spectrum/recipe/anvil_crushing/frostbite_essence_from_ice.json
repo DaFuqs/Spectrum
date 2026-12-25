@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.5,
+  "experience": 0.25,
+  "ingredient": {
+    "tag": "c:ices"
+  },
+  "particleCount": 10,
+  "particleEffectIdentifier": "minecraft:enchanted_hit",
+  "result": {
+    "count": 1,
+    "id": "spectrum:frostbite_essence"
+  },
+  "soundEventIdentifier": "minecraft:block.glass.break"
+}

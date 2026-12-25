@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 6,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "P": {
+      "tag": "spectrum:pigments"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "spectrum:star_fragment"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Y": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "PXP",
+    "YRY"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/particle_spawner",
+  "result": {
+    "count": 1,
+    "id": "spectrum:particle_spawner"
+  },
+  "tier": "simple",
+  "time": 300
+}

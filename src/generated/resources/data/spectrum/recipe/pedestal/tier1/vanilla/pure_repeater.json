@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "key": {
+    "#": {
+      "item": "minecraft:redstone_torch"
+    },
+    "I": {
+      "item": "minecraft:stone"
+    },
+    "X": {
+      "item": "spectrum:pure_redstone"
+    }
+  },
+  "pattern": [
+    "#X#",
+    "III"
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "result": {
+    "count": 8,
+    "id": "minecraft:repeater"
+  },
+  "time": 40
+}

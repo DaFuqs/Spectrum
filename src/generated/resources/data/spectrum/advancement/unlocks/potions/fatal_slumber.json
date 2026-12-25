@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_hidden_collect_cookbooks_poisoners_handbook": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_cookbooks/poisoners_handbook"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_nectardew_burgeon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_nectardew_burgeon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_milestones_unlock_complex_reagents"
+    ],
+    [
+      "has_hidden_collect_cookbooks_poisoners_handbook"
+    ],
+    [
+      "has_lategame_collect_moonstone"
+    ],
+    [
+      "has_hidden_collect_nectardew_burgeon"
+    ]
+  ]
+}

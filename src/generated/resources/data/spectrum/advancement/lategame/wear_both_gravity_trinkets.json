@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:lategame/collect_paltaeria",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "wearing_both_gravity_trinkets": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:ring_of_aerial_grace"
+          },
+          {
+            "items": "spectrum:ring_of_denser_steps"
+          }
+        ]
+      },
+      "trigger": "spectrum:trinket_change"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.wear_both_gravity_trinkets.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:ring_of_aerial_grace"
+    },
+    "title": {
+      "translate": "advancements.spectrum.wear_both_gravity_trinkets.title"
+    }
+  },
+  "requirements": [
+    [
+      "wearing_both_gravity_trinkets"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

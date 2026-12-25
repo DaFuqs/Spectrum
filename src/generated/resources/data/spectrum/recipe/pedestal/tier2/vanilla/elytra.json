@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 8,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "C": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "G": {
+      "item": "spectrum:star_fragment"
+    },
+    "M": {
+      "item": "spectrum:resplendent_feather"
+    },
+    "P": {
+      "item": "spectrum:stardust"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "MPM",
+    "MPM"
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/early_elytra",
+  "result": {
+    "count": 1,
+    "id": "minecraft:elytra"
+  },
+  "tier": "simple",
+  "time": 600
+}

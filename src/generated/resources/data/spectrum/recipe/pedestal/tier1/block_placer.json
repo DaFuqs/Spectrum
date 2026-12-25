@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_calcite"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "RTB",
+    "BBB"
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/block_placer",
+  "result": {
+    "count": 1,
+    "id": "spectrum:block_placer"
+  }
+}

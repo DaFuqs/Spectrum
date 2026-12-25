@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "tag": "c:gems/citrine"
+    },
+    "N": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "C C",
+    "ANA",
+    "TAT"
+  ],
+  "required_advancement": "spectrum:hidden/collect_vanilla/nautilus_shell",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ferocious_chestplate"
+  },
+  "tier": "simple",
+  "time": 1600
+}

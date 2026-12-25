@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 900,
+  "effect": "minecraft:regeneration",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:ghast_tear"
+  },
+  "ink_color": "spectrum:pink",
+  "ink_cost": 8
+}

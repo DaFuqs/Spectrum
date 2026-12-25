@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:titration_barrel",
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "spectrum:clotted_cream"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "result": {
+    "count": 8,
+    "id": "spectrum:fresh_chocolate"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 600,
+  "effect": "minecraft:darkness",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:echo_shard"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:black",
+  "ink_cost": 8,
+  "potency_modifier": 0.0,
+  "required_advancement": "spectrum:hidden/collect_vanilla/echo_shard"
+}

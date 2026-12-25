@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2
+  },
+  "disable_yield_upgrades": true,
+  "experience": 0.5,
+  "key": {
+    "#": {
+      "item": "spectrum:stratine_fragments"
+    },
+    "X": {
+      "item": "minecraft:emerald"
+    }
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "required_advancement": "spectrum:hidden/collect_stratine_gem",
+  "result": {
+    "count": 1,
+    "id": "spectrum:stratine_gem"
+  },
+  "tier": "advanced",
+  "time": 400
+}

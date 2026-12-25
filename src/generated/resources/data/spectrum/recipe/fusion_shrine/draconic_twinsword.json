@@ -1,0 +1,77 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.draconic_twinsword"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:legendary_tool_craft",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_sword"
+    },
+    {
+      "item": "minecraft:netherite_sword"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:raw_bloodstone"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:blood_orchid_petal"
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "predicates": {
+        "minecraft:stored_enchantments": [
+          {
+            "enchantments": "spectrum:sniping",
+            "levels": {
+              "min": 2
+            }
+          }
+        ]
+      },
+      "preview_components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "spectrum:sniping": 2
+          }
+        }
+      }
+    },
+    {
+      "count": 16,
+      "item": "spectrum:yellow_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/draconic_twinsword",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:sweeping_edge": 5
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:draconic_twinsword"
+  },
+  "time": 1200
+}

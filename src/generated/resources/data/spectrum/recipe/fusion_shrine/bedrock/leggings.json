@@ -1,0 +1,43 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "group": "bedrock_armor",
+  "ingredients": [
+    {
+      "item": "minecraft:golden_leggings"
+    },
+    {
+      "count": 7,
+      "item": "spectrum:bedrock_dust"
+    },
+    {
+      "count": 7,
+      "item": "spectrum:black_pigment"
+    },
+    {
+      "count": 7,
+      "item": "spectrum:onyx_powder"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:stratine_fragments"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/bedrock_tools",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:blast_protection": 5
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:bedrock_leggings"
+  },
+  "time": 1200
+}

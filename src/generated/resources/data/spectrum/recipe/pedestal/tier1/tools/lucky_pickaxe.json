@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "tag": "c:gems/citrine"
+    },
+    "G": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "S": {
+      "item": "minecraft:smooth_basalt"
+    }
+  },
+  "pattern": [
+    "CGC",
+    " S ",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/lucky_pickaxe",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:fortune": 3
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:lucky_pickaxe"
+  },
+  "time": 600
+}

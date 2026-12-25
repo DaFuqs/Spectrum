@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:lava_bucket"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    },
+    "M": {
+      "item": "minecraft:magma_block"
+    }
+  },
+  "pattern": [
+    "CMC",
+    "MBM",
+    "CMC"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/lava_sponge",
+  "result": {
+    "count": 1,
+    "id": "spectrum:lava_sponge"
+  },
+  "time": 800
+}

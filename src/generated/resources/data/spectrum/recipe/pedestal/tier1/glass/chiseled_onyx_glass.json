@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4
+  },
+  "experience": 1.0,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "spectrum:onyx_shard"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PGP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 8,
+    "id": "spectrum:chiseled_onyx_glass"
+  },
+  "tier": "advanced",
+  "time": 20
+}

@@ -1,0 +1,47 @@
+{
+  "type": "spectrum:enchanter",
+  "group": "vanilla",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:gray_pigment"
+    },
+    {
+      "item": "spectrum:gray_pigment"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "spectrum:stratine_fragments"
+    },
+    {
+      "item": "spectrum:gray_pigment"
+    },
+    {
+      "item": "spectrum:gray_pigment"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "spectrum:stratine_fragments"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_curses",
+  "required_experience": 250,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:vanishing_curse": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 600
+}

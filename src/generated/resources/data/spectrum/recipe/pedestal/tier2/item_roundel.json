@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "SCS",
+    "BBB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/item_roundel",
+  "result": {
+    "count": 1,
+    "id": "spectrum:item_roundel"
+  },
+  "tier": "simple",
+  "time": 120
+}

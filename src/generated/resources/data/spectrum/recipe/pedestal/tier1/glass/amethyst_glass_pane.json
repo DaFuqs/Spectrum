@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "spectrum:amethyst_glass"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/amethyst",
+  "result": {
+    "count": 16,
+    "id": "spectrum:amethyst_glass_pane"
+  },
+  "time": 20
+}

@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 3,
+    "spectrum:yellow": 1
+  },
+  "experience": 0.5,
+  "group": "colored_lamps",
+  "key": {
+    "P": {
+      "item": "spectrum:purple_pigment"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "PRP",
+    "SPS"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_lamps/purple_lamp",
+  "result": {
+    "count": 2,
+    "id": "spectrum:purple_lamp"
+  },
+  "time": 40
+}

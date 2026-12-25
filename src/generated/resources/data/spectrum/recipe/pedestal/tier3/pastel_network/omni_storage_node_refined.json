@@ -1,0 +1,41 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 16,
+    "spectrum:white": 16
+  },
+  "experience": 4.0,
+  "group": "pure_pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:pure_azurite"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "P": {
+      "tag": "spectrum:pigments"
+    },
+    "S": {
+      "tag": "c:gems/topaz"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "PSM",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/omni_refined",
+  "result": {
+    "count": 8,
+    "id": "spectrum:omni_storage_node"
+  },
+  "tier": "complex",
+  "time": 240
+}

@@ -1,0 +1,42 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 9600,
+        "id": "minecraft:absorption"
+      },
+      {
+        "base_duration": 9600,
+        "id": "spectrum:nourishing"
+      }
+    ],
+    "fermentation_speed_mod": 0.0
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:apple"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:myceylon"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "required_advancement": "spectrum:unlocks/food/myceylon_liquor",
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 12018987,
+        "variant": "myceylon_apple_juice"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

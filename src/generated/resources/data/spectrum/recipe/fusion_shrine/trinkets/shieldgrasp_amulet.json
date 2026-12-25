@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_pendant"
+    },
+    {
+      "count": 32,
+      "item": "spectrum:raw_azurite"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:blue_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/shieldgrasp_amulet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:shieldgrasp_amulet"
+  },
+  "time": 600
+}

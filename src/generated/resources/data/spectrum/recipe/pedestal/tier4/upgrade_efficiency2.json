@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:white": 32
+  },
+  "experience": 4.0,
+  "ingredients": [
+    {
+      "item": "spectrum:upgrade_efficiency"
+    },
+    {
+      "item": "spectrum:pure_emerald"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_efficiency2",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_efficiency2"
+  },
+  "tier": "complex",
+  "time": 6000
+}

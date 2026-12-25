@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:pink_pigment"
+    },
+    {
+      "item": "spectrum:pink_pigment"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "spectrum:pink_pigment"
+    },
+    {
+      "item": "spectrum:pink_pigment"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/first_strike",
+  "required_experience": 100,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:first_strike": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 300
+}

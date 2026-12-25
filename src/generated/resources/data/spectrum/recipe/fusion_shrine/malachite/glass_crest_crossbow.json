@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:malachite_crossbow"
+    },
+    {
+      "item": "spectrum:moonstone_core"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_redstone"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:star_fragment"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:white_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/malachite/glass_crest_crossbow",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glass_crest_crossbow"
+  },
+  "time": 1200
+}

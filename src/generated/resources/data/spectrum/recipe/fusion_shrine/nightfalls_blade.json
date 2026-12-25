@@ -1,0 +1,47 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:lightning_on_shrine",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:pyrite_chunk"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:pure_quartz"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:frostbite_essence"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:red_pigment"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:purple_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/nightfalls_blade",
+  "result": {
+    "count": 1,
+    "id": "spectrum:nightfalls_blade"
+  },
+  "time": 1200
+}

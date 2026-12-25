@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "spectrum:bat_head"
+  },
+  "ingredient2": {
+    "count": 2,
+    "item": "spectrum:nightdew_sprout"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/nightdew_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:phantom_head"
+  },
+  "time": 800
+}

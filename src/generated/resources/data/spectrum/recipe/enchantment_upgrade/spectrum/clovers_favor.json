@@ -1,0 +1,42 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "spectrum:clovers_favor",
+  "levels": [
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 2
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 3200,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    },
+    {
+      "experience": 6400,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 32
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/clovers_favor"
+}

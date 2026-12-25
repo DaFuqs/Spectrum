@@ -1,0 +1,41 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.2,
+  "key": {
+    "C": {
+      "item": "spectrum:clotted_cream"
+    },
+    "E": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "S": {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "sawblade_holly_liquor"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 13723654,
+          "variant": "sawblade_holly_liquor"
+        }
+      }
+    },
+    "X": {
+      "item": "spectrum:fresh_chocolate"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "XSX",
+    "EEE"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2",
+  "result": {
+    "count": 1,
+    "id": "spectrum:berliner"
+  },
+  "time": 80
+}

@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "group": "gemstone_chiseled_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_basalt"
+    },
+    "X": {
+      "item": "spectrum:citrine_cluster"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WXW",
+    "WWW"
+  ],
+  "required_advancement": "spectrum:build_basic_pedestal_structure",
+  "result": {
+    "count": 8,
+    "id": "spectrum:citrine_chiseled_basalt"
+  },
+  "tier": "simple",
+  "time": 80
+}

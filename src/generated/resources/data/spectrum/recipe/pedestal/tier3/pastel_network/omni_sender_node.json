@@ -1,0 +1,41 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "group": "pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "P": {
+      "tag": "spectrum:pigments"
+    },
+    "S": {
+      "tag": "c:gems/citrine"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "PSM",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/omni",
+  "result": {
+    "count": 1,
+    "id": "spectrum:omni_sender_node"
+  },
+  "tier": "complex",
+  "time": 240
+}

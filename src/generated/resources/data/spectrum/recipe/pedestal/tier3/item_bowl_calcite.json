@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1
+  },
+  "experience": 1.0,
+  "group": "item_bowls",
+  "key": {
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    "S S",
+    "XSX",
+    "XXX"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/item_bowl",
+  "result": {
+    "count": 1,
+    "id": "spectrum:item_bowl_calcite"
+  },
+  "tier": "advanced",
+  "time": 120
+}

@@ -1,0 +1,43 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "minecraft:swift_sneak",
+  "group": "vanilla_enchantment_upgrades",
+  "levels": [
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    },
+    {
+      "experience": 3200,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 32
+    },
+    {
+      "experience": 6400,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 64
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_swift_sneak"
+}

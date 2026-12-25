@@ -1,0 +1,23 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "key": {
+    "R": {
+      "item": "spectrum:pure_redstone"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "R",
+    "S"
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "result": {
+    "count": 8,
+    "id": "minecraft:redstone_torch"
+  },
+  "time": 40
+}

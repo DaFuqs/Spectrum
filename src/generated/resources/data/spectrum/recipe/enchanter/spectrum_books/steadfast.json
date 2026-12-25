@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:moonstruck_nectar"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:blue_pigment"
+    },
+    {
+      "item": "spectrum:moonstruck_nectar"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/steadfast",
+  "required_experience": 100,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:steadfast": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 300
+}

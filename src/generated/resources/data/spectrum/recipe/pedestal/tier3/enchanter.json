@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:magenta": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "L": {
+      "item": "minecraft:lapis_block"
+    },
+    "S": {
+      "item": "spectrum:stratine_fragments"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "BLB",
+    "BCB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/enchanter",
+  "result": {
+    "count": 1,
+    "id": "spectrum:enchanter"
+  },
+  "tier": "advanced",
+  "time": 400
+}

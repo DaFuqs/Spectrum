@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 1800,
+  "effect": "minecraft:glowing",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:shimmerstone_gem"
+  },
+  "ink_color": "spectrum:green",
+  "ink_cost": 1,
+  "potency_modifier": 0.0,
+  "required_advancement": "spectrum:collect_shimmerstone"
+}

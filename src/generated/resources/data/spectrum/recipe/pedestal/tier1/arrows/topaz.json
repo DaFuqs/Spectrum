@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "glass_arrows",
+  "key": {
+    "F": {
+      "tag": "spectrum:resplendent_feathers"
+    },
+    "M": {
+      "item": "spectrum:raw_malachite"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "TMT",
+    " S ",
+    " F "
+  ],
+  "required_advancement": "spectrum:unlocks/malachite/glass_arrows",
+  "result": {
+    "count": 4,
+    "id": "spectrum:topaz_glass_arrow"
+  }
+}

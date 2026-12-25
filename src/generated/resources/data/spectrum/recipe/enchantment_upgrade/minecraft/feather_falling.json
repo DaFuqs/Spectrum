@@ -1,0 +1,43 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "minecraft:feather_falling",
+  "group": "vanilla_enchantment_upgrades",
+  "levels": [
+    {
+      "experience": 200,
+      "ingredient": {
+        "item": "spectrum:blue_pigment"
+      },
+      "ingredient_count_per_bowl": 2
+    },
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:blue_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:blue_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:blue_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    },
+    {
+      "experience": 3200,
+      "ingredient": {
+        "item": "spectrum:blue_pigment"
+      },
+      "ingredient_count_per_bowl": 32
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_quitoxic"
+}

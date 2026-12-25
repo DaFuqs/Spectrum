@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:white": 32
+  },
+  "experience": 4.0,
+  "ingredients": [
+    {
+      "item": "spectrum:upgrade_yield"
+    },
+    {
+      "item": "spectrum:pure_diamond"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_yield2",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_yield2"
+  },
+  "tier": "complex",
+  "time": 6000
+}

@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "spectrum:stratine_fragments"
+    },
+    "P": {
+      "item": "spectrum:polished_calcite"
+    },
+    "T": {
+      "item": "spectrum:red_pigment"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "PGP",
+    "BBB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/fabrication_chest",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fabrication_chest"
+  },
+  "tier": "advanced",
+  "time": 1600
+}

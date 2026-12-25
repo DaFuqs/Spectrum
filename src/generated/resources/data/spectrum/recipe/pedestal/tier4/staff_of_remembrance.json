@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:white": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "D": {
+      "item": "spectrum:dragonbone_chunk"
+    },
+    "J": {
+      "item": "spectrum:jadeite_petals"
+    },
+    "M": {
+      "item": "spectrum:moonstone_core"
+    }
+  },
+  "pattern": [
+    " JM",
+    " DJ",
+    "D  "
+  ],
+  "required_advancement": "spectrum:unlocks/items/staff_of_remembrance",
+  "result": {
+    "count": 1,
+    "id": "spectrum:staff_of_remembrance"
+  },
+  "tier": "complex",
+  "time": 2400
+}

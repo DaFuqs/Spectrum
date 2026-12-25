@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_circlet"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_malachite"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:blood_orchid_petal"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:moonstone_powder"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:red_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/circlet_of_arrogance",
+  "result": {
+    "count": 1,
+    "id": "spectrum:circlet_of_arrogance"
+  },
+  "time": 600
+}

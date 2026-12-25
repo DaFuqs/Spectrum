@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "noxwood_lights",
+  "key": {
+    "G": {
+      "item": "spectrum:slate_noxcap_gills"
+    },
+    "S": {
+      "item": "spectrum:slate_noxcap_stem"
+    },
+    "X": {
+      "item": "spectrum:shimmerstone_block"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GXG",
+    "SSS"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 4,
+    "id": "spectrum:slate_noxwood_light"
+  },
+  "time": 80
+}

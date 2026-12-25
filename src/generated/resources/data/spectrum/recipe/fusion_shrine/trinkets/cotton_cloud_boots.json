@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:stardust"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:brown_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/cotton_cloud_boots",
+  "result": {
+    "count": 1,
+    "id": "spectrum:cotton_cloud_boots"
+  },
+  "time": 600
+}

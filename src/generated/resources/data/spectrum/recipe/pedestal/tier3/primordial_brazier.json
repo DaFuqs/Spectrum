@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "D": {
+      "item": "spectrum:doombloom_seed"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "GIG",
+    "IDI",
+    "GRG"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/primordial_brazier",
+  "result": {
+    "count": 1,
+    "id": "spectrum:primordial_brazier"
+  },
+  "tier": "advanced",
+  "time": 800
+}

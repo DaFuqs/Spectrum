@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "noxwood_lanterns",
+  "key": {
+    "C": {
+      "item": "spectrum:ivory_noxcap_block"
+    },
+    "G": {
+      "item": "spectrum:ivory_noxcap_gills"
+    },
+    "H": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "I": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "item": "spectrum:ivory_noxwood_slab"
+    }
+  },
+  "pattern": [
+    " S ",
+    "GHG",
+    "CIC"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ivory_noxwood_lantern"
+  },
+  "time": 240
+}

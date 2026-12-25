@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4,
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "M": {
+      "item": "spectrum:moonstone_shard"
+    },
+    "P": {
+      "item": "spectrum:resonance_shard"
+    },
+    "S": {
+      "item": "minecraft:smooth_basalt"
+    }
+  },
+  "pattern": [
+    "MPM",
+    " S ",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/resonant_pickaxe",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "spectrum:resonance": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:resonant_pickaxe"
+  },
+  "tier": "complex",
+  "time": 600
+}

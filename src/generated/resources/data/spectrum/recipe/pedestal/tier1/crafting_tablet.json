@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 1
+  },
+  "experience": 0.1,
+  "group": "crafting_tablet",
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    "BB",
+    "CC"
+  ],
+  "required_advancement": "spectrum:unlocks/items/crafting_tablet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:crafting_tablet"
+  },
+  "time": 40
+}

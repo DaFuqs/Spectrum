@@ -1,0 +1,39 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "item": "spectrum:pure_gold"
+    },
+    {
+      "item": "spectrum:pure_gold"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "item": "spectrum:pure_gold"
+    },
+    {
+      "item": "spectrum:pure_gold"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "required_experience": 50,
+  "result": {
+    "count": 1,
+    "id": "spectrum:enchanted_golden_carrot"
+  },
+  "time": 600
+}

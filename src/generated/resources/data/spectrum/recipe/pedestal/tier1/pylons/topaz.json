@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2
+  },
+  "experience": 1.0,
+  "group": "pylons",
+  "key": {
+    "S": {
+      "tag": "c:gems/topaz"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SSS",
+    "XYX"
+  ],
+  "required_advancement": "spectrum:unlocks/pylons/topaz_pylon",
+  "result": {
+    "count": 1,
+    "id": "spectrum:topaz_pylon"
+  },
+  "time": 40
+}

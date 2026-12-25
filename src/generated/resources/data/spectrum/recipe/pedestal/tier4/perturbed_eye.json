@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4,
+    "spectrum:yellow": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "P": {
+      "item": "spectrum:paltaeria_fragments"
+    },
+    "R": {
+      "item": "spectrum:radiating_ender"
+    }
+  },
+  "pattern": [
+    "EPE",
+    "PRP",
+    "EPE"
+  ],
+  "required_advancement": "spectrum:unlocks/items/perturbed_eye",
+  "result": {
+    "count": 4,
+    "id": "spectrum:perturbed_eye"
+  },
+  "tier": "complex",
+  "time": 2400
+}

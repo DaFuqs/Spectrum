@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "experience": 4.0,
+  "ingredients": [
+    {
+      "tag": "c:gems/topaz"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "tag": "c:gems/citrine"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/cmy_pedestal",
+  "result": {
+    "count": 1,
+    "id": "spectrum:pedestal_all_basic"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "resplendent_decorations",
+  "key": {
+    "G": {
+      "item": "spectrum:resplendent_feather"
+    }
+  },
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "required_advancement": "spectrum:pluck_resplendent_feather",
+  "result": {
+    "count": 1,
+    "id": "spectrum:resplendent_block"
+  },
+  "time": 40
+}

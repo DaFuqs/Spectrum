@@ -1,0 +1,23 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "spectrum:vegetal"
+  },
+  "color": 15852761,
+  "ingredient1": {
+    "count": 2,
+    "item": "spectrum:ash_flakes"
+  },
+  "ingredient2": {
+    "item": "spectrum:fissure_plum"
+  },
+  "ingredient3": {
+    "item": "spectrum:milky_resin"
+  },
+  "required_advancement": "spectrum:unlocks/resources/fertilizer",
+  "result": {
+    "count": 24,
+    "id": "minecraft:bone_meal"
+  },
+  "use_up_base_ingredient": false
+}

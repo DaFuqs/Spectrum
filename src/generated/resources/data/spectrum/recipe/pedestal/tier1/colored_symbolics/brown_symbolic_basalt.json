@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 3,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 2
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:brown_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/brown",
+  "result": {
+    "count": 4,
+    "id": "spectrum:brown_symbolic_basalt"
+  },
+  "tier": "advanced",
+  "time": 40
+}

@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.2,
+  "key": {
+    "C": {
+      "item": "spectrum:clotted_cream"
+    },
+    "E": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "S": {
+      "tag": "c:drinks/honey"
+    },
+    "X": {
+      "tag": "c:eggs"
+    }
+  },
+  "pattern": [
+    "ESE",
+    "CCC",
+    "EXE"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2",
+  "result": {
+    "count": 5,
+    "id": "spectrum:cream_pastry"
+  },
+  "time": 80
+}

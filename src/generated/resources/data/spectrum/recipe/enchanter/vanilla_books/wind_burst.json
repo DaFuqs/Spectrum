@@ -1,0 +1,47 @@
+{
+  "type": "spectrum:enchanter",
+  "group": "vanilla",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:yellow_pigment"
+    },
+    {
+      "item": "spectrum:yellow_pigment"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "spectrum:paltaeria_fragments"
+    },
+    {
+      "item": "spectrum:yellow_pigment"
+    },
+    {
+      "item": "spectrum:yellow_pigment"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    },
+    {
+      "item": "spectrum:paltaeria_fragments"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_trial_treasure",
+  "required_experience": 500,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:wind_burst": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 1200
+}

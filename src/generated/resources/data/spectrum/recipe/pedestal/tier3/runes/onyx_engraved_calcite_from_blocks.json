@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1
+  },
+  "experience": 1.0,
+  "group": "onyx_engraved_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_calcite"
+    },
+    "X": {
+      "item": "spectrum:onyx_block"
+    }
+  },
+  "pattern": [
+    "WXW",
+    "XXX",
+    "WXW"
+  ],
+  "required_advancement": "spectrum:midgame/build_advanced_pedestal_structure",
+  "result": {
+    "count": 1,
+    "id": "spectrum:onyx_engraved_calcite"
+  },
+  "tier": "advanced",
+  "time": 160
+}

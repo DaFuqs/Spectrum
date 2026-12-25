@@ -1,0 +1,42 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:crossbow"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_malachite"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_quartz"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:paltaeria_fragments"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:moonstone_powder"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/malachite/malachite_tools",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:piercing": 5
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:malachite_crossbow"
+  },
+  "time": 1200
+}

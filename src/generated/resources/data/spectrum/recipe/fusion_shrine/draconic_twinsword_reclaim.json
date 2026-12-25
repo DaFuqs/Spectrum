@@ -1,0 +1,50 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.draconic_twinsword_reclaim"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:legendary_tool_craft",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:dragon_talon"
+    },
+    {
+      "item": "minecraft:netherite_sword"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "count": 4,
+      "tag": "c:gems/quartz"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:moonstruck_nectar"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:yellow_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/draconic_twinsword",
+  "result": {
+    "count": 1,
+    "id": "spectrum:draconic_twinsword"
+  },
+  "time": 1200
+}

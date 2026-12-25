@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 8,
+    "spectrum:magenta": 16,
+    "spectrum:white": 4
+  },
+  "experience": 8.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "I": {
+      "item": "spectrum:bismuth_crystal"
+    },
+    "P": {
+      "tag": "spectrum:pigment_blocks"
+    }
+  },
+  "pattern": [
+    "I I",
+    "CPC",
+    "BPB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/crystallarieum",
+  "result": {
+    "count": 1,
+    "id": "spectrum:crystallarieum"
+  },
+  "tier": "complex",
+  "time": 1200
+}

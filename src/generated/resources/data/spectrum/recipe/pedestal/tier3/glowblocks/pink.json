@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "group": "glowblocks",
+  "key": {
+    "P": {
+      "item": "spectrum:pink_pigment"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    }
+  },
+  "pattern": [
+    "PQP",
+    "QPQ",
+    "PQP"
+  ],
+  "required_advancement": "spectrum:unlocks/glowblocks/pink_glowblock",
+  "result": {
+    "count": 4,
+    "id": "spectrum:pink_glowblock"
+  },
+  "tier": "advanced"
+}

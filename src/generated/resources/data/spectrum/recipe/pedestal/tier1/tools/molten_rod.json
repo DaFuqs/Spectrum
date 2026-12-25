@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 4
+  },
+  "experience": 4.0,
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "P": {
+      "item": "spectrum:orange_pigment"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    " PB",
+    "PBS",
+    "B S"
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/molten_rod",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "spectrum:foundry": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:molten_rod"
+  },
+  "time": 800
+}

@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 300,
+  "base_yield": 1.0,
+  "effect": "spectrum:immunity",
+  "group": "sleep_potions",
+  "ingredient1": {
+    "item": "spectrum:nectardew_burgeon"
+  },
+  "ingredient2": {
+    "item": "spectrum:moonstruck_nectar"
+  },
+  "ingredient3": {
+    "item": "spectrum:jade_jelly"
+  },
+  "ink_color": "spectrum:pink",
+  "ink_cost": 64,
+  "potency_hard_cap": 1,
+  "potency_modifier": 0.1,
+  "required_advancement": "spectrum:hidden/collect_cookbooks/poisoners_handbook"
+}

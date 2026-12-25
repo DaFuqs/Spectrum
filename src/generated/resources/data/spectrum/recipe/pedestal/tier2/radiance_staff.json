@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:yellow_pigment"
+    },
+    "G": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " BG",
+    " SB",
+    "S  "
+  ],
+  "required_advancement": "spectrum:unlocks/items/radiance_staff",
+  "result": {
+    "count": 1,
+    "id": "spectrum:radiance_staff"
+  },
+  "tier": "simple",
+  "time": 1200
+}

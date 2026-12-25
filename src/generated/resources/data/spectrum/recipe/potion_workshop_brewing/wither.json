@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 600,
+  "effect": "minecraft:wither",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:midnight_chip"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:black",
+  "ink_cost": 16,
+  "potency_modifier": 0.5,
+  "required_advancement": "spectrum:midgame/collect_midnight_chip"
+}

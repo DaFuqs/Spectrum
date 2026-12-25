@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 4.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "PGP",
+    "BBB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/potion_workshop",
+  "result": {
+    "count": 1,
+    "id": "spectrum:potion_workshop"
+  },
+  "tier": "simple",
+  "time": 800
+}

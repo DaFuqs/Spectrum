@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "noxwood_amphoras",
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
+    },
+    "I": {
+      "tag": "c:gems/quartz"
+    },
+    "P": {
+      "item": "spectrum:ivory_noxwood_planks"
+    },
+    "S": {
+      "item": "spectrum:ivory_noxwood_slab"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "I I",
+    "PSP"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ivory_noxwood_amphora"
+  },
+  "time": 240
+}

@@ -1,0 +1,40 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 32,
+    "spectrum:white": 16
+  },
+  "experience": 4.0,
+  "key": {
+    "A": {
+      "item": "spectrum:polished_basalt"
+    },
+    "B": {
+      "item": "spectrum:black_pigment"
+    },
+    "C": {
+      "item": "spectrum:pure_copper"
+    },
+    "M": {
+      "item": "spectrum:moonstone_core"
+    },
+    "P": {
+      "item": "spectrum:polished_calcite"
+    },
+    "W": {
+      "item": "spectrum:white_pigment"
+    }
+  },
+  "pattern": [
+    "WCB",
+    "PMP",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/daydreamer",
+  "result": {
+    "count": 1,
+    "id": "spectrum:daydreamer"
+  },
+  "tier": "complex",
+  "time": 3200
+}

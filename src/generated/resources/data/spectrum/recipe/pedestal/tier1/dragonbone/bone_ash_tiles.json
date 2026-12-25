@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "bone_ash_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:bone_ash_bricks"
+    }
+  },
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "required_advancement": "spectrum:break_cracked_dragonbone",
+  "result": {
+    "count": 4,
+    "id": "spectrum:bone_ash_tiles"
+  }
+}

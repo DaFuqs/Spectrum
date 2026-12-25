@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:light_gray_pigment"
+    },
+    {
+      "item": "spectrum:light_gray_pigment"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "spectrum:storm_stone"
+    },
+    {
+      "item": "spectrum:light_gray_pigment"
+    },
+    {
+      "item": "spectrum:light_gray_pigment"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "spectrum:storm_stone"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/pest_control",
+  "required_experience": 100,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:pest_control": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 300
+}

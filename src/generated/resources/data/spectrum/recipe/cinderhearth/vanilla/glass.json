@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:glass"
+    }
+  ],
+  "time": 100
+}

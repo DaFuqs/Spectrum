@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:titration_barrel",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "minecraft:fishes"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:fresh_chocolate"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "spectrum:clotted_cream"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "result": {
+    "count": 4,
+    "id": "spectrum:le_fishe_au_chocolat"
+  }
+}

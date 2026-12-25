@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.1,
+  "ingredient": {
+    "count": 16,
+    "item": "spectrum:mermaids_gem"
+  },
+  "required_advancement": "spectrum:collect_mermaids_gem",
+  "results": [
+    {
+      "count": 1,
+      "id": "spectrum:mermaids_popcorn"
+    }
+  ],
+  "time": 200
+}

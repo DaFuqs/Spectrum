@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.2,
+  "ingredient": {
+    "item": "spectrum:jade_jelly"
+  },
+  "required_advancement": "spectrum:unlocks/food/jaramel",
+  "results": [
+    {
+      "count": 4,
+      "id": "spectrum:jaramel"
+    }
+  ],
+  "time": 100
+}

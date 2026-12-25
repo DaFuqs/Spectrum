@@ -1,0 +1,47 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.onyx_shard_aberration"
+  },
+  "effects": {
+    "during": [
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine"
+    ],
+    "finish": "spectrum:lightning_on_shrine",
+    "start": "spectrum:weather_thunder_short"
+  },
+  "experience": 8.0,
+  "fluid": {
+    "fluid": "minecraft:lava"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:gems/topaz"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "count": 4,
+      "tag": "c:gems/citrine"
+    },
+    {
+      "item": "spectrum:midnight_aberration"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/fusion_shrine",
+  "result": {
+    "count": 4,
+    "id": "spectrum:onyx_shard"
+  },
+  "time": 480,
+  "world_conditions": [
+    {
+      "time_of_day": "midnight"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "tag": "spectrum:memory_bonding_agents"
+  },
+  "experience": 4.0,
+  "group": "memories",
+  "ingredient1": {
+    "item": "spectrum:stray_head"
+  },
+  "ingredient2": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "required_advancement": "spectrum:unlocks/blocks/memories",
+  "result": {
+    "components": {
+      "minecraft:entity_data": {
+        "id": "minecraft:stray"
+      },
+      "spectrum:memory": {
+        "ticks_to_manifest": 16
+      }
+    },
+    "count": 1,
+    "id": "spectrum:memory"
+  },
+  "time": 800
+}

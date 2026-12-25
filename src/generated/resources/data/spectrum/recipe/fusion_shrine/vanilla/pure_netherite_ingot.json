@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine"
+    ],
+    "finish": "spectrum:single_visual_explosion_on_shrine",
+    "start": "spectrum:nothing"
+  },
+  "experience": 1.0,
+  "fluid": {
+    "fluid": "spectrum:dragonrot"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:pure_netherite_scrap"
+    },
+    {
+      "item": "spectrum:pure_gold"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "result": {
+    "count": 1,
+    "id": "minecraft:netherite_ingot"
+  },
+  "time": 1200
+}

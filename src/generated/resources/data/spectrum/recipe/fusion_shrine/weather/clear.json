@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.weather_clear"
+  },
+  "effects": {
+    "finish": "spectrum:weather_clear",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:sunflower"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/weather/clear",
+  "time": 160,
+  "world_conditions": [
+    {
+      "weather": "rain"
+    }
+  ]
+}

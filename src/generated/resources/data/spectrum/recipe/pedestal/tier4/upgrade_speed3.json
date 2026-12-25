@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:white": 4
+  },
+  "experience": 4.0,
+  "ingredients": [
+    {
+      "item": "spectrum:upgrade_speed2"
+    },
+    {
+      "item": "spectrum:pure_iron"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_speed3",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_speed3"
+  },
+  "tier": "complex",
+  "time": 6000
+}

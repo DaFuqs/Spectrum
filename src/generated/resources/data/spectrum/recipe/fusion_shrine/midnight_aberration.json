@@ -1,0 +1,50 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.midnight_aberration"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:lightning_on_shrine",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:lightning_around_shrine",
+      "spectrum:maybe_place_midnight_solution"
+    ],
+    "finish": "spectrum:place_midnight_solution",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 8.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "tag": "c:gems/topaz"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "tag": "c:gems/citrine"
+    },
+    {
+      "item": "spectrum:onyx_shard"
+    },
+    {
+      "item": "spectrum:neolith"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/midnight_aberration",
+  "result": {
+    "count": 1,
+    "id": "spectrum:midnight_aberration"
+  },
+  "time": 800,
+  "world_conditions": [
+    {
+      "time_of_day": "day",
+      "weather": "clear_sky"
+    }
+  ]
+}

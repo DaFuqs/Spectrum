@@ -1,0 +1,108 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:fluid_tag_empty",
+      "tag": "c:honey"
+    }
+  ],
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 9600,
+        "id": "minecraft:fire_resistance"
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:speed",
+        "potency": [
+          {},
+          {
+            "min_alc": 20.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 25.0,
+            "potency": 2
+          },
+          {
+            "min_alc": 30.0,
+            "potency": 3
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:strength",
+        "potency": [
+          {
+            "min_alc": 25.0,
+            "min_thickness": 1.5
+          },
+          {
+            "min_alc": 25.0,
+            "min_thickness": 2.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 25.0,
+            "min_thickness": 2.5,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:slowness",
+        "potency": [
+          {
+            "min_thickness": 2.0
+          },
+          {
+            "min_thickness": 3.0,
+            "potency": 1
+          },
+          {
+            "min_thickness": 4.0,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 600,
+        "id": "minecraft:blindness",
+        "potency": [
+          {
+            "min_thickness": 3.0
+          },
+          {
+            "min_alc": 30.0
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.25
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:drinks/honey"
+    }
+  ],
+  "required_advancement": "spectrum:triggers/confirmed_drinking_age",
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 16757819,
+        "variant": "mead"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

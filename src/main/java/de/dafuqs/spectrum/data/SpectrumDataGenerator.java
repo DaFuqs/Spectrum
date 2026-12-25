@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data;
 
+import de.dafuqs.spectrum.data.recipe.*;
 import de.dafuqs.spectrum.data.tag.*;
 import net.minecraft.data.*;
 import net.minecraft.core.*;
@@ -20,7 +21,12 @@ public class SpectrumDataGenerator {
 							.add(Registries.DAMAGE_TYPE, SpectrumDamageTypeBootstrap::bootstrap)
 							.add(Registries.ENCHANTMENT, SpectrumEnchantmentBootstrap::bootstrap)
 							.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, SpectrumBiomeModifierBootstrap::bootstrap), SpectrumBiomeModifierBootstrap::addConditions);
-			generator.addProvider(true, new SpectrumRecipeProvider(output, event.getLookupProvider()));
+			
+			// Recipes
+			generator.addProvider(true, new SpectrumCookingRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumShapedRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumShapelessRecipeProvider(output, event.getLookupProvider()));
+			generator.addProvider(true, new SpectrumStonecuttingRecipeProvider(output, event.getLookupProvider()));
 
 			// Tags
 			generator.addProvider(true, new SpectrumAdvancementProvider(output, event.getLookupProvider(), existingFileHelper));

@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/symbolic_balcite_2",
+  "render_type": "minecraft:translucent",
   "textures": {
     "base": "spectrum:block/unpainted_symbolic_basalt",
     "overlay": "spectrum:block/cyan_symbolic_basalt"

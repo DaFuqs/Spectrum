@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:improved_vanilla/colored_trapdoor_bottom",
+  "render_type": "minecraft:cutout",
   "textures": {
     "texture": "spectrum:block/light_gray_trapdoor"
   }

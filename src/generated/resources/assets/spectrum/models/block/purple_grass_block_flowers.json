@@ -1,5 +1,6 @@
 {
   "parent": "spectrum:templates/overgrown_grass",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
     "bottom": "minecraft:block/dirt",
     "fronds": "spectrum:block/purple_grass_block_fronds",

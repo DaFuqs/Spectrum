@@ -5,6 +5,7 @@ import de.dafuqs.spectrum.api.ink.color.InkColors;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class SpectrumRenderTypeMappings {
@@ -26,13 +27,13 @@ public class SpectrumRenderTypeMappings {
 			addBuds(mappings, gemstone, true);
 		}
 
-		for (InkColor color : InkColors.ordered()) {
+		for (InkColor color : orderedInkColors()) {
 			String name = color.getID().getPath();
 			add(mappings, CUTOUT,
 				name + "_door", name + "_trapdoor", name + "_sapling", "potted_" + name + "_sapling",
 				name + "_spore_blossom", name + "_short_grass", name + "_tall_grass");
 			add(mappings, CUTOUT_MIPPED, name + "_grass_block");
-			add(mappings, TRANSLUCENT, name + "_symbolic_basalt", name + "_symbolic_calcite", name + "_lamp");
+			add(mappings, TRANSLUCENT, name + "_symbolic_basalt", name + "_symbolic_calcite", name + "_lamp_on");
 		}
 
 		for (String wood : new String[]{"chestnut", "slate", "ebony", "ivory"}) {
@@ -81,7 +82,7 @@ public class SpectrumRenderTypeMappings {
 			"resonant_lily", "potted_resonant_lily", "blood_orchid", "potted_blood_orchid", "potted_sweet_pea", "potted_apricotti",
 			"potted_varia_sprout", "potted_humming_bell", "preservation_controller", "preservation_item_bowl",
 			"glistering_shooting_star", "fiery_shooting_star", "colorful_shooting_star", "pristine_shooting_star", "gemstone_shooting_star",
-			"incandescent_amalgam", "twill", "bright_twill", "jade_twill", "primordial_campfire", "primordial_brazier", "vantaclast");
+			"incandescent_amalgam", "twill", "bright_twill", "jade_twill", "primordial_campfire", "primordial_brazier", "vantaclast", "glistering_melon_stem", "attached_glistering_melon_stem");
 
 		add(mappings, CUTOUT_MIPPED,
 			"chiseled_polished_calcite", "chiseled_polished_basalt", "ancient_chiseled_polished_blackslag",
@@ -96,6 +97,13 @@ public class SpectrumRenderTypeMappings {
 			"wither_skeleton_idol", "zombie_idol");
 
 		return Map.copyOf(mappings);
+	}
+
+	private static Iterable<InkColor> orderedInkColors() {
+		return List.of(
+			InkColors.CYAN, InkColors.LIGHT_BLUE, InkColors.BLUE, InkColors.PURPLE, InkColors.MAGENTA, InkColors.PINK, InkColors.RED, InkColors.ORANGE,
+			InkColors.YELLOW, InkColors.LIME, InkColors.GREEN, InkColors.BROWN, InkColors.BLACK, InkColors.GRAY, InkColors.LIGHT_GRAY, InkColors.WHITE
+		);
 	}
 
 	private static void addBuds(Map<ResourceLocation, String> mappings, String gemstone, boolean hasMedium) {

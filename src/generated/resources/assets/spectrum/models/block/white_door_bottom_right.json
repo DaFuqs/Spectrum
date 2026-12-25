@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/door_bottom_right",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "spectrum:block/white_door_bottom",
     "top": "spectrum:block/white_door_top"

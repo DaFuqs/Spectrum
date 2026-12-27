@@ -7,7 +7,7 @@ import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.level.block.*;
-import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.concurrent.*;
@@ -1841,7 +1841,6 @@ public class SpectrumBlockTagProvider extends SpectrumTagsProvider<Block> {
 			appender.add(SpectrumBlocks.HUMMINGSTONE.getKey());
 			appender.add(SpectrumBlocks.WAXED_HUMMINGSTONE.getKey());
 			appender.add(SpectrumBlocks.HUMMINGSTONE_GLASS.getKey());
-			appender.add(SpectrumBlocks.HUMMINGSTONE_GLASS_PANE.getKey());
 		});
 		addTag(SpectrumBlockTags.IDOLS, false, appender -> {
 			appender.add(SpectrumBlocks.AXOLOTL_IDOL.getKey());

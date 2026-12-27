@@ -365,6 +365,10 @@ public class SanityCommand {
 			Optional<ResourceLocation> parentId = advancement.value().parent();
 			if (advancementId.getNamespace().equals(modId) && !path.startsWith("hidden") && !path.startsWith("progression") && !path.startsWith("milestones") && parentId.isPresent()) {
 				ResourceLocation gottenPreviousAdvancementIdentifier = null;
+				if(advancementId.getPath().startsWith("recipes/")) { // datagenned vanilla recipe unlocks
+					continue;
+				}
+				
 				for (List<String> requirement : advancement.value().requirements().requirements()) {
 					if (!requirement.isEmpty() && requirement.getFirst().equals("gotten_previous")) {
 						CriterionTriggerInstance conditions = advancement.value().criteria().get("gotten_previous").triggerInstance();

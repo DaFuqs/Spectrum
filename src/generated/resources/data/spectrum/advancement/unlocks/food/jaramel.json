@@ -8,7 +8,7 @@
     },
     "has_unlocks_blocks_cinderhearth": {
       "conditions": {
-        "advancement_identifier": "spectrum:unlocks/blocks/cinderhearth"
+        "advancement_identifier": "spectrum:unlocks/blocks/cinderhearth_usage"
       },
       "trigger": "revelationary:advancement_gotten"
     }

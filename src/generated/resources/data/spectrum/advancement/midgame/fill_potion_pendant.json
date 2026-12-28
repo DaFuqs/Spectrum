@@ -35,8 +35,8 @@
               "duration": 3600,
               "id": "minecraft:absorption",
               "neoforge:cures": [
-                "milk",
-                "protected_by_totem"
+                "protected_by_totem",
+                "milk"
               ],
               "show_icon": true
             }

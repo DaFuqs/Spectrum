@@ -1,9 +1,9 @@
 package de.dafuqs.spectrum.registries;
 
-import de.dafuqs.spectrum.SpectrumCommon;
-import net.minecraft.resources.ResourceLocation;
+import de.dafuqs.spectrum.*;
+import net.minecraft.resources.*;
 
-import java.util.List;
+import java.util.*;
 
 @SuppressWarnings("unused")
 public class SpectrumAdvancements {
@@ -556,6 +556,7 @@ public class SpectrumAdvancements {
 	public static final ResourceLocation UNLOCKS_BLOCKS_BUDDING_ONYX = SpectrumCommon.locate("unlocks/blocks/budding_onyx");
 	public static final ResourceLocation UNLOCKS_BLOCKS_CINDERHEARTH = SpectrumCommon.locate("unlocks/blocks/cinderhearth");
 	public static final ResourceLocation UNLOCKS_BLOCKS_CINDERHEARTH_BLAZING = SpectrumCommon.locate("unlocks/blocks/cinderhearth_blazing");
+	public static final ResourceLocation UNLOCKS_BLOCKS_CINDERHEARTH_USAGE = SpectrumCommon.locate("unlocks/blocks/cinderhearth_usage");
 	public static final ResourceLocation UNLOCKS_BLOCKS_CMY_PEDESTAL = SpectrumCommon.locate("unlocks/blocks/cmy_pedestal");
 	public static final ResourceLocation UNLOCKS_BLOCKS_COLOR_PICKER = SpectrumCommon.locate("unlocks/blocks/color_picker");
 	public static final ResourceLocation UNLOCKS_BLOCKS_COLORED_SPORE_BLOSSOMS = SpectrumCommon.locate("unlocks/blocks/colored_spore_blossoms");

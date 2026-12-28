@@ -171,11 +171,17 @@ public class SpectrumAdvancementGeneratorUnlocks implements AdvancementProvider.
 			SpectrumAdvancements.UNLOCK_INK_USE,
 			SpectrumAdvancements.HIDDEN_COLLECT_STRATINE_GEM
 		);
-
+		
 		SpectrumAdvancementProvider.multiAdvancementGottenAdvancement(
 			SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH_BLAZING, consumer, helper,
 			SpectrumAdvancements.UNLOCK_INK_USE,
 			SpectrumAdvancements.HIDDEN_COLLECT_BLAZING_CRYSTAL
+		);
+		
+		SpectrumAdvancementProvider.multiAdvancementGottenAdvancement(
+				SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH_USAGE, consumer, helper,
+				SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH,
+				SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH_BLAZING
 		);
 
 		SpectrumAdvancementProvider.multiAdvancementGottenAdvancement(

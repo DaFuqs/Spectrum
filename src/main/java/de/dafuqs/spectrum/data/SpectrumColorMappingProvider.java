@@ -16,8 +16,8 @@ import java.util.concurrent.*;
 
 public abstract class SpectrumColorMappingProvider<T> implements DataProvider {
 
-	protected record Mapping<T>(String path, Map<InkColor, List<T>> mappings) {}
-	protected record IdMapping(ResourceLocation location, Map<InkColor, List<ResourceLocation>> mappings, String modId) {}
+	public record Mapping<T>(String path, Map<InkColor, List<T>> mappings) {}
+	public record IdMapping(ResourceLocation location, Map<InkColor, List<ResourceLocation>> mappings, String modId) {}
 
 	private final PackOutput.PathProvider pathProvider;
 	private final String name;

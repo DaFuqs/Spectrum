@@ -3077,6 +3077,8 @@ public class SpectrumBlockTagProvider extends SpectrumTagsProvider<Block> {
 		});
 		addTag(SpectrumBlockTags.UNBREAKABLE_STRUCTURE_BLOCKS, false, appender -> {
 			appender.add(SpectrumBlocks.PRESERVATION_CONTROLLER.getKey());
+			appender.add(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR.getKey());
+			appender.add(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER.getKey());
 			appender.add(SpectrumBlocks.PRESERVATION_STONE.getKey());
 			appender.add(SpectrumBlocks.PRESERVATION_BRICKS.getKey());
 			appender.add(SpectrumBlocks.PRESERVATION_STAIRS.getKey());

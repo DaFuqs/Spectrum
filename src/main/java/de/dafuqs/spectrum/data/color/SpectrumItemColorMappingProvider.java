@@ -1,8 +1,9 @@
-package de.dafuqs.spectrum.data;
+package de.dafuqs.spectrum.data.color;
 
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
@@ -1579,6 +1580,7 @@ public class SpectrumItemColorMappingProvider extends SpectrumColorMappingProvid
 
 	private static List<Item> vanillaBlackItems() {
 		return List.of(
+			Items.HEAVY_CORE,
 			Items.BLACK_WOOL,
 			Items.BLACKSTONE,
 			Items.GILDED_BLACKSTONE,

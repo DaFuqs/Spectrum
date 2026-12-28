@@ -2665,7 +2665,6 @@ public class SpectrumItemTagProvider extends SpectrumTagsProvider<Item> {
 			appender.add(SpectrumItems.RAZOR_FALCHION.getKey());
 			appender.add(SpectrumItems.BEDROCK_SWORD.getKey());
 			appender.add(SpectrumItems.DREAMFLAYER.getKey());
-			appender.add(SpectrumItems.NIGHTFALLS_BLADE.getKey());
 		});
 		addTag(SpectrumItemTags.TAG_FILTERING_ITEMS, false, appender -> {
 			appender.add(BuiltInRegistries.ITEM.getResourceKey(Items.NAME_TAG).orElseThrow());
@@ -2720,6 +2719,8 @@ public class SpectrumItemTagProvider extends SpectrumTagsProvider<Item> {
 		});
 		addTag(SpectrumItemTags.UNBREAKABLE_STRUCTURE_BLOCKS, false, appender -> {
 			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_CONTROLLER.get().asItem()).orElseThrow());
+			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_REDSTONE_DETECTOR.get().asItem()).orElseThrow());
+			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_REDSTONE_EMITTER.get().asItem()).orElseThrow());
 			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_STONE.get().asItem()).orElseThrow());
 			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_BRICKS.get().asItem()).orElseThrow());
 			appender.add(BuiltInRegistries.ITEM.getResourceKey(SpectrumBlocks.PRESERVATION_STAIRS.get().asItem()).orElseThrow());

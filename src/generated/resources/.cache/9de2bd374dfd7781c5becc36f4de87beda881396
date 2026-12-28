@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T21:06:05.8742106	Tags for minecraft:block mod id spectrum
+// 1.21.1	2026-12-28T13:29:58.314832	Tags for minecraft:block mod id spectrum
 d452a7ac4eb95ef957c200c5bf8cce147055423e data/adventurez/tags/block/unbreakable_blocks.json
 d452a7ac4eb95ef957c200c5bf8cce147055423e data/ae2/tags/block/blacklisted/annihilation_plane.json
 d452a7ac4eb95ef957c200c5bf8cce147055423e data/ae2/tags/block/blacklisted/spatial.json
@@ -266,7 +266,7 @@ c6c7860055d9a88f6c82961ee093bd96586fb06b data/spectrum/tags/block/gray_logs.json
 73fbb2da032749a1d6316e251ed4fb82fb14235a data/spectrum/tags/block/green_logs.json
 1cded4381bc3c2ffd302b325d3cfd4c0d3765f55 data/spectrum/tags/block/groundcover.json
 d96546279ff46ba9093de31f26ba82b630764d86 data/spectrum/tags/block/growth_accelerators.json
-0ef4a297a9e487c0a9475dd52a02ebc1979d3d32 data/spectrum/tags/block/hummingstones.json
+57afb822476a2e003ebb38a8ea5b20c7201cbe7c data/spectrum/tags/block/hummingstones.json
 a4c03cc1235d589f6f62fb2ce7cead02d5885fe0 data/spectrum/tags/block/idols.json
 fb3aff71dbd04d37357e1136395643c2870a2b27 data/spectrum/tags/block/infested_blocks.json
 87445e172819fffa6f71b83c09e7f62d380fa391 data/spectrum/tags/block/ink_storages.json
@@ -379,7 +379,7 @@ b4ed994dc54f4d77180866b53d8694c5de2dc81f data/spectrum/tags/block/topaz_buds.jso
 41d21c3c5f8e2a44067061a5ef5e0e24b67ab8a1 data/spectrum/tags/block/topaz_ores.json
 9c2a6affcfa52452510fa5f61dd2867b167fb2df data/spectrum/tags/block/twills.json
 ad6ab223c13188ee9bb4ad092c00a325bc50c4a0 data/spectrum/tags/block/unbreakable.json
-cce674b81c337bfcf99d9d241a44220f3b9d08d1 data/spectrum/tags/block/unbreakable_structure_blocks.json
+119366dab99ed61bfad10a323fe4b5ba34cf7cc6 data/spectrum/tags/block/unbreakable_structure_blocks.json
 c7f112fa5478adf806e65d82e67ee81f20446eb5 data/spectrum/tags/block/upgrades.json
 ba955475fbd8a09463c24c6b8a5b96b71cbbccd1 data/spectrum/tags/block/walls.json
 8bedf572b5aa51dad58876ba998e450f10646e34 data/spectrum/tags/block/weeping_gala_logs.json

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T18:08:25.2095245	Tags for minecraft:item mod id spectrum
+// 1.21.1	2026-12-28T21:06:27.5974636	Tags for minecraft:item mod id spectrum
 d18346e907fd9cc71e7d575dc72e0c57b6904abb data/ad_astra/tags/item/destroyed_in_space.json
 03fc2e9535817c714c11740d9c5d36f84388610b data/curios/tags/item/belt.json
 ccfe78c5852eb6948fb6137bc8e4437931b7a84d data/curios/tags/item/face.json
@@ -254,7 +254,7 @@ c6c7860055d9a88f6c82961ee093bd96586fb06b data/spectrum/tags/item/gray_logs.json
 cca739f872e9da31c4c343b038f7b224c3163bd7 data/spectrum/tags/item/greatswords.json
 73fbb2da032749a1d6316e251ed4fb82fb14235a data/spectrum/tags/item/green_logs.json
 6258ca926ee76b6b36683c6889830539e2a9c38a data/spectrum/tags/item/hoes.json
-0ef4a297a9e487c0a9475dd52a02ebc1979d3d32 data/spectrum/tags/item/hummingstones.json
+57afb822476a2e003ebb38a8ea5b20c7201cbe7c data/spectrum/tags/item/hummingstones.json
 f6d3bc1cdeaac27644bf26b3c5c790d3fc11a131 data/spectrum/tags/item/idols.json
 d33e16888c4ad6a068b47da6f0d460dc2612d402 data/spectrum/tags/item/ink_containers.json
 69a315cba078da0d77823b3fbd93e6d626d3a3c9 data/spectrum/tags/item/ivory_noxcap_stems.json
@@ -349,13 +349,13 @@ aad21d206e3f2380fbd1d0e604d60f86a52bfe46 data/spectrum/tags/item/stripped_colore
 b2a473ccefcbd114ab223dafba254eed5ffa4ac5 data/spectrum/tags/item/stripped_colored_wood.json
 3bb09bcfe9e8acc7f4c8e3776146b6fbacc1a9a8 data/spectrum/tags/item/stripped_noxcap_hyphae.json
 342347c276f89a3917c3b6ed5616ed90aafc114f data/spectrum/tags/item/stripped_noxcap_stems.json
-a225156fc218b95dc69a91741116694e1e26374e data/spectrum/tags/item/swords.json
+31d75a8854786e5cb6f9dcff35bd04550316c40d data/spectrum/tags/item/swords.json
 8f1499b9a19217859782a63a1fbad9a9550ddcd4 data/spectrum/tags/item/tag_filtering_items.json
 7dbb05dd888ec4bf37b3c0b482d7923ce9c9fe1a data/spectrum/tags/item/topaz_crystals.json
 41d21c3c5f8e2a44067061a5ef5e0e24b67ab8a1 data/spectrum/tags/item/topaz_ores.json
 ceeb957dc76a7cb9ae9d2b0876fff9281265ee64 data/spectrum/tags/item/trinkets.json
 9c2a6affcfa52452510fa5f61dd2867b167fb2df data/spectrum/tags/item/twills.json
-8cab2d993aa81c0c66ed77c90d57a6e4c39f491d data/spectrum/tags/item/unbreakable_structure_blocks.json
+6544bf688ba8b6e63868b0b8be70cb6f358bb61a data/spectrum/tags/item/unbreakable_structure_blocks.json
 748caff06c7c806ac9e433c5fb83089386e801f5 data/spectrum/tags/item/unlocks_bag_of_holding.json
 bc229f680fa773a41269c1569f5a700f669eb8e5 data/spectrum/tags/item/water_meats.json
 8bedf572b5aa51dad58876ba998e450f10646e34 data/spectrum/tags/item/weeping_gala_logs.json

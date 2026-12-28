@@ -1,10 +1,11 @@
 package de.dafuqs.spectrum.data;
 
+import de.dafuqs.spectrum.data.color.*;
 import de.dafuqs.spectrum.data.recipe.*;
 import de.dafuqs.spectrum.data.tag.*;
-import net.minecraft.data.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
+import net.minecraft.data.*;
 import net.neoforged.neoforge.common.data.*;
 import net.neoforged.neoforge.data.event.*;
 import net.neoforged.neoforge.registries.*;

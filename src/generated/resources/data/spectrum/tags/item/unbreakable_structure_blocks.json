@@ -1,6 +1,8 @@
 {
   "values": [
     "spectrum:preservation_controller",
+    "spectrum:preservation_redstone_detector",
+    "spectrum:preservation_redstone_emitter",
     "spectrum:preservation_stone",
     "spectrum:preservation_bricks",
     "spectrum:preservation_stairs",

@@ -48,7 +48,7 @@ public class SpectrumAdvancementGeneratorMidgame implements AdvancementProvider.
 			new ItemStack(SpectrumBlocks.PEDESTAL_ONYX.get()),
 			Component.translatable("advancements.spectrum.spectrum_midgame.title"),
 			Component.translatable("advancements.spectrum.spectrum_midgame.description"),
-			ResourceLocation.parse("spectrum:textures/gui/advancement_background_midgame.png"),
+			SpectrumCommon.locate("textures/gui/advancement_background_midgame.png"),
 			AdvancementType.TASK,
 			true,
 			true,

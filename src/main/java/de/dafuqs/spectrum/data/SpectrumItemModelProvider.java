@@ -1,15 +1,15 @@
 package de.dafuqs.spectrum.data;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
-import de.dafuqs.spectrum.registries.SpectrumBlocks;
-import de.dafuqs.spectrum.registries.SpectrumItems;
-import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import de.dafuqs.spectrum.registries.*;
+import net.minecraft.data.*;
+import net.minecraft.resources.*;
+import net.minecraft.world.item.*;
+import net.neoforged.neoforge.client.model.generators.*;
+import net.neoforged.neoforge.common.data.*;
 
-import java.util.List;
+import java.util.*;
 
 public class SpectrumItemModelProvider extends ItemModelProvider {
 
@@ -281,7 +281,7 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		bedrockCrossbowPulling2.texture("layer0", "spectrum:item/bedrock_crossbow_pulling_2");
 		var bedrockFishingRodCast = withExistingParent("bedrock_fishing_rod_cast", ResourceLocation.parse("item/fishing_rod"));
 		bedrockFishingRodCast.texture("layer0", "spectrum:item/bedrock_fishing_rod_cast");
-		var brightTwill = withExistingParent("bright_twill", ResourceLocation.parse("spectrum:item/twill"));
+		var brightTwill = withExistingParent("bright_twill", SpectrumCommon.locate("item/twill"));
 		brightTwill.texture("0", "spectrum:block/bright_twill");
 		var celestialPocketwatch = withExistingParent("celestial_pocketwatch", ResourceLocation.parse("item/generated"));
 		celestialPocketwatch.texture("layer0", "spectrum:item/celestial_pocketwatch");
@@ -289,34 +289,34 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			.model(getBuilder("celestial_pocketwatch_active")).end();
 		var celestialPocketwatchActive = withExistingParent("celestial_pocketwatch_active", ResourceLocation.parse("item/generated"));
 		celestialPocketwatchActive.texture("layer0", "spectrum:item/celestial_pocketwatch_active");
-		var creativeInkAssortment = withExistingParent("creative_ink_assortment", ResourceLocation.parse("spectrum:item/ink_assortment"));
+		var creativeInkAssortment = withExistingParent("creative_ink_assortment", SpectrumCommon.locate("item/ink_assortment"));
 		var crescentClock = withExistingParent("crescent_clock", ResourceLocation.parse("item/generated"));
 		crescentClock.texture("layer0", "spectrum:item/crescent_clock_0");
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_1"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_1"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.25F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_2"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_2"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_3"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_3"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.5F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_4"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_4"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_5"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_5"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.75F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_6"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_6"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 0.875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_7"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_7"))).end();
 		crescentClock.override().predicate(ResourceLocation.parse("phase"), 1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/crescent_clock_spinning"))).end();
-		var draconicTwinsword = withExistingParent("draconic_twinsword", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+			.model(getExistingFile(SpectrumCommon.locate("item/crescent_clock_spinning"))).end();
+		var draconicTwinsword = withExistingParent("draconic_twinsword", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		draconicTwinsword.texture("layer0", "spectrum:item/draconic_twinsword");
 		draconicTwinsword.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("reserved"), 0F)
 			.model(getBuilder("draconic_twinsword_oversized")).end();
 		draconicTwinsword.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("reserved"), 1F)
 			.model(getBuilder("dragon_blank")).end();
 		draconicTwinsword.override().predicate(ResourceLocation.parse("oversized"), 0F).predicate(ResourceLocation.parse("reserved"), 1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/draconic_twinsword_phantom"))).end();
-		var draconicTwinswordOversized = withExistingParent("draconic_twinsword_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized_xl"));
+			.model(getExistingFile(SpectrumCommon.locate("item/draconic_twinsword_phantom"))).end();
+		var draconicTwinswordOversized = withExistingParent("draconic_twinsword_oversized", SpectrumCommon.locate("templates_item/handheld_oversized_xl"));
 		draconicTwinswordOversized.texture("layer0", "spectrum:item/draconic_twinsword_oversized");
 		var draconicTwinswordOversizedThirdPersonRightHandTransform = draconicTwinswordOversized.transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
 		draconicTwinswordOversizedThirdPersonRightHandTransform.rotation(0F, -90F, 55F);
@@ -340,15 +340,15 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		draconicTwinswordOversizedFirstPersonLeftHandTransform.end();
 		var dragonBlank = withExistingParent("dragon_blank", ResourceLocation.parse("item/generated"));
 		dragonBlank.texture("layer0", "spectrum:item/dragon_blank");
-		var dragonTalon = withExistingParent("dragon_talon", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var dragonTalon = withExistingParent("dragon_talon", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dragonTalon.texture("layer0", "spectrum:item/dragon_talon");
 		dragonTalon.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("reserved"), 0F)
 			.model(getBuilder("dragon_talon_oversized")).end();
 		dragonTalon.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("reserved"), 1F)
 			.model(getBuilder("dragon_blank")).end();
 		dragonTalon.override().predicate(ResourceLocation.parse("oversized"), 0F).predicate(ResourceLocation.parse("reserved"), 1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/dragon_talon_phantom"))).end();
-		var dragonTalonOversized = withExistingParent("dragon_talon_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+			.model(getExistingFile(SpectrumCommon.locate("item/dragon_talon_phantom"))).end();
+		var dragonTalonOversized = withExistingParent("dragon_talon_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dragonTalonOversized.texture("layer0", "spectrum:item/dragon_talon_oversized");
 		var dragonTalonOversizedFirstPersonRightHandTransform = dragonTalonOversized.transforms().transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
 		dragonTalonOversizedFirstPersonRightHandTransform.rotation(0F, -90F, 25F);
@@ -360,19 +360,19 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		dragonTalonOversizedFirstPersonLeftHandTransform.translation(2.6F, 5F, 1.2F);
 		dragonTalonOversizedFirstPersonLeftHandTransform.scale(1.25F, 1.25F, 1.25F);
 		dragonTalonOversizedFirstPersonLeftHandTransform.end();
-		var dreamflayer = withExistingParent("dreamflayer", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var dreamflayer = withExistingParent("dreamflayer", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dreamflayer.texture("layer0", "spectrum:item/dreamflayer");
 		dreamflayer.override().predicate(ResourceLocation.parse("activated"), 1F)
 			.model(getBuilder("dreamflayer_activated")).end();
 		dreamflayer.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("dreamflayer_oversized")).end();
-		var dreamflayerActivated = withExistingParent("dreamflayer_activated", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var dreamflayerActivated = withExistingParent("dreamflayer_activated", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dreamflayerActivated.texture("layer0", "spectrum:item/dreamflayer_activated");
 		dreamflayerActivated.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("activated"), 1F)
 			.model(getBuilder("dreamflayer_activated_oversized")).end();
-		var dreamflayerActivatedOversized = withExistingParent("dreamflayer_activated_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var dreamflayerActivatedOversized = withExistingParent("dreamflayer_activated_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dreamflayerActivatedOversized.texture("layer0", "spectrum:item/dreamflayer_activated_oversized");
-		var dreamflayerOversized = withExistingParent("dreamflayer_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var dreamflayerOversized = withExistingParent("dreamflayer_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		dreamflayerOversized.texture("layer0", "spectrum:item/dreamflayer_oversized");
 		var enchantedGoldenCarrot = withExistingParent("enchanted_golden_carrot", ResourceLocation.parse("minecraft:item/golden_carrot"));
 		var enderSplice = withExistingParent("ender_splice", ResourceLocation.parse("item/generated"));
@@ -413,17 +413,17 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		enderSpliceTheEnd.texture("layer0", "spectrum:item/ender_splice_the_end");
 		var enderSpliceTheNether = withExistingParent("ender_splice_the_nether", ResourceLocation.parse("item/generated"));
 		enderSpliceTheNether.texture("layer0", "spectrum:item/ender_splice_the_nether");
-		var ferociousGlassCrestBident = withExistingParent("ferocious_glass_crest_bident", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var ferociousGlassCrestBident = withExistingParent("ferocious_glass_crest_bident", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		ferociousGlassCrestBident.texture("layer0", "spectrum:item/ferocious_glass_crest_bident");
 		ferociousGlassCrestBident.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("bident_throwing"), 0F)
 			.model(getBuilder("ferocious_glass_crest_bident_oversized")).end();
 		ferociousGlassCrestBident.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("bident_throwing"), 0.5F)
 			.model(getBuilder("ferocious_glass_crest_bident_oversized_throwing")).end();
-		var ferociousGlassCrestBidentOversized = withExistingParent("ferocious_glass_crest_bident_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var ferociousGlassCrestBidentOversized = withExistingParent("ferocious_glass_crest_bident_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		ferociousGlassCrestBidentOversized.texture("layer0", "spectrum:item/ferocious_glass_crest_bident_oversized");
-		var ferociousGlassCrestBidentOversizedThrowing = withExistingParent("ferocious_glass_crest_bident_oversized_throwing", ResourceLocation.parse("spectrum:templates_item/handheld_oversized_throwing"));
+		var ferociousGlassCrestBidentOversizedThrowing = withExistingParent("ferocious_glass_crest_bident_oversized_throwing", SpectrumCommon.locate("templates_item/handheld_oversized_throwing"));
 		ferociousGlassCrestBidentOversizedThrowing.texture("layer0", "spectrum:item/ferocious_glass_crest_bident_oversized");
-		var fractalGlassCrestBident = withExistingParent("fractal_glass_crest_bident", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var fractalGlassCrestBident = withExistingParent("fractal_glass_crest_bident", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		fractalGlassCrestBident.texture("layer0", "spectrum:item/fractal_glass_crest_bident");
 		fractalGlassCrestBident.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("fractal_glass_crest_bident_oversized")).end();
@@ -431,13 +431,13 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			.model(getBuilder("fractal_glass_crest_bident_oversized_throwing")).end();
 		fractalGlassCrestBident.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("bident_throwing"), 1F)
 			.model(getBuilder("fractal_glass_crest_bident_oversized_projectile")).end();
-		var fractalGlassCrestBidentOversized = withExistingParent("fractal_glass_crest_bident_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var fractalGlassCrestBidentOversized = withExistingParent("fractal_glass_crest_bident_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		fractalGlassCrestBidentOversized.texture("layer0", "spectrum:item/fractal_glass_crest_bident_oversized");
-		var fractalGlassCrestBidentOversizedProjectile = withExistingParent("fractal_glass_crest_bident_oversized_projectile", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var fractalGlassCrestBidentOversizedProjectile = withExistingParent("fractal_glass_crest_bident_oversized_projectile", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		fractalGlassCrestBidentOversizedProjectile.texture("layer0", "spectrum:item/fractal_glass_crest_bident_oversized_projectile");
-		var fractalGlassCrestBidentOversizedThrowing = withExistingParent("fractal_glass_crest_bident_oversized_throwing", ResourceLocation.parse("spectrum:templates_item/handheld_oversized_throwing"));
+		var fractalGlassCrestBidentOversizedThrowing = withExistingParent("fractal_glass_crest_bident_oversized_throwing", SpectrumCommon.locate("templates_item/handheld_oversized_throwing"));
 		fractalGlassCrestBidentOversizedThrowing.texture("layer0", "spectrum:item/fractal_glass_crest_bident_oversized");
-		var glassCrestCrossbow = withExistingParent("glass_crest_crossbow", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbow = withExistingParent("glass_crest_crossbow", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbow.texture("layer0", "spectrum:item/glass_crest_crossbow_standby");
 		glassCrestCrossbow.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("glass_crest_crossbow_standby_oversized")).end();
@@ -465,55 +465,55 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 			.model(getBuilder("glass_crest_crossbow_glass")).end();
 		glassCrestCrossbow.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("charged"), 1F).predicate(ResourceLocation.parse("projectile"), 0.2F)
 			.model(getBuilder("glass_crest_crossbow_glass_oversized")).end();
-		var glassCrestCrossbowArrow = withExistingParent("glass_crest_crossbow_arrow", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowArrow = withExistingParent("glass_crest_crossbow_arrow", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowArrow.texture("layer0", "spectrum:item/glass_crest_crossbow_arrow");
-		var glassCrestCrossbowArrowOversized = withExistingParent("glass_crest_crossbow_arrow_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowArrowOversized = withExistingParent("glass_crest_crossbow_arrow_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowArrowOversized.texture("layer0", "spectrum:item/glass_crest_crossbow_arrow_oversized");
-		var glassCrestCrossbowFirework = withExistingParent("glass_crest_crossbow_firework", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowFirework = withExistingParent("glass_crest_crossbow_firework", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowFirework.texture("layer0", "spectrum:item/glass_crest_crossbow_firework");
-		var glassCrestCrossbowFireworkOversized = withExistingParent("glass_crest_crossbow_firework_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowFireworkOversized = withExistingParent("glass_crest_crossbow_firework_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowFireworkOversized.texture("layer0", "spectrum:item/glass_crest_crossbow_firework_oversized");
-		var glassCrestCrossbowGlass = withExistingParent("glass_crest_crossbow_glass", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowGlass = withExistingParent("glass_crest_crossbow_glass", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowGlass.texture("layer0", "spectrum:item/glass_crest_crossbow_glass");
-		var glassCrestCrossbowGlassOversized = withExistingParent("glass_crest_crossbow_glass_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowGlassOversized = withExistingParent("glass_crest_crossbow_glass_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowGlassOversized.texture("layer0", "spectrum:item/glass_crest_crossbow_glass_oversized");
 
-		var glassCrestCrossbowPulling0 = withExistingParent("glass_crest_crossbow_pulling_0", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling0 = withExistingParent("glass_crest_crossbow_pulling_0", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling0.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_0");
-		var glassCrestCrossbowPulling0Oversized = withExistingParent("glass_crest_crossbow_pulling_0_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling0Oversized = withExistingParent("glass_crest_crossbow_pulling_0_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling0Oversized.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_0_oversized");
 
-		var glassCrestCrossbowPulling1 = withExistingParent("glass_crest_crossbow_pulling_1", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling1 = withExistingParent("glass_crest_crossbow_pulling_1", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling1.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_1");
-		var glassCrestCrossbowPulling1Oversized = withExistingParent("glass_crest_crossbow_pulling_1_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling1Oversized = withExistingParent("glass_crest_crossbow_pulling_1_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling1Oversized.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_1_oversized");
-		var glassCrestCrossbowPulling2 = withExistingParent("glass_crest_crossbow_pulling_2", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling2 = withExistingParent("glass_crest_crossbow_pulling_2", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling2.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_2");
-		var glassCrestCrossbowPulling2Oversized = withExistingParent("glass_crest_crossbow_pulling_2_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowPulling2Oversized = withExistingParent("glass_crest_crossbow_pulling_2_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowPulling2Oversized.texture("layer0", "spectrum:item/glass_crest_crossbow_pulling_2_oversized");
-		var glassCrestCrossbowStandbyOversized = withExistingParent("glass_crest_crossbow_standby_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var glassCrestCrossbowStandbyOversized = withExistingParent("glass_crest_crossbow_standby_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		glassCrestCrossbowStandbyOversized.texture("layer0", "spectrum:item/glass_crest_crossbow_standby_oversized");
 
-		var glassCrestUltraGreatsword = withExistingParent("glass_crest_ultra_greatsword", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var glassCrestUltraGreatsword = withExistingParent("glass_crest_ultra_greatsword", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		glassCrestUltraGreatsword.texture("layer0", "spectrum:item/glass_crest_ultra_greatsword");
 		glassCrestUltraGreatsword.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("glass_crest_ultra_greatsword_oversized")).end();
-		var glassCrestUltraGreatswordOversized = withExistingParent("glass_crest_ultra_greatsword_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var glassCrestUltraGreatswordOversized = withExistingParent("glass_crest_ultra_greatsword_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		glassCrestUltraGreatswordOversized.texture("layer0", "spectrum:item/glass_crest_ultra_greatsword_oversized");
-		var glassCrestWorkstaff = withExistingParent("glass_crest_workstaff", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var glassCrestWorkstaff = withExistingParent("glass_crest_workstaff", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		glassCrestWorkstaff.texture("layer0", "spectrum:item/glass_crest_workstaff");
 		glassCrestWorkstaff.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("glass_crest_workstaff_oversized")).end();
 
-		var glassCrestWorkstaffOversized = withExistingParent("glass_crest_workstaff_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var glassCrestWorkstaffOversized = withExistingParent("glass_crest_workstaff_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		glassCrestWorkstaffOversized.texture("layer0", "spectrum:item/glass_crest_workstaff_oversized");
-		var jadeTwill = withExistingParent("jade_twill", ResourceLocation.parse("spectrum:item/twill"));
+		var jadeTwill = withExistingParent("jade_twill", SpectrumCommon.locate("item/twill"));
 		jadeTwill.texture("0", "spectrum:block/jade_twill");
-		var knottedSword = withExistingParent("knotted_sword", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var knottedSword = withExistingParent("knotted_sword", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		knottedSword.texture("layer0", "spectrum:item/knotted_sword");
 		knottedSword.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("knotted_sword_oversized")).end();
-		var knottedSwordOversized = withExistingParent("knotted_sword_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var knottedSwordOversized = withExistingParent("knotted_sword_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		knottedSwordOversized.texture("layer0", "spectrum:item/knotted_sword_oversized");
 		var knowledgeGem = withExistingParent("knowledge_gem", ResourceLocation.parse("item/generated"));
 		knowledgeGem.texture("layer0", "spectrum:item/knowledge_gem0");
@@ -562,17 +562,17 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 
 		var lagoonRodCast = withExistingParent("lagoon_rod_cast", ResourceLocation.parse("item/fishing_rod"));
 		lagoonRodCast.texture("layer0", "spectrum:item/lagoon_rod_cast");
-		var malachiteBident = withExistingParent("malachite_bident", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteBident = withExistingParent("malachite_bident", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteBident.texture("layer0", "spectrum:item/malachite_bident");
 		malachiteBident.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("bident_throwing"), 0F)
 			.model(getBuilder("malachite_bident_oversized")).end();
 		malachiteBident.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("bident_throwing"), 0.5F)
 			.model(getBuilder("malachite_bident_oversized_throwing")).end();
-		var malachiteBidentOversized = withExistingParent("malachite_bident_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteBidentOversized = withExistingParent("malachite_bident_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteBidentOversized.texture("layer0", "spectrum:item/malachite_bident_oversized");
-		var malachiteBidentOversizedThrowing = withExistingParent("malachite_bident_oversized_throwing", ResourceLocation.parse("spectrum:templates_item/handheld_oversized_throwing"));
+		var malachiteBidentOversizedThrowing = withExistingParent("malachite_bident_oversized_throwing", SpectrumCommon.locate("templates_item/handheld_oversized_throwing"));
 		malachiteBidentOversizedThrowing.texture("layer0", "spectrum:item/malachite_bident_oversized");
-		var malachiteCrossbow = withExistingParent("malachite_crossbow", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbow = withExistingParent("malachite_crossbow", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbow.texture("layer0", "spectrum:item/malachite_crossbow_standby");
 		malachiteCrossbow.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("malachite_crossbow_standby_oversized")).end();
@@ -601,48 +601,48 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		malachiteCrossbow.override().predicate(ResourceLocation.parse("oversized"), 1F).predicate(ResourceLocation.parse("charged"), 1F).predicate(ResourceLocation.parse("projectile"), 0.2F)
 			.model(getBuilder("malachite_crossbow_glass_oversized")).end();
 
-		var malachiteCrossbowArrow = withExistingParent("malachite_crossbow_arrow", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowArrow = withExistingParent("malachite_crossbow_arrow", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowArrow.texture("layer0", "spectrum:item/malachite_crossbow_arrow");
-		var malachiteCrossbowArrowOversized = withExistingParent("malachite_crossbow_arrow_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowArrowOversized = withExistingParent("malachite_crossbow_arrow_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowArrowOversized.texture("layer0", "spectrum:item/malachite_crossbow_arrow_oversized");
 
-		var malachiteCrossbowFirework = withExistingParent("malachite_crossbow_firework", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowFirework = withExistingParent("malachite_crossbow_firework", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowFirework.texture("layer0", "spectrum:item/malachite_crossbow_firework");
-		var malachiteCrossbowFireworkOversized = withExistingParent("malachite_crossbow_firework_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowFireworkOversized = withExistingParent("malachite_crossbow_firework_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowFireworkOversized.texture("layer0", "spectrum:item/malachite_crossbow_firework_oversized");
-		var malachiteCrossbowGlass = withExistingParent("malachite_crossbow_glass", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowGlass = withExistingParent("malachite_crossbow_glass", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowGlass.texture("layer0", "spectrum:item/malachite_crossbow_glass");
-		var malachiteCrossbowGlassOversized = withExistingParent("malachite_crossbow_glass_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowGlassOversized = withExistingParent("malachite_crossbow_glass_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowGlassOversized.texture("layer0", "spectrum:item/malachite_crossbow_glass_oversized");
 
-		var malachiteCrossbowPulling0 = withExistingParent("malachite_crossbow_pulling_0", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling0 = withExistingParent("malachite_crossbow_pulling_0", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling0.texture("layer0", "spectrum:item/malachite_crossbow_pulling_0");
 
-		var malachiteCrossbowPulling0Oversized = withExistingParent("malachite_crossbow_pulling_0_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling0Oversized = withExistingParent("malachite_crossbow_pulling_0_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling0Oversized.texture("layer0", "spectrum:item/malachite_crossbow_pulling_0_oversized");
-		var malachiteCrossbowPulling1 = withExistingParent("malachite_crossbow_pulling_1", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling1 = withExistingParent("malachite_crossbow_pulling_1", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling1.texture("layer0", "spectrum:item/malachite_crossbow_pulling_1");
-		var malachiteCrossbowPulling1Oversized = withExistingParent("malachite_crossbow_pulling_1_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling1Oversized = withExistingParent("malachite_crossbow_pulling_1_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling1Oversized.texture("layer0", "spectrum:item/malachite_crossbow_pulling_1_oversized");
-		var malachiteCrossbowPulling2 = withExistingParent("malachite_crossbow_pulling_2", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling2 = withExistingParent("malachite_crossbow_pulling_2", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling2.texture("layer0", "spectrum:item/malachite_crossbow_pulling_2");
-		var malachiteCrossbowPulling2Oversized = withExistingParent("malachite_crossbow_pulling_2_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowPulling2Oversized = withExistingParent("malachite_crossbow_pulling_2_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowPulling2Oversized.texture("layer0", "spectrum:item/malachite_crossbow_pulling_2_oversized");
 
-		var malachiteCrossbowStandbyOversized = withExistingParent("malachite_crossbow_standby_oversized", ResourceLocation.parse("spectrum:templates_item/crossbow_oversized"));
+		var malachiteCrossbowStandbyOversized = withExistingParent("malachite_crossbow_standby_oversized", SpectrumCommon.locate("templates_item/crossbow_oversized"));
 		malachiteCrossbowStandbyOversized.texture("layer0", "spectrum:item/malachite_crossbow_standby_oversized");
-		var malachiteUltraGreatsword = withExistingParent("malachite_ultra_greatsword", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteUltraGreatsword = withExistingParent("malachite_ultra_greatsword", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteUltraGreatsword.texture("layer0", "spectrum:item/malachite_ultra_greatsword");
 		malachiteUltraGreatsword.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("malachite_ultra_greatsword_oversized")).end();
-		var malachiteUltraGreatswordOversized = withExistingParent("malachite_ultra_greatsword_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteUltraGreatswordOversized = withExistingParent("malachite_ultra_greatsword_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteUltraGreatswordOversized.texture("layer0", "spectrum:item/malachite_ultra_greatsword_oversized");
 
-		var malachiteWorkstaff = withExistingParent("malachite_workstaff", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteWorkstaff = withExistingParent("malachite_workstaff", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteWorkstaff.texture("layer0", "spectrum:item/malachite_workstaff");
 		malachiteWorkstaff.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("malachite_workstaff_oversized")).end();
-		var malachiteWorkstaffOversized = withExistingParent("malachite_workstaff_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+		var malachiteWorkstaffOversized = withExistingParent("malachite_workstaff_oversized", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		malachiteWorkstaffOversized.texture("layer0", "spectrum:item/malachite_workstaff_oversized");
 		var moltenRodCast = withExistingParent("molten_rod_cast", ResourceLocation.parse("item/fishing_rod"));
 		moltenRodCast.texture("layer0", "spectrum:item/molten_rod_cast");
@@ -652,83 +652,83 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0F)
 			.model(getBuilder("mysterious_compass")).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.015625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_17"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_17"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.046875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_18"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_18"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.078125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_19"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_19"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.109375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_20"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_20"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.140625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_21"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_21"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.171875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_22"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_22"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.203125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_23"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_23"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.234375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_24"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_24"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.265625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_25"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_25"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.296875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_26"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_26"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.328125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_27"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_27"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.359375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_28"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_28"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.390625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_29"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_29"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.421875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_30"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_30"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.453125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_31"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_31"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.484375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_00"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_00"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.515625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_01"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_01"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.546875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_02"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_02"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.578125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_03"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_03"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.609375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_04"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_04"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.640625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_05"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_05"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.671875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_06"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_06"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.703125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_07"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_07"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.734375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_08"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_08"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.765625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_09"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_09"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.796875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_10"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_10"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.828125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_11"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_11"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.859375F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_12"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_12"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.890625F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_13"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_13"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.921875F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_14"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_14"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.953125F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_compass_15"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_compass_15"))).end();
 		mysteriousCompass.override().predicate(ResourceLocation.parse("angle"), 0.984375F)
 			.model(getBuilder("mysterious_compass")).end();
 		var mysteriousLocket = withExistingParent("mysterious_locket", ResourceLocation.parse("item/generated"));
 		mysteriousLocket.texture("layer0", "spectrum:item/mysterious_locket");
 		mysteriousLocket.override().predicate(ResourceLocation.parse("socketed"), 1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/mysterious_locket_socketed"))).end();
-		var nectarLance = withExistingParent("nectar_lance", ResourceLocation.parse("spectrum:templates_item/handheld_oversized"));
+			.model(getExistingFile(SpectrumCommon.locate("item/mysterious_locket_socketed"))).end();
+		var nectarLance = withExistingParent("nectar_lance", SpectrumCommon.locate("templates_item/handheld_oversized"));
 		nectarLance.texture("layer0", "spectrum:item/nectar_lance");
 		nectarLance.override().predicate(ResourceLocation.parse("oversized"), 1F)
 			.model(getBuilder("nectar_lance_oversized")).end();
-		var nectarLanceOversized = withExistingParent("nectar_lance_oversized", ResourceLocation.parse("spectrum:templates_item/handheld_oversized_xl"));
+		var nectarLanceOversized = withExistingParent("nectar_lance_oversized", SpectrumCommon.locate("templates_item/handheld_oversized_xl"));
 		nectarLanceOversized.texture("layer0", "spectrum:item/nectar_lance_oversized");
 		var omniAccelerator = withExistingParent("omni_accelerator", ResourceLocation.parse("item/generated"));
 		omniAccelerator.texture("layer0", "spectrum:item/omni_accelerator_item");
 		omniAccelerator.override().predicate(ResourceLocation.parse("oversized"), 1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/omni_accelerator_held"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/omni_accelerator_held"))).end();
 
 		var paltaeriaGem = withExistingParent("paltaeria_gem", ResourceLocation.parse("minecraft:item/generated"));
 		paltaeriaGem.texture("layer0", "spectrum:item/paltaeria_gem");
@@ -1274,9 +1274,9 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.COLORFUL_SHOOTING_STAR.getId().toString(), modLoc("block/colorful_shooting_star"));
 		withExistingParent(SpectrumBlocks.COMPACTING_CHEST.getId().toString(), modLoc("block/compacting_chest"));
 		var model243 = withExistingParent("concealing_oils", ResourceLocation.parse("minecraft:item/generated"));
-		model243.texture("layer0", ResourceLocation.parse("spectrum:item/concealing_oils"));
-		model243.texture("layer1", ResourceLocation.parse("spectrum:item/concealing_oils_tint"));
-		model243.texture("layer2", ResourceLocation.parse("spectrum:item/concealing_oils_overlay"));
+		model243.texture("layer0", SpectrumCommon.locate("item/concealing_oils"));
+		model243.texture("layer1", SpectrumCommon.locate("item/concealing_oils_tint"));
+		model243.texture("layer2", SpectrumCommon.locate("item/concealing_oils_overlay"));
 		withExistingParent(SpectrumBlocks.COW_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.CRACKED_BLACKSLAG_BRICKS.getId().toString(), modLoc("block/cracked_blackslag_bricks"));
 		withExistingParent(SpectrumBlocks.CRACKED_BLACKSLAG_TILES.getId().toString(), modLoc("block/cracked_blackslag_tiles"));
@@ -1321,10 +1321,10 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.GOAT_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.GRANITE_SHIMMERSTONE_LIGHT.getId().toString(), modLoc("block/granite_shimmerstone_light"));
 		var model376 = withExistingParent("greater_potion_pendant", ResourceLocation.parse("minecraft:item/generated"));
-		model376.texture("layer0", ResourceLocation.parse("spectrum:item/greater_potion_pendant_base"));
-		model376.texture("layer1", ResourceLocation.parse("spectrum:item/greater_potion_pendant_overlay_1"));
-		model376.texture("layer2", ResourceLocation.parse("spectrum:item/greater_potion_pendant_overlay_2"));
-		model376.texture("layer3", ResourceLocation.parse("spectrum:item/greater_potion_pendant_overlay_3"));
+		model376.texture("layer0", SpectrumCommon.locate("item/greater_potion_pendant_base"));
+		model376.texture("layer1", SpectrumCommon.locate("item/greater_potion_pendant_overlay_1"));
+		model376.texture("layer2", SpectrumCommon.locate("item/greater_potion_pendant_overlay_2"));
+		model376.texture("layer3", SpectrumCommon.locate("item/greater_potion_pendant_overlay_3"));
 		withExistingParent(SpectrumBlocks.GUARDIAN_IDOL.getId().toString(), modLoc("block/mob_block"));
 		withExistingParent(SpectrumBlocks.HEARTBOUND_CHEST.getId().toString(), modLoc("block/heartbound_chest"));
 		withExistingParent(SpectrumBlocks.HORSE_IDOL.getId().toString(), modLoc("block/mob_block"));
@@ -1337,15 +1337,15 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.INCANDESCENT_AMALGAM.getId().toString(), mcLoc("item/generated")).texture("layer0", "block/incandescent_amalgam");
 		withExistingParent(SpectrumBlocks.INFESTED_BLACKSLAG.getId().toString(), modLoc("block/blackslag"));
 		var model410 = withExistingParent("infused_beverage", ResourceLocation.parse("minecraft:item/generated"));
-		model410.texture("layer0", ResourceLocation.parse("spectrum:item/infused_beverage"));
-		model410.texture("layer1", ResourceLocation.parse("spectrum:item/infused_beverage_highlight"));
+		model410.texture("layer0", SpectrumCommon.locate("item/infused_beverage"));
+		model410.texture("layer1", SpectrumCommon.locate("item/infused_beverage_highlight"));
 		withExistingParent(SpectrumItems.INK_FLASK.getId().toString(), mcLoc("item/generated")).texture("layer0", "item/ink_flask_base");
 		var model412 = withExistingParent("ink_flask_full", ResourceLocation.parse("minecraft:item/generated"));
-		model412.texture("layer0", ResourceLocation.parse("spectrum:item/ink_flask_base"));
-		model412.texture("layer1", ResourceLocation.parse("spectrum:item/ink_flask_overlay_full"));
+		model412.texture("layer0", SpectrumCommon.locate("item/ink_flask_base"));
+		model412.texture("layer1", SpectrumCommon.locate("item/ink_flask_overlay_full"));
 		var model413 = withExistingParent("ink_flask_partial", ResourceLocation.parse("minecraft:item/generated"));
-		model413.texture("layer0", ResourceLocation.parse("spectrum:item/ink_flask_base"));
-		model413.texture("layer1", ResourceLocation.parse("spectrum:item/ink_flask_overlay_partial"));
+		model413.texture("layer0", SpectrumCommon.locate("item/ink_flask_base"));
+		model413.texture("layer1", SpectrumCommon.locate("item/ink_flask_overlay_partial"));
 		withExistingParent(SpectrumBlocks.INVISIBLE_WALL.getId().toString(), modLoc("block/ethereal_platform"));
 		withExistingParent(SpectrumBlocks.ITEM_DETECTOR.getId().toString(), modLoc("block/item_detector"));
 		withExistingParent(SpectrumBlocks.ITEM_ROUNDEL.getId().toString(), modLoc("block/item_roundel"));
@@ -1357,15 +1357,15 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 		withExistingParent(SpectrumBlocks.JADEITE_PETAL_CARPET.getId().toString(), modLoc("block/jadeite_petal_carpet"));
 		withExistingParent("least_black_lotus", mcLoc("item/generated")).texture("layer0", "item/least_black_lotus");
 		var model445 = withExistingParent("lesser_potion_pendant", ResourceLocation.parse("minecraft:item/generated"));
-		model445.texture("layer0", ResourceLocation.parse("spectrum:item/lesser_potion_pendant_base"));
-		model445.texture("layer1", ResourceLocation.parse("spectrum:item/lesser_potion_pendant_overlay"));
+		model445.texture("layer0", SpectrumCommon.locate("item/lesser_potion_pendant_base"));
+		model445.texture("layer1", SpectrumCommon.locate("item/lesser_potion_pendant_overlay"));
 		var model537 = withExistingParent("malachite_glass_ampoule", ResourceLocation.parse("minecraft:item/generated"));
-		model537.texture("layer0", ResourceLocation.parse("spectrum:item/malachite_glass_ampoule_base"));
-		model537.texture("layer1", ResourceLocation.parse("spectrum:item/malachite_glass_ampoule_overlay"));
+		model537.texture("layer0", SpectrumCommon.locate("item/malachite_glass_ampoule_base"));
+		model537.texture("layer1", SpectrumCommon.locate("item/malachite_glass_ampoule_overlay"));
 		var model539 = withExistingParent("memory", ResourceLocation.parse("minecraft:item/generated"));
-		model539.texture("layer0", ResourceLocation.parse("spectrum:item/memory_base"));
-		model539.texture("layer1", ResourceLocation.parse("spectrum:item/memory_overlay"));
-		model539.texture("layer2", ResourceLocation.parse("spectrum:item/memory_brighten"));
+		model539.texture("layer0", SpectrumCommon.locate("item/memory_base"));
+		model539.texture("layer1", SpectrumCommon.locate("item/memory_overlay"));
+		model539.texture("layer2", SpectrumCommon.locate("item/memory_brighten"));
 		model539.renderType(mcLoc("translucent"));
 		withExistingParent("mysterious_compass_00", mcLoc("item/generated")).texture("layer0", "item/mysterious_compass_00");
 		withExistingParent("mysterious_compass_01", mcLoc("item/generated")).texture("layer0", "item/mysterious_compass_01");
@@ -1527,55 +1527,55 @@ public class SpectrumItemModelProvider extends ItemModelProvider {
 	private void registerBuilderModels() {
 		getBuilder("ashen_circlet").override()
 			.predicate(ResourceLocation.parse("minecraft:cooldown"), 1.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/ashen_circlet_cooldown"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/ashen_circlet_cooldown"))).end();
 		getBuilder("bottomless_bundle").override()
 			.predicate(ResourceLocation.parse("minecraft:filled"), 1.0F)
 			.predicate(ResourceLocation.parse("minecraft:locked"), 0.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/bottomless_bundle_filled"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/bottomless_bundle_filled"))).end();
 		getBuilder("bottomless_bundle").override()
 			.predicate(ResourceLocation.parse("minecraft:filled"), 0.0F)
 			.predicate(ResourceLocation.parse("minecraft:locked"), 1.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/bottomless_bundle_empty_locked"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/bottomless_bundle_empty_locked"))).end();
 		getBuilder("bottomless_bundle").override()
 			.predicate(ResourceLocation.parse("minecraft:filled"), 1.0F)
 			.predicate(ResourceLocation.parse("minecraft:locked"), 1.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/bottomless_bundle_filled_locked"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/bottomless_bundle_filled_locked"))).end();
 		getBuilder("enchantment_canvas").override()
 			.predicate(ResourceLocation.parse("minecraft:bound"), 1.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/enchantment_canvas_bound"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/enchantment_canvas_bound"))).end();
 		getBuilder("ink_flask").override()
 			.predicate(ResourceLocation.parse("minecraft:fill_state"), 0.01F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/ink_flask_partial"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/ink_flask_partial"))).end();
 		getBuilder("ink_flask").override()
 			.predicate(ResourceLocation.parse("minecraft:fill_state"), 1.0F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:item/ink_flask_full"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("item/ink_flask_full"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.1F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_blue"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_blue"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.2F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_cyan"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_cyan"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.3F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_green"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_green"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.4F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_purple"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_purple"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.5F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_cake"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_cake"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.6F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_striped"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_striped"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.7F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_starry"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_starry"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.8F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_winter"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_winter"))).end();
 		getBuilder("present").override()
 			.predicate(ResourceLocation.parse("minecraft:variant"), 0.9F)
-			.model(getExistingFile(ResourceLocation.parse("spectrum:block/present_pride"))).end();
+			.model(getExistingFile(SpectrumCommon.locate("block/present_pride"))).end();
 	}
 
 	private void registerWallInventoryModels() {

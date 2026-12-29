@@ -1,34 +1,31 @@
 package de.dafuqs.spectrum.data.recipe;
 
 
-import net.minecraft.tags.ItemTags;
-import net.neoforged.neoforge.common.Tags;
-import de.dafuqs.spectrum.api.item.GemstoneColor;
-import de.dafuqs.spectrum.api.predicate.item.InfusedBeveragePredicate;
-import de.dafuqs.spectrum.api.recipe.IngredientStack;
-import de.dafuqs.spectrum.blocks.decoration.GlowBlock;
-import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullBlock;
-import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullType;
-import de.dafuqs.spectrum.blocks.pedestal.BuiltinGemstoneColor;
-import de.dafuqs.spectrum.components.InfusedBeverageComponent;
-import de.dafuqs.spectrum.data.SpectrumRecipeProviderBase;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.api.item.*;
+import de.dafuqs.spectrum.api.predicate.item.*;
+import de.dafuqs.spectrum.api.recipe.*;
+import de.dafuqs.spectrum.blocks.mob_head.*;
+import de.dafuqs.spectrum.blocks.pedestal.*;
+import de.dafuqs.spectrum.components.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.recipe.pedestal.*;
-import de.dafuqs.spectrum.recipe.pedestal.dynamic.StarCandyRecipe;
+import de.dafuqs.spectrum.recipe.pedestal.dynamic.*;
 import de.dafuqs.spectrum.registries.*;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.*;
 import net.minecraft.core.component.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
+import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
-import net.minecraft.tags.TagKey;
-import net.minecraft.network.chat.Component;
+import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.*;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.*;
+import net.neoforged.neoforge.common.*;
 
 import java.util.*;
 import java.util.concurrent.*;
@@ -1264,7 +1261,7 @@ public class SpectrumPedestalRecipeProvider extends SpectrumRecipeProviderBase {
 		add(output, "tier1/tools/molten_rod", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_MOLTEN_ROD), optionalLocation(null), List.of(),
 					PedestalRecipeTier.BASIC, RawShapedPedestalRecipe.create(Map.of('P', itemIngredient(SpectrumItems.ORANGE_PIGMENT.get(), 1), 'B', itemIngredient(Items.BLAZE_ROD, 1), 'S', itemIngredient(Items.STRING, 1)), " PB", "PBS", "B S"),
-					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.MAGENTA, 2, BuiltinGemstoneColor.YELLOW, 4), enchantedItemStack(registries, SpectrumItems.MOLTEN_ROD.get(), 1, Map.of(ResourceLocation.parse("spectrum:foundry"), 1)), 4F, 800, false, false
+					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.MAGENTA, 2, BuiltinGemstoneColor.YELLOW, 4), enchantedItemStack(registries, SpectrumItems.MOLTEN_ROD.get(), 1, Map.of(SpectrumCommon.locate("foundry"), 1)), 4F, 800, false, false
 				));
 		add(output, "tier1/tools/razor_falchion", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_RAZOR_FALCHION), optionalLocation(null), List.of(),
@@ -1440,7 +1437,7 @@ public class SpectrumPedestalRecipeProvider extends SpectrumRecipeProviderBase {
 		add(output, "tier2/oblivion_pickaxe", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_OBLIVION_PICKAXE), optionalLocation(null), List.of(),
 					PedestalRecipeTier.SIMPLE, RawShapedPedestalRecipe.create(Map.of('S', itemIngredient(Items.CALCITE, 1), 'Q', itemIngredient(SpectrumItems.QUITOXIC_POWDER.get(), 1), 'P', itemIngredient(Items.PHANTOM_MEMBRANE, 1)), "PQP", " S ", " S "),
-					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.CYAN, 2, BuiltinGemstoneColor.MAGENTA, 4), enchantedItemStack(registries, SpectrumItems.OBLIVION_PICKAXE.get(), 1, Map.of(ResourceLocation.parse("spectrum:voiding"), 1)), 2F, 1200, false, false
+					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.CYAN, 2, BuiltinGemstoneColor.MAGENTA, 4), enchantedItemStack(registries, SpectrumItems.OBLIVION_PICKAXE.get(), 1, Map.of(SpectrumCommon.locate("voiding"), 1)), 2F, 1200, false, false
 				));
 		add(output, "tier2/particle_spawner", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_PARTICLE_SPAWNER), optionalLocation(null), List.of(),
@@ -2408,7 +2405,7 @@ public class SpectrumPedestalRecipeProvider extends SpectrumRecipeProviderBase {
 		add(output, "tier4/dragonrending_pickaxe", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_DRAGONRENDING_PICKAXE), optionalLocation(null), List.of(),
 					PedestalRecipeTier.COMPLEX, RawShapedPedestalRecipe.create(Map.of('S', itemIngredient(Items.SMOOTH_BASALT, 1), 'M', itemIngredient(SpectrumItems.DRAGONBONE_CHUNK.get(), 1), 'P', tagIngredient(SpectrumItemTags.RESPLENDENT_FEATHERS, 1)), "MPM", " S ", " S "),
-					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.MAGENTA, 4, BuiltinGemstoneColor.YELLOW, 8, BuiltinGemstoneColor.WHITE, 4), enchantedItemStack(registries, SpectrumItems.DRAGONRENDING_PICKAXE.get(), 1, Map.of(ResourceLocation.parse("spectrum:razing"), 3)), 2F, 600, false, false
+					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.MAGENTA, 4, BuiltinGemstoneColor.YELLOW, 8, BuiltinGemstoneColor.WHITE, 4), enchantedItemStack(registries, SpectrumItems.DRAGONRENDING_PICKAXE.get(), 1, Map.of(SpectrumCommon.locate("razing"), 3)), 2F, 600, false, false
 				));
 		add(output, "tier4/everpromise_ribbon", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_ITEMS_EVERPROMISE_RIBBON_RECIPE), optionalLocation(null), List.of(),
@@ -2438,7 +2435,7 @@ public class SpectrumPedestalRecipeProvider extends SpectrumRecipeProviderBase {
 		add(output, "tier4/resonant_pickaxe", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_RESONANT_PICKAXE), optionalLocation(null), List.of(),
 					PedestalRecipeTier.COMPLEX, RawShapedPedestalRecipe.create(Map.of('S', itemIngredient(Items.SMOOTH_BASALT, 1), 'M', itemIngredient(SpectrumItems.MOONSTONE_SHARD.get(), 1), 'P', itemIngredient(SpectrumItems.RESONANCE_SHARD.get(), 1)), "MPM", " S ", " S "),
-					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.YELLOW, 8, BuiltinGemstoneColor.WHITE, 4), enchantedItemStack(registries, SpectrumItems.RESONANT_PICKAXE.get(), 1, Map.of(ResourceLocation.parse("spectrum:resonance"), 1)), 2F, 600, false, false
+					Map.<GemstoneColor, Integer>of(BuiltinGemstoneColor.YELLOW, 8, BuiltinGemstoneColor.WHITE, 4), enchantedItemStack(registries, SpectrumItems.RESONANT_PICKAXE.get(), 1, Map.of(SpectrumCommon.locate("resonance"), 1)), 2F, 600, false, false
 				));
 		add(output, "tier4/staff_of_remembrance", new ShapedPedestalRecipe(
 					"", optionalLocation(SpectrumAdvancements.UNLOCKS_ITEMS_STAFF_OF_REMEMBRANCE), optionalLocation(null), List.of(),
@@ -2541,7 +2538,7 @@ public class SpectrumPedestalRecipeProvider extends SpectrumRecipeProviderBase {
 				));
 	}
 	private static void add(RecipeOutput output, String path, PedestalRecipe recipe) {
-		output.accept(ResourceLocation.parse("spectrum:pedestal/" + path), recipe, null);
+		output.accept(SpectrumCommon.locate("pedestal/" + path), recipe, null);
 	}
 
 	private static IngredientStack itemIngredient(ItemLike item, int count) {

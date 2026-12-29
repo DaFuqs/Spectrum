@@ -1,10 +1,9 @@
 package de.dafuqs.spectrum.data.recipe;
 
 import com.google.gson.*;
+import de.dafuqs.spectrum.*;
 import net.minecraft.data.*;
-import net.minecraft.resources.*;
 
-import java.util.*;
 import java.util.concurrent.*;
 
 public class SpectrumCinderhearthConditionalRecipeProvider implements DataProvider {
@@ -35,7 +34,7 @@ public class SpectrumCinderhearthConditionalRecipeProvider implements DataProvid
 		conditions.add(itemExists);
 		recipe.add("neoforge:conditions", conditions);
 
-		return DataProvider.saveStable(output, recipe, pathProvider.json(ResourceLocation.parse("spectrum:cinderhearth/resin_brick")));
+		return DataProvider.saveStable(output, recipe, pathProvider.json(SpectrumCommon.locate("cinderhearth/resin_brick")));
 	}
 
 	@Override

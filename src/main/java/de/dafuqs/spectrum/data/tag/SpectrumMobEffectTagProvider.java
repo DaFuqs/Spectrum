@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.tag;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
@@ -21,10 +22,10 @@ public class SpectrumMobEffectTagProvider extends SpectrumTagsProvider<net.minec
 
 	private void addSpectrumTags() {
 		addTag(SpectrumMobEffectTags.ALWAYS_INFINITE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:eternal_slumber")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("eternal_slumber")));
 		});
 		addTag(SpectrumMobEffectTags.BYPASSES_IMMUNITY, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:immunity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("immunity")));
 		});
 		addTag(SpectrumMobEffectTags.BYPASSES_NECTAR_GLOVES, false, appender -> {
 			appender.addTag(SpectrumMobEffectTags.SOPORIFIC);
@@ -34,24 +35,24 @@ public class SpectrumMobEffectTagProvider extends SpectrumTagsProvider<net.minec
 		});
 		addTag(SpectrumMobEffectTags.NIGHT_ALCHEMY, false, appender -> {
 			appender.addTag(SpectrumMobEffectTags.SOPORIFIC);
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:calming")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("calming")));
 		});
 		addTag(SpectrumMobEffectTags.NO_DURATION_EXTENSION, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:ascension")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:divinity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("ascension")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("divinity")));
 		});
 		addTag(SpectrumMobEffectTags.SOPORIFIC, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:somnolence")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:eternal_slumber")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:fatal_slumber")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("somnolence")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("eternal_slumber")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("fatal_slumber")));
 		});
 		addTag(SpectrumMobEffectTags.STACKING, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:frenzy")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:effect_prolonging")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("frenzy")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("effect_prolonging")));
 		});
 		addTag(SpectrumMobEffectTags.UNCURABLE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:eternal_slumber")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:fatal_slumber")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("eternal_slumber")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("fatal_slumber")));
 		});
 	}
 

@@ -1,21 +1,18 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-import de.dafuqs.spectrum.data.SpectrumRecipeProviderBase;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.recipe.fluid_converting.*;
-import de.dafuqs.spectrum.registries.SpectrumBlocks;
-import de.dafuqs.spectrum.registries.SpectrumItems;
-import de.dafuqs.spectrum.registries.SpectrumItemTags;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraft.world.level.*;
+import net.neoforged.neoforge.common.*;
 
 import java.util.*;
 import java.util.concurrent.*;
@@ -111,7 +108,7 @@ public class SpectrumFluidConvertingRecipeProvider extends SpectrumRecipeProvide
 	}
 
 	private static void add(RecipeOutput output, String id, FluidConvertingRecipe recipe) {
-		output.accept(ResourceLocation.parse("spectrum:" + id), recipe, null);
+		output.accept(SpectrumCommon.locate(id), recipe, null);
 	}
 
 	private static Optional<ResourceLocation> optionalLocation(ResourceLocation id) {

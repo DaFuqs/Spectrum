@@ -1,8 +1,8 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-
 import com.google.gson.*;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 
@@ -60,7 +60,7 @@ public class SpectrumGatedCraftingIntegrationRecipeProvider implements DataProvi
 	}
 
 	private void write(CachedOutput output, List<CompletableFuture<?>> writes, String path, JsonObject recipe) {
-		writes.add(DataProvider.saveStable(output, recipe, pathProvider.json(ResourceLocation.parse("spectrum:" + path))));
+		writes.add(DataProvider.saveStable(output, recipe, pathProvider.json(SpectrumCommon.locate(path))));
 	}
 
 	private static JsonObject recipe(String type, String integrationPack) {

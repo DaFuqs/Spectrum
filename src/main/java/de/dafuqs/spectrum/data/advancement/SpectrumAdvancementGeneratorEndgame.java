@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.advancement;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.progression.advancement.*;
@@ -8,7 +9,6 @@ import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.common.data.*;
 
@@ -24,7 +24,7 @@ public class SpectrumAdvancementGeneratorEndgame implements AdvancementProvider.
 			new ItemStack(SpectrumItems.MYSTERIOUS_LOCKET.get()),
 			Component.translatable("advancements.spectrum.spectrum_endgame.title"),
 			Component.translatable("advancements.spectrum.spectrum_endgame.description"),
-			ResourceLocation.parse("spectrum:textures/gui/advancement_background_endgame.png"),
+			SpectrumCommon.locate("textures/gui/advancement_background_endgame.png"),
 			AdvancementType.TASK,
 			true,
 			true,

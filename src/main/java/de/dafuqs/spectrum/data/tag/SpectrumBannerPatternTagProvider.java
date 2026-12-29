@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.tag;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
@@ -21,25 +22,25 @@ public class SpectrumBannerPatternTagProvider extends SpectrumTagsProvider<net.m
 
 	private void addSpectrumTags() {
 		addTag(SpectrumBannerPatternTags.AMETHYST_CLUSTER_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:amethyst_cluster")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("amethyst_cluster")));
 		});
 		addTag(SpectrumBannerPatternTags.AMETHYST_SHARD_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:amethyst_shard")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("amethyst_shard")));
 		});
 		addTag(SpectrumBannerPatternTags.ASTROLOGER_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:astrologer")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("astrologer")));
 		});
 		addTag(SpectrumBannerPatternTags.DEEP_LIGHT_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:deep_light")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("deep_light")));
 		});
 		addTag(SpectrumBannerPatternTags.SPECTRUM_LOGO_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:logo")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("logo")));
 		});
 		addTag(SpectrumBannerPatternTags.POISONBLOOM_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:poisonbloom")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("poisonbloom")));
 		});
 		addTag(SpectrumBannerPatternTags.VELVET_ASTROLOGER_TAG, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:velvet_astrologer")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("velvet_astrologer")));
 		});
 	}
 

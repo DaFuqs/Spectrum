@@ -66,8 +66,8 @@ public class SpectrumItemColorMappingProvider extends SpectrumColorMappingProvid
 				InkColors.BLACK, List.of(
 						ResourceLocation.parse("botania:black_lotus"),
 						ResourceLocation.parse("botania:blacker_lotus"),
-						ResourceLocation.parse("spectrum:least_black_lotus"),
-						ResourceLocation.parse("spectrum:blackest_lotus")),
+						SpectrumCommon.locate("least_black_lotus"),
+						SpectrumCommon.locate("blackest_lotus")),
 				InkColors.LIME, List.of(ResourceLocation.parse("botania:terrasteel_ingot"))
 		), "botania"));
 	}

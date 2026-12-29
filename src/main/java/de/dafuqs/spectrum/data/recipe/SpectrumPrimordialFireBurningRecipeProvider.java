@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.recipe;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.items.*;
@@ -72,7 +73,7 @@ public class SpectrumPrimordialFireBurningRecipeProvider extends SpectrumRecipeP
 	}
 
 	private static void add(RecipeOutput output, String path, PrimordialFireBurningRecipe recipe) {
-		output.accept(ResourceLocation.parse("spectrum:primordial_fire_burning/" + path), recipe, null);
+		output.accept(SpectrumCommon.locate("primordial_fire_burning/" + path), recipe, null);
 	}
 
 	private static Item item(String id) {

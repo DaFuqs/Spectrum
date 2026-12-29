@@ -2,6 +2,7 @@ package de.dafuqs.spectrum.data.tag;
 
 import com.google.gson.*;
 import com.mojang.serialization.*;
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
@@ -21,15 +22,15 @@ public class SpectrumCustomTagProvider implements DataProvider {
 	public CompletableFuture<?> run(CachedOutput output) {
 		return CompletableFuture.allOf(
 				write(output, "recipe", ResourceLocation.parse("alloy_forgery:blacklisted_increased_blasting_outputs"),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/blackslag_to_polished_blackslag")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/calcite_to_polished_calcite")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/cobbled_blackslag_to_blackslag")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/polished_basalt_unsmelting")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/polished_blackslag_unsmelting")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/polished_calcite_unsmelting")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/polished_shale_clay_unsmelting")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/shale_clay_to_polished_shale_clay")),
-						TagEntry.element(ResourceLocation.parse("spectrum:blasting/smooth_basalt_to_polished_basalt"))
+						TagEntry.element(SpectrumCommon.locate("blasting/blackslag_to_polished_blackslag")),
+						TagEntry.element(SpectrumCommon.locate("blasting/calcite_to_polished_calcite")),
+						TagEntry.element(SpectrumCommon.locate("blasting/cobbled_blackslag_to_blackslag")),
+						TagEntry.element(SpectrumCommon.locate("blasting/polished_basalt_unsmelting")),
+						TagEntry.element(SpectrumCommon.locate("blasting/polished_blackslag_unsmelting")),
+						TagEntry.element(SpectrumCommon.locate("blasting/polished_calcite_unsmelting")),
+						TagEntry.element(SpectrumCommon.locate("blasting/polished_shale_clay_unsmelting")),
+						TagEntry.element(SpectrumCommon.locate("blasting/shale_clay_to_polished_shale_clay")),
+						TagEntry.element(SpectrumCommon.locate("blasting/smooth_basalt_to_polished_basalt"))
 				),
 				write(output, "items", ResourceLocation.parse("create:blaze_burner_fuel/special"),
 						TagEntry.element(SpectrumItems.PURE_ALCOHOL.getKey().location()),
@@ -42,17 +43,17 @@ public class SpectrumCustomTagProvider implements DataProvider {
 				),
 				write(output, "dimension", SpectrumDimensionTags.RUIN_SAFE.location()),
 				write(output, "spectrum/lizard_frill_variant", SpectrumLizardFrillVariantTags.NATURAL.location(),
-						TagEntry.element(ResourceLocation.parse("spectrum:simple")),
-						TagEntry.element(ResourceLocation.parse("spectrum:fancy")),
-						TagEntry.element(ResourceLocation.parse("spectrum:ruffled")),
-						TagEntry.element(ResourceLocation.parse("spectrum:none"))
+						TagEntry.element(SpectrumCommon.locate("simple")),
+						TagEntry.element(SpectrumCommon.locate("fancy")),
+						TagEntry.element(SpectrumCommon.locate("ruffled")),
+						TagEntry.element(SpectrumCommon.locate("none"))
 				),
 				write(output, "spectrum/lizard_horn_variant", SpectrumLizardHornVariantTags.NATURAL.location(),
-						TagEntry.element(ResourceLocation.parse("spectrum:horny")),
-						TagEntry.element(ResourceLocation.parse("spectrum:straight")),
-						TagEntry.element(ResourceLocation.parse("spectrum:flexible")),
-						TagEntry.element(ResourceLocation.parse("spectrum:queer")),
-						TagEntry.element(ResourceLocation.parse("spectrum:poly"))
+						TagEntry.element(SpectrumCommon.locate("horny")),
+						TagEntry.element(SpectrumCommon.locate("straight")),
+						TagEntry.element(SpectrumCommon.locate("flexible")),
+						TagEntry.element(SpectrumCommon.locate("queer")),
+						TagEntry.element(SpectrumCommon.locate("poly"))
 				),
 				write(output, "blocks", ResourceLocation.parse("yigd:replace_blacklist"),
 						TagEntry.tag(SpectrumBlockTags.UNBREAKABLE.location())

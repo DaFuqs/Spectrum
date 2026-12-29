@@ -1,24 +1,19 @@
 package de.dafuqs.spectrum.data.recipe;
 
 
-import de.dafuqs.spectrum.registries.SpectrumItemTags;
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.recipe.*;
 import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.recipe.*;
 import de.dafuqs.spectrum.recipe.cinderhearth.*;
-import de.dafuqs.spectrum.registries.SpectrumBlocks;
-import de.dafuqs.spectrum.registries.SpectrumItems;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.*;
 
 import java.util.*;
 import java.util.concurrent.*;
@@ -81,7 +76,7 @@ public class SpectrumCinderhearthRecipeProvider extends SpectrumRecipeProviderBa
 
 	private static void cinderhearth(RecipeOutput output, String path, IngredientStack ingredient, int time, float experience, ResourceLocation requiredAdvancement, StackWithChance... results) {
 		CinderhearthRecipe recipe = new CinderhearthRecipe("", optionalLocation(requiredAdvancement), Optional.empty(), List.of(), ingredient, time, experience, List.of(results));
-		output.accept(ResourceLocation.parse("spectrum:cinderhearth/" + path), recipe, null);
+		output.accept(SpectrumCommon.locate("cinderhearth/" + path), recipe, null);
 	}
 
 	private static IngredientStack ingredientItem(ItemLike item) {

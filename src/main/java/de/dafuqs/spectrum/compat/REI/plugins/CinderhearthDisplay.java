@@ -4,6 +4,7 @@ import de.dafuqs.revelationary.api.advancements.*;
 import de.dafuqs.spectrum.compat.REI.*;
 import de.dafuqs.spectrum.recipe.*;
 import de.dafuqs.spectrum.recipe.cinderhearth.*;
+import de.dafuqs.spectrum.registries.*;
 import me.shedaniel.rei.api.common.category.*;
 import me.shedaniel.rei.api.common.util.*;
 import net.minecraft.client.*;
@@ -32,7 +33,7 @@ public class CinderhearthDisplay extends GatedSpectrumDisplay {
 	@Override
 	public boolean isUnlocked() {
 		Minecraft client = Minecraft.getInstance();
-		return AdvancementHelper.hasAdvancement(client.player, CinderhearthRecipe.UNLOCK_IDENTIFIER) && super.isUnlocked();
+		return AdvancementHelper.hasAdvancement(client.player, SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH_USAGE) && super.isUnlocked();
 	}
 	
 }

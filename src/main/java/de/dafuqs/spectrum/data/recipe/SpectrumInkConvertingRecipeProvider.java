@@ -1,13 +1,13 @@
 package de.dafuqs.spectrum.data.recipe;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.blocks.decoration.*;
 import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.items.*;
 import de.dafuqs.spectrum.recipe.color_picker.*;
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.*;
@@ -61,10 +61,7 @@ public class SpectrumInkConvertingRecipeProvider extends SpectrumRecipeProviderB
 				"", Optional.of(requiredAdvancement), Optional.empty(), List.of(),
 				Ingredient.of(item), color, amount
 		);
-		output.accept(ResourceLocation.parse("spectrum:ink_converting/" + path), recipe, null);
+		output.accept(SpectrumCommon.locate("ink_converting/" + path), recipe, null);
 	}
 
-	private static Item item(String id) {
-		return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
-	}
 }

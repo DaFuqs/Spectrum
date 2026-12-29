@@ -35,7 +35,7 @@ public class SpectrumAdvancementGeneratorRoot implements AdvancementProvider.Adv
 			new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST.get()),
 			Component.translatable("advancements.spectrum.spectrum.title"),
 			Component.translatable("advancements.spectrum.spectrum.description"),
-			ResourceLocation.parse("spectrum:textures/gui/advancement_background.png"),
+			SpectrumCommon.locate("textures/gui/advancement_background.png"),
 			AdvancementType.TASK,
 			true,
 			true,

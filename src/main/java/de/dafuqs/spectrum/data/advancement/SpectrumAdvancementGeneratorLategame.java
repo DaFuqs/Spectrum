@@ -31,7 +31,7 @@ public class SpectrumAdvancementGeneratorLategame implements AdvancementProvider
 			new ItemStack(SpectrumBlocks.PEDESTAL_MOONSTONE.get()),
 			Component.translatable("advancements.spectrum.spectrum_lategame.title"),
 			Component.translatable("advancements.spectrum.spectrum_lategame.description"),
-			ResourceLocation.parse("spectrum:textures/gui/advancement_background_lategame.png"),
+			SpectrumCommon.locate("textures/gui/advancement_background_lategame.png"),
 			AdvancementType.TASK,
 			true,
 			true,

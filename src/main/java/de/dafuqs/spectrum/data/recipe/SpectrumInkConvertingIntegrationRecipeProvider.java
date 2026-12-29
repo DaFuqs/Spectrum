@@ -1,9 +1,9 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-
 import com.google.gson.*;
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 
@@ -98,7 +98,7 @@ public class SpectrumInkConvertingIntegrationRecipeProvider implements DataProvi
 		conditions.add(modLoaded);
 		recipe.add("neoforge:conditions", conditions);
 
-		writes.add(DataProvider.saveStable(output, recipe, pathProvider.json(ResourceLocation.parse("spectrum:" + path))));
+		writes.add(DataProvider.saveStable(output, recipe, pathProvider.json(SpectrumCommon.locate(path))));
 	}
 
 	@Override

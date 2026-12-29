@@ -1,29 +1,21 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.api.recipe.IngredientStack;
-import de.dafuqs.spectrum.components.InfusedBeverageComponent;
-import de.dafuqs.spectrum.data.SpectrumRecipeProviderBase;
-import de.dafuqs.spectrum.recipe.titration_barrel.FermentationData;
-import de.dafuqs.spectrum.recipe.titration_barrel.FermentationStatusEffectEntry;
-import de.dafuqs.spectrum.recipe.titration_barrel.TitrationBarrelRecipe;
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-import de.dafuqs.spectrum.registries.SpectrumBlocks;
-import de.dafuqs.spectrum.registries.SpectrumDataComponentTypes;
-import de.dafuqs.spectrum.registries.SpectrumItems;
-import de.dafuqs.spectrum.registries.SpectrumItemTags;
-import de.dafuqs.spectrum.registries.SpectrumResourceConditions;
-import de.dafuqs.spectrum.registries.SpectrumMobEffects;
-import net.minecraft.core.registries.BuiltInRegistries;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.api.recipe.*;
+import de.dafuqs.spectrum.components.*;
+import de.dafuqs.spectrum.data.*;
+import de.dafuqs.spectrum.recipe.titration_barrel.*;
+import de.dafuqs.spectrum.registries.*;
+import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.*;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.material.*;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.conditions.*;
 import net.neoforged.neoforge.fluids.crafting.*;
 
@@ -1057,7 +1049,7 @@ public class SpectrumTitrationBarrelRecipeProvider extends SpectrumRecipeProvide
 				fermentationData
 		);
 		RecipeOutput recipeOutput = conditions.length == 0 ? output : output.withConditions(conditions);
-		recipeOutput.accept(ResourceLocation.parse("spectrum:titration_barrel/" + path), recipe, null);
+		recipeOutput.accept(SpectrumCommon.locate("titration_barrel/" + path), recipe, null);
 	}
 
 	private static IngredientStack itemIngredient(ItemLike item, int count) {

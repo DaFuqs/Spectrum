@@ -1,31 +1,24 @@
 package de.dafuqs.spectrum.data.recipe;
 
 
-import de.dafuqs.spectrum.registries.SpectrumItemTags;
-import net.minecraft.tags.ItemTags;
-import net.neoforged.neoforge.common.Tags;
-import de.dafuqs.spectrum.api.recipe.IngredientStack;
-import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullBlock;
-import de.dafuqs.spectrum.blocks.mob_head.SpectrumSkullType;
-import de.dafuqs.spectrum.components.MemoryComponent;
-import de.dafuqs.spectrum.recipe.spirit_instiller.SpiritInstillerRecipe;
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-import de.dafuqs.spectrum.registries.SpectrumBlocks;
-import de.dafuqs.spectrum.registries.SpectrumDataComponentTypes;
-import de.dafuqs.spectrum.registries.SpectrumItems;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.*;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.api.recipe.*;
+import de.dafuqs.spectrum.blocks.mob_head.*;
+import de.dafuqs.spectrum.components.*;
+import de.dafuqs.spectrum.recipe.spirit_instiller.*;
+import de.dafuqs.spectrum.registries.*;
+import net.minecraft.core.component.*;
 import net.minecraft.data.recipes.*;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.item.component.*;
+import net.minecraft.world.level.*;
+import net.neoforged.neoforge.common.*;
 
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.function.*;
 
 public class SpectrumSpiritInstillerRecipeProvider {
 	public static void generateRecipes(RecipeOutput output) {
@@ -36,7 +29,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 	}
 	
 	private static void generateRootRecipes(RecipeOutput output) {
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/blood_orchid"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/blood_orchid"), new SpiritInstillerRecipe(
 					"",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_BLOOD_ORCHID),
 					Optional.empty(),
@@ -48,7 +41,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					400, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/budding_onyx"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/budding_onyx"), new SpiritInstillerRecipe(
 					"",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_BUDDING_ONYX),
 					Optional.empty(),
@@ -60,7 +53,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/germinated_jade_vine_bulb"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/germinated_jade_vine_bulb"), new SpiritInstillerRecipe(
 					"",
 					optionalLocation(SpectrumAdvancements.COLLECT_HIBERNATING_JADE_VINE_BULB),
 					Optional.empty(),
@@ -73,7 +66,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				), null);
 		
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/nectar_lance"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/nectar_lance"), new SpiritInstillerRecipe(
 				"",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_EQUIPMENT_NECTAR_LANCE),
 				Optional.empty(),
@@ -85,7 +78,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				1200, 16.0F, false, true
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/ominous_sapling"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/ominous_sapling"), new SpiritInstillerRecipe(
 				"",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_OMINOUS_SAPLING),
 				Optional.empty(),
@@ -97,7 +90,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/heart_of_the_sea"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/heart_of_the_sea"), new SpiritInstillerRecipe(
 				"",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_ITEMS_HEART_OF_THE_SEA),
 				Optional.empty(),
@@ -109,7 +102,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				200, 2.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/chorus_flower"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/chorus_flower"), new SpiritInstillerRecipe(
 				"",
 				Optional.empty(),
 				Optional.empty(),
@@ -123,7 +116,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 	}
 	
 	private static void generateSecretRecipes(RecipeOutput output) {
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/secret/germinated_jade_vine_crossbreeding"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/secret/germinated_jade_vine_crossbreeding"), new SpiritInstillerRecipe(
 				"",
 				Optional.empty(),
 				optionalLocation(SpectrumAdvancements.LATEGAME_CREATE_JADE_VINE),
@@ -137,7 +130,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 	}
 	
 	private static void generateHeadFusionRecipes(RecipeOutput output) {
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/ghast"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/ghast"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_NIGHTDEW_RECIPES),
 				Optional.empty(),
@@ -149,7 +142,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/glow_squid"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/glow_squid"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -161,7 +154,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/husk"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/husk"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_INCANDESCENT_RECIPES),
 				Optional.empty(),
@@ -173,7 +166,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/magma_cube"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/magma_cube"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_INCANDESCENT_RECIPES),
 				Optional.empty(),
@@ -185,7 +178,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/mooshroom_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/mooshroom_brown"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -197,7 +190,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/mooshroom_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/mooshroom_red"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -209,7 +202,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/mule"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/mule"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -221,7 +214,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/phantom"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/phantom"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_NIGHTDEW_RECIPES),
 				Optional.empty(),
@@ -233,7 +226,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/piglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/piglin"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -245,7 +238,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/skeleton_horse"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/skeleton_horse"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_STORM_STONE_RECIPES),
 				Optional.empty(),
@@ -257,7 +250,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/stray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/stray"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_FROSTBITE_RECIPES),
 				Optional.empty(),
@@ -269,7 +262,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/strider"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/strider"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_INCANDESCENT_RECIPES),
 				Optional.empty(),
@@ -281,7 +274,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/axolotl_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/axolotl_blue"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -293,7 +286,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/axolotl_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/axolotl_brown"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -305,7 +298,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/axolotl_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/axolotl_cyan"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -317,7 +310,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/axolotl_gold"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/axolotl_gold"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -329,7 +322,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/axolotl_leucistic"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/axolotl_leucistic"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -341,7 +334,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/fox_arctic"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/fox_arctic"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_FROSTBITE_RECIPES),
 				Optional.empty(),
@@ -353,7 +346,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/fox_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/fox_red"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_INCANDESCENT_RECIPES),
 				Optional.empty(),
@@ -365,7 +358,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/parrot_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/parrot_blue"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -377,7 +370,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/parrot_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/parrot_cyan"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -389,7 +382,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/parrot_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/parrot_gray"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -401,7 +394,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/parrot_green"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/parrot_green"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -413,7 +406,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/parrot_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/parrot_red"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -425,7 +418,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_black"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_black"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -437,7 +430,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_blue"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -449,7 +442,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_brown"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -461,7 +454,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_cyan"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -473,7 +466,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_gray"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -485,7 +478,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_green"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_green"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -497,7 +490,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_light_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_light_blue"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -509,7 +502,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_light_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_light_gray"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -521,7 +514,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_lime"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_lime"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -533,7 +526,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_magenta"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_magenta"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -545,7 +538,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_orange"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_orange"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -557,7 +550,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_pink"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_pink"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -569,7 +562,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_purple"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_purple"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -581,7 +574,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_red"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -593,7 +586,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_white"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_white"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -605,7 +598,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/variant_changing/shulker_yellow"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/variant_changing/shulker_yellow"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -617,7 +610,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/witch"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/witch"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_STORM_STONE_RECIPES),
 				Optional.empty(),
@@ -629,7 +622,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/wither_skeleton"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/wither_skeleton"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -641,7 +634,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/zoglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/zoglin"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -653,7 +646,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/zombie_horse"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/zombie_horse"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -665,7 +658,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/zombie_villager"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/zombie_villager"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -677,7 +670,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 				800, 4.0F, false, false
 		), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/head_fusion/zombified_piglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/head_fusion/zombified_piglin"), new SpiritInstillerRecipe(
 				"head_fusion",
 				optionalLocation(SpectrumAdvancements.UNLOCKS_HEAD_FUSION_BASIC_RECIPES),
 				Optional.empty(),
@@ -691,7 +684,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 	}
 	
 	private static void generateMemoryRecipes(RecipeOutput output) {
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/allay"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/allay"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -703,7 +696,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/armadillo"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/armadillo"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -715,7 +708,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/axolotl_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/axolotl_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -727,7 +720,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/axolotl_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/axolotl_brown"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -739,7 +732,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/axolotl_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/axolotl_cyan"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -751,7 +744,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/axolotl_gold"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/axolotl_gold"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -763,7 +756,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/axolotl_leucistic"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/axolotl_leucistic"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -775,7 +768,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/bat"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/bat"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -787,7 +780,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/bee"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/bee"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -799,7 +792,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/blaze"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/blaze"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -811,7 +804,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/bogged"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/bogged"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -823,7 +816,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/breeze"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/breeze"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -835,7 +828,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/camel"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/camel"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -847,7 +840,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/cat"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/cat"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -859,7 +852,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/cave_spider"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/cave_spider"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -871,7 +864,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/chicken"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/chicken"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -883,7 +876,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/cod"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/cod"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -895,7 +888,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/cow"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/cow"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -907,7 +900,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/crawfish"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/crawfish"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -919,7 +912,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/creeper"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/creeper"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -931,7 +924,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/dolphin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/dolphin"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -943,7 +936,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/donkey"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/donkey"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -955,7 +948,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/drowned"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/drowned"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -967,7 +960,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/egg_laying_wooly_pig"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/egg_laying_wooly_pig"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_EGG_LAYING_WOOLY_PIG_HEAD),
 					Optional.empty(),
@@ -979,7 +972,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/elder_guardian"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/elder_guardian"), new SpiritInstillerRecipe(
 					"boss_memories",
 					optionalLocation(SpectrumAdvancements.MILESTONES_UNLOCK_REMEMBERING_BOSS_MEMORIES),
 					Optional.empty(),
@@ -991,7 +984,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/ender_dragon"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/ender_dragon"), new SpiritInstillerRecipe(
 					"boss_memories",
 					optionalLocation(SpectrumAdvancements.MILESTONES_UNLOCK_REMEMBERING_BOSS_MEMORIES),
 					Optional.empty(),
@@ -1003,7 +996,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/enderman"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/enderman"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1015,7 +1008,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/endermite"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/endermite"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1027,7 +1020,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/eraser"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/eraser"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1039,7 +1032,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/evoker"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/evoker"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1051,7 +1044,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/fox_arctic"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/fox_arctic"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1063,7 +1056,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/fox_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/fox_red"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1075,7 +1068,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/frog_cold"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/frog_cold"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1087,7 +1080,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/frog_temperate"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/frog_temperate"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1099,7 +1092,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/frog_warm"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/frog_warm"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1111,7 +1104,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/ghast"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/ghast"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1123,7 +1116,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/glow_squid"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/glow_squid"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1135,7 +1128,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/goat"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/goat"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1147,7 +1140,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/guardian"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/guardian"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1159,7 +1152,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/hoglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/hoglin"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1171,7 +1164,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/horse"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/horse"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1183,7 +1176,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/husk"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/husk"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1195,7 +1188,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/illusioner"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/illusioner"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1207,7 +1200,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/iron_golem"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/iron_golem"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1219,7 +1212,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/kindling"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/kindling"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_KINDLING_MEMORY),
 					Optional.empty(),
@@ -1231,7 +1224,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/kindling_from_dragonbone"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/kindling_from_dragonbone"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_KINDLING_MEMORY),
 					Optional.empty(),
@@ -1243,7 +1236,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/koi"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/koi"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1255,7 +1248,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_black"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_black"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1267,7 +1260,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1279,7 +1272,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_brown"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1291,7 +1284,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_cyan"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1303,7 +1296,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_gray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1315,7 +1308,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_green"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_green"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1327,7 +1320,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_light_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_light_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1339,7 +1332,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_light_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_light_gray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1351,7 +1344,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_lime"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_lime"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1363,7 +1356,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_magenta"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_magenta"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1375,7 +1368,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_orange"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_orange"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1387,7 +1380,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_pink"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_pink"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1399,7 +1392,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_purple"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_purple"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1411,7 +1404,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_red"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1423,7 +1416,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_white"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_white"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1435,7 +1428,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/lizard_yellow"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/lizard_yellow"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1447,7 +1440,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/llama"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/llama"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1459,7 +1452,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/magma_cube"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/magma_cube"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1471,7 +1464,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/mooshroom_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/mooshroom_brown"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1483,7 +1476,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/mooshroom_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/mooshroom_red"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1495,7 +1488,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/mule"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/mule"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1507,7 +1500,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/ocelot"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/ocelot"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1519,7 +1512,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/panda"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/panda"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1531,7 +1524,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/parrot_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/parrot_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1543,7 +1536,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/parrot_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/parrot_cyan"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1555,7 +1548,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/parrot_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/parrot_gray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1567,7 +1560,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/parrot_green"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/parrot_green"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1579,7 +1572,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/parrot_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/parrot_red"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1591,7 +1584,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/phantom"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/phantom"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1603,7 +1596,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/pig"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/pig"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1615,7 +1608,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/piglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/piglin"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1627,7 +1620,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/piglin_brute"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/piglin_brute"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1639,7 +1632,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/pillager"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/pillager"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1651,7 +1644,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/polar_bear"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/polar_bear"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1663,7 +1656,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/preservation_turret"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/preservation_turret"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1675,7 +1668,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/pufferfish"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/pufferfish"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1687,7 +1680,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/rabbit"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/rabbit"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1699,7 +1692,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/ravager"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/ravager"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1711,7 +1704,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/salmon"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/salmon"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1723,7 +1716,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/sheep"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/sheep"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1735,7 +1728,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1747,7 +1740,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_black"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_black"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1759,7 +1752,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1771,7 +1764,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_brown"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_brown"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1783,7 +1776,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_cyan"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_cyan"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1795,7 +1788,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_gray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1807,7 +1800,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_green"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_green"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1819,7 +1812,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_light_blue"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_light_blue"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1831,7 +1824,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_light_gray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_light_gray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1843,7 +1836,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_lime"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_lime"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1855,7 +1848,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_magenta"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_magenta"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1867,7 +1860,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_orange"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_orange"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1879,7 +1872,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_pink"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_pink"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1891,7 +1884,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_purple"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_purple"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1903,7 +1896,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_red"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_red"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1915,7 +1908,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_white"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_white"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1927,7 +1920,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/shulker_yellow"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/shulker_yellow"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1939,7 +1932,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/silverfish"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/silverfish"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1951,7 +1944,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/skeleton"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/skeleton"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1963,7 +1956,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/skeleton_horse"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/skeleton_horse"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1975,7 +1968,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/slime"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/slime"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1987,7 +1980,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/sniffer"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/sniffer"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -1999,7 +1992,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/snow_golem"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/snow_golem"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2011,7 +2004,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/spider"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/spider"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2023,7 +2016,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/squid"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/squid"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2035,7 +2028,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/stray"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/stray"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2047,7 +2040,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/strider"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/strider"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2059,7 +2052,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/tadpole"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/tadpole"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2071,7 +2064,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/tropical_fish"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/tropical_fish"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2083,7 +2076,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/turtle"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/turtle"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2095,7 +2088,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/vex"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/vex"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2107,7 +2100,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/villager"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/villager"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2119,7 +2112,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/vindicator"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/vindicator"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2131,7 +2124,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/wandering_trader"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/wandering_trader"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2143,7 +2136,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/warden"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/warden"), new SpiritInstillerRecipe(
 					"boss_memories",
 					optionalLocation(SpectrumAdvancements.MILESTONES_UNLOCK_REMEMBERING_BOSS_MEMORIES),
 					Optional.empty(),
@@ -2155,7 +2148,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/witch"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/witch"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2167,7 +2160,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/wither"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/wither"), new SpiritInstillerRecipe(
 					"boss_memories",
 					optionalLocation(SpectrumAdvancements.MILESTONES_UNLOCK_REMEMBERING_BOSS_MEMORIES),
 					Optional.empty(),
@@ -2179,7 +2172,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/wither_skeleton"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/wither_skeleton"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2191,7 +2184,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 		
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/wolf"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/wolf"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2203,7 +2196,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/zoglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/zoglin"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2215,7 +2208,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/zombie"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/zombie"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2227,7 +2220,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/zombie_horse"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/zombie_horse"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2239,7 +2232,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/zombie_villager"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/zombie_villager"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),
@@ -2251,7 +2244,7 @@ public class SpectrumSpiritInstillerRecipeProvider {
 					800, 4.0F, false, false
 				), null);
 
-		output.accept(ResourceLocation.parse("spectrum:spirit_instiller/memories/zombified_piglin"), new SpiritInstillerRecipe(
+		output.accept(SpectrumCommon.locate("spirit_instiller/memories/zombified_piglin"), new SpiritInstillerRecipe(
 					"memories",
 					optionalLocation(SpectrumAdvancements.UNLOCKS_BLOCKS_MEMORIES),
 					Optional.empty(),

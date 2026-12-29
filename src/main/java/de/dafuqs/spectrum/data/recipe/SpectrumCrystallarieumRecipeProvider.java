@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.recipe;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.ink.color.*;
 import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.recipe.crystallarieum.*;
@@ -108,7 +109,7 @@ public class SpectrumCrystallarieumRecipeProvider extends SpectrumRecipeProvider
 				Ingredient.of(ingredient), List.of(smallBud.defaultBlockState(), largeBud.defaultBlockState(), cluster.defaultBlockState()),
 				secondsPerGrowthStage, inkColor, inkCostTier, false, List.of(additives), FluidIngredient.of(fluid)
 		);
-		output.accept(ResourceLocation.parse("spectrum:crystallarieum/" + path), recipe, null);
+		output.accept(SpectrumCommon.locate("crystallarieum/" + path), recipe, null);
 	}
 
 	private static CrystallarieumAdditive additive(Item ingredient, float growthAccelerationMod, float inkConsumptionMod, float consumeChancePerSecond) {

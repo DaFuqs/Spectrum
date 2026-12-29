@@ -1,8 +1,8 @@
 package de.dafuqs.spectrum.data.recipe;
 
-import de.dafuqs.spectrum.registries.SpectrumAdvancements;
-
 import com.google.gson.*;
+import de.dafuqs.spectrum.*;
+import de.dafuqs.spectrum.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 
@@ -67,7 +67,7 @@ public class SpectrumFluidConvertingConditionalRecipeProvider implements DataPro
 	}
 
 	private void write(CachedOutput output, List<CompletableFuture<?>> writes, String path, JsonObject recipe) {
-		ResourceLocation id = ResourceLocation.parse("spectrum:" + path);
+		ResourceLocation id = SpectrumCommon.locate(path);
 		writes.add(DataProvider.saveStable(output, recipe, pathProvider.json(id)));
 	}
 

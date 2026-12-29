@@ -1,5 +1,6 @@
 package de.dafuqs.spectrum.data.tag;
 
+import de.dafuqs.spectrum.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
@@ -20,12 +21,12 @@ public class SpectrumBlockEntityTypeTagProvider extends SpectrumTagsProvider<net
 
 	private void addProjectETags() {
 		addTag(tag("projecte:blacklist/time_watch"), false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:memory")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:pedestal_block_entity")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:fusion_shrine_block_entity")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:enchanter_block_entity")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:item_bowl_block_entity")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:cinderhearth")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("memory")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pedestal_block_entity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("fusion_shrine_block_entity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("enchanter_block_entity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("item_bowl_block_entity")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("cinderhearth")));
 		});
 	}
 

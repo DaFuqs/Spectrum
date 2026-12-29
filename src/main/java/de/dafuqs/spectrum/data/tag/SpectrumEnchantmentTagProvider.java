@@ -1,11 +1,12 @@
 package de.dafuqs.spectrum.data.tag;
 
+import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
-import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.*;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.concurrent.*;
@@ -30,19 +31,19 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 
 	private void addMinecraftTags() {
 		addTag(EnchantmentTags.CURSE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:voiding")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
 		});
 		addTag(EnchantmentTags.PREVENTS_BEE_SPAWNS_WHEN_MINING, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(EnchantmentTags.PREVENTS_DECORATED_POT_SHATTERING, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(EnchantmentTags.PREVENTS_INFESTED_SPAWNS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(EnchantmentTags.SMELTS_LOOT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:foundry")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("foundry")));
 		});
 		addTag(EnchantmentTags.TOOLTIP_ORDER, false, appender -> {
 			appender.addTag(SpectrumEnchantmentTags.SPECTRUM_ENCHANTMENT);
@@ -51,59 +52,59 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 
 	private void addSpectrumTags() {
 		addTag(SpectrumEnchantmentTags.AUTO_KILLS_SILVERFISH, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:pest_control")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
 		});
 		addTag(SpectrumEnchantmentTags.DELETES_OVERFLOW, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:voiding")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
 		});
 		addTag(SpectrumEnchantmentTags.DELETES_OVERFLOW_IN_INVENTORY, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:voiding")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
 		});
 		addTag(SpectrumEnchantmentTags.DIMENSIONAL_TELEPORT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(SpectrumEnchantmentTags.INDESTRUCTIBLE_EFFECT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:indestructible")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("indestructible")));
 		});
 		addTag(SpectrumEnchantmentTags.INVENTORY_INSERTION_EFFECT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:inventory_insertion")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("inventory_insertion")));
 		});
 		addTag(SpectrumEnchantmentTags.NO_BLOCK_DROPS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:voiding")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
 		});
 		addTag(SpectrumEnchantmentTags.PREVENTS_INCANDESCENT_EXPLOSION, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(SpectrumEnchantmentTags.PREVENTS_ITEM_DAMAGE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:steadfast")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
 		});
 		addTag(SpectrumEnchantmentTags.RESONANT_BLOCK_DROPS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(SpectrumEnchantmentTags.SMELTS_MORE_LOOT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:foundry")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("foundry")));
 		});
 		addTag(SpectrumEnchantmentTags.SPECTRUM_ENCHANTMENT, false, appender -> {
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:big_catch")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:clovers_favor")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:disarming")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:exuberance")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:first_strike")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:foundry")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:improved_critical")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:indestructible")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:inertia")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:inexorable")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:inventory_insertion")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:pest_control")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:razing")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:resonance")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:serendipity_reel")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:sniping")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:steadfast")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:tight_grip")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:treasure_hunter")));
-			appender.add(TagEntry.optionalElement(ResourceLocation.parse("spectrum:voiding")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("big_catch")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("clovers_favor")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("disarming")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("exuberance")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("first_strike")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("foundry")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("improved_critical")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("indestructible")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("inertia")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("inexorable")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("inventory_insertion")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("pest_control")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("razing")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("resonance")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("serendipity_reel")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("sniping")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("steadfast")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("tight_grip")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("treasure_hunter")));
+			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("voiding")));
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_BIG_CATCH, false, appender -> {
 		});
@@ -142,13 +143,13 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_INVENTORY_INSERTION, false, appender -> {
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_PEST_CONTROL, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_RAZING, false, appender -> {
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_RESONANCE, false, appender -> {
 			appender.addTag(EnchantmentTags.MINING_EXCLUSIVE);
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:pest_control")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_SERENDIPITY_REEL, false, appender -> {
 		});
@@ -174,27 +175,27 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:looting")));
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:power")));
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:unbreaking")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:exuberance")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:indestructible")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:resonance")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:treasure_hunter")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:pest_control")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:disarming")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:voiding")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:steadfast")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("exuberance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("indestructible")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("treasure_hunter")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("disarming")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
 		});
 	}
 
 	private void addCommonTags() {
 		addTag(Tags.Enchantments.ENTITY_AUXILIARY_MOVEMENT_ENHANCEMENTS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:inexorable")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("inexorable")));
 		});
 		addTag(tag("c:weapon_damage_enhancement"), false, appender -> {
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:first_strike")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:improved_critical")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:sniping")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:steadfast")));
-			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("spectrum:tight_grip")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("first_strike")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("improved_critical")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("sniping")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
+			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("tight_grip")));
 		});
 	}
 

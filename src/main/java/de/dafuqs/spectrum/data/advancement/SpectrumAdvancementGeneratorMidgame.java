@@ -8,6 +8,7 @@ import de.dafuqs.spectrum.blocks.jade_vines.*;
 import de.dafuqs.spectrum.blocks.mob_head.*;
 import de.dafuqs.spectrum.components.*;
 import de.dafuqs.spectrum.data.*;
+import de.dafuqs.spectrum.items.magic_items.*;
 import de.dafuqs.spectrum.progression.*;
 import de.dafuqs.spectrum.progression.advancement.*;
 import de.dafuqs.spectrum.recipe.potion_workshop.*;
@@ -991,7 +992,7 @@ public class SpectrumAdvancementGeneratorMidgame implements AdvancementProvider.
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.parent(buildAdvancedPedestalStructure);
 		builder.display(
-			SpectrumAdvancementProvider.storedExperienceStack(SpectrumItems.KNOWLEDGE_GEM.get(), 10000),
+			KnowledgeGemItem.getKnowledgeDropStackWithXP(10000, true),
 			Component.translatable("advancements.spectrum.fill_knowledge_gem.title"),
 			Component.translatable("advancements.spectrum.fill_knowledge_gem.description"),
 			null,
@@ -1008,7 +1009,7 @@ public class SpectrumAdvancementGeneratorMidgame implements AdvancementProvider.
 		builder = Advancement.Builder.recipeAdvancement();
 		builder.parent(fillKnowledgeGem);
 		builder.display(
-			SpectrumAdvancementProvider.storedExperienceStack(SpectrumItems.KNOWLEDGE_GEM.get(), 1000000000),
+			KnowledgeGemItem.getKnowledgeDropStackWithXP(1000000000, true),
 			Component.translatable("advancements.spectrum.fill_knowledge_gem_for_real_this_time.title"),
 			Component.translatable("advancements.spectrum.fill_knowledge_gem_for_real_this_time.description"),
 			null,

@@ -10,18 +10,18 @@ import de.dafuqs.spectrum.data.advancement.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.advancements.*;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.component.*;
+import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.*;
 import net.minecraft.resources.*;
-import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.alchemy.*;
+import net.minecraft.world.item.component.*;
 import net.minecraft.world.item.enchantment.*;
-import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.*;
 import net.neoforged.neoforge.common.data.*;
 
 import java.util.*;
@@ -94,12 +94,6 @@ public class SpectrumAdvancementProvider extends AdvancementProvider {
 	private static ItemStack potionStack(ItemLike item, int customColor, List<MobEffectInstance> effects) {
 		ItemStack stack = new ItemStack(item);
 		stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.of(customColor), effects));
-		return stack;
-	}
-
-	public static ItemStack storedExperienceStack(ItemLike item, int experience) {
-		ItemStack stack = new ItemStack(item);
-		stack.set(SpectrumDataComponentTypes.STORED_EXPERIENCE.get(), experience);
 		return stack;
 	}
 

@@ -3,6 +3,7 @@ package de.dafuqs.spectrum.data.tag;
 import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
@@ -14,7 +15,7 @@ import java.util.concurrent.*;
 public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.minecraft.world.item.enchantment.Enchantment> {
 
 	public SpectrumEnchantmentTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
-		super(output, lookupProvider, existingFileHelper, ResourceKey.createRegistryKey(ResourceLocation.parse("minecraft:enchantment")));
+		super(output, lookupProvider, existingFileHelper, Registries.ENCHANTMENT);
 	}
 
 	@Override
@@ -31,19 +32,19 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 
 	private void addMinecraftTags() {
 		addTag(EnchantmentTags.CURSE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
+			appender.add(SpectrumEnchantmentKeys.VOIDING);
 		});
 		addTag(EnchantmentTags.PREVENTS_BEE_SPAWNS_WHEN_MINING, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(EnchantmentTags.PREVENTS_DECORATED_POT_SHATTERING, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(EnchantmentTags.PREVENTS_INFESTED_SPAWNS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(EnchantmentTags.SMELTS_LOOT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("foundry")));
+			appender.add(SpectrumEnchantmentKeys.FOUNDRY);
 		});
 		addTag(EnchantmentTags.TOOLTIP_ORDER, false, appender -> {
 			appender.addTag(SpectrumEnchantmentTags.SPECTRUM_ENCHANTMENT);
@@ -52,37 +53,37 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 
 	private void addSpectrumTags() {
 		addTag(SpectrumEnchantmentTags.AUTO_KILLS_SILVERFISH, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
+			appender.add(SpectrumEnchantmentKeys.PEST_CONTROL);
 		});
 		addTag(SpectrumEnchantmentTags.DELETES_OVERFLOW, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
+			appender.add(SpectrumEnchantmentKeys.VOIDING);
 		});
 		addTag(SpectrumEnchantmentTags.DELETES_OVERFLOW_IN_INVENTORY, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
+			appender.add(SpectrumEnchantmentKeys.VOIDING);
 		});
 		addTag(SpectrumEnchantmentTags.DIMENSIONAL_TELEPORT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(SpectrumEnchantmentTags.INDESTRUCTIBLE_EFFECT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("indestructible")));
+			appender.add(SpectrumEnchantmentKeys.INDESTRUCTIBLE);
 		});
 		addTag(SpectrumEnchantmentTags.INVENTORY_INSERTION_EFFECT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("inventory_insertion")));
+			appender.add(SpectrumEnchantmentKeys.INVENTORY_INSERTION);
 		});
 		addTag(SpectrumEnchantmentTags.NO_BLOCK_DROPS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
+			appender.add(SpectrumEnchantmentKeys.VOIDING);
 		});
 		addTag(SpectrumEnchantmentTags.PREVENTS_INCANDESCENT_EXPLOSION, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(SpectrumEnchantmentTags.PREVENTS_ITEM_DAMAGE, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
+			appender.add(SpectrumEnchantmentKeys.STEADFAST);
 		});
 		addTag(SpectrumEnchantmentTags.RESONANT_BLOCK_DROPS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(SpectrumEnchantmentTags.SMELTS_MORE_LOOT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("foundry")));
+			appender.add(SpectrumEnchantmentKeys.FOUNDRY);
 		});
 		addTag(SpectrumEnchantmentTags.SPECTRUM_ENCHANTMENT, false, appender -> {
 			appender.add(TagEntry.optionalElement(SpectrumCommon.locate("big_catch")));
@@ -143,13 +144,13 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_INVENTORY_INSERTION, false, appender -> {
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_PEST_CONTROL, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_RAZING, false, appender -> {
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_RESONANCE, false, appender -> {
 			appender.addTag(EnchantmentTags.MINING_EXCLUSIVE);
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
+			appender.add(SpectrumEnchantmentKeys.PEST_CONTROL);
 		});
 		addTag(SpectrumEnchantmentTags.EXCLUSIVE_SET_SERENDIPITY_REEL, false, appender -> {
 		});
@@ -175,27 +176,27 @@ public class SpectrumEnchantmentTagProvider extends SpectrumTagsProvider<net.min
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:looting")));
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:power")));
 			appender.add(ResourceKey.create(registryKey, ResourceLocation.parse("minecraft:unbreaking")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("exuberance")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("indestructible")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("resonance")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("treasure_hunter")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("pest_control")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("disarming")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("voiding")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
+			appender.add(SpectrumEnchantmentKeys.EXUBERANCE);
+			appender.add(SpectrumEnchantmentKeys.INDESTRUCTIBLE);
+			appender.add(SpectrumEnchantmentKeys.RESONANCE);
+			appender.add(SpectrumEnchantmentKeys.TROPHY_HUNTER);
+			appender.add(SpectrumEnchantmentKeys.PEST_CONTROL);
+			appender.add(SpectrumEnchantmentKeys.DISARMING);
+			appender.add(SpectrumEnchantmentKeys.VOIDING);
+			appender.add(SpectrumEnchantmentKeys.STEADFAST);
 		});
 	}
 
 	private void addCommonTags() {
 		addTag(Tags.Enchantments.ENTITY_AUXILIARY_MOVEMENT_ENHANCEMENTS, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("inexorable")));
+			appender.add(SpectrumEnchantmentKeys.INEXORABLE);
 		});
 		addTag(tag("c:weapon_damage_enhancement"), false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("first_strike")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("improved_critical")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("sniping")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("steadfast")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("tight_grip")));
+			appender.add(SpectrumEnchantmentKeys.FIRST_STRIKE);
+			appender.add(SpectrumEnchantmentKeys.IMPROVED_CRITICAL);
+			appender.add(SpectrumEnchantmentKeys.SNIPING);
+			appender.add(SpectrumEnchantmentKeys.STEADFAST);
+			appender.add(SpectrumEnchantmentKeys.TIGHT_GRIP);
 		});
 	}
 

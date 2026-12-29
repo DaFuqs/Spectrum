@@ -1,8 +1,8 @@
 package de.dafuqs.spectrum.data.tag;
 
-import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.registries.*;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
 import net.minecraft.data.*;
 import net.minecraft.resources.*;
 import net.minecraft.tags.*;
@@ -14,7 +14,7 @@ import java.util.concurrent.*;
 public class SpectrumFluidTagProvider extends SpectrumTagsProvider<net.minecraft.world.level.material.Fluid> {
 
 	public SpectrumFluidTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
-		super(output, lookupProvider, existingFileHelper, ResourceKey.createRegistryKey(ResourceLocation.parse("minecraft:fluid")));
+		super(output, lookupProvider, existingFileHelper, Registries.FLUID);
 	}
 
 	@Override
@@ -32,20 +32,20 @@ public class SpectrumFluidTagProvider extends SpectrumTagsProvider<net.minecraft
 			appender.addTag(SpectrumFluidTags.DRAGONROT);
 		});
 		addTag(SpectrumFluidTags.DRAGONROT, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("dragonrot")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("flowing_dragonrot")));
+			appender.add(SpectrumFluids.DRAGONROT.getKey());
+			appender.add(SpectrumFluids.FLOWING_DRAGONROT.getKey());
 		});
 		addTag(SpectrumFluidTags.LAGOON_ROD_FISHABLE_IN, false, appender -> {
 			appender.addTag(FluidTags.WATER);
 			appender.addTag(SpectrumFluidTags.LIQUID_CRYSTAL);
 		});
 		addTag(SpectrumFluidTags.LIQUID_CRYSTAL, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("liquid_crystal")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("flowing_liquid_crystal")));
+			appender.add(SpectrumFluids.LIQUID_CRYSTAL.getKey());
+			appender.add(SpectrumFluids.FLOWING_LIQUID_CRYSTAL.getKey());
 		});
 		addTag(SpectrumFluidTags.MIDNIGHT_SOLUTION, false, appender -> {
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("midnight_solution")));
-			appender.add(ResourceKey.create(registryKey, SpectrumCommon.locate("flowing_midnight_solution")));
+			appender.add(SpectrumFluids.MIDNIGHT_SOLUTION.getKey());
+			appender.add(SpectrumFluids.FLOWING_MIDNIGHT_SOLUTION.getKey());
 		});
 		addTag(SpectrumFluidTags.MIDNIGHT_SOLUTION_CONVERTED, false, appender -> {
 			appender.addTag(SpectrumFluidTags.LIQUID_CRYSTAL);

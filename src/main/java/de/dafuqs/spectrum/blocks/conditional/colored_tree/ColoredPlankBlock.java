@@ -38,7 +38,7 @@ public class ColoredPlankBlock extends FlammablePlankBlock {
 		return this.color;
 	}
 
-	public static @Nullable ColoredPlankBlock byColor(InkColor color) {
+	public static ColoredPlankBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

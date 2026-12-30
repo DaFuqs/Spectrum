@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:nectardew_burgeon"
+    },
+    {
+      "item": "spectrum:bloodboil_syrup"
+    },
+    {
+      "count": 3,
+      "item": "spectrum:bedrock_dust"
+    },
+    {
+      "count": 3,
+      "item": "spectrum:stratine_fragments"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "required_advancement": "spectrum:hidden/collect_cookbooks/poisoners_handbook",
+  "result": {
+    "count": 6,
+    "id": "spectrum:bitter_oils"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

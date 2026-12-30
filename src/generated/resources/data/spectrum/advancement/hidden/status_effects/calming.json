@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "calming": {
+      "conditions": {
+        "effects": {
+          "spectrum:calming": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "calming"
+    ]
+  ]
+}

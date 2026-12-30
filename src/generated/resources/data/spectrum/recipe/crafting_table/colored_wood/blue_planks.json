@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "spectrum:blue_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "spectrum:blue_planks"
+  }
+}

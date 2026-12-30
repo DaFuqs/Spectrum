@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "collected_amaranth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "solved_color_mixing_conservatory_remnant": {
+      "conditions": {
+        "advancement_identifier": "spectrum:solve_color_mixing_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "solved_color_mixing_conservatory_remnant",
+      "collected_amaranth"
+    ]
+  ]
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "block/cross",
-  "textures": {
-    "cross": "spectrum:block/yellow_tall_grass_top"
-  }
-}

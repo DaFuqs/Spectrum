@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 16,
+      "item": "spectrum:sawblade_holly_berry"
+    },
+    {
+      "item": "spectrum:aloe_leaf"
+    }
+  ],
+  "min_fermentation_time_hours": 1,
+  "required_advancement": "spectrum:unlocks/food/honey",
+  "result": {
+    "count": 4,
+    "id": "minecraft:honey_bottle"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

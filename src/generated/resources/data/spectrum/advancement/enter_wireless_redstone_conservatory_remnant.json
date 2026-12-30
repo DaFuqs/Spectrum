@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:enter_conservatory_remnant",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "wireless_redstone_vibe_check_passed": {
+      "conditions": {
+        "check_name": "enter_wireless_redstone_puzzle_structure",
+        "check_passed": true
+      },
+      "trigger": "spectrum:preservation_check"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enter_wireless_redstone_conservatory_remnant.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bedrock"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enter_wireless_redstone_conservatory_remnant.title"
+    }
+  },
+  "requirements": [
+    [
+      "wireless_redstone_vibe_check_passed"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

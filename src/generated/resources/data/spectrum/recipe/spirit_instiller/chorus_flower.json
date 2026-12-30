@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 8,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 10.0,
+  "ingredient1": {
+    "item": "minecraft:echo_shard"
+  },
+  "ingredient2": {
+    "item": "spectrum:resonant_lily"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:chorus_flower"
+  },
+  "time": 1200
+}

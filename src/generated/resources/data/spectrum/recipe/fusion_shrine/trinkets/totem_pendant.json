@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 4.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_pendant"
+    },
+    {
+      "item": "minecraft:totem_of_undying"
+    },
+    {
+      "item": "spectrum:moonstruck_nectar"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:neolith"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:blue_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/totem_pendant",
+  "result": {
+    "count": 1,
+    "id": "spectrum:totem_pendant"
+  },
+  "time": 600
+}

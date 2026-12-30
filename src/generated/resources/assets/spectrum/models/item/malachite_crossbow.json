@@ -1,0 +1,175 @@
+{
+  "parent": "spectrum:templates_item/crossbow_oversized",
+  "overrides": [
+    {
+      "model": "spectrum:item/malachite_crossbow_standby_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_0",
+      "predicate": {
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_0_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_1",
+      "predicate": {
+        "minecraft:pull": 0.58,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_1_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0,
+        "minecraft:pull": 0.58,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_2",
+      "predicate": {
+        "minecraft:pull": 1.0,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_pulling_2_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0,
+        "minecraft:pull": 1.0,
+        "minecraft:pulling": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_arrow",
+      "predicate": {
+        "minecraft:charged": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_arrow_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_firework",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.1
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_firework_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.1
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_glass",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.2
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_glass_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.2
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_topaz",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.3
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_topaz_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.3
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_amethyst",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.4
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_amethyst_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.4
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_citrine",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.5
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_citrine_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.5
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_onyx",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.6
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_onyx_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.6
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_moonstone",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:projectile": 0.7
+      }
+    },
+    {
+      "model": "spectrum:item/malachite_crossbow_moonstone_oversized",
+      "predicate": {
+        "minecraft:charged": 1.0,
+        "minecraft:oversized": 1.0,
+        "minecraft:projectile": 0.7
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/malachite_crossbow_standby"
+  }
+}

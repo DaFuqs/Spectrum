@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.4,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:nether_brick_stairs"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 1,
+    "id": "minecraft:cracked_nether_bricks"
+  },
+  "soundEventIdentifier": "minecraft:block.nether_bricks.break"
+}

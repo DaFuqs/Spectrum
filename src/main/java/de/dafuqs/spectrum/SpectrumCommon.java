@@ -8,6 +8,7 @@ import de.dafuqs.spectrum.blocks.pastel_network.payloads.*;
 import de.dafuqs.spectrum.capabilities.*;
 import de.dafuqs.spectrum.compat.*;
 import de.dafuqs.spectrum.config.*;
+import de.dafuqs.spectrum.data.*;
 import de.dafuqs.spectrum.data_loaders.*;
 import de.dafuqs.spectrum.entity.*;
 import de.dafuqs.spectrum.events.*;
@@ -90,6 +91,7 @@ public class SpectrumCommon {
 		// Register internals
 		modBus.addListener(SpectrumRegistries::registerBuiltInRegistries);
 		modBus.addListener(SpectrumRegistries::registerDynamicRegistries);
+		modBus.addListener(SpectrumDataGenerator::gatherData);
 		InkColors.register();
 		InkColorMixes.register();
 		SpectrumEntityAttributes.register(modBus);

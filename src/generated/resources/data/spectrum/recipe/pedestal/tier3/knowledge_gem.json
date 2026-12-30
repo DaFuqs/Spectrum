@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:magenta": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "G": {
+      "item": "spectrum:green_pigment"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PEP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:unlocks/items/knowledge_gem",
+  "result": {
+    "count": 1,
+    "id": "spectrum:knowledge_gem"
+  },
+  "tier": "advanced",
+  "time": 160
+}

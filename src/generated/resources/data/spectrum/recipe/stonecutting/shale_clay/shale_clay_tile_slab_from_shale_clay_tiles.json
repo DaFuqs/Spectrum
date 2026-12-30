@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:shale_clay_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "spectrum:shale_clay_tile_slab"
+  }
+}

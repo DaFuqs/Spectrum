@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:midgame/enter_liquid_crystal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_gemstone_rock_candy": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:topaz_rock_candy",
+              "spectrum:amethyst_rock_candy",
+              "spectrum:citrine_rock_candy",
+              "spectrum:onyx_rock_candy",
+              "spectrum:moonstone_rock_candy"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_gemstone_rock_candy.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:amethyst_rock_candy"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_gemstone_rock_candy.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_gemstone_rock_candy"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

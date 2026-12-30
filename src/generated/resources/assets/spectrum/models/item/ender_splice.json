@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "spectrum:item/ender_splice_player",
+      "predicate": {
+        "minecraft:bound": 0.1
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_overworld",
+      "predicate": {
+        "minecraft:bound": 0.2
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_the_nether",
+      "predicate": {
+        "minecraft:bound": 0.3
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_the_end",
+      "predicate": {
+        "minecraft:bound": 0.4
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_deeper_down",
+      "predicate": {
+        "minecraft:bound": 0.5
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_the_conservatory",
+      "predicate": {
+        "minecraft:bound": 0.6
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_the_aether",
+      "predicate": {
+        "minecraft:bound": 0.7
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_spatial_storage",
+      "predicate": {
+        "minecraft:bound": 0.8
+      }
+    },
+    {
+      "model": "spectrum:item/ender_splice_other",
+      "predicate": {
+        "minecraft:bound": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/ender_splice"
+  }
+}

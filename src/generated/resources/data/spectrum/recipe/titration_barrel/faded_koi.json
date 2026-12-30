@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "count": 8,
+      "item": "spectrum:koi"
+    },
+    {
+      "item": "spectrum:bottle_of_fading"
+    }
+  ],
+  "min_fermentation_time_hours": 2,
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imperial_cookbook",
+  "result": {
+    "count": 4,
+    "id": "spectrum:faded_koi"
+  },
+  "tapping_item": "spectrum:aloe_leaf"
+}

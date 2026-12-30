@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4,
+    "spectrum:white": 2
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:gray_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/gray",
+  "result": {
+    "count": 4,
+    "id": "spectrum:gray_symbolic_calcite"
+  },
+  "tier": "complex",
+  "time": 40
+}

@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:pink_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/pink",
+  "result": {
+    "count": 4,
+    "id": "spectrum:pink_symbolic_calcite"
+  },
+  "time": 40
+}

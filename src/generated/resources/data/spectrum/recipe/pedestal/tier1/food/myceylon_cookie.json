@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "Y": {
+      "item": "spectrum:myceylon"
+    }
+  },
+  "pattern": [
+    "AYA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/myceylon_pastries",
+  "result": {
+    "count": 8,
+    "id": "spectrum:myceylon_cookie"
+  },
+  "time": 120
+}

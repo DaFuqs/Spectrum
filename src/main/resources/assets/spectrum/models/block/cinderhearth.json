@@ -1,7 +1,6 @@
 {
   "parent": "block/block",
-  "credit": "Made with Blockbench",
-  "textures": {
+    "textures": {
     "0": "spectrum:block/polished_basalt",
     "1": "spectrum:block/polished_calcite",
     "2": "spectrum:block/cinderhearth",

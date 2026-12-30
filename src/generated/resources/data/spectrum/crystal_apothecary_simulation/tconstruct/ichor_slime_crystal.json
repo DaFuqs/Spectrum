@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "budding_block": "tconstruct:budding_ichor_slime_crystal",
+  "compensated_loot": {
+    "id": "tconstruct:ichor_slime_crystal"
+  },
+  "valid_neighbor_blocks": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:water"
+  ]
+}

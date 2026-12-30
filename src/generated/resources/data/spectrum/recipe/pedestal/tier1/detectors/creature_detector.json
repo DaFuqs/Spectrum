@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "spectrum:moonstone_shard"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "CQC",
+    "SSS"
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/creature_detector",
+  "result": {
+    "count": 1,
+    "id": "spectrum:creature_detector"
+  },
+  "tier": "complex",
+  "time": 80
+}

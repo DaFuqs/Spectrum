@@ -1,7 +1,0 @@
-{
-  "parent": "block/cross",
-  "textures": {
-    "cross": "spectrum:block/lime_short_grass",
-    "particle": "spectrum:block/lime_short_grass"
-  }
-}

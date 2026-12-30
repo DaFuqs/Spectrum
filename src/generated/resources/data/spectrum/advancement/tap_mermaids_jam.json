@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_mermaids_jam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:mermaids_jam"
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_mermaids_jam.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:mermaids_jam"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_mermaids_jam.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_mermaids_jam"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

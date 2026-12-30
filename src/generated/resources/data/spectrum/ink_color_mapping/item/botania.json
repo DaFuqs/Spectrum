@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "botania"
+    }
+  ],
+  "spectrum:black": [
+    "botania:black_lotus",
+    "botania:blacker_lotus",
+    "spectrum:least_black_lotus",
+    "spectrum:blackest_lotus"
+  ],
+  "spectrum:lime": [
+    "botania:terrasteel_ingot"
+  ]
+}

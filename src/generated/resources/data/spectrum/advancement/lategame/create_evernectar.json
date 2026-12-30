@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/collect_nectardew",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_evernectar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:evernectar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_evernectar.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:evernectar"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_evernectar.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_evernectar"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

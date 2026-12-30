@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "has_hibernating_jade_vine_bulb": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:hibernating_jade_vine_bulb",
+              "spectrum:germinated_jade_vine_bulb"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_hibernating_jade_vine_bulb"
+    ]
+  ]
+}

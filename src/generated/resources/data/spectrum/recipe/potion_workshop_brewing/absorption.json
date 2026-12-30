@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "applicable_to_potion_fillables": false,
+  "base_duration_ticks": 1800,
+  "effect": "minecraft:absorption",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:onyx_shard"
+  },
+  "ink_color": "spectrum:blue",
+  "ink_cost": 4,
+  "required_advancement": "spectrum:create_onyx_shard"
+}

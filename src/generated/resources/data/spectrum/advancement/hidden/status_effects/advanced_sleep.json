@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "eternal_slumber": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/eternal_slumber"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "fatal_slumber": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/fatal_slumber"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "eternal_slumber",
+      "fatal_slumber"
+    ]
+  ]
+}

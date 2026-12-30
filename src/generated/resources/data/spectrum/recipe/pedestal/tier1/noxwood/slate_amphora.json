@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "noxwood_amphoras",
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
+    },
+    "I": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "P": {
+      "item": "spectrum:slate_noxwood_planks"
+    },
+    "S": {
+      "item": "spectrum:slate_noxwood_slab"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "I I",
+    "PSP"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 1,
+    "id": "spectrum:slate_noxwood_amphora"
+  },
+  "time": 240
+}

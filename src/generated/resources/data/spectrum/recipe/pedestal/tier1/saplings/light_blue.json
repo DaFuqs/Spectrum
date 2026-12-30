@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 2
+  },
+  "experience": 1.0,
+  "group": "colored_saplings",
+  "key": {
+    "D": {
+      "item": "minecraft:light_blue_dye"
+    },
+    "S": {
+      "tag": "minecraft:saplings"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "VSV",
+    "DDD"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_saplings/light_blue_sapling",
+  "result": {
+    "count": 1,
+    "id": "spectrum:light_blue_sapling"
+  },
+  "time": 160
+}

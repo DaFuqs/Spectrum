@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "wooden_door",
+  "key": {
+    "#": {
+      "item": "spectrum:slate_noxwood_planks"
+    }
+  },
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "spectrum:slate_noxwood_door"
+  }
+}

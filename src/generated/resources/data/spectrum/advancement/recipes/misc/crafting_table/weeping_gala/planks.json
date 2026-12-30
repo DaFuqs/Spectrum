@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_weeping_gala_logs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:weeping_gala_logs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/weeping_gala/planks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_weeping_gala_logs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/weeping_gala/planks"
+    ]
+  }
+}

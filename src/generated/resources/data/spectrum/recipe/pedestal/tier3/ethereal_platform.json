@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "G": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    },
+    "S": {
+      "item": "spectrum:stardust"
+    },
+    "Y": {
+      "item": "spectrum:yellow_pigment"
+    }
+  },
+  "pattern": [
+    "YGY",
+    "SSS",
+    "PSP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/ethereal_platform",
+  "result": {
+    "count": 8,
+    "id": "spectrum:ethereal_platform"
+  },
+  "tier": "advanced",
+  "time": 600
+}

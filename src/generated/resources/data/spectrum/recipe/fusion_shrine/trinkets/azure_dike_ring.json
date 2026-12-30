@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_tuff_ring"
+    },
+    {
+      "count": 32,
+      "item": "spectrum:raw_azurite"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:blue_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/azure_dike_ring",
+  "result": {
+    "count": 1,
+    "id": "spectrum:azure_dike_ring"
+  },
+  "time": 600
+}

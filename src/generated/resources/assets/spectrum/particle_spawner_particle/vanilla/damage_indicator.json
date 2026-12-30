@@ -1,0 +1,4 @@
+{
+  "gui_texture": "minecraft:damage",
+  "particle_type": "minecraft:damage_indicator"
+}

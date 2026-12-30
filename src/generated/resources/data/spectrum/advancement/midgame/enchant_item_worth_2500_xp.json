@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/enchant_book",
+  "criteria": {
+    "enchanted_using_2500_experience": {
+      "conditions": {
+        "spent_experience": {
+          "min": 2500
+        }
+      },
+      "trigger": "spectrum:enchanter_enchanting"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enchant_book"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enchant_item_worth_2500_xp.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enchant_item_worth_2500_xp.title"
+    }
+  },
+  "requirements": [
+    [
+      "enchanted_using_2500_experience"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

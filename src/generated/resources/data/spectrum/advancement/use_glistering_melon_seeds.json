@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:collect_vegetal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "planted_glistering_melon_seeds": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:glistering_melon_stem"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.use_glistering_melon_seeds.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:glistering_melon_slice"
+    },
+    "title": {
+      "translate": "advancements.spectrum.use_glistering_melon_seeds.title"
+    }
+  },
+  "requirements": [
+    [
+      "planted_glistering_melon_seeds"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

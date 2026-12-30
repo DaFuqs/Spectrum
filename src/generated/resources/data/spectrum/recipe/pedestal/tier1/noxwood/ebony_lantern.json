@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "noxwood_lanterns",
+  "key": {
+    "C": {
+      "item": "spectrum:ebony_noxcap_block"
+    },
+    "G": {
+      "item": "spectrum:ebony_noxcap_gills"
+    },
+    "H": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "spectrum:ebony_noxwood_slab"
+    }
+  },
+  "pattern": [
+    " S ",
+    "GHG",
+    "CIC"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ebony_noxwood_lantern"
+  },
+  "time": 240
+}

@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "experience": 0.5,
+  "key": {
+    "C": {
+      "tag": "spectrum:colored_planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "tag": "spectrum:pigments"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "IPI",
+    "CCC"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/titration_barrel",
+  "result": {
+    "count": 1,
+    "id": "spectrum:titration_barrel"
+  },
+  "time": 160
+}

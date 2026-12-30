@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

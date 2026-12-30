@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 3600,
+  "effect": "minecraft:invisibility",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:golden_carrot"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:green",
+  "ink_cost": 8,
+  "potency_modifier": 0.0
+}

@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_glow_lichen": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:glow_lichen"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_glow_lichen"
+    ]
+  ]
+}

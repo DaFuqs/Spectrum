@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_primordial_torch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:primordial_torch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_primordial_torch"
+    ]
+  ]
+}

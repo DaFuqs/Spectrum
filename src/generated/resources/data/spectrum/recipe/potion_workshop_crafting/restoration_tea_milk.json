@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 5807774,
+  "group": "restoration_tea",
+  "ingredient1": {
+    "item": "spectrum:jade_vine_petals"
+  },
+  "ingredient2": {
+    "item": "minecraft:cocoa_beans"
+  },
+  "ingredient3": {
+    "tag": "c:drinks/milk"
+  },
+  "required_advancement": "spectrum:unlocks/food/restoration_tea",
+  "result": {
+    "components": {
+      "spectrum:with_milk": {}
+    },
+    "count": 1,
+    "id": "spectrum:restoration_tea"
+  },
+  "reveal_secret_advancement": "spectrum:midgame/drink_tea_with_milk"
+}

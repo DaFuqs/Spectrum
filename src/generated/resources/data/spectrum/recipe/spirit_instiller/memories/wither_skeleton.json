@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "tag": "spectrum:memory_bonding_agents"
+  },
+  "experience": 4.0,
+  "group": "memories",
+  "ingredient1": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "ingredient2": {
+    "item": "minecraft:coal"
+  },
+  "required_advancement": "spectrum:unlocks/blocks/memories",
+  "result": {
+    "components": {
+      "minecraft:entity_data": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "spectrum:memory": {
+        "ticks_to_manifest": 16
+      }
+    },
+    "count": 1,
+    "id": "spectrum:memory"
+  },
+  "time": 800
+}

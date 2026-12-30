@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "spectrum:item/natures_staff_use",
+      "predicate": {
+        "minecraft:in_use": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/natures_staff"
+  }
+}

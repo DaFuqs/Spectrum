@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 1
+  },
+  "experience": 0.5,
+  "group": "shimmerstone_lights",
+  "key": {
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "T": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SSS",
+    "TST"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/shimmerstone_lights",
+  "result": {
+    "count": 4,
+    "id": "spectrum:calcite_shimmerstone_light"
+  },
+  "time": 80
+}

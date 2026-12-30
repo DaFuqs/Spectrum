@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "A": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:collect_vegetal",
+  "result": {
+    "count": 1,
+    "id": "spectrum:vegetal_block"
+  }
+}

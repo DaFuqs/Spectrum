@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_lategame_collect_prickly_bayleaf": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_prickly_bayleaf"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_collect_prickly_bayleaf"
+    ],
+    [
+      "has_unlocks_blocks_titration_barrel"
+    ]
+  ]
+}

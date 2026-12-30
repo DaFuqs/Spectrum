@@ -1,0 +1,10 @@
+{
+  "values": [
+    "spectrum:vegetal",
+    "#spectrum:memory_bonding_agents_concealable",
+    {
+      "id": "malum:mnemonic_fragment",
+      "required": false
+    }
+  ]
+}

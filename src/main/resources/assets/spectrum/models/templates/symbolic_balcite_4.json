@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
 	"format_version": "1.9.0",
-	"credit": "crazymachinefan",
+
 	"textures": {
 		"particle": "#base"
 	},

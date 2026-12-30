@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "jade_decorations",
+  "ingredients": [
+    {
+      "item": "spectrum:jade_vine_petal_block"
+    }
+  ],
+  "required_advancement": "spectrum:midgame/collect_jade_vine_petals",
+  "result": {
+    "count": 4,
+    "id": "spectrum:jade_vine_petals"
+  },
+  "time": 40
+}

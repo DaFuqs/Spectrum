@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:lategame/collect_dd_resources",
+  "criteria": {
+    "collected_doombloom_seed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:doombloom_seed"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_doombloom_seed.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:doombloom_seed"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_doombloom_seed.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_doombloom_seed"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

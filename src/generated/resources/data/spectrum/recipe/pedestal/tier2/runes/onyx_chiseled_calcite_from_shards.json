@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1
+  },
+  "experience": 1.0,
+  "group": "gemstone_chiseled_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_calcite"
+    },
+    "X": {
+      "item": "spectrum:onyx_shard"
+    }
+  },
+  "pattern": [
+    "WXW",
+    "XXX",
+    "WXW"
+  ],
+  "required_advancement": "spectrum:build_basic_pedestal_structure",
+  "result": {
+    "count": 1,
+    "id": "spectrum:onyx_chiseled_calcite"
+  },
+  "tier": "advanced",
+  "time": 80
+}

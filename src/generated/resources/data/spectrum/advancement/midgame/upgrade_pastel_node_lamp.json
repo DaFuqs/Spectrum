@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/upgrade_pastel_node",
+  "criteria": {
+    "applied_resonance_shard": {
+      "conditions": {
+        "upgrade": {
+          "items": "spectrum:pure_glowstone"
+        }
+      },
+      "trigger": "spectrum:pastel_node_upgrade"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_pastel_network"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.upgrade_pastel_node_lamp.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:connection_node"
+    },
+    "title": {
+      "translate": "advancements.spectrum.upgrade_pastel_node_lamp.title"
+    }
+  },
+  "requirements": [
+    [
+      "applied_resonance_shard"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

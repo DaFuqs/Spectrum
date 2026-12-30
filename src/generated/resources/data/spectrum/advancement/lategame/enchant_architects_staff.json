@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:lategame/collect_paltaeria",
+  "criteria": {
+    "enchanted_staff": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:architects_staff"
+        }
+      },
+      "trigger": "minecraft:enchanted_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enchant_architects_staff.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:silk_touch": 1
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:architects_staff"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enchant_architects_staff.title"
+    }
+  },
+  "requirements": [
+    [
+      "enchanted_staff"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

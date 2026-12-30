@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:spectrum",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:spectrum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_nightdew_sprout": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:nightdew_sprout"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_nightdew.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:nightdew_sprout"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_nightdew.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_nightdew_sprout"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

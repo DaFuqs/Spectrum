@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "T T"
+  ],
+  "required_advancement": "spectrum:hidden/collect_vanilla/phantom_membrane",
+  "result": {
+    "count": 1,
+    "id": "spectrum:oread_boots"
+  },
+  "tier": "simple",
+  "time": 1600
+}

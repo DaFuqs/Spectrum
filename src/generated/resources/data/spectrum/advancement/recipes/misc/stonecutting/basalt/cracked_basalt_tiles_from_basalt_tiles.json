@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_basalt_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:basalt_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:stonecutting/basalt/cracked_basalt_tiles_from_basalt_tiles"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_basalt_tiles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:stonecutting/basalt/cracked_basalt_tiles_from_basalt_tiles"
+    ]
+  }
+}

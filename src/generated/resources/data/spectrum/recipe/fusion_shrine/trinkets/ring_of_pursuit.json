@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_bismuth_ring"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:incandescent_essence"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:pyrite_chunk"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:magenta_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/ring_of_pursuit",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ring_of_pursuit"
+  },
+  "time": 600
+}

@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 6000,
+  "effect": "spectrum:scarred",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:bone_ash"
+  },
+  "ink_color": "spectrum:gray",
+  "ink_cost": 4,
+  "potency_modifier": 0.0,
+  "required_advancement": "spectrum:break_cracked_dragonbone"
+}

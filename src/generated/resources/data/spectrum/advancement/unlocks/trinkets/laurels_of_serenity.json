@@ -1,0 +1,78 @@
+{
+  "criteria": {
+    "has_collect_star_fragment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_star_fragment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pigment_purple": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/purple"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_status_effects_calming": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/calming"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_nectardew": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_nectardew"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_hidden_collect_pigment_purple"
+    ],
+    [
+      "has_lategame_collect_nectardew"
+    ],
+    [
+      "has_lategame_collect_pure_resource"
+    ],
+    [
+      "has_collect_star_fragment"
+    ],
+    [
+      "has_hidden_status_effects_calming"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

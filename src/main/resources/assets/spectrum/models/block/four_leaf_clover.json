@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "textures": {
+  "render_type": "minecraft:cutout",
+    "textures": {
     "0": "spectrum:block/four_leaf_clover",
     "particle": "spectrum:block/four_leaf_clover"
   },

@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_nectardew_burgeon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:nectardew_burgeon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_nectardew_burgeon"
+    ]
+  ]
+}

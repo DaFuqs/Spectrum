@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "spectrum:onyx_shard"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "CQC",
+    "SSS"
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/player_detector",
+  "result": {
+    "count": 1,
+    "id": "spectrum:player_detector"
+  },
+  "tier": "advanced",
+  "time": 80
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_cyan_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:cyan_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/colored_wood/cyan_wood"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_cyan_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/colored_wood/cyan_wood"
+    ]
+  }
+}

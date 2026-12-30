@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 3
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:green_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/green",
+  "result": {
+    "count": 4,
+    "id": "spectrum:green_symbolic_basalt"
+  },
+  "time": 40
+}

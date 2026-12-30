@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "G": {
+      "item": "spectrum:nightdew_sprout"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    }
+  },
+  "pattern": [
+    "JGJ",
+    "EME",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/tarts",
+  "result": {
+    "count": 1,
+    "id": "spectrum:whispy_tart"
+  },
+  "time": 160
+}

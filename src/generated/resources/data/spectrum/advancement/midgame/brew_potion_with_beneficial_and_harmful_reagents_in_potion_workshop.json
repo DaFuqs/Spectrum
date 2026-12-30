@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent",
+  "criteria": {
+    "brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop": {
+      "conditions": {
+        "reagent_flags": {
+          "make_effects_beneficial": true,
+          "make_effects_harmful": true
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop.description"
+    },
+    "hidden": true,
+    "icon": {
+      "components": {
+        "minecraft:potion_contents": {
+          "custom_color": 10203312
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "translate": "advancements.spectrum.brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop.title"
+    }
+  },
+  "requirements": [
+    [
+      "brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

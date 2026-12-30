@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "item": "minecraft:chorus_fruit"
+    },
+    "E": {
+      "item": "spectrum:neolith"
+    },
+    "P": {
+      "item": "spectrum:cyan_pigment"
+    },
+    "T": {
+      "item": "spectrum:radiating_ender"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "ETE",
+    "PCP"
+  ],
+  "required_advancement": "spectrum:unlocks/items/ender_splice",
+  "result": {
+    "count": 4,
+    "id": "spectrum:ender_splice"
+  },
+  "tier": "advanced",
+  "time": 240
+}

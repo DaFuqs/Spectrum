@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "ingredient": {
+    "tag": "spectrum:smelts_to_bone_ash"
+  },
+  "required_advancement": "spectrum:break_cracked_dragonbone",
+  "results": [
+    {
+      "count": 1,
+      "id": "spectrum:polished_bone_ash"
+    }
+  ],
+  "time": 600
+}

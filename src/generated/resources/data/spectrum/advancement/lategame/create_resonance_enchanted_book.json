@@ -1,0 +1,68 @@
+{
+  "parent": "spectrum:lategame/craft_resonant_pickaxe",
+  "criteria": {
+    "crafted_resonance_book": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "spectrum:resonance",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "spectrum:enchanter_crafting"
+    },
+    "enchanted_resonance_book": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book",
+          "predicates": {
+            "minecraft:stored_enchantments": [
+              {
+                "enchantments": "spectrum:resonance",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:enchanted_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/craft_resonant_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_resonance_enchanted_book.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_resonance_enchanted_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "crafted_resonance_book",
+      "enchanted_resonance_book"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

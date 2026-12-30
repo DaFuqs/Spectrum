@@ -4,9 +4,7 @@
     "type": "modonomicon:advancement",
     "advancement_id": "spectrum:unlocks/items/crescent_clock"
   },
-  "icon": {
-    "item": "spectrum:crescent_clock"
-  },
+  "icon": "spectrum:textures/item/crescent_clock_0.png",
   "category": "spectrum:equipment",
   "hide_while_locked": true,
   "parents": [],

@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "spectrum:chiseled_moonstone_glass"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 16,
+    "id": "spectrum:chiseled_moonstone_glass_pane"
+  },
+  "tier": "complex",
+  "time": 20
+}

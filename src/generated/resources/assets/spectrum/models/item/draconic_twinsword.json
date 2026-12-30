@@ -1,0 +1,29 @@
+{
+  "parent": "spectrum:templates_item/handheld_oversized",
+  "overrides": [
+    {
+      "model": "spectrum:item/draconic_twinsword_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0,
+        "minecraft:reserved": 0.0
+      }
+    },
+    {
+      "model": "spectrum:item/dragon_blank",
+      "predicate": {
+        "minecraft:oversized": 1.0,
+        "minecraft:reserved": 1.0
+      }
+    },
+    {
+      "model": "spectrum:item/draconic_twinsword_phantom",
+      "predicate": {
+        "minecraft:oversized": 0.0,
+        "minecraft:reserved": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/draconic_twinsword"
+  }
+}

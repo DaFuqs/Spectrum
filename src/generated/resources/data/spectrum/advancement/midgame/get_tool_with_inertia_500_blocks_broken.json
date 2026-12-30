@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:midgame/build_enchanting_structure",
+  "criteria": {
+    "500_blocks_mined_with_inertia": {
+      "conditions": {
+        "amount": {
+          "min": 500
+        }
+      },
+      "trigger": "spectrum:inertia_used"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_tool_with_inertia_500_blocks_broken.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "spectrum:inertia": 4
+          }
+        }
+      },
+      "count": 1,
+      "id": "minecraft:diamond_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_tool_with_inertia_500_blocks_broken.title"
+    }
+  },
+  "requirements": [
+    [
+      "500_blocks_mined_with_inertia"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

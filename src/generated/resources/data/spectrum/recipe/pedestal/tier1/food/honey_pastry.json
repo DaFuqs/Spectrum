@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "H": {
+      "tag": "c:drinks/honey"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    " H ",
+    "SES",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:collect_amaranth_bushel",
+  "result": {
+    "count": 1,
+    "id": "spectrum:honey_pastry"
+  },
+  "time": 80
+}

@@ -1,0 +1,304 @@
+{
+  "parent": "spectrum:lategame/collect_all_cookbooks",
+  "criteria": {
+    "aqua_regia": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:aqua_regia"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "bagnun": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bagnun"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "banyash": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:banyash"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "berliner": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:berliner"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "bristle_mead": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bristle_mead"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "chauve_souris_au_vin": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:chauve_souris_au_vin"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "crawfish_cocktail": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:crawfish_cocktail"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cream_pastry": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:cream_pastry"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "faded_koi": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:faded_koi"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "fishcake": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:fishcake"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "golden_bristle_tea": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:golden_bristle_tea"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_all_cookbooks"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "hare_roast": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:hare_roast"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "junket": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:junket"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "meatloaf": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:meatloaf"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "meatloaf_sandwich": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:meatloaf_sandwich"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "mellow_shallot_soup": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:mellow_shallot_soup"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "morchella": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:morchella"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "nectered_viognier": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:nectered_viognier"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "peach_cream": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:peach_cream"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "peach_jam": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:peach_jam"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "peaches_flambe": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:peaches_flambe"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "rabbit_cream_pie": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:rabbit_cream_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "sedatives": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:sedatives"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "slushslide": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:slushslide"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "surstromming": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:surstromming"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.eat_each_cookbook_heavy_meal.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:berliner"
+    },
+    "title": {
+      "translate": "advancements.spectrum.eat_each_cookbook_heavy_meal.title"
+    }
+  },
+  "requirements": [
+    [
+      "aqua_regia"
+    ],
+    [
+      "bagnun"
+    ],
+    [
+      "banyash"
+    ],
+    [
+      "berliner"
+    ],
+    [
+      "bristle_mead"
+    ],
+    [
+      "chauve_souris_au_vin"
+    ],
+    [
+      "crawfish_cocktail"
+    ],
+    [
+      "cream_pastry"
+    ],
+    [
+      "faded_koi"
+    ],
+    [
+      "fishcake"
+    ],
+    [
+      "golden_bristle_tea"
+    ],
+    [
+      "hare_roast"
+    ],
+    [
+      "junket"
+    ],
+    [
+      "meatloaf"
+    ],
+    [
+      "meatloaf_sandwich"
+    ],
+    [
+      "mellow_shallot_soup"
+    ],
+    [
+      "morchella"
+    ],
+    [
+      "nectered_viognier"
+    ],
+    [
+      "peaches_flambe"
+    ],
+    [
+      "peach_cream"
+    ],
+    [
+      "peach_jam"
+    ],
+    [
+      "rabbit_cream_pie"
+    ],
+    [
+      "sedatives"
+    ],
+    [
+      "slushslide"
+    ],
+    [
+      "surstromming"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

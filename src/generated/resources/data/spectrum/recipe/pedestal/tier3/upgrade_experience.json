@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 4
+  },
+  "experience": 8.0,
+  "key": {
+    "E": {
+      "item": "minecraft:emerald_block"
+    },
+    "L": {
+      "item": "spectrum:storm_stone"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Y": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "PLP",
+    "XEX",
+    "YYY"
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_experience",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_experience"
+  },
+  "tier": "advanced",
+  "time": 1200
+}

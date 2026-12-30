@@ -1,0 +1,50 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.architects_staff"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:legendary_tool_craft",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:constructors_staff"
+    },
+    {
+      "item": "minecraft:heavy_core"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:paltaeria_gem"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:paltaeria_fragments"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:shimmerstone_gem"
+    },
+    {
+      "count": 32,
+      "item": "spectrum:cyan_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/items/architects_staff",
+  "result": {
+    "count": 1,
+    "id": "spectrum:architects_staff"
+  },
+  "time": 1200
+}

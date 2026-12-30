@@ -1,0 +1,45 @@
+{
+  "parent": "spectrum:craft_cmy_pedestal",
+  "criteria": {
+    "collected_quitoxic_reeds": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:quitoxic_reeds",
+              "spectrum:quitoxic_powder"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_cmy_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_quitoxic_reeds.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:quitoxic_reeds"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_quitoxic_reeds.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_quitoxic_reeds"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

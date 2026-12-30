@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "spectrum:templates/crystallarieum",
   "textures": {
     "0": "spectrum:block/crystallarieum_blue"

@@ -1,0 +1,238 @@
+{
+  "parent": "spectrum:craft_salted_jaramel_trifle_or_tart",
+  "criteria": {
+    "ashen_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:ashen_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cream_pastry": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:cream_pastry"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "demon_trifle": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:demon_trifle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "enchanted_star_candy": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:enchanted_star_candy"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_salted_jaramel_trifle_or_tart"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "honey_pastry": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:honey_pastry"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jaramel_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:jaramel_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jaramel_trifle": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:jaramel_trifle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "lucky_roll": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:lucky_roll"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "monster_trifle": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:monster_trifle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "myceylon_apple_pie": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:myceylon_apple_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "myceylon_pumpkin_pie": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:myceylon_pumpkin_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "puff_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:puff_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "rabbit_cream_pie": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:rabbit_cream_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "salted_jaramel_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:salted_jaramel_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "salted_jaramel_trifle": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:salted_jaramel_trifle"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "scone": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:scone"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "star_candy": {
+      "conditions": {
+        "item": {
+          "items": "#spectrum:star_candies"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "weeping_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:weeping_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "whispy_tart": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:whispy_tart"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.eat_each_pastry.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:triple_meat_pot_pie"
+    },
+    "title": {
+      "translate": "advancements.spectrum.eat_each_pastry.title"
+    }
+  },
+  "requirements": [
+    [
+      "jaramel_tart"
+    ],
+    [
+      "salted_jaramel_tart"
+    ],
+    [
+      "ashen_tart"
+    ],
+    [
+      "weeping_tart"
+    ],
+    [
+      "whispy_tart"
+    ],
+    [
+      "puff_tart"
+    ],
+    [
+      "jaramel_trifle"
+    ],
+    [
+      "salted_jaramel_trifle"
+    ],
+    [
+      "monster_trifle"
+    ],
+    [
+      "demon_trifle"
+    ],
+    [
+      "honey_pastry"
+    ],
+    [
+      "cream_pastry"
+    ],
+    [
+      "lucky_roll"
+    ],
+    [
+      "scone"
+    ],
+    [
+      "myceylon_apple_pie"
+    ],
+    [
+      "myceylon_pumpkin_pie"
+    ],
+    [
+      "rabbit_cream_pie"
+    ],
+    [
+      "star_candy"
+    ],
+    [
+      "enchanted_star_candy"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

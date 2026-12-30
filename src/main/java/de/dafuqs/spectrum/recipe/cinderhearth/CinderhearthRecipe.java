@@ -2,7 +2,6 @@ package de.dafuqs.spectrum.recipe.cinderhearth;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.*;
-import de.dafuqs.spectrum.*;
 import de.dafuqs.spectrum.api.recipe.*;
 import de.dafuqs.spectrum.helpers.*;
 import de.dafuqs.spectrum.recipe.*;
@@ -19,8 +18,6 @@ import net.minecraft.world.level.*;
 import java.util.*;
 
 public class CinderhearthRecipe extends GatedStackSpectrumRecipe<SingleRecipeInput> {
-	
-	public static final ResourceLocation UNLOCK_IDENTIFIER = SpectrumCommon.locate("unlocks/blocks/cinderhearth");
 	
 	protected final IngredientStack ingredient;
 	protected final int time;
@@ -78,7 +75,7 @@ public class CinderhearthRecipe extends GatedStackSpectrumRecipe<SingleRecipeInp
 	
 	@Override
 	public ResourceLocation getRecipeTypeUnlockIdentifier() {
-		return UNLOCK_IDENTIFIER;
+		return SpectrumAdvancements.UNLOCKS_BLOCKS_CINDERHEARTH_USAGE;
 	}
 	
 	@Override

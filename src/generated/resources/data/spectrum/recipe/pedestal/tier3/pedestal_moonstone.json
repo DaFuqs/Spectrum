@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "experience": 16.0,
+  "ingredients": [
+    {
+      "item": "spectrum:moonstone_shard"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 1,
+    "id": "spectrum:pedestal_moonstone"
+  },
+  "tier": "advanced"
+}

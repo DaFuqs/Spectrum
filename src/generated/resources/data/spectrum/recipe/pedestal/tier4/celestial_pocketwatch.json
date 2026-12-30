@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 16,
+    "spectrum:white": 4
+  },
+  "experience": 4.0,
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "spectrum:paltaeria_gem"
+    },
+    "P": {
+      "item": "spectrum:magenta_pigment"
+    }
+  },
+  "pattern": [
+    "PAP",
+    "ACA",
+    "PAP"
+  ],
+  "required_advancement": "spectrum:unlocks/items/celestial_pocketwatch",
+  "result": {
+    "count": 1,
+    "id": "spectrum:celestial_pocketwatch"
+  },
+  "tier": "complex",
+  "time": 2400
+}

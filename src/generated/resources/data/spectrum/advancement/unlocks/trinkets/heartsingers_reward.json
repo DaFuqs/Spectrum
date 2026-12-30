@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ],
+    [
+      "has_collect_four_leaf_clover"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "equipped_neat_ring": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:neat_ring"
+          }
+        ]
+      },
+      "trigger": "spectrum:trinket_change"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.equip_neat_ring.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:neat_ring"
+    },
+    "title": {
+      "translate": "advancements.spectrum.equip_neat_ring.title"
+    }
+  },
+  "requirements": [
+    [
+      "equipped_neat_ring"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

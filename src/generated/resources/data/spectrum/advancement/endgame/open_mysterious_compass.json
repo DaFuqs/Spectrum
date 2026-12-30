@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:endgame/spectrum_endgame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:endgame/spectrum_endgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "opened_mysterious_locket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:mysterious_compass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "socketed_mysterious_locket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:mysterious_locket"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.open_mysterious_compass.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:mysterious_compass"
+    },
+    "title": {
+      "translate": "advancements.spectrum.open_mysterious_compass.title"
+    }
+  },
+  "requirements": [
+    [
+      "socketed_mysterious_locket"
+    ],
+    [
+      "opened_mysterious_locket"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

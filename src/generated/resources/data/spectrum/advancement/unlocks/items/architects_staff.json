@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_hidden_collect_paltaeria_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_paltaeria_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pigment_cyan": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/cyan"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_items_constructors_staff": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/items/constructors_staff"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_items_constructors_staff"
+    ],
+    [
+      "has_hidden_collect_paltaeria_gem"
+    ],
+    [
+      "has_hidden_collect_pigment_cyan"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:collect_all_basic_pigments_besides_brown",
+  "criteria": {
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:fusion_shrine"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments_besides_brown"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_fusion_shrine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:fusion_shrine_basalt"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_fusion_shrine.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 9997393,
+  "group": "azalea_tea",
+  "ingredient1": {
+    "item": "minecraft:flowering_azalea"
+  },
+  "ingredient2": {
+    "item": "spectrum:nightdew_sprout"
+  },
+  "required_advancement": "spectrum:unlocks/food/azalea_tea",
+  "result": {
+    "count": 1,
+    "id": "spectrum:azalea_tea"
+  }
+}

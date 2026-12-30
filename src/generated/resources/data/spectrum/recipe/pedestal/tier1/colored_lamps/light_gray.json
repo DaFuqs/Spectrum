@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:white": 4
+  },
+  "experience": 0.5,
+  "group": "colored_lamps",
+  "key": {
+    "P": {
+      "item": "spectrum:light_gray_pigment"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "PRP",
+    "SPS"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_lamps/light_gray_lamp",
+  "result": {
+    "count": 2,
+    "id": "spectrum:light_gray_lamp"
+  },
+  "tier": "complex",
+  "time": 40
+}

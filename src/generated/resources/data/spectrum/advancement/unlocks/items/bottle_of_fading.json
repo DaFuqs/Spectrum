@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_collect_shimmerstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_shimmerstone"
+    ]
+  ]
+}

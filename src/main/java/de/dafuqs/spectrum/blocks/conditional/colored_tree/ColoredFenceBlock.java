@@ -17,18 +17,12 @@ public class ColoredFenceBlock extends FlammableFenceBlock {
 		this.color = color;
 		BLOCKS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends ColoredFenceBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	public InkColor getColor() {
 		return this.color;
 	}
 
-	public static @Nullable ColoredFenceBlock byColor(InkColor color) {
+	public static ColoredFenceBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

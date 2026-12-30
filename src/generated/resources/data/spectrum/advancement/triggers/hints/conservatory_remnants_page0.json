@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "advancement_gotten": {
+      "conditions": {
+        "advancement_identifier": "spectrum:enter_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "hint_purchased": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hint_purchased",
+      "advancement_gotten"
+    ]
+  ]
+}

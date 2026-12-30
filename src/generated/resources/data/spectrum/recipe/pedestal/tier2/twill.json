@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt_crest"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "F": {
+      "item": "spectrum:four_leaf_clover"
+    },
+    "S": {
+      "tag": "spectrum:colored_saplings"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "BDB",
+    "CCC"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/twill",
+  "result": {
+    "count": 1,
+    "id": "spectrum:twill"
+  },
+  "tier": "simple",
+  "time": 300
+}

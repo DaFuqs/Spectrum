@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "spectrum:pig_head"
+  },
+  "ingredient2": {
+    "item": "spectrum:pillager_head"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/basic_recipes",
+  "result": {
+    "count": 1,
+    "id": "minecraft:piglin_head"
+  },
+  "time": 800
+}

@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "has_lategame_collect_moonstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_grow_malachite_in_crystallarieum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/grow_malachite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_blood_orchid_petal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_have_half_a_heart_with_divinity": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/have_half_a_heart_with_divinity"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_midgame_collect_blood_orchid_petal"
+    ],
+    [
+      "has_midgame_have_half_a_heart_with_divinity"
+    ],
+    [
+      "has_lategame_collect_moonstone"
+    ],
+    [
+      "has_lategame_grow_malachite_in_crystallarieum"
+    ]
+  ]
+}

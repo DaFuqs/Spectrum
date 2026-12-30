@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 6
+  },
+  "experience": 1.0,
+  "group": "glowblocks",
+  "key": {
+    "P": {
+      "item": "spectrum:yellow_pigment"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    }
+  },
+  "pattern": [
+    "PQP",
+    "QPQ",
+    "PQP"
+  ],
+  "required_advancement": "spectrum:unlocks/glowblocks/yellow_glowblock",
+  "result": {
+    "count": 4,
+    "id": "spectrum:yellow_glowblock"
+  },
+  "tier": "advanced"
+}

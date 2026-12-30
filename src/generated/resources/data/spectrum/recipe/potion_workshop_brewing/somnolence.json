@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 1200,
+  "effect": "spectrum:somnolence",
+  "group": "sleep_potions",
+  "ingredient1": {
+    "item": "spectrum:nightdew_sprout"
+  },
+  "ingredient2": {
+    "item": "spectrum:neolith"
+  },
+  "ingredient3": {
+    "item": "spectrum:onyx_shard"
+  },
+  "ink_color": "spectrum:purple",
+  "ink_cost": 8,
+  "potency_modifier": 0.75,
+  "required_advancement": "spectrum:unlocks/potions/somnolence"
+}

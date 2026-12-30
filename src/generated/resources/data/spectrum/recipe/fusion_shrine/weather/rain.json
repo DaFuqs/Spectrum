@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.weather_rain"
+  },
+  "effects": {
+    "finish": "spectrum:weather_rain",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:mermaids_gem"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/weather/rain",
+  "time": 160,
+  "world_conditions": [
+    {
+      "weather": "clear_sky"
+    }
+  ]
+}

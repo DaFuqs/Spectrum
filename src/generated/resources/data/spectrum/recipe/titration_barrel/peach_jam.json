@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "count": 16,
+      "item": "minecraft:sugar"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:glass_peach"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:jade_vine_petals"
+    },
+    {
+      "item": "spectrum:blood_orchid_petal"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2",
+  "result": {
+    "count": 4,
+    "id": "spectrum:peach_jam"
+  }
+}

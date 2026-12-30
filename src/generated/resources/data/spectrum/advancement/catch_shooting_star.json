@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:collect_star_fragment",
+  "criteria": {
+    "catch": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.catch_shooting_star.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:glistering_shooting_star"
+    },
+    "title": {
+      "translate": "advancements.spectrum.catch_shooting_star.title"
+    }
+  },
+  "requirements": [
+    [
+      "catch"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

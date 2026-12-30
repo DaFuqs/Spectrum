@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 4.0,
+  "key": {
+    "C": {
+      "item": "spectrum:four_leaf_clover"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "spectrum:pigments"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "PPP",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:unlocks/items/ink_assortment",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ink_assortment"
+  },
+  "tier": "simple",
+  "time": 600
+}

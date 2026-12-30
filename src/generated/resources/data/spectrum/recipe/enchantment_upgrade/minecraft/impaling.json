@@ -1,0 +1,57 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "minecraft:impaling",
+  "group": "vanilla_enchantment_upgrades",
+  "levels": [
+    {
+      "experience": 100,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 1
+    },
+    {
+      "experience": 200,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 2
+    },
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    },
+    {
+      "experience": 3200,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 32
+    },
+    {
+      "experience": 6400,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 64
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_trident"
+}

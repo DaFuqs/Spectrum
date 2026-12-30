@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "enter_liquid_crystal": {
+      "conditions": {
+        "block": "spectrum:liquid_crystal"
+      },
+      "trigger": "minecraft:enter_block"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enter_liquid_crystal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:liquid_crystal_bucket"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enter_liquid_crystal.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_liquid_crystal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

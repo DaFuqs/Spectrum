@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "another_roll": {
+      "conditions": {
+        "effects": {
+          "spectrum:another_roll": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "another_roll"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.6,
+  "ingredient": {
+    "count": 2,
+    "item": "spectrum:amaranth_grains"
+  },
+  "required_advancement": "spectrum:collect_amaranth_bushel",
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:bread"
+    }
+  ],
+  "time": 200
+}

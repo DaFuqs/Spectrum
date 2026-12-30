@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "experience": 0.5,
+  "key": {
+    "E": {
+      "item": "spectrum:radiating_ender"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GEG",
+    " G "
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/ender_glass",
+  "result": {
+    "count": 4,
+    "id": "spectrum:ender_glass"
+  },
+  "time": 80
+}

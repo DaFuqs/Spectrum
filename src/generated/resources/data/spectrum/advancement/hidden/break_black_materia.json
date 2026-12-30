@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "broken_black_materia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:black_materia"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_broken"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_midnight_aberration"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "broken_black_materia"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

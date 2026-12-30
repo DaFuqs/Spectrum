@@ -1,0 +1,5 @@
+{
+  "gui_texture": "spectrum:void_fog",
+  "particle_type": "spectrum:void_fog",
+  "unlock_identifier": "spectrum:lategame/spectrum_lategame"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 4
+  },
+  "experience": 16.0,
+  "ingredients": [
+    {
+      "item": "spectrum:upgrade_experience"
+    },
+    {
+      "item": "spectrum:moonstone_shard"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_experience2",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_experience2"
+  },
+  "tier": "advanced",
+  "time": 3600
+}

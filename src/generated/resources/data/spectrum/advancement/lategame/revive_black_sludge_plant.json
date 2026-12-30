@@ -1,0 +1,52 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "revived_sag_bubble": {
+      "conditions": {
+        "source_block": "spectrum:sag_bubble"
+      },
+      "trigger": "spectrum:natures_staff_conversion"
+    },
+    "revived_sag_leaf": {
+      "conditions": {
+        "source_block": "spectrum:sag_leaf"
+      },
+      "trigger": "spectrum:natures_staff_conversion"
+    },
+    "revived_small_sag_bubble": {
+      "conditions": {
+        "source_block": "spectrum:small_sag_bubble"
+      },
+      "trigger": "spectrum:natures_staff_conversion"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.revive_black_sludge_plant.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:resonant_lily"
+    },
+    "title": {
+      "translate": "advancements.spectrum.revive_black_sludge_plant.title"
+    }
+  },
+  "requirements": [
+    [
+      "revived_sag_leaf",
+      "revived_sag_bubble",
+      "revived_small_sag_bubble"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/craft_blacklisted_memory_fail",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "succeed_crafting_boss_memory": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_blacklisted_memory_success.description"
+    },
+    "hidden": true,
+    "icon": {
+      "components": {
+        "minecraft:entity_data": {
+          "id": "minecraft:ender_dragon"
+        }
+      },
+      "count": 1,
+      "id": "spectrum:memory"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_blacklisted_memory_success.title"
+    }
+  },
+  "requirements": [
+    [
+      "succeed_crafting_boss_memory"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

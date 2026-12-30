@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_collect_vegetal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_shards_topaz": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_vegetal"
+    ],
+    [
+      "has_hidden_collect_shards_topaz"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_break_cracked_dragonbone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_jadeite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_jadeite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_moonstone_core": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_hidden_collect_jadeite"
+    ],
+    [
+      "has_lategame_collect_moonstone_core"
+    ],
+    [
+      "has_break_cracked_dragonbone"
+    ]
+  ]
+}

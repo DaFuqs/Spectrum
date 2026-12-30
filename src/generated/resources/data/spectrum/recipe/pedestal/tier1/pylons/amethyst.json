@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 2
+  },
+  "experience": 1.0,
+  "group": "pylons",
+  "key": {
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SSS",
+    "XYX"
+  ],
+  "required_advancement": "spectrum:unlocks/pylons/amethyst_pylon",
+  "result": {
+    "count": 1,
+    "id": "spectrum:amethyst_pylon"
+  },
+  "time": 40
+}

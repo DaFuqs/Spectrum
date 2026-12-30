@@ -1,6 +1,6 @@
 {
 	"format_version": "1.21.1",
-	"credit": "Made with Blockbench",
+
 	"parent": "minecraft:block/block",
 	"textures": {
 		"particle": "spectrum:block/pastel_node_base"

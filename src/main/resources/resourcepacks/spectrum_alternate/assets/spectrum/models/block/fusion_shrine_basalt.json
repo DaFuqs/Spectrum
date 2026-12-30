@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "spectrum:block/base_fusion_shrine",
   "textures": {
     "shrine": "spectrum:block/fusion_shrine_basalt",

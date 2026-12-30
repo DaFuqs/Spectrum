@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "compacting",
+  "ingredients": [
+    {
+      "item": "spectrum:ash"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "spectrum:ash_flakes"
+  }
+}

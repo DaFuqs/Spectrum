@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4
+  },
+  "experience": 1.0,
+  "group": "gemstone_chiseled_blocks",
+  "key": {
+    "W": {
+      "item": "spectrum:polished_calcite"
+    },
+    "X": {
+      "item": "spectrum:moonstone_cluster"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WXW",
+    "WWW"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 8,
+    "id": "spectrum:moonstone_chiseled_calcite"
+  },
+  "tier": "complex",
+  "time": 80
+}

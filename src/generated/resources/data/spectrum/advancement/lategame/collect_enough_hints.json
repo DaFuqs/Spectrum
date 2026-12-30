@@ -1,0 +1,50 @@
+{
+  "parent": "spectrum:lategame/find_forgotten_city",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/find_forgotten_city"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collected_enough_hints": {
+      "conditions": {
+        "advancement_identifiers": [
+          "spectrum:break_cracked_dragonbone",
+          "spectrum:lategame/visit_all_deeper_down_biomes",
+          "spectrum:lategame/revive_black_sludge_plant",
+          "spectrum:lategame/find_excavation_site",
+          "spectrum:lategame/find_forgotten_city",
+          "spectrum:lategame/reached_dd_floor",
+          "spectrum:lategame/strike_up_hummingstone_hymn",
+          "spectrum:lategame/collect_moonstone"
+        ],
+        "count": {
+          "min": 5
+        }
+      },
+      "trigger": "revelationary:advancement_count"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_enough_hints.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_enough_hints.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_collected_enough_hints"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

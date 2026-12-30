@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-18T21:06:05.8722109	Spectrum custom tags
+8c60d0e903d4fddf06b2094f3e06ffc8ab2f6a58 data/alloy_forgery/tags/recipe/blacklisted_increased_blasting_outputs.json
+f0e4f422c5220d1a688113f8b12f6c92a593db4c data/create/tags/items/blaze_burner_fuel/special.json
+4f687736ca22d0788e7f44b684ed7dbda5b50113 data/dankstorage/tags/items/unstackable.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/spectrum/tags/dimension/ruin_safe.json
+07fc13b7308223be296fafb7d526957439831771 data/spectrum/tags/spectrum/lizard_frill_variant/natural.json
+788251956f649a5cb6dd83a3f15762e64d1d94d9 data/spectrum/tags/spectrum/lizard_horn_variant/natural.json
+d452a7ac4eb95ef957c200c5bf8cce147055423e data/yigd/tags/blocks/replace_blacklist.json

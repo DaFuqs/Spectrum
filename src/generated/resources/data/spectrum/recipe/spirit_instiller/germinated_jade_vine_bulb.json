@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "item": "spectrum:hibernating_jade_vine_bulb"
+  },
+  "experience": 20.0,
+  "ingredient1": {
+    "item": "spectrum:liquid_crystal_bucket"
+  },
+  "ingredient2": {
+    "count": 16,
+    "item": "spectrum:vegetal"
+  },
+  "required_advancement": "spectrum:hidden/collect_hibernating_jade_vine_bulb",
+  "result": {
+    "count": 1,
+    "id": "spectrum:germinated_jade_vine_bulb"
+  },
+  "time": 600
+}

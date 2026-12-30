@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 12,
+    "spectrum:white": 4
+  },
+  "experience": 3.0,
+  "key": {
+    "B": {
+      "item": "spectrum:bismuth_crystal"
+    },
+    "M": {
+      "item": "spectrum:basal_marble"
+    },
+    "S": {
+      "item": "spectrum:stratine_gem"
+    }
+  },
+  "pattern": [
+    "MBM",
+    "MSM",
+    "MBM"
+  ],
+  "required_advancement": "spectrum:unlocks/items/heavy_core",
+  "result": {
+    "count": 1,
+    "id": "minecraft:heavy_core"
+  },
+  "tier": "complex",
+  "time": 1200
+}

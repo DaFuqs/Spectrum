@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:tap_titration_barrel",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tapped_fermentation_barrel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pure_alcohol"
+          }
+        ]
+      },
+      "trigger": "spectrum:titration_barrel_tapping"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tap_pure_alcohol.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_alcohol"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tap_pure_alcohol.title"
+    }
+  },
+  "requirements": [
+    [
+      "tapped_fermentation_barrel"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

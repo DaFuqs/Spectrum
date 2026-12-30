@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 1
+  },
+  "experience": 1.0,
+  "group": "gemstone_chimes",
+  "key": {
+    "G": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " Y ",
+    "SGS",
+    "PXP"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_chimes/amethyst_chime",
+  "result": {
+    "count": 1,
+    "id": "spectrum:amethyst_chime"
+  },
+  "tier": "advanced",
+  "time": 60
+}

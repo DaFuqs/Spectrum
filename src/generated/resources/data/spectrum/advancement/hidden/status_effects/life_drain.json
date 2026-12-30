@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "life_drain": {
+      "conditions": {
+        "effects": {
+          "spectrum:life_drain": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "life_drain"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "chance": 0.02,
+  "entities": [
+    {
+      "entity_type": "minecraft:magma_cube",
+      "weight": 10
+    },
+    {
+      "entity_type": "minecraft:blaze"
+    }
+  ],
+  "fluids": [
+    "minecraft:lava",
+    "minecraft:flowing_lava"
+  ]
+}

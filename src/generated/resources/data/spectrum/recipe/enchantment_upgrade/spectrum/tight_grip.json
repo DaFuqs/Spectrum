@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "spectrum:tight_grip",
+  "levels": [
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:yellow_pigment"
+      },
+      "ingredient_count_per_bowl": 2
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:yellow_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:yellow_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/tight_grip"
+}

@@ -1,0 +1,4 @@
+{
+  "input_block": "minecraft:azalea_leaves",
+  "output_state": "minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]"
+}

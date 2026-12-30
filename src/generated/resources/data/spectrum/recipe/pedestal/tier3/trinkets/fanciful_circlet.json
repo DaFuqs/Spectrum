@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.5,
+  "key": {
+    "L": {
+      "item": "minecraft:tuff"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "pattern": [
+    " L ",
+    "L L",
+    "QL "
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/fanciful_circlet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fanciful_circlet"
+  },
+  "tier": "advanced"
+}

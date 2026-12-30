@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "disable_yield_upgrades": true,
+  "group": "jadeite_decorations",
+  "key": {
+    "X": {
+      "item": "spectrum:jadeite_petals"
+    }
+  },
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "required_advancement": "spectrum:hidden/collect_jadeite",
+  "result": {
+    "count": 1,
+    "id": "spectrum:jadeite_petal_block"
+  },
+  "time": 40
+}

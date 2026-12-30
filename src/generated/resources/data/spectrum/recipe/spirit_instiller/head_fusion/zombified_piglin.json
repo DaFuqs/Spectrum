@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "minecraft:piglin_head"
+  },
+  "ingredient2": {
+    "item": "minecraft:zombie_head"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/basic_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:zombified_piglin_head"
+  },
+  "time": 800
+}

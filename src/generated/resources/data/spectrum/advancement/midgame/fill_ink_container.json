@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:midgame/place_color_picker",
+  "criteria": {
+    "filled_ink_container": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:ink_containers",
+            "predicates": {
+              "spectrum:ink": {
+                "colors": {},
+                "total": {
+                  "min": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/place_color_picker"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fill_ink_container.description"
+    },
+    "icon": {
+      "components": {
+        "spectrum:ink_storage": {
+          "max_energy_total": 409600,
+          "max_per_color": 409600,
+          "stored_energy": {
+            "spectrum:purple": 409600
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:ink_flask"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fill_ink_container.title"
+    }
+  },
+  "requirements": [
+    [
+      "filled_ink_container"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

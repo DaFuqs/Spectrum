@@ -1,0 +1,37 @@
+{
+  "parent": "spectrum:collect_all_basic_pigments",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "revived_dead_bush": {
+      "conditions": {
+        "source_block": "minecraft:dead_bush"
+      },
+      "trigger": "spectrum:natures_staff_conversion"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.revive_dead_bush.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:natures_staff"
+    },
+    "title": {
+      "translate": "advancements.spectrum.revive_dead_bush.title"
+    }
+  },
+  "requirements": [
+    [
+      "revived_dead_bush"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

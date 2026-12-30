@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:cyan": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "C": {
+      "item": "spectrum:four_leaf_clover"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "spectrum:stardust"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "SCS",
+    "PPP"
+  ],
+  "required_advancement": "spectrum:unlocks/items/artisans_atlas",
+  "result": {
+    "count": 1,
+    "id": "spectrum:artisans_atlas"
+  },
+  "tier": "advanced",
+  "time": 2400
+}

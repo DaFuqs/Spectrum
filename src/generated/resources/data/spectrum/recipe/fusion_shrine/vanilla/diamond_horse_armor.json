@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 1.0,
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "horse_armor",
+  "ingredients": [
+    {
+      "count": 6,
+      "item": "minecraft:diamond"
+    },
+    {
+      "count": 6,
+      "item": "minecraft:leather"
+    },
+    {
+      "count": 2,
+      "tag": "minecraft:wool"
+    },
+    {
+      "count": 3,
+      "tag": "c:gems/topaz"
+    }
+  ],
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond_horse_armor"
+  }
+}

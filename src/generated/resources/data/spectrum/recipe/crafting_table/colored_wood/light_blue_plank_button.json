@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "spectrum:light_blue_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectrum:light_blue_button"
+  }
+}

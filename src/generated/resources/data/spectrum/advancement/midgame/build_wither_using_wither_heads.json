@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_wither_head_using_treasure_hunter",
+  "criteria": {
+    "built_wither_using_wither_heads": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_wither_head_using_treasure_hunter"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_wither_using_wither_heads.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_wither_using_wither_heads.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_wither_using_wither_heads"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

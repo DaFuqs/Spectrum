@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:white": 8,
+    "spectrum:yellow": 1
+  },
+  "experience": 2.0,
+  "key": {
+    "M": {
+      "item": "spectrum:pure_malachite"
+    },
+    "P": {
+      "item": "spectrum:jadeite_petals"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "PS ",
+    "PSS",
+    "MPP"
+  ],
+  "required_advancement": "spectrum:unlocks/items/everpromise_ribbon_recipe",
+  "result": {
+    "count": 1,
+    "id": "spectrum:everpromise_ribbon"
+  },
+  "tier": "complex",
+  "time": 800
+}

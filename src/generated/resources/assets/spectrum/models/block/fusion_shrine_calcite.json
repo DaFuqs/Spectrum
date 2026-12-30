@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/base_fusion_shrine",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "spectrum:block/fusion_shrine_calcite_breaking",
+    "shrine": "spectrum:block/fusion_shrine_calcite"
+  }
+}

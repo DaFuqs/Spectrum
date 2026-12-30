@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "experience": 1.0,
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "M": {
+      "item": "minecraft:melon_seeds"
+    },
+    "V": {
+      "item": "spectrum:vegetal"
+    }
+  },
+  "pattern": [
+    "VGV",
+    "GMG",
+    "VGV"
+  ],
+  "required_advancement": "spectrum:collect_vegetal",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glistering_melon_seeds"
+  }
+}

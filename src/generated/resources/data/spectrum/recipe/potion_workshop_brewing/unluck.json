@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 6000,
+  "effect": "minecraft:unluck",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:four_leaf_clover"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:light_blue",
+  "ink_cost": 2,
+  "potency_modifier": 1.5,
+  "required_advancement": "spectrum:collect_four_leaf_clover"
+}

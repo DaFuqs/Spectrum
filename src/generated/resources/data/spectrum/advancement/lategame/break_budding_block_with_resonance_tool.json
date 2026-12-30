@@ -1,0 +1,74 @@
+{
+  "parent": "spectrum:lategame/craft_resonant_pickaxe",
+  "criteria": {
+    "broken_budding_block_with_resonance": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#spectrum:budding_blocks"
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "spectrum:resonance",
+                        "levels": {
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:unlocks/enchantments/resonance_usage": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_broken"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/craft_resonant_pickaxe"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.break_budding_block_with_resonance_tool.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:budding_amethyst"
+    },
+    "title": {
+      "translate": "advancements.spectrum.break_budding_block_with_resonance_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "broken_budding_block_with_resonance"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

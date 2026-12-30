@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "enter_dragonrot": {
+      "conditions": {
+        "block": "spectrum:dragonrot"
+      },
+      "trigger": "minecraft:enter_block"
+    },
+    "entered_dragonrot_swamp": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/visit_dd_biomes/dragonrot_swamp"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "get_dragonrot_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:dragonrot_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "enter_dragonrot",
+      "get_dragonrot_bucket"
+    ],
+    [
+      "entered_dragonrot_swamp"
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "gui_texture": "spectrum:shimmerstone_sparkle",
+  "particle_type": "spectrum:shimmerstone_sparkle",
+  "unlock_identifier": "spectrum:collect_shimmerstone"
+}

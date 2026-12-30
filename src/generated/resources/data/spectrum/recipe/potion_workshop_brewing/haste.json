@@ -1,0 +1,13 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 3600,
+  "effect": "minecraft:haste",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "ink_color": "spectrum:magenta",
+  "ink_cost": 4
+}

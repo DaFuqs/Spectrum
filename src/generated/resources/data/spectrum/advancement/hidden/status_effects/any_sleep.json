@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "calming": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/calming"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "eternal_slumber": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/eternal_slumber"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "fatal_slumber": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/fatal_slumber"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "somnolence": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/status_effects/somnolence"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "calming",
+      "somnolence",
+      "eternal_slumber",
+      "fatal_slumber"
+    ]
+  ]
+}

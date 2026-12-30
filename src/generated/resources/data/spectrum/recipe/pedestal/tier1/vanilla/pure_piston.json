@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "key": {
+    "#": {
+      "item": "minecraft:cobblestone"
+    },
+    "R": {
+      "item": "spectrum:pure_redstone"
+    },
+    "T": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "spectrum:pure_iron"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "#X#",
+    "#R#"
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "result": {
+    "count": 8,
+    "id": "minecraft:piston"
+  },
+  "time": 40
+}

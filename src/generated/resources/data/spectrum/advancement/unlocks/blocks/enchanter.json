@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_midgame_build_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_stratine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_enter_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_advanced_pedestal_structure"
+    ],
+    [
+      "has_midgame_enter_liquid_crystal"
+    ],
+    [
+      "has_midgame_collect_stratine"
+    ]
+  ]
+}

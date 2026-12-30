@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_vanilla_echo_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_vanilla/echo_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_malachite_glass_crest_tools": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/malachite/glass_crest_tools"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_malachite_glass_crest_tools"
+    ],
+    [
+      "has_collect_mermaids_gem"
+    ],
+    [
+      "has_hidden_collect_vanilla_echo_shard"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "spectrum:remember_kindling",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:remember_kindling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "he_explarded": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.ascend_kindling.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:raw_bloodstone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.ascend_kindling.title"
+    }
+  },
+  "requirements": [
+    [
+      "he_explarded"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

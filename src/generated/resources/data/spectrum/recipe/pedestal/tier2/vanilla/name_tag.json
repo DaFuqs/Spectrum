@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 2
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "spectrum:four_leaf_clover"
+    }
+  ],
+  "required_advancement": "spectrum:collect_four_leaf_clover",
+  "result": {
+    "count": 1,
+    "id": "minecraft:name_tag"
+  },
+  "tier": "simple",
+  "time": 120
+}

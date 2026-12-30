@@ -30,7 +30,7 @@ public class SnifferDiggingAdditionsLootModifier extends LootModifier {
 	private final float chance;
 	private final boolean replace;
 	
-	protected SnifferDiggingAdditionsLootModifier(LootItemCondition[] conditionsIn, List<ResourceLocation> targets, IntProvider count, float chance, boolean replace) {
+	public SnifferDiggingAdditionsLootModifier(LootItemCondition[] conditionsIn, List<ResourceLocation> targets, IntProvider count, float chance, boolean replace) {
 		super(conditionsIn);
 		this.targets = targets;
 		this.count = count;

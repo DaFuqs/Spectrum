@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "projectile_rebound": {
+      "conditions": {
+        "effects": {
+          "spectrum:projectile_rebound": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "projectile_rebound"
+    ]
+  ]
+}

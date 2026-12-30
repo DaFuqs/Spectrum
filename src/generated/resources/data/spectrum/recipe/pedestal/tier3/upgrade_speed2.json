@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {
+    "spectrum:black": 8,
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 4
+  },
+  "experience": 4.0,
+  "ingredients": [
+    {
+      "item": "spectrum:storm_stone"
+    },
+    {
+      "item": "spectrum:upgrade_speed"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_speed2",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_speed2"
+  },
+  "tier": "advanced",
+  "time": 3600
+}

@@ -36,7 +36,7 @@ public class ColoredStairBlock extends FlammableStairBlock {
 		return this.color;
 	}
 
-	public static @Nullable ColoredStairBlock byColor(InkColor color) {
+	public static ColoredStairBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

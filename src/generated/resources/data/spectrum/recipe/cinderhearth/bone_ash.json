@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 4.0,
+  "ingredient": {
+    "item": "spectrum:dragonbone_chunk"
+  },
+  "required_advancement": "spectrum:break_cracked_dragonbone",
+  "results": [
+    {
+      "count": 45,
+      "id": "spectrum:bone_ash"
+    }
+  ],
+  "time": 6000
+}

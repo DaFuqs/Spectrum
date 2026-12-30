@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 8,
+    "spectrum:yellow": 4
+  },
+  "experience": 4.0,
+  "key": {
+    "B": {
+      "item": "spectrum:blue_pigment"
+    },
+    "S": {
+      "item": "spectrum:stratine_gem"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Y": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "XSX",
+    "YYY"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/black_hole_chest",
+  "result": {
+    "count": 1,
+    "id": "spectrum:black_hole_chest"
+  },
+  "tier": "advanced",
+  "time": 2400
+}

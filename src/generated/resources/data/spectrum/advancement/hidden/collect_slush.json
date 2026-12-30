@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "collected_slush": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:slush"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_slush"
+    ]
+  ]
+}

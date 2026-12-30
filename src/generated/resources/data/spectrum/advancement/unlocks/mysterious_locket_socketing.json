@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_endgame_spectrum_endgame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:endgame/spectrum_endgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_endgame_spectrum_endgame"
+    ]
+  ]
+}

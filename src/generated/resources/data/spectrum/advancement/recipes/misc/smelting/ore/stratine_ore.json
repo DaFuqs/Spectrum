@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_stratine_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:stratine_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:smelting/ore/stratine_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_stratine_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:smelting/ore/stratine_ore"
+    ]
+  }
+}

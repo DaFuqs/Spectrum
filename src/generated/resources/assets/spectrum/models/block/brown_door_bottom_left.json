@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "spectrum:block/brown_door_bottom",
+    "top": "spectrum:block/brown_door_top"
+  }
+}

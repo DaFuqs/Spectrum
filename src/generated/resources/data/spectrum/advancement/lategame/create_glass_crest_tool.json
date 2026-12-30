@@ -1,0 +1,51 @@
+{
+  "parent": "spectrum:lategame/create_malachite_tool",
+  "criteria": {
+    "created_glass_crest_tool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:glass_crest_equipment"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/create_malachite_tool"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_glass_crest_tool.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:silk_touch": 1
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:glass_crest_workstaff"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_glass_crest_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_glass_crest_tool"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

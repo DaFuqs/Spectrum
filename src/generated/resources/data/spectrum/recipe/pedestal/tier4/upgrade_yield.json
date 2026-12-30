@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 16
+  },
+  "experience": 4.0,
+  "key": {
+    "C": {
+      "item": "spectrum:stratine_gem"
+    },
+    "L": {
+      "item": "spectrum:light_blue_pigment"
+    },
+    "P": {
+      "item": "spectrum:paltaeria_gem"
+    },
+    "Y": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "LPL",
+    "CPC",
+    "YYY"
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_yield",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_yield"
+  },
+  "tier": "complex",
+  "time": 3600
+}

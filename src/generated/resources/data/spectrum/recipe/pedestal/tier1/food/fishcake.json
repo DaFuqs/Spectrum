@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:crawfish"
+    },
+    "E": {
+      "item": "spectrum:myceylon"
+    },
+    "F": {
+      "tag": "c:foods/raw_fish"
+    },
+    "K": {
+      "item": "spectrum:koi"
+    }
+  },
+  "pattern": [
+    "KAK",
+    "AEA",
+    "FFF"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imbrifer_cookbook",
+  "result": {
+    "count": 3,
+    "id": "spectrum:fishcake"
+  },
+  "time": 160
+}

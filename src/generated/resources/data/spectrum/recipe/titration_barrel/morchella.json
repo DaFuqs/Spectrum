@@ -1,0 +1,121 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 9600,
+        "id": "spectrum:nourishing"
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:night_vision",
+        "potency": [
+          {
+            "min_alc": 30.0
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "spectrum:swiftness",
+        "potency": [
+          {
+            "min_alc": 12.0,
+            "min_thickness": 1.5
+          },
+          {
+            "min_alc": 15.0,
+            "min_thickness": 2.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 18.0,
+            "min_thickness": 2.5,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:haste",
+        "potency": [
+          {
+            "min_alc": 13.0,
+            "min_thickness": 1.5
+          },
+          {
+            "min_alc": 16.0,
+            "min_thickness": 2.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 19.0,
+            "min_thickness": 2.5,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "spectrum:vulnerability",
+        "potency": [
+          {
+            "min_thickness": 2.0
+          },
+          {
+            "min_thickness": 3.0,
+            "potency": 1
+          },
+          {
+            "min_thickness": 4.0,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 600,
+        "id": "minecraft:nausea",
+        "potency": [
+          {
+            "min_thickness": 3.0
+          },
+          {
+            "min_alc": 22.0
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.5
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "spectrum:incandescent_essence"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:myceylon"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:amaranth_grains"
+    },
+    {
+      "count": 2,
+      "tag": "c:mushrooms"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:jaramel"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/brewers_handbook",
+  "result": {
+    "count": 4,
+    "id": "spectrum:morchella"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

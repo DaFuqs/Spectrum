@@ -1,6 +1,5 @@
 {
-	"credit": "~ XOXO Azzyypaaras ~",
-	"parent": "block/block",
+		"parent": "block/block",
 	"textures": {
 		"0": "#gemstone",
 		"1": "#base",

@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "P": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    },
+    "S": {
+      "item": "minecraft:calcite"
+    }
+  },
+  "pattern": [
+    "PQP",
+    " S ",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/oblivion_pickaxe",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "spectrum:voiding": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:oblivion_pickaxe"
+  },
+  "tier": "simple",
+  "time": 1200
+}

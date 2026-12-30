@@ -1,0 +1,41 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "C": {
+      "item": "spectrum:cyan_pigment"
+    },
+    "D": {
+      "item": "minecraft:green_dye"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "M": {
+      "item": "spectrum:magenta_pigment"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "Y": {
+      "item": "spectrum:yellow_pigment"
+    }
+  },
+  "pattern": [
+    "CMY",
+    "PDP",
+    "PLP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/tinting_station",
+  "result": {
+    "count": 1,
+    "id": "spectrum:tinting_station"
+  },
+  "tier": "simple",
+  "time": 300
+}

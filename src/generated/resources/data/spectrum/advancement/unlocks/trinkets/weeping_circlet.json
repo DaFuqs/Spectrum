@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "built_advanced_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_heart_of_the_sea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:heart_of_the_sea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_mermaids_gem"
+    ],
+    [
+      "has_heart_of_the_sea"
+    ],
+    [
+      "built_advanced_pedestal_structure"
+    ]
+  ]
+}

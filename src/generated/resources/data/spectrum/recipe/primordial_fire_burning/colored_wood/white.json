@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:white_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/white",
+  "result": {
+    "count": 3,
+    "id": "spectrum:white_pigment"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:white": 4
+  },
+  "experience": 1.0,
+  "group": "glass_ampoules",
+  "key": {
+    "P": {
+      "item": "spectrum:paltaeria_fragments"
+    },
+    "R": {
+      "item": "spectrum:resonance_shard"
+    },
+    "S": {
+      "item": "spectrum:raw_malachite"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "PRP",
+    "SPS"
+  ],
+  "required_advancement": "spectrum:unlocks/ampoules/raw_malachite_ampoule",
+  "result": {
+    "count": 4,
+    "id": "spectrum:malachite_glass_ampoule"
+  },
+  "tier": "complex",
+  "time": 1200
+}

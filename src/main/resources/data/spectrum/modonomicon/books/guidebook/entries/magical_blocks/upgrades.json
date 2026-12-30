@@ -115,7 +115,7 @@
       "type": "modonomicon:multiblock",
       "condition": {
         "type": "modonomicon:advancement",
-        "advancement_id": "spectrum:unlocks/blocks/cinderhearth"
+        "advancement_id": "spectrum:unlocks/blocks/cinderhearth_usage"
       },
       "multiblock_id": "spectrum:cinderhearth_upgrades",
       "show_visualize_button": false,

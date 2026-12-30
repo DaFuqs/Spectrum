@@ -1,0 +1,60 @@
+{
+  "parent": "spectrum:midgame/craft_bottle_of_ruin",
+  "criteria": {
+    "broken_decayed_bedrock": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "spectrum:ruin",
+                "state": {
+                  "conversion": "default"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_broken"
+    },
+    "collected_bedrock_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:bedrock_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/craft_bottle_of_ruin"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.break_decayed_bedrock.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bedrock_dust"
+    },
+    "title": {
+      "translate": "advancements.spectrum.break_decayed_bedrock.title"
+    }
+  },
+  "requirements": [
+    [
+      "broken_decayed_bedrock",
+      "collected_bedrock_dust"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

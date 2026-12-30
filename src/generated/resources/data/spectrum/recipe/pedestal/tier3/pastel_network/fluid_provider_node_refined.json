@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "experience": 4.0,
+  "group": "pure_pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:pure_azurite"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " M ",
+    "ASA",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/fluid_refined",
+  "result": {
+    "count": 8,
+    "id": "spectrum:fluid_provider_node"
+  },
+  "tier": "advanced",
+  "time": 80
+}

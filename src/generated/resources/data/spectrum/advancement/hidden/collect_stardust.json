@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "has_stardust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:stardust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "unlocked_shooting_stars": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_shooting_stars"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_shooting_stars"
+    ],
+    [
+      "has_stardust"
+    ]
+  ]
+}

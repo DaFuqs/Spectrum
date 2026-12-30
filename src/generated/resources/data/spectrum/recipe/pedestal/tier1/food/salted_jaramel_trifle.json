@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "G": {
+      "item": "minecraft:ghast_tear"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    }
+  },
+  "pattern": [
+    "JGJ",
+    "BEB",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/trifles",
+  "result": {
+    "count": 1,
+    "id": "spectrum:salted_jaramel_trifle"
+  },
+  "reveal_secret_advancement": "spectrum:craft_salted_jaramel_trifle_or_tart",
+  "time": 160
+}

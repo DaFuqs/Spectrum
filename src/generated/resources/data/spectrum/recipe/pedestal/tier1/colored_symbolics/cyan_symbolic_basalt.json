@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 6
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:cyan_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/cyan",
+  "result": {
+    "count": 4,
+    "id": "spectrum:cyan_symbolic_basalt"
+  },
+  "time": 40
+}

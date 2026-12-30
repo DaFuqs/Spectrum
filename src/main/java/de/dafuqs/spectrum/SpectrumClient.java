@@ -36,7 +36,6 @@ public class SpectrumClient implements RevealingCallback, ClientAdvancementPacke
 		SpectrumCommon.logInfo("Running Client Startup");
 		modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 		
-		modBus.addListener(SpectrumBlocks::registerClient);
 		modBus.addListener(SpectrumIntegrationPacks::registerClient);
 		modBus.addListener(SpectrumModelPredicateProviders::registerClient);
 		modBus.addListener(SpectrumEntityRenderers::registerClient);

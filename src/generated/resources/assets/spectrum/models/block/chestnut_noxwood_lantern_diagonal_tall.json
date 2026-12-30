@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:templates/noxwood_lamp_diagonal_tall",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "spectrum:block/chestnut_noxwood_lantern"
+  }
+}

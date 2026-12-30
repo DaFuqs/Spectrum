@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.0,
+  "experience": 3.0,
+  "group": "crystallarieum_growable_crushing",
+  "ingredient": {
+    "item": "spectrum:coal_cluster"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:unlocks/blocks/crystallarieum",
+  "result": {
+    "count": 6,
+    "id": "minecraft:coal"
+  },
+  "soundEventIdentifier": "minecraft:block.amethyst_cluster.break"
+}

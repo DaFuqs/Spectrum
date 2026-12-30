@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_hidden_collect_fissure_plum": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_fissure_plum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_storm_stone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_triggers_confirmed_drinking_age": {
+      "conditions": {
+        "advancement_identifier": "spectrum:triggers/confirmed_drinking_age"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_titration_barrel"
+    ],
+    [
+      "has_triggers_confirmed_drinking_age"
+    ],
+    [
+      "has_hidden_collect_fissure_plum"
+    ],
+    [
+      "has_midgame_collect_storm_stone"
+    ]
+  ]
+}

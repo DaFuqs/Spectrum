@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "noxwood_decorations",
+  "key": {
+    "C": {
+      "item": "spectrum:chestnut_noxcap_block"
+    },
+    "S": {
+      "tag": "spectrum:chestnut_noxcap_stems"
+    }
+  },
+  "pattern": [
+    "CC",
+    "SS",
+    "CC"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 2,
+    "id": "spectrum:chestnut_noxwood_pillar"
+  },
+  "time": 80
+}

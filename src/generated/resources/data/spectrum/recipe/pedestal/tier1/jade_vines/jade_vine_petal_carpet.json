@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "group": "jade_decorations",
+  "key": {
+    "X": {
+      "item": "spectrum:jade_vine_petal_block"
+    }
+  },
+  "pattern": [
+    "XX"
+  ],
+  "required_advancement": "spectrum:midgame/collect_jade_vine_petals",
+  "result": {
+    "count": 3,
+    "id": "spectrum:jade_vine_petal_carpet"
+  },
+  "time": 40
+}

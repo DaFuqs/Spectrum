@@ -1,0 +1,13 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 900,
+  "effect": "spectrum:nourishing",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "tag": "c:gems/citrine"
+  },
+  "ink_color": "spectrum:lime",
+  "ink_cost": 8
+}

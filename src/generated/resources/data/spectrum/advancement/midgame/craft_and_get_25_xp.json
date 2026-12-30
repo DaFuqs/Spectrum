@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_storm_stone",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "gained_experience": {
+          "min": 25
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_and_get_25_xp.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:upgrade_experience"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_and_get_25_xp.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

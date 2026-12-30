@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_doombloom_seed": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_doombloom_seed"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_moonstone_core": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_moonstone_core"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "opened_seed_vault_treasure2": {
+      "conditions": {
+        "loot_table": "spectrum:chests/city_below/seed_vault_treasure2"
+      },
+      "trigger": "minecraft:player_generates_container_loot"
+    }
+  },
+  "requirements": [
+    [
+      "collected_moonstone_core"
+    ],
+    [
+      "collected_doombloom_seed"
+    ],
+    [
+      "opened_seed_vault_treasure2"
+    ]
+  ]
+}

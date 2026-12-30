@@ -1,0 +1,130 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 9600,
+        "id": "minecraft:speed",
+        "potency": [
+          {},
+          {
+            "min_alc": 35.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 45.0,
+            "potency": 2
+          },
+          {
+            "min_alc": 55.0,
+            "potency": 3
+          },
+          {
+            "min_alc": 65.0,
+            "potency": 4
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:health_boost",
+        "potency": [
+          {
+            "min_alc": 40.0,
+            "min_thickness": 1.5
+          },
+          {
+            "min_alc": 40.0,
+            "min_thickness": 2.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 40.0,
+            "min_thickness": 2.5,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "spectrum:toughness",
+        "potency": [
+          {
+            "min_alc": 40.0,
+            "min_thickness": 1.5
+          },
+          {
+            "min_alc": 40.0,
+            "min_thickness": 2.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 40.0,
+            "min_thickness": 2.5,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 9600,
+        "id": "minecraft:weakness",
+        "potency": [
+          {
+            "min_thickness": 2.0
+          },
+          {
+            "min_thickness": 3.0,
+            "potency": 1
+          },
+          {
+            "min_thickness": 4.0,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "base_duration": 600,
+        "id": "minecraft:poison",
+        "potency": [
+          {
+            "min_thickness": 3.0
+          },
+          {
+            "min_alc": 60.0
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.125
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "minecraft:apple"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:glass_peach"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/food/glass_peach_titration",
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 14450014,
+        "variant": "fruit_shnaps"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

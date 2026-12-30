@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "weeping_gala_deco",
+  "key": {
+    "P": {
+      "item": "spectrum:weeping_gala_planks"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_block"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "SSS",
+    "PPP"
+  ],
+  "required_advancement": "spectrum:hidden/collect_weeping_gala",
+  "result": {
+    "count": 4,
+    "id": "spectrum:weeping_gala_light"
+  },
+  "time": 80
+}

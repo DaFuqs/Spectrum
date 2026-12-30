@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_circlet"
+    },
+    {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:mermaids_gem"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:light_blue_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/weeping_circlet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:weeping_circlet"
+  },
+  "time": 600
+}

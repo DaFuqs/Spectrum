@@ -1,0 +1,52 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "reached_dd_floor": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "spectrum:deeper_down",
+                "position": {
+                  "y": {
+                    "max": -310.0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.reached_dd_floor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:downstone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.reached_dd_floor.title"
+    }
+  },
+  "requirements": [
+    [
+      "reached_dd_floor"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -32,7 +32,7 @@ public record PotionRecipeEffect(
 	public static MapCodec<PotionRecipeEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Codec.BOOL.optionalFieldOf("applicable_to_potions", true).forGetter(PotionRecipeEffect::applicableToPotions),
 			Codec.BOOL.optionalFieldOf("applicable_to_tipped_arrows", true).forGetter(PotionRecipeEffect::applicableToTippedArrows),
-			Codec.BOOL.optionalFieldOf("applicable_to_potion_fillabes", true).forGetter(PotionRecipeEffect::applicableToPotionFillabes),
+			Codec.BOOL.optionalFieldOf("applicable_to_potion_fillables", true).forGetter(PotionRecipeEffect::applicableToPotionFillabes),
 			Codec.BOOL.optionalFieldOf("applicable_to_weapons", true).forGetter(PotionRecipeEffect::applicableToWeapons),
 			Codec.INT.optionalFieldOf("base_duration_ticks", 1600).forGetter(PotionRecipeEffect::baseDurationTicks),
 			Codec.FLOAT.optionalFieldOf("base_yield", (float) PotionWorkshopBrewingRecipe.BASE_YIELD).forGetter(PotionRecipeEffect::baseYield),

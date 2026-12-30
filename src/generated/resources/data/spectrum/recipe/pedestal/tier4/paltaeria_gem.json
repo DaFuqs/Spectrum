@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 0.5,
+  "key": {
+    "#": {
+      "item": "spectrum:paltaeria_fragments"
+    },
+    "X": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "###",
+    "#X#",
+    "###"
+  ],
+  "required_advancement": "spectrum:hidden/collect_paltaeria_gem",
+  "result": {
+    "count": 1,
+    "id": "spectrum:paltaeria_gem"
+  },
+  "tier": "complex",
+  "time": 400
+}

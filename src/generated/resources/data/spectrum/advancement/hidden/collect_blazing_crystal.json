@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_blazing_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:blazing_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_blazing_crystal"
+    ]
+  ]
+}

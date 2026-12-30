@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "weeping_gala_deco",
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "spectrum:weeping_gala_planks"
+    },
+    "S": {
+      "item": "spectrum:weeping_gala_slab"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "I I",
+    "PSP"
+  ],
+  "required_advancement": "spectrum:hidden/collect_weeping_gala",
+  "result": {
+    "count": 1,
+    "id": "spectrum:weeping_gala_amphora"
+  },
+  "time": 240
+}

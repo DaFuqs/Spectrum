@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 8,
+    "spectrum:white": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:pure_quartz"
+    },
+    "F": {
+      "item": "spectrum:bismuth_flake"
+    },
+    "N": {
+      "item": "spectrum:nightdew_sprout"
+    }
+  },
+  "pattern": [
+    " F ",
+    "BNB",
+    " B "
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/poisoners_handbook",
+  "result": {
+    "count": 1,
+    "id": "spectrum:concealing_oils"
+  },
+  "tier": "complex",
+  "time": 800
+}

@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:white_pigment"
+    },
+    {
+      "item": "spectrum:white_pigment"
+    },
+    {
+      "item": "spectrum:paltaeria_gem"
+    },
+    {
+      "item": "spectrum:resonance_shard"
+    },
+    {
+      "item": "spectrum:white_pigment"
+    },
+    {
+      "item": "spectrum:white_pigment"
+    },
+    {
+      "item": "spectrum:paltaeria_gem"
+    },
+    {
+      "item": "spectrum:resonance_shard"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/resonance_crafting",
+  "required_experience": 800,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:resonance": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 400
+}

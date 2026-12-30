@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "magic_annulation": {
+      "conditions": {
+        "effects": {
+          "spectrum:magic_annulation": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "magic_annulation"
+    ]
+  ]
+}

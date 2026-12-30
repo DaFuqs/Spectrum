@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "spectrum:polished_blackslag"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_blackslag_button"
+  }
+}

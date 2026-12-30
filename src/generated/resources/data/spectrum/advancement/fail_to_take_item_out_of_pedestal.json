@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:place_pedestal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:place_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "try_take_out_item_from_pedestal": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fail_to_take_item_out_of_pedestal.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:paintbrush"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fail_to_take_item_out_of_pedestal.title"
+    }
+  },
+  "requirements": [
+    [
+      "try_take_out_item_from_pedestal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

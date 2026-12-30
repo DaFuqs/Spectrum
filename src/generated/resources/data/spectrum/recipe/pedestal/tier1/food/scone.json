@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "spectrum:amaranth_grains"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "spectrum:clotted_cream"
+    }
+  ],
+  "required_advancement": "spectrum:collect_amaranth_bushel",
+  "result": {
+    "count": 2,
+    "id": "spectrum:scone"
+  },
+  "time": 50
+}

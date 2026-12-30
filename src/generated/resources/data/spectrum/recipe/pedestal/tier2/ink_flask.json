@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "spectrum:pigments"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "GPG",
+    "SGS"
+  ],
+  "required_advancement": "spectrum:unlocks/items/basic_ink_storage_items",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ink_flask"
+  },
+  "tier": "simple",
+  "time": 300
+}

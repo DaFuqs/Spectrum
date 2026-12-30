@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:resin_clump"
+    }
+  ],
+  "type": "spectrum:liquid_crystal_converting",
+  "ingredient": [
+    {
+      "item": "minecraft:creaking_heart"
+    }
+  ],
+  "result": {
+    "count": 6,
+    "id": "minecraft:resin_clump"
+  }
+}

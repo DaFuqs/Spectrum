@@ -1,0 +1,62 @@
+{
+  "parent": "spectrum:break_cracked_dragonbone",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:break_cracked_dragonbone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "interacted_with_kindling": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/entity_interact/kindling"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "remembered_kindling": {
+      "conditions": {
+        "manifested_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spectrum:kindling"
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:memory_manifesting"
+    },
+    "unlocked_kindling_memories": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/kindling_memory"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.remember_kindling.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:kindling_head"
+    },
+    "title": {
+      "translate": "advancements.spectrum.remember_kindling.title"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_kindling_memories"
+    ],
+    [
+      "remembered_kindling",
+      "interacted_with_kindling"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

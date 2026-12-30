@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "experience": 0.2,
+  "ingredients": [
+    {
+      "item": "spectrum:fresh_chocolate"
+    },
+    {
+      "item": "spectrum:myceylon"
+    },
+    {
+      "item": "spectrum:clotted_cream"
+    },
+    {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "sawblade_holly_liquor"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 13723654,
+          "variant": "sawblade_holly_liquor"
+        }
+      }
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_2",
+  "result": {
+    "count": 2,
+    "id": "spectrum:slushslide"
+  },
+  "time": 80
+}

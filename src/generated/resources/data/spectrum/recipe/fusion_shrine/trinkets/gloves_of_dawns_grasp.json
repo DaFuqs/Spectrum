@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_gloves"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:neolith"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:light_blue_pigment"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:green_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/gloves_of_dawns_grasp",
+  "result": {
+    "count": 1,
+    "id": "spectrum:gloves_of_dawns_grasp"
+  },
+  "time": 600
+}

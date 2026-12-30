@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_wither_skeleton_skull": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wither_skeleton_skull"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_wither_skeleton_skull"
+    ]
+  ]
+}

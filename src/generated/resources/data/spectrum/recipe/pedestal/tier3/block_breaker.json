@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_bone_ash"
+    },
+    "C": {
+      "item": "spectrum:pyrite"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "spectrum:storm_stone"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "RSB",
+    "BBB"
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/block_breaker",
+  "result": {
+    "count": 1,
+    "id": "spectrum:block_breaker"
+  },
+  "tier": "advanced"
+}

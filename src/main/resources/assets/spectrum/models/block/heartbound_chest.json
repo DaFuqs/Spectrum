@@ -1,6 +1,5 @@
 {
-	"credit": "~ XOXO Azzyypaaras ~",
-	"texture_size": [64, 64],
+		"texture_size": [64, 64],
 	"textures": {
 		"0": "spectrum:block/heartbound_chest",
 		"particle": "spectrum:block/heartbound_chest_particle"

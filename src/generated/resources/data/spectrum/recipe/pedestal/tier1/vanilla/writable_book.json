@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:pedestal_shapeless",
+  "colors": {},
+  "experience": 0.1,
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "spectrum:pigments"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "required_advancement": "spectrum:collect_pigment",
+  "result": {
+    "count": 1,
+    "id": "minecraft:writable_book"
+  },
+  "time": 40
+}

@@ -1,0 +1,54 @@
+{
+  "parent": "spectrum:craft_using_pedestal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:craft_using_pedestal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "trying_to_craft_consuming_pedestal_recipe": {
+      "conditions": {
+        "crafting_duration_ticks": {
+          "min": 1201
+        },
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:unlocks/upgrades/upgrade_speed": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:pedestal_recipe_calculated"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.start_crafting_time_consuming_pedestal_recipe.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:upgrade_speed"
+    },
+    "title": {
+      "translate": "advancements.spectrum.start_crafting_time_consuming_pedestal_recipe.title"
+    }
+  },
+  "requirements": [
+    [
+      "trying_to_craft_consuming_pedestal_recipe"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

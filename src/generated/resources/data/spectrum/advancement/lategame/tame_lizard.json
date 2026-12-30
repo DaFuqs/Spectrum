@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "tamed_lizard": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "spectrum:lizard"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.tame_lizard.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.spectrum.tame_lizard.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_lizard"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

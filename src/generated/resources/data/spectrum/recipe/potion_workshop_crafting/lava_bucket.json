@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "spectrum:wet_lava_sponge"
+  },
+  "color": 13387304,
+  "ingredient1": {
+    "item": "minecraft:bucket"
+  },
+  "ingredient2": {
+    "item": "minecraft:magma_block"
+  },
+  "ingredient3": {
+    "item": "spectrum:orange_pigment"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/orange",
+  "result": {
+    "count": 1,
+    "id": "minecraft:lava_bucket"
+  },
+  "use_up_base_ingredient": false
+}

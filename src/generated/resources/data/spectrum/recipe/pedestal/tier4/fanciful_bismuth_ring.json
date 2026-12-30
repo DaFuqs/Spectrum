@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:bismuth_crystal"
+    }
+  },
+  "pattern": [
+    " B ",
+    "B B",
+    " B "
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/fanciful_bismuth_ring",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fanciful_bismuth_ring"
+  },
+  "tier": "complex",
+  "time": 800
+}

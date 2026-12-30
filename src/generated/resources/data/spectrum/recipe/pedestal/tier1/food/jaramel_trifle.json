@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    }
+  },
+  "pattern": [
+    "J J",
+    "BEB",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/trifles",
+  "result": {
+    "count": 1,
+    "id": "spectrum:jaramel_trifle"
+  },
+  "time": 160
+}

@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "disable_yield_upgrades": true,
+  "experience": 2.0,
+  "group": "fusion_shrines",
+  "key": {
+    "A": {
+      "item": "spectrum:polished_amethyst"
+    },
+    "C": {
+      "item": "spectrum:polished_citrine"
+    },
+    "T": {
+      "item": "spectrum:polished_topaz"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    "XCX",
+    "XAX",
+    "XTX"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/fusion_shrine",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fusion_shrine_calcite"
+  },
+  "tier": "simple",
+  "time": 600
+}

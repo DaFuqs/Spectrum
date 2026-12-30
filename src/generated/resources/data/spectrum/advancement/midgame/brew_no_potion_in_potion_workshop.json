@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent",
+  "criteria": {
+    "brewed_potion": {
+      "conditions": {
+        "brewed_count": {
+          "max": 0
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.brew_no_potion_in_potion_workshop.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:glass_bottle"
+    },
+    "title": {
+      "translate": "advancements.spectrum.brew_no_potion_in_potion_workshop.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_potion"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

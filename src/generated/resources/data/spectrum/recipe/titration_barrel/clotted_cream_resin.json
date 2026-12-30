@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:titration_barrel",
+  "ingredients": [
+    {
+      "item": "spectrum:milky_resin"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:sugar"
+    }
+  ],
+  "min_fermentation_time_hours": 1,
+  "required_advancement": "spectrum:hidden/collect_milky_resin",
+  "result": {
+    "count": 16,
+    "id": "spectrum:clotted_cream"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "created_a_dud": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:raw_copper"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.no_rgb.description"
+    },
+    "hidden": true,
+    "icon": {
+      "components": {
+        "minecraft:enchantment_glint_override": true,
+        "minecraft:rarity": "epic"
+      },
+      "count": 1,
+      "id": "minecraft:raw_copper"
+    },
+    "title": {
+      "translate": "advancements.spectrum.no_rgb.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_a_dud"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

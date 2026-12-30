@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "spectrum:chestnut_noxcap_stems"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "spectrum:chestnut_noxwood_planks"
+  }
+}

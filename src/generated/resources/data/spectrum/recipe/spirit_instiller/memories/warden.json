@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "tag": "spectrum:memory_bonding_agents"
+  },
+  "experience": 4.0,
+  "group": "boss_memories",
+  "ingredient1": {
+    "item": "spectrum:warden_head"
+  },
+  "ingredient2": {
+    "item": "minecraft:sculk_catalyst"
+  },
+  "required_advancement": "spectrum:milestones/unlock_remembering_boss_memories",
+  "result": {
+    "components": {
+      "minecraft:entity_data": {
+        "id": "minecraft:warden"
+      },
+      "spectrum:memory": {
+        "ticks_to_manifest": 8
+      }
+    },
+    "count": 1,
+    "id": "spectrum:memory"
+  },
+  "time": 800
+}

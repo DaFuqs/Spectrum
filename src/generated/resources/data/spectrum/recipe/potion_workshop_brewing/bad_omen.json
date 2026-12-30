@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "applicable_to_tipped_arrows": false,
+  "base_duration_ticks": 36000,
+  "base_yield": 1.0,
+  "effect": "minecraft:bad_omen",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:bloodboil_syrup"
+  },
+  "ingredient3": {
+    "item": "spectrum:midnight_aberration"
+  },
+  "ink_color": "spectrum:black",
+  "ink_cost": 64,
+  "potency_modifier": 0.5,
+  "required_advancement": "spectrum:unlocks/potions/bad_omen"
+}

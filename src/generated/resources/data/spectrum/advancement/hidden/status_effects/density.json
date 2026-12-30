@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "density": {
+      "conditions": {
+        "effects": {
+          "spectrum:density": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "density"
+    ]
+  ]
+}

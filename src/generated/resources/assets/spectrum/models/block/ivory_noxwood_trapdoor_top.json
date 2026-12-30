@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:improved_vanilla/template_orientable_trapdoor_top",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "spectrum:block/ivory_noxwood_door_side",
+    "texture": "spectrum:block/ivory_noxwood_trapdoor"
+  }
+}

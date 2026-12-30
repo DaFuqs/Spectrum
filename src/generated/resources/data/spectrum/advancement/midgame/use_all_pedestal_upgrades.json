@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "used_all": {
+      "conditions": {
+        "block": {
+          "blocks": "#spectrum:pedestals"
+        },
+        "count": 4
+      },
+      "trigger": "spectrum:upgrade_place"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.use_all_pedestal_upgrades.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:upgrade_speed"
+    },
+    "title": {
+      "translate": "advancements.spectrum.use_all_pedestal_upgrades.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_all"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

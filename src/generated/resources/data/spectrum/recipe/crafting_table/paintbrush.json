@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "E": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "  R",
+    " E ",
+    "F  "
+  ],
+  "required_advancement": "spectrum:spectrum",
+  "result": {
+    "count": 1,
+    "id": "spectrum:paintbrush"
+  }
+}

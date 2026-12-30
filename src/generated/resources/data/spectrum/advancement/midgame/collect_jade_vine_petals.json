@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/plant_jade_vines",
+  "criteria": {
+    "collected_jade_vine_petals": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:jade_vine_petals"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/plant_jade_vines"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_jade_vine_petals.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:jade_vine_petals"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_jade_vine_petals.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_jade_vine_petals"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

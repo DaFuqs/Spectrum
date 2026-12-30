@@ -1,0 +1,55 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.soothing_bouquet"
+  },
+  "effects": {
+    "during": [
+      "spectrum:nothing",
+      "spectrum:visual_explosions_on_shrine",
+      "spectrum:nothing"
+    ],
+    "finish": "spectrum:nothing",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:nectardew_burgeon"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:poppy"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:milky_resin"
+    },
+    {
+      "count": 3,
+      "item": "spectrum:pure_quartz"
+    },
+    {
+      "count": 3,
+      "item": "spectrum:purple_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/soothing_bouquet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:soothing_bouquet"
+  },
+  "time": 800,
+  "world_conditions": [
+    {
+      "time_of_day": "midnight"
+    }
+  ]
+}

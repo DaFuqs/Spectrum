@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "stiffness": {
+      "conditions": {
+        "effects": {
+          "spectrum:stiffness": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "stiffness"
+    ]
+  ]
+}

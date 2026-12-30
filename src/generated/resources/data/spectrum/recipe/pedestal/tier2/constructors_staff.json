@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 6,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "spectrum:stratine_fragments"
+    },
+    "O": {
+      "item": "spectrum:orange_pigment"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " OB",
+    " SO",
+    "S  "
+  ],
+  "required_advancement": "spectrum:unlocks/items/constructors_staff",
+  "result": {
+    "count": 1,
+    "id": "spectrum:constructors_staff"
+  },
+  "tier": "simple",
+  "time": 1200
+}

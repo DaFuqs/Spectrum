@@ -1,0 +1,44 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "minecraft:potato"
+    },
+    "E": {
+      "tag": "c:mushrooms"
+    },
+    "H": {
+      "item": "minecraft:cooked_rabbit"
+    },
+    "J": {
+      "item": "spectrum:clotted_cream"
+    },
+    "M": {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "beer"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 16762703,
+          "variant": "beer"
+        }
+      }
+    }
+  },
+  "pattern": [
+    "JJJ",
+    "EME",
+    "AHA"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1",
+  "result": {
+    "count": 1,
+    "id": "spectrum:hare_roast"
+  },
+  "time": 160
+}

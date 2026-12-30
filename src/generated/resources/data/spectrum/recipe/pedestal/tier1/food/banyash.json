@@ -1,0 +1,44 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:crawfish"
+    },
+    "B": {
+      "item": "spectrum:prickly_bayleaf"
+    },
+    "E": {
+      "tag": "c:mushrooms"
+    },
+    "J": {
+      "item": "minecraft:sweet_berries"
+    },
+    "M": {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "rum"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 10505507,
+          "variant": "rum"
+        }
+      }
+    }
+  },
+  "pattern": [
+    "JBJ",
+    "EME",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1",
+  "result": {
+    "count": 1,
+    "id": "spectrum:banyash"
+  },
+  "time": 160
+}

@@ -1,0 +1,11 @@
+{
+  "type": "spectrum:primordial_fire_burning",
+  "ingredient": {
+    "tag": "spectrum:cyan_logs"
+  },
+  "required_advancement": "spectrum:hidden/collect_pigment/cyan",
+  "result": {
+    "count": 3,
+    "id": "spectrum:cyan_pigment"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 9568256,
+  "ingredient1": {
+    "item": "spectrum:blood_orchid_petal"
+  },
+  "ingredient2": {
+    "item": "spectrum:quitoxic_powder"
+  },
+  "ingredient3": {
+    "item": "minecraft:sugar"
+  },
+  "required_advancement": "spectrum:midgame/collect_blood_orchid_petal",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bloodboil_syrup"
+  }
+}

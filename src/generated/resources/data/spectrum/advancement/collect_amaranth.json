@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:collect_vegetal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_vegetal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_amaranth_grains": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:amaranth_grains"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_amaranth.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:amaranth_grains"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_amaranth.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_amaranth_grains"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

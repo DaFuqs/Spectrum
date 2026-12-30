@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "D": {
+      "item": "spectrum:dragonbone_chunk"
+    },
+    "V": {
+      "tag": "c:foods/fruit"
+    },
+    "Y": {
+      "item": "spectrum:prickly_bayleaf"
+    }
+  },
+  "pattern": [
+    "YYY",
+    "DDD",
+    "VBV"
+  ],
+  "required_advancement": "spectrum:unlocks/food/dragonbone_broth",
+  "result": {
+    "count": 1,
+    "id": "spectrum:dragonbone_broth"
+  },
+  "time": 120
+}

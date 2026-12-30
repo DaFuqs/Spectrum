@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "W": {
+      "tag": "c:gems/citrine"
+    }
+  },
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/citrine",
+  "result": {
+    "count": 1,
+    "id": "spectrum:citrine_block"
+  }
+}

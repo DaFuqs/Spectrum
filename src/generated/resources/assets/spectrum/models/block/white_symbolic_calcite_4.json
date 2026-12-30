@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/symbolic_balcite_4",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "base": "spectrum:block/unpainted_symbolic_calcite",
+    "overlay": "spectrum:block/white_symbolic_calcite"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "G": {
+      "item": "spectrum:moonstone_shard"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_moonstone"
+  }
+}

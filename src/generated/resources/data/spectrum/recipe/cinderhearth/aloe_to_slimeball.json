@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.1,
+  "ingredient": {
+    "count": 4,
+    "item": "spectrum:aloe_leaf"
+  },
+  "required_advancement": "spectrum:hidden/collect_aloe",
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:slime_ball"
+    }
+  ],
+  "time": 200
+}

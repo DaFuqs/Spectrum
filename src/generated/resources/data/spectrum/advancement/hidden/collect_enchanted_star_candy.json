@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "collected_enchanted_star_candy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:enchanted_star_candy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "unlocked_star_candy": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/food/star_candy"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_star_candy"
+    ],
+    [
+      "collected_enchanted_star_candy"
+    ]
+  ]
+}

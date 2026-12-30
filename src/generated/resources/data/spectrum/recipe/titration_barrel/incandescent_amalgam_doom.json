@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "angels_share_percent_per_mc_day": -0.02,
+    "fermentation_speed_mod": 0.8
+  },
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "tag": "spectrum:drinkable_spirits"
+    },
+    {
+      "count": 32,
+      "item": "spectrum:incandescent_essence"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:quitoxic_powder"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:doombloom_seed"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/items/incandescent_amalgam_doom",
+  "result": {
+    "count": 4,
+    "id": "spectrum:incandescent_amalgam"
+  }
+}

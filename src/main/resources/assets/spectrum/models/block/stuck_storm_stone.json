@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "textures": {
+  "render_type": "minecraft:cutout",
+    "textures": {
     "0": "spectrum:item/storm_stone",
     "1": "minecraft:block/dirt",
     "particle": "minecraft:block/dirt"

@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:nightdew_sprout"
+    },
+    {
+      "count": 6,
+      "tag": "c:gems/quartz"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "spectrum:onyx_shard"
+    }
+  ],
+  "min_fermentation_time_hours": 1,
+  "required_advancement": "spectrum:unlocks/items/night_salts",
+  "result": {
+    "count": 6,
+    "id": "spectrum:night_salts"
+  }
+}

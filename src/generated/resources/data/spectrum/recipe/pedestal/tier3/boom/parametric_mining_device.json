@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "M": {
+      "item": "spectrum:midnight_chip"
+    },
+    "S": {
+      "item": "spectrum:stratine_fragments"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "GMG",
+    "SGS"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/arcane_charges",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:power": 1
+        }
+      }
+    },
+    "count": 8,
+    "id": "spectrum:parametric_mining_device"
+  },
+  "tier": "advanced",
+  "time": 400
+}

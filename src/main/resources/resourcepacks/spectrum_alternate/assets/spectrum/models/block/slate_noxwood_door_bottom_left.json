@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/door_bottom_left",
   "textures": {
     "bottom": "spectrum:block/slate_noxwood_door_bottom",

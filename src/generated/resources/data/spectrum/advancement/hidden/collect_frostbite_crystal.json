@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_frostbite_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:frostbite_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_frostbite_crystal"
+    ]
+  ]
+}

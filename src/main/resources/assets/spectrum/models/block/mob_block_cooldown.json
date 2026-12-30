@@ -1,6 +1,6 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "block/block",
+  "render_type": "minecraft:translucent",
+    "parent": "block/block",
   "texture_size": [
     32,
     32

@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/symbolic_balcite_3",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "base": "spectrum:block/onyx_engraved_calcite",
+    "overlay": "spectrum:block/onyx_engraved_overlay"
+  }
+}

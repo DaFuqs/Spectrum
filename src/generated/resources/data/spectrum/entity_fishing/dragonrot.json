@@ -1,0 +1,42 @@
+{
+  "chance": 0.5,
+  "entities": [
+    {
+      "entity_type": "minecraft:creeper",
+      "nbt": {
+        "powered": 1
+      },
+      "weight": 5
+    },
+    {
+      "entity_type": "minecraft:creeper",
+      "weight": 2
+    },
+    {
+      "entity_type": "spectrum:marrow",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:drowned",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:skeleton",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:wither_skeleton",
+      "weight": 2
+    },
+    {
+      "entity_type": "minecraft:zombie_horse"
+    },
+    {
+      "entity_type": "minecraft:skeleton_horse"
+    }
+  ],
+  "fluids": [
+    "spectrum:dragonrot",
+    "spectrum:flowing_dragonrot"
+  ]
+}

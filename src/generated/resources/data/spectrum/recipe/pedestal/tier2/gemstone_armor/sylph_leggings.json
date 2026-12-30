@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "tag": "c:gems/citrine"
+    },
+    "P": {
+      "item": "minecraft:ghast_tear"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "APA",
+    "T T",
+    "C C"
+  ],
+  "required_advancement": "spectrum:hidden/collect_vanilla/ghast_tear",
+  "result": {
+    "count": 1,
+    "id": "spectrum:sylph_leggings"
+  },
+  "tier": "simple",
+  "time": 1600
+}

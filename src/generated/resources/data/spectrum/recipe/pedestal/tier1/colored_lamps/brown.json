@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 3,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 2
+  },
+  "experience": 0.5,
+  "group": "colored_lamps",
+  "key": {
+    "P": {
+      "item": "spectrum:brown_pigment"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "PRP",
+    "SPS"
+  ],
+  "required_advancement": "spectrum:unlocks/colored_lamps/brown_lamp",
+  "result": {
+    "count": 2,
+    "id": "spectrum:brown_lamp"
+  },
+  "tier": "advanced",
+  "time": 40
+}

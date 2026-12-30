@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "spectrum:pure_prismarine"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:prismarine_crystals"
+  }
+}

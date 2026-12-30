@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/shooting_star",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "core": "spectrum:block/glistering_shooting_star",
+    "side": "spectrum:block/glistering_shooting_star_side"
+  }
+}

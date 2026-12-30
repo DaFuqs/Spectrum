@@ -1,0 +1,54 @@
+{
+  "parent": "spectrum:midgame/fill_knowledge_gem",
+  "criteria": {
+    "fill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:knowledge_gem",
+            "predicates": {
+              "spectrum:stored_experience": {
+                "min": 1000000000
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/fill_knowledge_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fill_knowledge_gem_for_real_this_time.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "components": {
+        "spectrum:stored_experience": 1000000000
+      },
+      "count": 1,
+      "id": "spectrum:knowledge_gem"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fill_knowledge_gem_for_real_this_time.title"
+    }
+  },
+  "requirements": [
+    [
+      "fill"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 1
+  }
+}

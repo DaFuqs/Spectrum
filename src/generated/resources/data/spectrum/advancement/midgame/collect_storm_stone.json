@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:midgame/collect_neolith",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_storm_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:storm_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_storm_stone.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:storm_stone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_storm_stone.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_storm_stone"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

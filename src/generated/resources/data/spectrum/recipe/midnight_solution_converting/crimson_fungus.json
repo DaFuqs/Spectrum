@@ -1,0 +1,10 @@
+{
+  "type": "spectrum:midnight_solution_converting",
+  "ingredient": {
+    "item": "minecraft:red_mushroom"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:crimson_fungus"
+  }
+}

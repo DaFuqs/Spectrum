@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "count": 2,
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 16758914,
+  "ingredient1": {
+    "item": "spectrum:milky_resin"
+  },
+  "ingredient2": {
+    "item": "spectrum:nightdew_sprout"
+  },
+  "ingredient3": {
+    "item": "minecraft:beetroot_seeds"
+  },
+  "required_advancement": "spectrum:unlocks/food/karak_chai",
+  "result": {
+    "count": 2,
+    "id": "spectrum:karak_chai"
+  }
+}

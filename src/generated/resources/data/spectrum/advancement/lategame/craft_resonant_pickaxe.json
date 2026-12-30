@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:lategame/collect_paltaeria",
+  "criteria": {
+    "craft_pedestal": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:resonant_pickaxe"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_resonant_pickaxe.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "spectrum:resonance": 1
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:resonant_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_resonant_pickaxe.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft_pedestal"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

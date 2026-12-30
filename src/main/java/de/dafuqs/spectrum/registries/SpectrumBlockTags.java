@@ -8,123 +8,251 @@ import net.minecraft.world.level.block.*;
 
 @SuppressWarnings("unused")
 public class SpectrumBlockTags {
-	
-	// PLANTS
-	public static final TagKey<Block> MERMAIDS_BRUSH_PLANTABLE = spectrum("mermaids_brush_plantable");
-	public static final TagKey<Block> QUITOXIC_REEDS_PLANTABLE = spectrum("quitoxic_reeds_plantable");
-	public static final TagKey<Block> QUITOXIC_REEDS_CONSUMABLE = spectrum("quitoxic_reeds_consumable");
-	public static final TagKey<Block> SAWBLADE_HOLLY_PLANTABLE = spectrum("sawblade_holly_plantable");
-	public static final TagKey<Block> BISMUTH_CONSUMABLE = spectrum("bismuth_consumable");
-	public static final TagKey<Block> DOOMBLOOM_PLANTABLE = spectrum("doombloom_plantable");
-	public static final TagKey<Block> SNAPPING_IVY_PLANTABLE = spectrum("snapping_ivy_plantable");
-	public static final TagKey<Block> ALOE_PLANTABLE = spectrum("aloe_plantable");
+
+	public static final TagKey<Block> ALLOY_FORGES = spectrum("alloy_forges");
 	public static final TagKey<Block> ALOE_CONVERTED = spectrum("aloe_converted");
-	public static final TagKey<Block> GROWTH_ACCELERATORS = spectrum("growth_accelerators");
-	public static final TagKey<Block> NIGHTDEW_SOILS = spectrum("nightdew_soils");
-	
-	// DECAY
+	public static final TagKey<Block> ALOE_PLANTABLE = spectrum("aloe_plantable");
+	public static final TagKey<Block> AMETHYST_BUDS = spectrum("amethyst_buds");
+	public static final TagKey<Block> AMETHYST_ORES = spectrum("amethyst_ores");
+	public static final TagKey<Block> ANIMALS_SPAWNABLE_ON_ADDITIONS = spectrum("animals_spawnable_on_additions");
+	public static final TagKey<Block> ASH = spectrum("ash");
+	public static final TagKey<Block> AZURITE_BUDS = spectrum("azurite_buds");
+	public static final TagKey<Block> AZURITE_ORES = spectrum("azurite_ores");
+	public static final TagKey<Block> BASALTS = spectrum("basalts");
+	public static final TagKey<Block> BASAL_MARBLES = spectrum("basal_marbles");
+	public static final TagKey<Block> BASE_STONE_DEEPER_DOWN = spectrum("base_stone_deeper_down");
+	public static final TagKey<Block> BASIC_PEDESTALS = spectrum("basic_pedestals");
+	public static final TagKey<Block> BISMUTH_BUDS = spectrum("bismuth_buds");
+	public static final TagKey<Block> BISMUTH_CONSUMABLE = spectrum("bismuth_consumable");
+	public static final TagKey<Block> BLACKSLAGS = spectrum("blackslags");
+	public static final TagKey<Block> BLACKSLAG_ORES = spectrum("blackslag_ores");
+	public static final TagKey<Block> BLACKSLAG_ORE_REPLACEABLES = spectrum("blackslag_ore_replaceables");
+	public static final TagKey<Block> BLACK_LOGS = spectrum("black_logs");
+	public static final TagKey<Block> BLACK_MATERIA_CONVERSIONS = spectrum("decay/black_materia_conversions");
+	public static final TagKey<Block> BLACK_SLUDGE_BLOCKS = spectrum("black_sludge_blocks");
+	public static final TagKey<Block> BLUE_LOGS = spectrum("blue_logs");
+	public static final TagKey<Block> BROWN_LOGS = spectrum("brown_logs");
+	public static final TagKey<Block> BUDDING_BLOCKS = spectrum("budding_blocks");
+	public static final TagKey<Block> BUILDING_STAFFS_BLACKLISTED = spectrum("building_staffs_blacklisted");
+	public static final TagKey<Block> CALCITES = spectrum("calcites");
+	public static final TagKey<Block> CHESTNUT_NOXCAP_STEMS = spectrum("chestnut_noxcap_stems");
+	public static final TagKey<Block> CHISELED_GEMSTONE_BLOCKS = spectrum("chiseled_gemstone_blocks");
+	public static final TagKey<Block> CITRINE_BUDS = spectrum("citrine_buds");
+	public static final TagKey<Block> CITRINE_ORES = spectrum("citrine_ores");
+	public static final TagKey<Block> COLORED_BLOCKS = spectrum("colored_blocks");
+	public static final TagKey<Block> COLORED_BUTTONS = spectrum("colored_buttons");
+	public static final TagKey<Block> COLORED_CEILING_HANGING_SIGNS = spectrum("colored_ceiling_hanging_signs");
+	public static final TagKey<Block> COLORED_DOORS = spectrum("colored_doors");
+	public static final TagKey<Block> COLORED_FENCES = spectrum("colored_fences");
+	public static final TagKey<Block> COLORED_FENCE_GATES = spectrum("colored_fence_gates");
+	public static final TagKey<Block> COLORED_GRASS_BLOCKS = spectrum("colored_grass_blocks");
+	public static final TagKey<Block> COLORED_LAMPS = spectrum("colored_lamps");
+	public static final TagKey<Block> COLORED_LEAVES = spectrum("colored_leaves");
+	public static final TagKey<Block> COLORED_LOGS = spectrum("colored_logs");
+	public static final TagKey<Block> COLORED_PLANKS = spectrum("colored_planks");
+	public static final TagKey<Block> COLORED_PRESERVATION_STONE = spectrum("colored_preservation_stone");
+	public static final TagKey<Block> COLORED_PRESSURE_PLATES = spectrum("colored_pressure_plates");
+	public static final TagKey<Block> COLORED_SAPLINGS = spectrum("colored_saplings");
+	public static final TagKey<Block> COLORED_SHORT_GRASS = spectrum("colored_short_grass");
+	public static final TagKey<Block> COLORED_SLABS = spectrum("colored_slabs");
+	public static final TagKey<Block> COLORED_SPORE_BLOSSOMS = spectrum("colored_spore_blossoms");
+	public static final TagKey<Block> COLORED_STAIRS = spectrum("colored_stairs");
+	public static final TagKey<Block> COLORED_STANDING_SIGNS = spectrum("colored_standing_signs");
+	public static final TagKey<Block> COLORED_TALL_GRASS = spectrum("colored_tall_grass");
+	public static final TagKey<Block> COLORED_TRAPDOORS = spectrum("colored_trapdoors");
+	public static final TagKey<Block> COLORED_WALL_HANGING_SIGNS = spectrum("colored_wall_hanging_signs");
+	public static final TagKey<Block> COLORED_WALL_SIGNS = spectrum("colored_wall_signs");
+	public static final TagKey<Block> COLORED_WOOD = spectrum("colored_wood");
+	public static final TagKey<Block> COLORING_BLACKLISTED = spectrum("coloring_blacklisted");
+	public static final TagKey<Block> COLOR_PICKERS = spectrum("color_pickers");
+	public static final TagKey<Block> CROPS = spectrum("crops");
+	public static final TagKey<Block> CRYSTALLARIEUM_GROWABLE_BUDS = spectrum("crystallarieum_growable_buds");
+	public static final TagKey<Block> CRYSTALLARIEUM_GROWABLE_CLUSTERS = spectrum("crystallarieum_growable_clusters");
+	public static final TagKey<Block> CRYSTAL_APOTHECARY_HARVESTABLE = spectrum("crystal_apothecary_harvestable");
+	public static final TagKey<Block> CYAN_LOGS = spectrum("cyan_logs");
+	public static final TagKey<Block> C_BRUSHABLE_BLOCKS = conventional("brushable_blocks");
+	public static final TagKey<Block> C_END_PORTAL_FRAMES = conventional("end_portal_frames");
+	public static final TagKey<Block> C_INFESTED_BLOCKS = conventional("infested_blocks");
+	public static final TagKey<Block> C_LIGHTNING_RODS = conventional("lightning_rods");
 	public static final TagKey<Block> DECAY = spectrum("decay/decay");
 	public static final TagKey<Block> DECAY_AWAY_CURABLES = spectrum("decay/decay_away_curables");
 	public static final TagKey<Block> DECAY_AWAY_REMOVABLES = spectrum("decay/decay_away_removables");
-	public static final TagKey<Block> BLACK_MATERIA_CONVERSIONS = spectrum("decay/black_materia_conversions");
-	
+	public static final TagKey<Block> DEEPER_DOWN_CARVER_REPLACEABLES = spectrum("deeper_down_carver_replaceables");
+	public static final TagKey<Block> DEEPER_DOWN_FEATURE_REPLACEABLES = spectrum("deeper_down_feature_replaceables");
+	public static final TagKey<Block> DEEP_SOILS = spectrum("deep_soils");
+	public static final TagKey<Block> DETECTORS = spectrum("detectors");
+	public static final TagKey<Block> DOOMBLOOM_PLANTABLE = spectrum("doombloom_plantable");
+	public static final TagKey<Block> DOWNSTONE_PATCH_REPLACEABLES = spectrum("downstone_patch_replaceables");
+	public static final TagKey<Block> DRAGONBONE_BLOCKS = spectrum("dragonbone_blocks");
+	public static final TagKey<Block> DRAGONJAGS = spectrum("dragonjags");
+	public static final TagKey<Block> EBONY_NOXCAP_STEMS = spectrum("ebony_noxcap_stems");
+	public static final TagKey<Block> EXEMPT_FROM_LOOT_TABLE_DEBUG_CHECK = spectrum("exempt_from_loot_table_debug_check");
+	public static final TagKey<Block> EXEMPT_FROM_MINEABLE_DEBUG_CHECK = spectrum("exempt_from_mineable_debug_check");
 	public static final TagKey<Block> FADING_CONVERSIONS = spectrum("decay/fading_conversions");
 	public static final TagKey<Block> FADING_SPECIAL_CONVERSIONS = spectrum("decay/fading_special_conversions");
-	
-	public static final TagKey<Block> FAILING_SAFE = spectrum("decay/failing_safe");
 	public static final TagKey<Block> FAILING_CONVERSIONS = spectrum("decay/failing_conversions");
+	public static final TagKey<Block> FAILING_SAFE = spectrum("decay/failing_safe");
 	public static final TagKey<Block> FAILING_SPECIAL_CONVERSIONS = spectrum("decay/failing_special_conversions");
-	
-	public static final TagKey<Block> RUIN_SAFE = spectrum("decay/ruin_safe");
-	public static final TagKey<Block> RUIN_CONVERSIONS = spectrum("decay/ruin_conversions");
-	public static final TagKey<Block> RUIN_SPECIAL_CONVERSIONS = spectrum("decay/ruin_special_conversions");
-	
-	public static final TagKey<Block> FORFEITURE_SAFE = spectrum("decay/forfeiture_safe");
+	public static final TagKey<Block> FENCE_GATES = spectrum("fence_gates");
+	public static final TagKey<Block> FLOWERS = spectrum("flowers");
 	public static final TagKey<Block> FORFEITURE_CONVERSIONS = spectrum("decay/forfeiture_conversions");
+	public static final TagKey<Block> FORFEITURE_SAFE = spectrum("decay/forfeiture_safe");
 	public static final TagKey<Block> FORFEITURE_SPECIAL_CONVERSIONS = spectrum("decay/forfeiture_special_conversions");
-	
-	// TECHNICAL
-	public static final TagKey<Block> UNBREAKABLE_MOVABLE = spectrum("technical/unbreakable_movable");
-	
-	// WORLDGEN
-	public static final TagKey<Block> BASE_STONE_DEEPER_DOWN = spectrum("base_stone_deeper_down");
-	public static final TagKey<Block> BLACKSLAG_ORE_REPLACEABLES = spectrum("blackslag_ore_replaceables");
-	public static final TagKey<Block> DEEPER_DOWN_FEATURE_REPLACEABLES = spectrum("deeper_down_feature_replaceables");
-	
-	// MISC
-	public static final TagKey<Block> MULTITOOL_MINEABLE = spectrum("multitool_mineable");
-	public static final TagKey<Block> BLACK_SLUDGE_BLOCKS = spectrum("black_sludge_blocks");
-	public static final TagKey<Block> PRIMORDIAL_FIRE_BASE_BLOCKS = spectrum("primordial_fire_base_blocks");
-	public static final TagKey<Block> NATURES_STAFF_TICKABLE = spectrum("natures_staff_tickable");
-	public static final TagKey<Block> NATURES_STAFF_STACKABLE = spectrum("natures_staff_stackable");
-	public static final TagKey<Block> NATURES_STAFF_SPREADABLE = spectrum("natures_staff_spreadable");
-	public static final TagKey<Block> BUILDING_STAFFS_BLACKLISTED = spectrum("building_staffs_blacklisted");
-	public static final TagKey<Block> CRYSTAL_APOTHECARY_HARVESTABLE = spectrum("crystal_apothecary_harvestable");
-	public static final TagKey<Block> UNBREAKABLE_STRUCTURE_BLOCKS = spectrum("unbreakable_structure_blocks");
-	public static final TagKey<Block> COLORING_BLACKLISTED = spectrum("coloring_blacklisted");
-	public static final TagKey<Block> SPREADS_TO_BLACKSLAG = spectrum("spreads_to_blackslag");
-	public static final TagKey<Block> OVERGROWN = spectrum("overgrown");
-	public static final TagKey<Block> ASH = spectrum("ash");
-	public static final TagKey<Block> PRECIPITATION_SOURCES = spectrum("precipitation_source");
-	public static final TagKey<Block> ANIMALS_SPAWNABLE_ON_ADDITIONS = spectrum("animals_spawnable_on_additions");
-	
-	// ORES
-	public static final TagKey<Block> AZURITE_ORES = spectrum("azurite_ores");
-	
-	// DEBUG
-	public static final TagKey<Block> EXEMPT_FROM_MINEABLE_DEBUG_CHECK = spectrum("exempt_from_mineable_debug_check");
-	public static final TagKey<Block> EXEMPT_FROM_LOOT_TABLE_DEBUG_CHECK = spectrum("exempt_from_loot_table_debug_check");
-	
-	// MEMORIES
-	public static final TagKey<Block> MEMORY_NEVER_MANIFESTERS = spectrum("memory_never_manifesters");
+	public static final TagKey<Block> FUEL_LOGS = spectrum("fuel_logs");
+	public static final TagKey<Block> FUSION_SHRINES = spectrum("fusion_shrines");
+	public static final TagKey<Block> GEMSTONE_BLOCKS = spectrum("gemstone_blocks");
+	public static final TagKey<Block> GEMSTONE_BUDS = spectrum("gemstone_buds");
+	public static final TagKey<Block> GEMSTONE_CHIMES = spectrum("gemstone_chimes");
+	public static final TagKey<Block> GEMSTONE_CLUSTERS = spectrum("gemstone_clusters");
+	public static final TagKey<Block> GEMSTONE_GLASS = spectrum("gemstone_glass");
+	public static final TagKey<Block> GEMSTONE_GLASS_PANES = spectrum("gemstone_glass_panes");
+	public static final TagKey<Block> GEMSTONE_LIGHTS = spectrum("gemstone_lights");
+	public static final TagKey<Block> GEMSTONE_ORES = spectrum("gemstone_ores");
+	public static final TagKey<Block> GEMSTONE_PILLARS = spectrum("gemstone_pillars");
+	public static final TagKey<Block> GEMSTONE_POWDER_BLOCKS = spectrum("gemstone_powder_blocks");
+	public static final TagKey<Block> GLOWBLOCKS = spectrum("glowblocks");
+	public static final TagKey<Block> GRAY_LOGS = spectrum("gray_logs");
+	public static final TagKey<Block> GREEN_LOGS = spectrum("green_logs");
+	public static final TagKey<Block> GROUNDCOVER = spectrum("groundcover");
+	public static final TagKey<Block> GROWTH_ACCELERATORS = spectrum("growth_accelerators");
+	public static final TagKey<Block> HUMMINGSTONES = spectrum("hummingstones");
+	public static final TagKey<Block> IDOLS = spectrum("idols");
+	public static final TagKey<Block> INFESTED_BLOCKS = spectrum("infested_blocks");
+	public static final TagKey<Block> INK_STORAGES = spectrum("ink_storages");
+	public static final TagKey<Block> ITEM_BOWLS = spectrum("item_bowls");
+	public static final TagKey<Block> IVORY_NOXCAP_STEMS = spectrum("ivory_noxcap_stems");
+	public static final TagKey<Block> JADEITE = spectrum("jadeite");
+	public static final TagKey<Block> JADE_VINE = spectrum("jade_vine");
+	public static final TagKey<Block> LEAVES = spectrum("leaves");
+	public static final TagKey<Block> LIGHT_BLUE_LOGS = spectrum("light_blue_logs");
+	public static final TagKey<Block> LIGHT_GRAY_LOGS = spectrum("light_gray_logs");
+	public static final TagKey<Block> LIME_LOGS = spectrum("lime_logs");
+	public static final TagKey<Block> MAGENTA_LOGS = spectrum("magenta_logs");
+	public static final TagKey<Block> MALACHITE_BUDS = spectrum("malachite_buds");
+	public static final TagKey<Block> MALACHITE_ORES = spectrum("malachite_ores");
 	public static final TagKey<Block> MEMORY_FAST_MANIFESTERS = spectrum("memory_fast_manifesters");
+	public static final TagKey<Block> MEMORY_NEVER_MANIFESTERS = spectrum("memory_never_manifesters");
 	public static final TagKey<Block> MEMORY_VERY_FAST_MANIFESTERS = spectrum("memory_very_fast_manifesters");
-	
-	// CONVENTIONAL TAGS ("c" namespace)
-	public static final TagKey<Block> C_LIGHTNING_RODS = conventional("lightning_rods");
-	public static final TagKey<Block> C_BRUSHABLE_BLOCKS = conventional("brushable_blocks");
-	public static final TagKey<Block> C_INFESTED_BLOCKS = conventional("infested_blocks");
-	public static final TagKey<Block> C_END_PORTAL_FRAMES = conventional("end_portal_frames");
-	
+	public static final TagKey<Block> MERMAIDS_BRUSH_PLANTABLE = spectrum("mermaids_brush_plantable");
+	public static final TagKey<Block> MOB_HEADS = spectrum("mob_heads");
+	public static final TagKey<Block> MOONSTONE_BUDS = spectrum("moonstone_buds");
+	public static final TagKey<Block> MOONSTONE_ORES = spectrum("moonstone_ores");
+	public static final TagKey<Block> MULTITOOL_MINEABLE = spectrum("multitool_mineable");
+	public static final TagKey<Block> NATURES_STAFF_SPREADABLE = spectrum("natures_staff_spreadable");
+	public static final TagKey<Block> NATURES_STAFF_STACKABLE = spectrum("natures_staff_stackable");
+	public static final TagKey<Block> NATURES_STAFF_TICKABLE = spectrum("natures_staff_tickable");
+	public static final TagKey<Block> NEPHRITE = spectrum("nephrite");
+	public static final TagKey<Block> NIGHTDEW_SOILS = spectrum("nightdew_soils");
+	public static final TagKey<Block> NOXCAP_BLOCKS = spectrum("noxcap_blocks");
+	public static final TagKey<Block> NOXCAP_GILLS = spectrum("noxcap_gills");
+	public static final TagKey<Block> NOXCAP_STEMS = spectrum("noxcap_stems");
+	public static final TagKey<Block> NOXSHROOMS = spectrum("noxshrooms");
+	public static final TagKey<Block> NOXWOOD = spectrum("noxwood");
+	public static final TagKey<Block> NOXWOOD_AMPHORAS = spectrum("noxwood_amphoras");
+	public static final TagKey<Block> NOXWOOD_BUTTONS = spectrum("noxwood_buttons");
+	public static final TagKey<Block> NOXWOOD_CEILING_HANGING_SIGNS = spectrum("noxwood_ceiling_hanging_signs");
+	public static final TagKey<Block> NOXWOOD_DOORS = spectrum("noxwood_doors");
+	public static final TagKey<Block> NOXWOOD_FENCES = spectrum("noxwood_fences");
+	public static final TagKey<Block> NOXWOOD_FENCE_GATES = spectrum("noxwood_fence_gates");
+	public static final TagKey<Block> NOXWOOD_LANTERNS = spectrum("noxwood_lanterns");
+	public static final TagKey<Block> NOXWOOD_PLANKS = spectrum("noxwood_planks");
+	public static final TagKey<Block> NOXWOOD_PRESSURE_PLATES = spectrum("noxwood_pressure_plates");
+	public static final TagKey<Block> NOXWOOD_SLABS = spectrum("noxwood_slabs");
+	public static final TagKey<Block> NOXWOOD_STAIRS = spectrum("noxwood_stairs");
+	public static final TagKey<Block> NOXWOOD_STANDING_SIGNS = spectrum("noxwood_standing_signs");
+	public static final TagKey<Block> NOXWOOD_TRAPDOORS = spectrum("noxwood_trapdoors");
+	public static final TagKey<Block> NOXWOOD_WALL_HANGING_SIGNS = spectrum("noxwood_wall_hanging_signs");
+	public static final TagKey<Block> NOXWOOD_WALL_SIGNS = spectrum("noxwood_wall_signs");
+	public static final TagKey<Block> ONYX_BUDS = spectrum("onyx_buds");
+	public static final TagKey<Block> ONYX_ORES = spectrum("onyx_ores");
+	public static final TagKey<Block> ORANGE_LOGS = spectrum("orange_logs");
+	public static final TagKey<Block> ORES = spectrum("ores");
+	public static final TagKey<Block> OVERGROWN = spectrum("overgrown");
+	public static final TagKey<Block> PASTEL_NODES = spectrum("pastel_nodes");
+	public static final TagKey<Block> PEDESTALS = spectrum("pedestals");
+	public static final TagKey<Block> PIGMENT_BLOCKS = spectrum("pigment_blocks");
+	public static final TagKey<Block> PINK_LOGS = spectrum("pink_logs");
+	public static final TagKey<Block> PLANKS = spectrum("planks");
+	public static final TagKey<Block> POLISHED_GEMSTONE_BLOCKS = spectrum("polished_gemstone_blocks");
+	public static final TagKey<Block> POTTED_PLANTS = spectrum("potted_plants");
+	public static final TagKey<Block> PRECIPITATION_SOURCES = spectrum("precipitation_source");
+	public static final TagKey<Block> PRIMORDIAL_FIRE_BASE_BLOCKS = spectrum("primordial_fire_base_blocks");
+	public static final TagKey<Block> PURE_RESOURCE_BLOCKS = spectrum("pure_resource_blocks");
+	public static final TagKey<Block> PURPLE_LOGS = spectrum("purple_logs");
+	public static final TagKey<Block> PYLONS = spectrum("pylons");
+	public static final TagKey<Block> PYRITE = spectrum("pyrite");
+	public static final TagKey<Block> QUITOXIC_REEDS_CONSUMABLE = spectrum("quitoxic_reeds_consumable");
+	public static final TagKey<Block> QUITOXIC_REEDS_PLANTABLE = spectrum("quitoxic_reeds_plantable");
+	public static final TagKey<Block> RED_LOGS = spectrum("red_logs");
+	public static final TagKey<Block> RUIN_CONVERSIONS = spectrum("decay/ruin_conversions");
+	public static final TagKey<Block> RUIN_SAFE = spectrum("decay/ruin_safe");
+	public static final TagKey<Block> RUIN_SPECIAL_CONVERSIONS = spectrum("decay/ruin_special_conversions");
+	public static final TagKey<Block> SAPLINGS = spectrum("saplings");
+	public static final TagKey<Block> SAWBLADE_HOLLY_PLANTABLE = spectrum("sawblade_holly_plantable");
+	public static final TagKey<Block> SEMI_PERMEABLE_GLASS = spectrum("semi_permeable_glass");
+	public static final TagKey<Block> SHALE_CLAYS = spectrum("shale_clays");
+	public static final TagKey<Block> SHIMMERSTONE_LIGHTS = spectrum("shimmerstone_lights");
+	public static final TagKey<Block> SHIMMERSTONE_ORES = spectrum("shimmerstone_ores");
+	public static final TagKey<Block> SHOOTING_STARS = spectrum("shooting_stars");
+	public static final TagKey<Block> SLABS = spectrum("slabs");
+	public static final TagKey<Block> SLATE_NOXCAP_STEMS = spectrum("slate_noxcap_stems");
+	public static final TagKey<Block> SLUSH = spectrum("slush");
+	public static final TagKey<Block> SLUSHES = spectrum("slushes");
+	public static final TagKey<Block> SMALL_FLOWERS = spectrum("small_flowers");
+	public static final TagKey<Block> SNAPPING_IVY_PLANTABLE = spectrum("snapping_ivy_plantable");
+	public static final TagKey<Block> SPIRIT_SALLOW_VINES = spectrum("spirit_sallow_vines");
+	public static final TagKey<Block> SPIRIT_SALLOW_WOOD = spectrum("spirit_sallow_wood");
+	public static final TagKey<Block> SPLINTERSPAWN_INFESTED_BLOCKS = spectrum("splinterspawn_infested_blocks");
+	public static final TagKey<Block> SPREADS_TO_BLACKSLAG = spectrum("spreads_to_blackslag");
+	public static final TagKey<Block> STAIRS = spectrum("stairs");
+	public static final TagKey<Block> STONE_BUTTONS = spectrum("stone_buttons");
+	public static final TagKey<Block> STRIPPED_COLORED_LOGS = spectrum("stripped_colored_logs");
+	public static final TagKey<Block> STRIPPED_COLORED_WOOD = spectrum("stripped_colored_wood");
+	public static final TagKey<Block> STRIPPED_LOGS = spectrum("stripped_logs");
+	public static final TagKey<Block> STRIPPED_NOXCAP_HYPHAE = spectrum("stripped_noxcap_hyphae");
+	public static final TagKey<Block> STRIPPED_NOXCAP_STEMS = spectrum("stripped_noxcap_stems");
+	public static final TagKey<Block> STRIPPED_WOODS = spectrum("stripped_woods");
+	public static final TagKey<Block> STRUCTURE_BASES = spectrum("structure/bases");
+	public static final TagKey<Block> STRUCTURE_BASE_SLABS = spectrum("structure/base_slabs");
+	public static final TagKey<Block> STRUCTURE_CHISELED = spectrum("structure/chiseled");
+	public static final TagKey<Block> STRUCTURE_CRESTS = spectrum("structure/crests");
+	public static final TagKey<Block> STRUCTURE_DIRT_BLOCKS = spectrum("structure/dirt_blocks");
+	public static final TagKey<Block> STRUCTURE_EARLYGAME_RUNES = spectrum("structure/earlygame_runes");
+	public static final TagKey<Block> STRUCTURE_GEMSTONES = spectrum("structure/gemstones");
+	public static final TagKey<Block> STRUCTURE_LATEGAME_RUNES = spectrum("structure/lategame_runes");
+	public static final TagKey<Block> STRUCTURE_LIGHTS = spectrum("structure/lights");
+	public static final TagKey<Block> STRUCTURE_MIDGAME_RUNES = spectrum("structure/midgame_runes");
+	public static final TagKey<Block> STRUCTURE_NOTCHED = spectrum("structure/notched");
+	public static final TagKey<Block> STRUCTURE_PILLARS = spectrum("structure/pillars");
+	public static final TagKey<Block> STRUCTURE_RUNES = spectrum("structure/runes");
+	public static final TagKey<Block> STRUCTURE_TRANSPARENT = spectrum("structure/transparent");
+	public static final TagKey<Block> TOPAZ_BUDS = spectrum("topaz_buds");
+	public static final TagKey<Block> TOPAZ_ORES = spectrum("topaz_ores");
+	public static final TagKey<Block> TWILLS = spectrum("twills");
+	public static final TagKey<Block> UNBREAKABLE = spectrum("unbreakable");
+	public static final TagKey<Block> UNBREAKABLE_MOVABLE = spectrum("technical/unbreakable_movable");
+	public static final TagKey<Block> UNBREAKABLE_STRUCTURE_BLOCKS = spectrum("unbreakable_structure_blocks");
+	public static final TagKey<Block> UPGRADES = spectrum("upgrades");
+	public static final TagKey<Block> WALLS = spectrum("walls");
+	public static final TagKey<Block> WEEPING_GALA_LOGS = spectrum("weeping_gala_logs");
+	public static final TagKey<Block> WHITE_LOGS = spectrum("white_logs");
+	public static final TagKey<Block> WOODEN_BUTTONS = spectrum("wooden_buttons");
+	public static final TagKey<Block> WOODEN_DOORS = spectrum("wooden_doors");
+	public static final TagKey<Block> WOODEN_FENCES = spectrum("wooden_fences");
+	public static final TagKey<Block> WOODEN_PRESSURE_PLATES = spectrum("wooden_pressure_plates");
+	public static final TagKey<Block> WOODEN_SLABS = spectrum("wooden_slabs");
+	public static final TagKey<Block> WOODEN_STAIRS = spectrum("wooden_stairs");
+	public static final TagKey<Block> WOODEN_TRAPDOORS = spectrum("wooden_trapdoors");
+	public static final TagKey<Block> WOODY_PLANTS = spectrum("woody_plants");
+	public static final TagKey<Block> YELLOW_LOGS = spectrum("yellow_logs");
+
+
 	private static TagKey<Block> spectrum(String name) {
 		return TagKey.create(Registries.BLOCK, SpectrumCommon.locate(name));
 	}
-	
+
 	private static TagKey<Block> conventional(String name) {
 		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", name));
 	}
-	
-	// TODO: port datagen
-	/*
-	private static final DeferredRegister.Contextual<DatagenProxy.ProvidedTagBuilderBuilder<Block>> REGISTRAR = new DeferredRegistrar.Contextual<>(DatagenProxy.IS_DATAGEN);
-	
-	public static final TagKey<Block> C_LIGHTNING_RODS = conventional("lightning_rods", provider -> provider
-			.add(Blocks.LIGHTNING_ROD)
-			.addOptionalTag(ResourceLocation.parse("friendsandfoes:lightning_rods")));
-	
-	public static final TagKey<Block> C_BRUSHABLE_BLOCKS = conventional("brushable_blocks", provider -> provider
-			.add(Blocks.SUSPICIOUS_SAND)
-			.add(Blocks.SUSPICIOUS_GRAVEL)
-			.addOptional(ResourceLocation.parse("the_bumblezone:pile_of_pollen_suspicious")));
-	
-	public static final TagKey<Block> C_INFESTED_BLOCKS = conventional("infested_blocks", provider -> provider
-			.add(Blocks.INFESTED_COBBLESTONE)
-			.add(Blocks.INFESTED_CHISELED_STONE_BRICKS)
-			.add(Blocks.INFESTED_CRACKED_STONE_BRICKS)
-			.add(Blocks.INFESTED_DEEPSLATE)
-			.add(Blocks.INFESTED_STONE)
-			.add(Blocks.INFESTED_MOSSY_STONE_BRICKS)
-			.add(Blocks.INFESTED_STONE_BRICKS)
-			.add(SpectrumBlocks.INFESTED_BLACKSLAG));
-	
-	private static TagKey<Block> conventional(String id, DatagenProxy.TagBuilderCallback<Block> builder) {
-		TagKey<Block> tag = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", id));
-		REGISTRAR.defer(ctx -> builder.build(ctx.build(tag)));
-		return tag;
-	}
-	
-	public static void provideTags(DatagenProxy.ProvidedTagBuilderBuilder<Block> provider) {
-		REGISTRAR.flush(provider);
-	}*/
-	
+
 }

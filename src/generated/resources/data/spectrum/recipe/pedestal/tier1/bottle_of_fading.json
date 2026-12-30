@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "tag": "c:drinks/honey"
+    },
+    "C": {
+      "item": "minecraft:blaze_powder"
+    },
+    "F": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "CBC",
+    "FSF"
+  ],
+  "required_advancement": "spectrum:unlocks/items/bottle_of_fading",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bottle_of_fading"
+  },
+  "skip_recipe_remainders": true,
+  "time": 400
+}

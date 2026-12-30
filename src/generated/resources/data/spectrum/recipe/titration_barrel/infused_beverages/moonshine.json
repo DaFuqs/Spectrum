@@ -1,0 +1,100 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "id": "minecraft:invisibility"
+      },
+      {
+        "id": "spectrum:lightweight",
+        "potency": [
+          {},
+          {
+            "min_alc": 30.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 32.0,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "id": "minecraft:jump_boost",
+        "potency": [
+          {},
+          {
+            "min_alc": 30.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 32.0,
+            "potency": 2
+          }
+        ]
+      },
+      {
+        "id": "minecraft:slowness",
+        "potency": [
+          {
+            "potency": 2
+          },
+          {
+            "min_alc": 30.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 32.0
+          }
+        ]
+      },
+      {
+        "base_duration": 200,
+        "id": "minecraft:nausea",
+        "potency": [
+          {
+            "min_thickness": 2.0
+          },
+          {
+            "min_thickness": 3.0,
+            "potency": 1
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.25
+  },
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "count": 8,
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:moonstone_powder"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:stardust"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:paltaeria_fragments"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/food/moonshine",
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 14151663,
+        "variant": "moonshine"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

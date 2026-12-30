@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "key": {
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "PGP",
+    "PPP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/present",
+  "result": {
+    "count": 1,
+    "id": "spectrum:present"
+  }
+}

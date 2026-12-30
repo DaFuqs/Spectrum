@@ -11,6 +11,11 @@ import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.attachment_types.*;
 import de.dafuqs.spectrum.blocks.mob_head.client.*;
 import de.dafuqs.spectrum.blocks.bottomless_bundle.*;
+import de.dafuqs.spectrum.blocks.conditional.*;
+import de.dafuqs.spectrum.blocks.conditional.amaranth.*;
+import de.dafuqs.spectrum.blocks.conditional.blood_orchid.*;
+import de.dafuqs.spectrum.blocks.conditional.colored_tree.*;
+import de.dafuqs.spectrum.blocks.conditional.resonant_lily.*;
 import de.dafuqs.spectrum.blocks.pastel_network.*;
 import de.dafuqs.spectrum.blocks.pastel_network.nodes.*;
 import de.dafuqs.spectrum.config.*;
@@ -58,6 +63,7 @@ import net.minecraft.world.phys.shapes.*;
 import net.neoforged.api.distmarker.*;
 import net.neoforged.bus.api.*;
 import net.neoforged.fml.common.*;
+import net.neoforged.fml.event.lifecycle.*;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.*;
 import net.neoforged.neoforge.event.entity.player.*;
@@ -75,7 +81,36 @@ public class SpectrumClientEventListeners {
 	private static boolean lookingAtUniverseSpyholeInitialEffectPlayed = false;
 	
 	public static void register(IEventBus modBus) {
+		modBus.addListener(SpectrumClientEventListeners::registerRevelationAwareRenderLayers);
+	}
+	
+	/**
+	 * Since Vanilla does not have their own block model layers specified in their jsons,
+	 * we can't rely on the entries in SpectrumRenderTypeMappings and the datagen utilizing it
+	 * in 1.21.1 yet.
+	 * TODO: remove in MC 26.1+
+	 */
+	private static void registerRevelationAwareRenderLayers(FMLClientSetupEvent event) {
+		event.enqueueWork(() -> {
+			for (ColoredSaplingBlock sapling : ColoredSaplingBlock.all()) {
+				ItemBlockRenderTypes.setRenderLayer(sapling, RenderType.cutout());
+				ItemBlockRenderTypes.setRenderLayer(PottedColoredSaplingBlock.byColor(sapling.getColor()), RenderType.cutout());
+			}
+			ColoredLeavesBlock.all().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
+			ColoredShortGrassBlock.all().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout()));
+			ColoredTallGrassBlock.all().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout()));
+			ColoredGrassBlock.all().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
 
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.QUITOXIC_REEDS.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.MERMAIDS_BRUSH.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.AMARANTH.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.AMARANTH_BUSHEL.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.POTTED_AMARANTH_BUSHEL.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.RESONANT_LILY.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.POTTED_RESONANT_LILY.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.BLOOD_ORCHID.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(SpectrumBlocks.POTTED_BLOOD_ORCHID.get(), RenderType.cutout());
+		});
 	}
 	
 	@SubscribeEvent

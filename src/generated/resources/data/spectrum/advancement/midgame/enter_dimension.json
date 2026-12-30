@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/open_deeper_down_portal",
+  "criteria": {
+    "enter_dimension": {
+      "conditions": {
+        "to": "spectrum:deeper_down"
+      },
+      "trigger": "minecraft:changed_dimension"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.spectrum.enter_dimension.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:black_glowblock"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.spectrum.enter_dimension.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_dimension"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

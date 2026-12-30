@@ -1,0 +1,44 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "minecraft:beetroot"
+    },
+    "E": {
+      "item": "spectrum:lizard_meat"
+    },
+    "H": {
+      "tag": "c:drinks/honey"
+    },
+    "J": {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "malt_beer"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 8272724,
+          "variant": "malt_beer"
+        }
+      }
+    },
+    "M": {
+      "item": "spectrum:myceylon"
+    }
+  },
+  "pattern": [
+    "AHA",
+    "EME",
+    "JEJ"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1",
+  "result": {
+    "count": 1,
+    "id": "spectrum:meatloaf"
+  },
+  "time": 160
+}

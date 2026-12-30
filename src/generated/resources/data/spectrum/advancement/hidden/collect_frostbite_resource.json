@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "collected_frostbite_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_frostbite_essence": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:frostbite_essence"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_frostbite_crystal",
+      "has_frostbite_essence"
+    ]
+  ]
+}

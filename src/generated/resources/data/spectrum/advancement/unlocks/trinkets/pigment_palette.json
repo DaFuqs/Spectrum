@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "collected_azurite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "equipped_three_trinkets": {
+      "conditions": {
+        "spectrum_count": {
+          "min": 3
+        }
+      },
+      "trigger": "spectrum:trinket_change"
+    },
+    "unlocked_basic_ink_storage_items": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/items/basic_ink_storage_items"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_azurite"
+    ],
+    [
+      "unlocked_basic_ink_storage_items"
+    ],
+    [
+      "equipped_three_trinkets"
+    ]
+  ]
+}

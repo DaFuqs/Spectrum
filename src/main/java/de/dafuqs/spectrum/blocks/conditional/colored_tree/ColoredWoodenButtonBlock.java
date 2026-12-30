@@ -18,18 +18,12 @@ public class ColoredWoodenButtonBlock extends ButtonBlock {
 		this.color = color;
 		BLOCKS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends ColoredWoodenButtonBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	public InkColor getColor() {
 		return this.color;
 	}
 
-	public static @Nullable ColoredWoodenButtonBlock byColor(InkColor color) {
+	public static ColoredWoodenButtonBlock byColor(InkColor color) {
 		return BLOCKS.get(color);
 	}
 	

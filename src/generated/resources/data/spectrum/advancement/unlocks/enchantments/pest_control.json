@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_hidden_collect_pigment_light_gray": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/light_gray"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_collect_storm_stone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_enchanting_structure"
+    ],
+    [
+      "has_hidden_collect_pigment_light_gray"
+    ],
+    [
+      "has_midgame_collect_storm_stone"
+    ]
+  ]
+}

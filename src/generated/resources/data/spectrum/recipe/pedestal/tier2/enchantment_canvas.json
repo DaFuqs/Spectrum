@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 8,
+    "spectrum:magenta": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "A": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "BAB",
+    "PBP"
+  ],
+  "required_advancement": "spectrum:unlocks/items/enchantment_canvas",
+  "result": {
+    "count": 1,
+    "id": "spectrum:enchantment_canvas"
+  },
+  "tier": "simple",
+  "time": 40
+}

@@ -135,7 +135,7 @@ public class ColoredLeavesBlock extends FlammableLeavesBlock implements Revelati
 		return this.color;
 	}
 
-	public static @Nullable ColoredLeavesBlock byColor(InkColor color) {
+	public static ColoredLeavesBlock byColor(InkColor color) {
 		return LEAVES.get(color);
 	}
 	

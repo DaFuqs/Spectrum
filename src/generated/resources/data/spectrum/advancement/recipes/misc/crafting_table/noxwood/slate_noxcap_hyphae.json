@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_slate_noxcap_stem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:slate_noxcap_stem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/noxwood/slate_noxcap_hyphae"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_slate_noxcap_stem"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/noxwood/slate_noxcap_hyphae"
+    ]
+  }
+}

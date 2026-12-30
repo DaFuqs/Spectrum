@@ -1,6 +1,5 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "block/block",
+    "parent": "block/block",
   "textures": {
     "0": "spectrum:block/crystal_apothecary",
     "1": "spectrum:block/polished_basalt",

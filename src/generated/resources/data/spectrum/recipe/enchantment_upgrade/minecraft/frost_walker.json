@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "minecraft:frost_walker",
+  "group": "vanilla_enchantment_upgrades",
+  "levels": [
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:light_gray_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:light_gray_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    },
+    {
+      "experience": 3200,
+      "ingredient": {
+        "item": "spectrum:light_gray_pigment"
+      },
+      "ingredient_count_per_bowl": 32
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_treasure"
+}

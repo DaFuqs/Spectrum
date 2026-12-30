@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    }
+  },
+  "pattern": [
+    "JQJ",
+    "BEB",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/trifles",
+  "result": {
+    "count": 1,
+    "id": "spectrum:monster_trifle"
+  },
+  "time": 160
+}

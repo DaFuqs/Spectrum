@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:translucent",
   "parent": "spectrum:templates/base_trans_light_core",
   "textures": {
     "case": "spectrum:block/weeping_gala_light",

@@ -83,6 +83,11 @@ neoForge {
 			programArgument '--nogui'
 		}
 
+		data {
+			data()
+			programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').absolutePath, '--existing', file('src/main/resources/').absolutePath
+		}
+
 		configureEach {
 			systemProperty 'forge.logging.markers', 'REGISTRIES'
 			systemProperty 'forge.logging.console.level', 'debug'
@@ -193,15 +198,8 @@ sourceSets.main.resources.srcDir generateModMetadata
 // To avoid having to run "generateModMetadata" manually, make it run on every project reload
 neoForge.ideSyncTask generateModMetadata
 
-// TODO: fix duplicates
-tasks.withType(Jar).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
-}
-tasks.withType(Zip).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
-}
-tasks.withType(Copy).configureEach {
-	duplicatesStrategy = DuplicatesStrategy.WARN
+tasks.named('processResources') {
+	duplicatesStrategy = DuplicatesStrategy.FAIL
 }
 
 // configure the maven publication
@@ -233,3 +231,5 @@ idea {
 		downloadJavadoc = true
 	}
 }
+
+

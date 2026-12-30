@@ -1,0 +1,9 @@
+{
+  "parent": "spectrum:templates/multilayer_light",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "inside": "spectrum:block/onyx_block",
+    "side": "spectrum:block/onyx_calcite_light",
+    "top": "spectrum:block/calcite_cap"
+  }
+}

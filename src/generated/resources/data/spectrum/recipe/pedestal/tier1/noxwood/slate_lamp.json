@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "noxwood_lamps",
+  "key": {
+    "G": {
+      "item": "spectrum:slate_noxcap_gills"
+    },
+    "I": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "S": {
+      "item": "spectrum:slate_noxcap_stem"
+    },
+    "X": {
+      "item": "spectrum:shimmerstone_gem"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GXG",
+    "III"
+  ],
+  "required_advancement": "spectrum:lategame/collect_noxwood",
+  "result": {
+    "count": 2,
+    "id": "spectrum:slate_noxwood_lamp"
+  },
+  "time": 80
+}

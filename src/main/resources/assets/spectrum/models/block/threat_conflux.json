@@ -1,7 +1,6 @@
 {
 	"parent": "minecraft:block/block",
-	"credit": "~ XOXO Azzyypaaras ~",
-	"texture_size": [
+		"texture_size": [
 		32,
 		32
 	],

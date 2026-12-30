@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "key": {
+    "G": {
+      "item": "spectrum:onyx_shard"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GGG",
+    "GGG"
+  ],
+  "required_advancement": "spectrum:create_onyx_shard",
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_onyx"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:place_incandescent_amalgam",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:tap_titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "survived_drinking_incandescent_amalgam": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.survive_drinking_incandescent_amalgam.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:incandescent_amalgam"
+    },
+    "title": {
+      "translate": "advancements.spectrum.survive_drinking_incandescent_amalgam.title"
+    }
+  },
+  "requirements": [
+    [
+      "survived_drinking_incandescent_amalgam"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

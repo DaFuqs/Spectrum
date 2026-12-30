@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "spectrum:fox_arctic_head"
+  },
+  "ingredient2": {
+    "count": 4,
+    "item": "spectrum:incandescent_essence"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/incandescent_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fox_red_head"
+  },
+  "time": 800
+}

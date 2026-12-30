@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "entered_undergrowth_manor": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/find_undergrowth_manor"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "solved_wireless_redstone_ruin": {
+      "conditions": {
+        "advancement_identifier": "spectrum:solve_wireless_redstone_conservatory_remnant"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "solved_wireless_redstone_ruin",
+      "entered_undergrowth_manor"
+    ]
+  ]
+}

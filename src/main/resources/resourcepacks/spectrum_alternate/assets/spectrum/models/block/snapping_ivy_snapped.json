@@ -1,6 +1,7 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/block",
-  "credit": "Made by Azazelthedemonlord ~ https://azazelthedemonlord.newgrounds.com/ ~ ♡",
+
   "texture_size": [
     32,
     32

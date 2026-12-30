@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "spectrum:shale_clay_brick_stairs"
+    },
+    {
+      "item": "spectrum:shale_clay_bricks"
+    },
+    {
+      "item": "spectrum:shale_clay_tile_stairs"
+    },
+    {
+      "item": "spectrum:shale_clay_tiles"
+    },
+    {
+      "item": "spectrum:exposed_shale_clay_brick_stairs"
+    },
+    {
+      "item": "spectrum:exposed_shale_clay_bricks"
+    },
+    {
+      "item": "spectrum:exposed_shale_clay_tile_stairs"
+    },
+    {
+      "item": "spectrum:exposed_shale_clay_tiles"
+    },
+    {
+      "item": "spectrum:weathered_shale_clay_brick_stairs"
+    },
+    {
+      "item": "spectrum:weathered_shale_clay_bricks"
+    },
+    {
+      "item": "spectrum:weathered_shale_clay_tile_stairs"
+    },
+    {
+      "item": "spectrum:weathered_shale_clay_tiles"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_shale_clay"
+  }
+}

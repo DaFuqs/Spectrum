@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.*;
 import de.dafuqs.spectrum.entity.entity.*;
 import de.dafuqs.spectrum.entity.models.*;
 import de.dafuqs.spectrum.entity.variants.*;
-import de.dafuqs.spectrum.registries.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.*;
@@ -22,7 +21,7 @@ public class LizardFrillsFeatureRenderer<T extends LizardEntity> extends RenderL
 	public void render(PoseStack matrices, MultiBufferSource vertexConsumers, int light, T lizard, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
 		LizardFrillVariant frills = lizard.getFrills().value();
 		
-		VertexConsumer vertexConsumer = vertexConsumers.getBuffer(SpectrumRenderLayers.GlowInTheDarkRenderLayer.get(frills.getTextureLocation()));
+		VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderType.energySwirl(frills.getTextureLocation(), 0.0F, 0.0F));
 		var color = lizard.getColor().getColorARGB();
 		this.getParentModel().renderToBuffer(matrices, vertexConsumer, 15728640, OverlayTexture.NO_OVERLAY, color);
     }

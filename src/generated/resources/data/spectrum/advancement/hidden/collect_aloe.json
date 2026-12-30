@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_aloe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:aloe_leaf"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_aloe"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

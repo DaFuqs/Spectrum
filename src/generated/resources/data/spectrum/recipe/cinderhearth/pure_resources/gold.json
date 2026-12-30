@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.5,
+  "ingredient": {
+    "item": "spectrum:pure_gold"
+  },
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:gold_ingot"
+    }
+  ],
+  "time": 200
+}

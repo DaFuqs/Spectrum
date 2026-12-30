@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "display": {
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        180
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "translation": [
+        0,
+        -4.5,
+        0
+      ]
+    }
+  },
+  "textures": {
+    "end": "spectrum:block/paltaeria_floatblock_top",
+    "side": "spectrum:block/paltaeria_floatblock"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_collect_all_basic_pigments": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_all_basic_pigments"
+    ]
+  ]
+}

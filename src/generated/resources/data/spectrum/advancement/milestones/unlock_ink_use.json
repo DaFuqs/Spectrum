@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_midgame_spectrum_midgame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/spectrum_midgame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_spectrum_midgame"
+    ]
+  ]
+}

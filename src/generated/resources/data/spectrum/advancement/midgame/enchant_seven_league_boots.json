@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:midgame/build_enchanting_structure",
+  "criteria": {
+    "enchanted_seven_league_boots_with_power": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:seven_league_boots"
+        }
+      },
+      "trigger": "minecraft:enchanted_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enchant_seven_league_boots.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:power": 1
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:seven_league_boots"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enchant_seven_league_boots.title"
+    }
+  },
+  "requirements": [
+    [
+      "enchanted_seven_league_boots_with_power"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:spectrum",
+  "criteria": {
+    "get_rekt": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:spectrum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_killed_while_out_of_conservatory_bounds.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:preservation_stone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_killed_while_out_of_conservatory_bounds.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_rekt"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

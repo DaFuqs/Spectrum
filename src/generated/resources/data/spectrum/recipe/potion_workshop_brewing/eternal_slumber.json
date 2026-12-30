@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "applicable_to_tipped_arrows": false,
+  "base_duration_ticks": 1200,
+  "base_yield": 1.0,
+  "effect": "spectrum:eternal_slumber",
+  "group": "sleep_potions",
+  "ingredient1": {
+    "item": "spectrum:nectardew_burgeon"
+  },
+  "ingredient2": {
+    "item": "spectrum:jadeite_petals"
+  },
+  "ingredient3": {
+    "item": "spectrum:resplendent_feather"
+  },
+  "ink_color": "spectrum:purple",
+  "ink_cost": 32,
+  "potency_hard_cap": 1,
+  "potency_modifier": 0.1,
+  "required_advancement": "spectrum:unlocks/potions/eternal_slumber"
+}

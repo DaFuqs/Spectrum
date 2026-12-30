@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_prism_scale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:prism_scale"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_prism_scale"
+    ]
+  ]
+}

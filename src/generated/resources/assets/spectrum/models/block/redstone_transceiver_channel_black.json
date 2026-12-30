@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:templates/redstone_transceiver_channel_base",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "spectrum:block/black_block"
+  }
+}

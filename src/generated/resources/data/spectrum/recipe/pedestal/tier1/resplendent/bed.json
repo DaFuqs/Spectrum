@@ -1,0 +1,24 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 0.1,
+  "group": "resplendent_decorations",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "item": "spectrum:resplendent_block"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "###"
+  ],
+  "required_advancement": "spectrum:pluck_resplendent_feather",
+  "result": {
+    "count": 1,
+    "id": "spectrum:resplendent_bed"
+  },
+  "time": 40
+}

@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 4.0,
+  "group": "pure_pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:pure_azurite"
+    },
+    "S": {
+      "tag": "spectrum:pigments"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ASA",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/ink_refined",
+  "result": {
+    "count": 8,
+    "id": "spectrum:ink_node"
+  },
+  "tier": "advanced",
+  "time": 80
+}

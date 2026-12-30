@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_unlocks_enchantments_resonance_crafting": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/enchantments/resonance_crafting"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_malachite_glass_crest_tools": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/malachite/glass_crest_tools"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_malachite_glass_crest_tools"
+    ],
+    [
+      "has_unlocks_enchantments_resonance_crafting"
+    ]
+  ]
+}

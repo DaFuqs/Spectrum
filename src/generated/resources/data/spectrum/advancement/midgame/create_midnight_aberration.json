@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/collect_neolith",
+  "criteria": {
+    "created_midnight_aberration": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:midnight_aberration"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_midnight_aberration.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:midnight_aberration"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_midnight_aberration.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_midnight_aberration"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

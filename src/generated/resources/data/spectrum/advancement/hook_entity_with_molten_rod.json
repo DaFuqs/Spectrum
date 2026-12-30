@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:fish_in_lava",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "hooked_entity_with_molten_rod": {
+      "conditions": {
+        "hooked_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {}
+          }
+        ],
+        "rod": {
+          "items": "spectrum:molten_rod"
+        }
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.hook_entity_with_molten_rod.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:molten_rod"
+    },
+    "title": {
+      "translate": "advancements.spectrum.hook_entity_with_molten_rod.title"
+    }
+  },
+  "requirements": [
+    [
+      "hooked_entity_with_molten_rod"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

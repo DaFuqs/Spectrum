@@ -1,6 +1,6 @@
 {
 	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
+
 	"parent": "minecraft:block/block",
 	"textures": {
 		"2": "spectrum:block/storage_node_crystal",

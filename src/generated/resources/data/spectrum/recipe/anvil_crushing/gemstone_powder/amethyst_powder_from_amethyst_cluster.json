@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.6,
+  "experience": 0.4,
+  "group": "gemstone_crushing",
+  "ingredient": {
+    "item": "minecraft:amethyst_cluster"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:hidden/collect_shards/amethyst",
+  "result": {
+    "count": 16,
+    "id": "spectrum:amethyst_powder"
+  },
+  "soundEventIdentifier": "minecraft:block.amethyst_cluster.break"
+}

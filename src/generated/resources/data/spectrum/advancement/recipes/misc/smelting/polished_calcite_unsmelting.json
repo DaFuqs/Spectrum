@@ -1,0 +1,186 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spectrum_calcite_brick_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_brick_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_calcite_brick_wall": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_brick_wall"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_calcite_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_calcite_tile_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_tile_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_calcite_tile_wall": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_tile_wall"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_calcite_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:calcite_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_chiseled_polished_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:chiseled_polished_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_cracked_calcite_tiles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:cracked_calcite_tiles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_notched_polished_calcite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:notched_polished_calcite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_button": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_button"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_crest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_crest"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_pillar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_pillar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_pressure_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_pressure_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_stairs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_stairs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_polished_calcite_wall": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:polished_calcite_wall"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:smelting/polished_calcite_unsmelting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_calcite_brick_stairs",
+      "has_spectrum_calcite_brick_wall",
+      "has_spectrum_calcite_bricks",
+      "has_spectrum_calcite_tile_stairs",
+      "has_spectrum_calcite_tile_wall",
+      "has_spectrum_calcite_tiles",
+      "has_spectrum_chiseled_polished_calcite",
+      "has_spectrum_cracked_calcite_tiles",
+      "has_spectrum_notched_polished_calcite",
+      "has_spectrum_polished_calcite_button",
+      "has_spectrum_polished_calcite_crest",
+      "has_spectrum_polished_calcite_pillar",
+      "has_spectrum_polished_calcite_pressure_plate",
+      "has_spectrum_polished_calcite_stairs",
+      "has_spectrum_polished_calcite_wall"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:smelting/polished_calcite_unsmelting"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:smooth_basalt"
+  },
+  "result": {
+    "count": 2,
+    "id": "spectrum:smooth_basalt_slab"
+  }
+}

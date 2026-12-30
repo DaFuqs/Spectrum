@@ -1,0 +1,61 @@
+{
+  "parent": "spectrum:collect_any_basic_shard",
+  "criteria": {
+    "broken_gemstone_ore": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "#spectrum:gemstone_ores"
+              }
+            }
+          }
+        ],
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "spectrum:collect_any_basic_shard": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:block_broken"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_any_basic_shard"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.break_gemstone_ore.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:amethyst_ore"
+    },
+    "title": {
+      "translate": "advancements.spectrum.break_gemstone_ore.title"
+    }
+  },
+  "requirements": [
+    [
+      "broken_gemstone_ore"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

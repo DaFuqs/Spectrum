@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:weathered_polished_shale_clay"
+  },
+  "result": {
+    "count": 2,
+    "id": "spectrum:weathered_shale_clay_brick_slab"
+  }
+}

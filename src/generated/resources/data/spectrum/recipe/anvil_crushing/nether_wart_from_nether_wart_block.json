@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 1.5,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:nether_wart_block"
+  },
+  "particleCount": 4,
+  "particleEffectIdentifier": "minecraft:crimson_spore",
+  "result": {
+    "count": 9,
+    "id": "minecraft:nether_wart"
+  },
+  "soundEventIdentifier": "minecraft:block.wart_block.break"
+}

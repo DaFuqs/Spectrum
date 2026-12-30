@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "spectrum:block/red_symbolic_basalt_4"
+    },
+    "facing=north": {
+      "model": "spectrum:block/red_symbolic_basalt_3"
+    },
+    "facing=south": {
+      "model": "spectrum:block/red_symbolic_basalt_1"
+    },
+    "facing=west": {
+      "model": "spectrum:block/red_symbolic_basalt_2"
+    }
+  }
+}

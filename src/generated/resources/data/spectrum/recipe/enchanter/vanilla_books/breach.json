@@ -1,0 +1,47 @@
+{
+  "type": "spectrum:enchanter",
+  "group": "vanilla",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:red_pigment"
+    },
+    {
+      "item": "spectrum:red_pigment"
+    },
+    {
+      "item": "spectrum:blood_orchid_petal"
+    },
+    {
+      "item": "spectrum:dragonbone_chunk"
+    },
+    {
+      "item": "spectrum:red_pigment"
+    },
+    {
+      "item": "spectrum:red_pigment"
+    },
+    {
+      "item": "spectrum:blood_orchid_petal"
+    },
+    {
+      "item": "spectrum:dragonbone_chunk"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_trial_breaching",
+  "required_experience": 200,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:breach": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 600
+}

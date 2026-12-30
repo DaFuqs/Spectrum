@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:templates_item/handheld_oversized",
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "translation": [
+        2.6,
+        5,
+        1.2
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "scale": [
+        1.25,
+        1.25,
+        1.25
+      ],
+      "translation": [
+        2.6,
+        5,
+        1.2
+      ]
+    }
+  },
+  "textures": {
+    "layer0": "spectrum:item/dragon_talon_oversized"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "spectrum:midnight_solution_converting",
+  "ingredient": {
+    "tag": "minecraft:flowers"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:wither_rose"
+  }
+}

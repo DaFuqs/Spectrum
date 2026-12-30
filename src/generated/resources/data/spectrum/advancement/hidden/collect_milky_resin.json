@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_milky_resin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:milky_resin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_milky_resin"
+    ]
+  ]
+}

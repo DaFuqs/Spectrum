@@ -1,0 +1,38 @@
+{
+  "parent": "spectrum:lategame/collect_dd_resources",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_nectardew_burgeon": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_nectardew_burgeon"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_nectardew.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:nectardew_burgeon"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_nectardew.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_nectardew_burgeon"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

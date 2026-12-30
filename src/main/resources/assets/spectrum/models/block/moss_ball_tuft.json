@@ -1,7 +1,7 @@
 {
+	"render_type": "minecraft:cutout",
 	"parent": "block/block",
-	"credit": "~ XOXO Azzyypaaras ~",
-	"textures": {
+		"textures": {
 		"0": "spectrum:block/small_moss_ball",
 		"1": "spectrum:block/small_moss_ball_side",
 		"2": "spectrum:block/small_moss_ball_bottom",

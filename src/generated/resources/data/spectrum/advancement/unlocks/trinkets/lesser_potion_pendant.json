@@ -1,0 +1,63 @@
+{
+  "criteria": {
+    "brew_lasting_potion_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_lasting_potion_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "brewed_potion_with_four_effects_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_with_four_effects_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "brewed_powerful_potion_in_potion_workshop": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_powerful_potion_in_potion_workshop"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_stratine_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_stratine_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_ink": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_potion_with_four_effects_in_potion_workshop",
+      "brewed_powerful_potion_in_potion_workshop",
+      "brew_lasting_potion_in_potion_workshop",
+      "brew_potion_with_beneficial_and_harmful_reagents_in_potion_workshop"
+    ],
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_stratine_gem"
+    ],
+    [
+      "unlocked_ink"
+    ]
+  ]
+}

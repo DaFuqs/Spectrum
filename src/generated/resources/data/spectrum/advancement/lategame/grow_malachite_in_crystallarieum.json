@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:lategame/collect_malachite",
+  "criteria": {
+    "fully_grown_malachite": {
+      "conditions": {
+        "grown_block": {
+          "blocks": "spectrum:malachite_cluster"
+        }
+      },
+      "trigger": "spectrum:crystallarieum_growing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_malachite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.grow_malachite_in_crystallarieum.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_malachite"
+    },
+    "title": {
+      "translate": "advancements.spectrum.grow_malachite_in_crystallarieum.title"
+    }
+  },
+  "requirements": [
+    [
+      "fully_grown_malachite"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

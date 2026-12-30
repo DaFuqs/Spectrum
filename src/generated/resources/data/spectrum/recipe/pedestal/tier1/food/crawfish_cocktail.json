@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:crawfish"
+    },
+    "B": {
+      "item": "spectrum:glass_peach"
+    },
+    "E": {
+      "item": "spectrum:incandescent_essence"
+    },
+    "J": {
+      "item": "spectrum:myceylon"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "BEJ"
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/imbrifer_cookbook",
+  "result": {
+    "count": 3,
+    "id": "spectrum:crawfish_cocktail"
+  },
+  "time": 160
+}

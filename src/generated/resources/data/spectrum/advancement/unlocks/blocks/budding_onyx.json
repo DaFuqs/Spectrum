@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_midgame_build_spirit_instiller_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_harvest_moonstruck_nectar": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_spirit_instiller_structure"
+    ],
+    [
+      "has_midgame_harvest_moonstruck_nectar"
+    ]
+  ]
+}

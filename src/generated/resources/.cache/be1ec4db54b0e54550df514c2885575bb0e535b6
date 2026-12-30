@@ -1,0 +1,10 @@
+// 1.21.1	2026-12-18T21:06:05.8732105	Tags for minecraft:mob_effect mod id spectrum
+b2e284ff4f7e8be56df893ea147c69e69a2be1a6 data/spectrum/tags/mob_effect/always_infinite.json
+d47b40a269951b418223770dee1b4ca614cbca32 data/spectrum/tags/mob_effect/bypasses_immunity.json
+34f5d4f1f6a1efd1b9771d7bed48267e2c5f7b27 data/spectrum/tags/mob_effect/bypasses_nectar_gloves.json
+34f5d4f1f6a1efd1b9771d7bed48267e2c5f7b27 data/spectrum/tags/mob_effect/bypasses_whispy_circlet.json
+d8637076d3e0d31c96be0b8661d32aa5d74d3687 data/spectrum/tags/mob_effect/night_alchemy.json
+9a3702da90d7bdd1cdbd6b85608ae665d3f08655 data/spectrum/tags/mob_effect/no_duration_extension.json
+86faa2dc6caef60e892d7d491343e55610aec04f data/spectrum/tags/mob_effect/soporific.json
+1b3e46e7f8c5a0494c341c984ec2a94f560e15a2 data/spectrum/tags/mob_effect/stacking.json
+3109b21cd848e2bd908d423a8491b17e69a2b7f2 data/spectrum/tags/mob_effect/uncurable.json

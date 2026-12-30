@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "count": 4,
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "count": 4,
+      "tag": "c:foods/vegetable"
+    }
+  ],
+  "min_fermentation_time_hours": 4,
+  "result": {
+    "count": 16,
+    "id": "spectrum:kimchi"
+  }
+}

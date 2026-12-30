@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "collected_neolith": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_neolith"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_totem_of_undying": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:totem_of_undying"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "harvested_moonstruck_nectar.json": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_liquid_crystal"
+    ],
+    [
+      "collected_neolith"
+    ],
+    [
+      "harvested_moonstruck_nectar.json"
+    ],
+    [
+      "collected_totem_of_undying"
+    ]
+  ]
+}

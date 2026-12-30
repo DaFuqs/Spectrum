@@ -1,0 +1,46 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "spectrum:orange_pigment"
+    },
+    {
+      "item": "spectrum:orange_pigment"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    },
+    {
+      "item": "spectrum:orange_pigment"
+    },
+    {
+      "item": "spectrum:orange_pigment"
+    },
+    {
+      "item": "minecraft:lava_bucket"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/foundry",
+  "required_experience": 100,
+  "result": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "spectrum:foundry": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "minecraft:enchanted_book"
+  },
+  "time": 300
+}

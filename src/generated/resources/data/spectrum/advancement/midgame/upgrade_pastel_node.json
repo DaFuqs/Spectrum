@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:midgame/create_pastel_network",
+  "criteria": {
+    "applied_any_upgrade": {
+      "trigger": "spectrum:pastel_node_upgrade"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_pastel_network"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.upgrade_pastel_node.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:storage_node"
+    },
+    "title": {
+      "translate": "advancements.spectrum.upgrade_pastel_node.title"
+    }
+  },
+  "requirements": [
+    [
+      "applied_any_upgrade"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

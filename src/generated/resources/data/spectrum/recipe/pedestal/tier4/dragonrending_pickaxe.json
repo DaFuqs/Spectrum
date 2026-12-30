@@ -1,0 +1,39 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4,
+    "spectrum:white": 4,
+    "spectrum:yellow": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "M": {
+      "item": "spectrum:dragonbone_chunk"
+    },
+    "P": {
+      "tag": "spectrum:resplendent_feathers"
+    },
+    "S": {
+      "item": "minecraft:smooth_basalt"
+    }
+  },
+  "pattern": [
+    "MPM",
+    " S ",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/dragonrending_pickaxe",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "spectrum:razing": 3
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:dragonrending_pickaxe"
+  },
+  "tier": "complex",
+  "time": 600
+}

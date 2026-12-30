@@ -1,0 +1,54 @@
+{
+  "parent": "spectrum:midgame/break_decayed_bedrock",
+  "criteria": {
+    "entered_dimension": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_dimension"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "opened_deeper_down_portal_in_overworld": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:overworld"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:deeper_down_portal_opening"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.open_deeper_down_portal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bedrock"
+    },
+    "title": {
+      "translate": "advancements.spectrum.open_deeper_down_portal.title"
+    }
+  },
+  "requirements": [
+    [
+      "opened_deeper_down_portal_in_overworld",
+      "entered_dimension"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

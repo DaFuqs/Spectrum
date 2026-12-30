@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/craft_bottle_of_failing",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/craft_bottle_of_failing"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_neolith": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:neolith"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_neolith.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:neolith"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_neolith.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_neolith"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

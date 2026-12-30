@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:bone_ash_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:bone_ash_brick_wall"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "spectrum:templates_item/handheld_oversized",
+  "overrides": [
+    {
+      "model": "spectrum:item/dreamflayer_activated_oversized",
+      "predicate": {
+        "minecraft:activated": 1.0,
+        "minecraft:oversized": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/dreamflayer_activated"
+  }
+}

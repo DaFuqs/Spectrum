@@ -1,0 +1,12 @@
+{
+  "type": "spectrum:potion_workshop_reacting",
+  "item": "spectrum:aether_vestiges",
+  "modifiers": [
+    {
+      "make_lingering": true,
+      "make_splashing": true,
+      "potent_decreasing_effect": true
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/reagents/aether_vestiges"
+}

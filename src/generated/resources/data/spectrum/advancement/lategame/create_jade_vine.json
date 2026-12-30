@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "crossbred_jade_vine_bulb": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_jade_vine.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:germinated_jade_vine_bulb"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_jade_vine.title"
+    }
+  },
+  "requirements": [
+    [
+      "crossbred_jade_vine_bulb"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

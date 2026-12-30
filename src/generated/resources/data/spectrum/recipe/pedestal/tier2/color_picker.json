@@ -1,0 +1,38 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 4
+  },
+  "experience": 6.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:cyan_pigment"
+    },
+    "M": {
+      "item": "spectrum:magenta_pigment"
+    },
+    "P": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Y": {
+      "item": "spectrum:yellow_pigment"
+    }
+  },
+  "pattern": [
+    "B B",
+    "CMY",
+    "PPP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/color_picker",
+  "result": {
+    "count": 1,
+    "id": "spectrum:color_picker"
+  },
+  "tier": "simple",
+  "time": 300
+}

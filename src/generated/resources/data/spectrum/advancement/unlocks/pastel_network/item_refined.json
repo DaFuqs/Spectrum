@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_unlocks_pastel_network_base_refined": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/pastel_network/base_refined"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_pastel_network_base_refined"
+    ]
+  ]
+}

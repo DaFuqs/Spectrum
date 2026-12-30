@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "S": {
+      "item": "minecraft:smooth_basalt"
+    },
+    "T": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "TMT",
+    " S ",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/equipment/tender_pickaxe",
+  "result": {
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:silk_touch": 1
+        }
+      }
+    },
+    "count": 1,
+    "id": "spectrum:tender_pickaxe"
+  },
+  "time": 600
+}

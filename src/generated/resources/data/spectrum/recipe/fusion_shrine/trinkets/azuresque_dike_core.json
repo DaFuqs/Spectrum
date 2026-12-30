@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 20.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "spectrum:downstone_fragments"
+    },
+    {
+      "item": "spectrum:aether_vestiges"
+    },
+    {
+      "item": "spectrum:moonstone_core"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:pure_azurite"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:blue_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/azuresque_dike_core",
+  "result": {
+    "count": 1,
+    "id": "spectrum:azuresque_dike_core"
+  },
+  "time": 1200
+}

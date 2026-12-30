@@ -1,0 +1,49 @@
+{
+  "parent": "spectrum:collect_quitoxic_reeds",
+  "criteria": {
+    "fill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:bottomless_bundle",
+            "predicates": {
+              "spectrum:bottomless_stack": {
+                "count": 20000
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fill_bottomless_bundle.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bottomless_bundle"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fill_bottomless_bundle.title"
+    }
+  },
+  "requirements": [
+    [
+      "fill"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "parent": "minecraft:block/template_orientable_trapdoor_bottom",
   "textures": {
     "texture": "spectrum:block/ebony_noxwood_trapdoor"

@@ -1,0 +1,50 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "copy_components": true,
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:malachite_workstaff"
+    },
+    {
+      "item": "spectrum:moonstone_core"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:pure_diamond"
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "predicates": {
+        "minecraft:stored_enchantments": [
+          {
+            "enchantments": "spectrum:resonance",
+            "levels": {
+              "min": 1
+            }
+          }
+        ]
+      },
+      "preview_components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "spectrum:resonance": 1
+          }
+        }
+      }
+    },
+    {
+      "count": 16,
+      "item": "spectrum:white_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/malachite/glass_crest_workstaff",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glass_crest_workstaff"
+  },
+  "time": 1200
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "minecraft:dandelion"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 2,
+    "id": "minecraft:yellow_dye"
+  },
+  "soundEventIdentifier": "minecraft:block.grass.break"
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collect_mermaids_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_enchanting_structure"
+    ],
+    [
+      "has_collect_mermaids_gem"
+    ],
+    [
+      "has_collect_four_leaf_clover"
+    ]
+  ]
+}

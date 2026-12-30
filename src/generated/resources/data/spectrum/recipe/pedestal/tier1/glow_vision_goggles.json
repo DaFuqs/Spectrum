@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "G": {
+      "item": "minecraft:glow_ink_sac"
+    },
+    "R": {
+      "item": "minecraft:rabbit_hide"
+    }
+  },
+  "pattern": [
+    "R R",
+    "GRG"
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/glow_vision_goggles",
+  "result": {
+    "count": 1,
+    "id": "spectrum:glow_vision_goggles"
+  }
+}

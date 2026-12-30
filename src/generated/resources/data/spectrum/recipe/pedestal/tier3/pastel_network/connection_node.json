@@ -1,0 +1,32 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "group": "pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "S": {
+      "tag": "c:gems/quartz"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ASA",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/base",
+  "result": {
+    "count": 4,
+    "id": "spectrum:connection_node"
+  },
+  "tier": "advanced",
+  "time": 80
+}

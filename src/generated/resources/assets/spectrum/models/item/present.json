@@ -1,0 +1,59 @@
+{
+  "parent": "spectrum:block/present_red",
+  "overrides": [
+    {
+      "model": "spectrum:block/present_blue",
+      "predicate": {
+        "minecraft:variant": 0.1
+      }
+    },
+    {
+      "model": "spectrum:block/present_cyan",
+      "predicate": {
+        "minecraft:variant": 0.2
+      }
+    },
+    {
+      "model": "spectrum:block/present_green",
+      "predicate": {
+        "minecraft:variant": 0.3
+      }
+    },
+    {
+      "model": "spectrum:block/present_purple",
+      "predicate": {
+        "minecraft:variant": 0.4
+      }
+    },
+    {
+      "model": "spectrum:block/present_cake",
+      "predicate": {
+        "minecraft:variant": 0.5
+      }
+    },
+    {
+      "model": "spectrum:block/present_striped",
+      "predicate": {
+        "minecraft:variant": 0.6
+      }
+    },
+    {
+      "model": "spectrum:block/present_starry",
+      "predicate": {
+        "minecraft:variant": 0.7
+      }
+    },
+    {
+      "model": "spectrum:block/present_winter",
+      "predicate": {
+        "minecraft:variant": 0.8
+      }
+    },
+    {
+      "model": "spectrum:block/present_pride",
+      "predicate": {
+        "minecraft:variant": 0.9
+      }
+    }
+  ]
+}

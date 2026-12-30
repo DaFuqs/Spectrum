@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "spectrum:polished_basal_marble"
+  },
+  "result": {
+    "count": 2,
+    "id": "spectrum:basal_marble_tile_slab"
+  }
+}

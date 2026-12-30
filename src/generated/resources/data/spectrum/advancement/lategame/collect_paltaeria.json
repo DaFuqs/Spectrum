@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_paltaeria": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:paltaeria_ore",
+              "spectrum:paltaeria_gem",
+              "spectrum:paltaeria_fragments"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_paltaeria.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:paltaeria_fragments"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_paltaeria.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_paltaeria"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

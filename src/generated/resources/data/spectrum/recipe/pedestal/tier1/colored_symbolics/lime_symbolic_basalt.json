@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:yellow": 4
+  },
+  "experience": 0.5,
+  "group": "symbolics",
+  "key": {
+    "P": {
+      "item": "spectrum:lime_pigment"
+    },
+    "S": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "required_advancement": "spectrum:unlocks/colored_symbolics/lime",
+  "result": {
+    "count": 4,
+    "id": "spectrum:lime_symbolic_basalt"
+  },
+  "time": 40
+}

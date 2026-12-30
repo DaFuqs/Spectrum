@@ -1,0 +1,14 @@
+{
+  "parent": "spectrum:templates_item/handheld_oversized",
+  "overrides": [
+    {
+      "model": "spectrum:item/nectar_lance_oversized",
+      "predicate": {
+        "minecraft:oversized": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/nectar_lance"
+  }
+}

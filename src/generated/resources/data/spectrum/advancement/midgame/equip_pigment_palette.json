@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "equipped_pigment_palette": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pigment_palette"
+          }
+        ]
+      },
+      "trigger": "spectrum:trinket_change"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.equip_pigment_palette.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pigment_palette"
+    },
+    "title": {
+      "translate": "advancements.spectrum.equip_pigment_palette.title"
+    }
+  },
+  "requirements": [
+    [
+      "equipped_pigment_palette"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

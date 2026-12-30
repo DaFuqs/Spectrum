@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_tuff_ring"
+    },
+    {
+      "count": 8,
+      "tag": "c:gems/quartz"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:stratine_fragments"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/ring_of_denser_steps",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ring_of_denser_steps"
+  },
+  "time": 600
+}

@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:pluck_resplendent_feather",
+  "criteria": {
+    "fully_grown_bloodstone": {
+      "conditions": {
+        "grown_block": {
+          "blocks": "spectrum:bloodstone_cluster"
+        }
+      },
+      "trigger": "spectrum:crystallarieum_growing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:pluck_resplendent_feather"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.grow_bloodstone_in_crystallarieum.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pure_bloodstone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.grow_bloodstone_in_crystallarieum.title"
+    }
+  },
+  "requirements": [
+    [
+      "fully_grown_bloodstone"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

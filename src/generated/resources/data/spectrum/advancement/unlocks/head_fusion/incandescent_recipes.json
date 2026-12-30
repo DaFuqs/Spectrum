@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_hidden_collect_incandescent_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_head_fusion_basic_recipes": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/head_fusion/basic_recipes"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_head_fusion_basic_recipes"
+    ],
+    [
+      "has_hidden_collect_incandescent_resource"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_unlocks_trinkets_gloves_of_dawns_grasp": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/trinkets/gloves_of_dawns_grasp"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_trinkets_gloves_of_dawns_grasp"
+    ]
+  ]
+}

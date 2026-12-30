@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_build_fusion_shrine": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_fusion_shrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_build_fusion_shrine"
+    ]
+  ]
+}

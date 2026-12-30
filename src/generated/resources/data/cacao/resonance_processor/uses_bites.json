@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "cacao"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": "cacao:chocolate_cake"
+  },
+  "state_properties_to_copy": [
+    "bites"
+  ]
+}

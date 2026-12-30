@@ -1,0 +1,7 @@
+{
+  "parent": "spectrum:block/color_picker",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "0": "spectrum:block/vintage_color_picker"
+  }
+}

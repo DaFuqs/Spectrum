@@ -1,0 +1,112 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fermentation": {
+    "effects": [
+      {
+        "base_duration": 6000,
+        "id": "spectrum:eternal_slumber"
+      },
+      {
+        "id": "spectrum:effect_prolonging",
+        "potency": [
+          {
+            "min_alc": 10.0
+          },
+          {
+            "min_alc": 20.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 30.0,
+            "potency": 2
+          },
+          {
+            "min_alc": 40.0,
+            "potency": 3
+          },
+          {
+            "min_alc": 50.0,
+            "potency": 4
+          },
+          {
+            "min_alc": 60.0,
+            "potency": 5
+          },
+          {
+            "min_alc": 70.0,
+            "potency": 6
+          },
+          {
+            "min_alc": 80.0,
+            "potency": 7
+          }
+        ]
+      },
+      {
+        "id": "spectrum:deadly_poison",
+        "potency": [
+          {
+            "min_alc": 10.0
+          },
+          {
+            "min_alc": 30.0,
+            "potency": 1
+          },
+          {
+            "min_alc": 50.0,
+            "potency": 2
+          },
+          {
+            "min_alc": 70.0,
+            "potency": 3
+          }
+        ]
+      },
+      {
+        "id": "spectrum:immunity",
+        "potency": [
+          {
+            "min_alc": 80.0
+          }
+        ]
+      }
+    ],
+    "fermentation_speed_mod": 0.075
+  },
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "count": 4,
+      "item": "spectrum:moonstone_powder"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:neolith"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:jadeite_petals"
+    },
+    {
+      "item": "spectrum:pure_coal"
+    },
+    {
+      "item": "spectrum:nectardew_burgeon"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/food/nectardew_titration",
+  "result": {
+    "components": {
+      "spectrum:infused_beverage": {
+        "color": 12982783,
+        "variant": "night_cream"
+      }
+    },
+    "count": 4,
+    "id": "spectrum:infused_beverage"
+  },
+  "tapping_item": "minecraft:glass_bottle"
+}

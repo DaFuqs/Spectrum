@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "spectrum:four_leaf_clover"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:purple_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/seven_league_boots",
+  "result": {
+    "count": 1,
+    "id": "spectrum:seven_league_boots"
+  },
+  "time": 600
+}

@@ -1,0 +1,69 @@
+{
+  "criteria": {
+    "has_hidden_collect_incandescent_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pigment_magenta": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pigment/magenta"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pyrite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pyrite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_bismuth": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_liquid_crystal": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/liquid_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_unlocks_blocks_liquid_crystal"
+    ],
+    [
+      "has_hidden_collect_pigment_magenta"
+    ],
+    [
+      "has_lategame_collect_bismuth"
+    ],
+    [
+      "has_hidden_collect_pyrite"
+    ],
+    [
+      "has_hidden_collect_incandescent_resource"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

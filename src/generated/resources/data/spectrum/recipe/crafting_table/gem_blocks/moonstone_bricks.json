@@ -1,0 +1,18 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "gemstone_bricks",
+  "key": {
+    "X": {
+      "item": "spectrum:moonstone_block"
+    }
+  },
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 4,
+    "id": "spectrum:moonstone_bricks"
+  }
+}

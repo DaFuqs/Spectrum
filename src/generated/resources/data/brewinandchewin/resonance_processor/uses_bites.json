@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "brewinandchewin"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": "brewinandchewin:quiche"
+  },
+  "state_properties_to_copy": [
+    "bites"
+  ]
+}

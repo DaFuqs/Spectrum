@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_lategame_collect_downstone_fragments": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_downstone_fragments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_spawner_manipulation": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_spawner_manipulation"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_milestones_unlock_spawner_manipulation"
+    ],
+    [
+      "has_lategame_collect_downstone_fragments"
+    ]
+  ]
+}

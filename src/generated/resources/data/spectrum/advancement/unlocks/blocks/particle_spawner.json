@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_collect_all_basic_pigments": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_all_basic_pigments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collect_pigment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_pigment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collect_star_fragment": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_star_fragment"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_pigment"
+    ],
+    [
+      "has_collect_star_fragment"
+    ],
+    [
+      "has_collect_all_basic_pigments"
+    ]
+  ]
+}

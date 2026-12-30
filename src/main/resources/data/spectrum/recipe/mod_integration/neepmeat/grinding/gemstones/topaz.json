@@ -1,7 +1,7 @@
 {
   "type": "neepmeat:grinding",
   "input": {
-    "resource": "spectrum:topaz_shard",
+    "tag": "c:gems/topaz",
     "amount": 1
   },
   "output": {

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_lategame_collect_downstone_fragments": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_downstone_fragments"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midgame_build_enchanting_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_midgame_build_enchanting_structure"
+    ],
+    [
+      "has_lategame_collect_pure_resource"
+    ],
+    [
+      "has_lategame_collect_downstone_fragments"
+    ]
+  ]
+}

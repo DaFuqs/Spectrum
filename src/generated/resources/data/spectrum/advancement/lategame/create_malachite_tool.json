@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:lategame/grow_malachite_in_crystallarieum",
+  "criteria": {
+    "created_malachite_tool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#spectrum:malachite_equipment"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_fusion_shrine"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/grow_malachite_in_crystallarieum"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.create_malachite_tool.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:enchantments": {
+          "levels": {
+            "minecraft:sweeping_edge": 4
+          }
+        }
+      },
+      "count": 1,
+      "id": "spectrum:malachite_ultra_greatsword"
+    },
+    "title": {
+      "translate": "advancements.spectrum.create_malachite_tool.title"
+    }
+  },
+  "requirements": [
+    [
+      "created_malachite_tool"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "O": {
+      "item": "spectrum:bloodboil_syrup"
+    }
+  },
+  "pattern": [
+    "JOJ",
+    "BEB",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/demon_trifle",
+  "result": {
+    "count": 1,
+    "id": "spectrum:demon_trifle"
+  },
+  "time": 160
+}

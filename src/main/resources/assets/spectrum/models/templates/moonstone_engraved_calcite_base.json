@@ -1,4 +1,5 @@
 {
+	"render_type": "minecraft:cutout_mipped",
 	"parent": "spectrum:templates/moonstone_engraved_basalt_base",
 	"textures": {
 		"base": "spectrum:block/polished_calcite",

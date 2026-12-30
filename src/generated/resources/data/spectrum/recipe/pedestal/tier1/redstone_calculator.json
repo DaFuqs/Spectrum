@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 4
+  },
+  "experience": 1.0,
+  "key": {
+    "C": {
+      "tag": "c:gems/citrine"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "pattern": [
+    "TCR",
+    "SSS"
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/redstone_calculator",
+  "result": {
+    "count": 1,
+    "id": "spectrum:redstone_calculator"
+  }
+}

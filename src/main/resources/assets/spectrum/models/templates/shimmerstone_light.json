@@ -1,6 +1,5 @@
 {
-  "credit": "~ XOXO Azzyypaaras ~",
-  "textures": {
+    "textures": {
     "0": "#inner",
     "1": "#outer",
     "particle": "#outer"

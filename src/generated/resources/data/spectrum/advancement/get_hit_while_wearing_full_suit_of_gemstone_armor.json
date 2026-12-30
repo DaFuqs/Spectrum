@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:build_basic_pedestal_structure",
+  "criteria": {
+    "got_hit_while_wearing_full_suit_of_gemstone_armor": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "chest": {
+                  "items": "spectrum:ferocious_chestplate"
+                },
+                "feet": {
+                  "items": "spectrum:oread_boots"
+                },
+                "head": {
+                  "items": "spectrum:fetchling_helmet"
+                },
+                "legs": {
+                  "items": "spectrum:sylph_leggings"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_basic_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_hit_while_wearing_full_suit_of_gemstone_armor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:ferocious_chestplate"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_hit_while_wearing_full_suit_of_gemstone_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_hit_while_wearing_full_suit_of_gemstone_armor"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

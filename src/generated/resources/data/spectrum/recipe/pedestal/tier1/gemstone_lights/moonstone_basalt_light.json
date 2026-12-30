@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 4
+  },
+  "experience": 0.3,
+  "group": "moonstone_lights",
+  "key": {
+    "B": {
+      "item": "spectrum:moonstone_block"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "T": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BSB",
+    "TTT"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_lights/moonstone",
+  "result": {
+    "count": 4,
+    "id": "spectrum:moonstone_basalt_light"
+  },
+  "tier": "complex",
+  "time": 40
+}

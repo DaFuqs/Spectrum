@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 8
+  },
+  "experience": 1.0,
+  "group": "semi_permeable_glass",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    },
+    "S": {
+      "item": "spectrum:moonstone_shard"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PSP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/moonstone_semi_permeable_glass",
+  "result": {
+    "count": 6,
+    "id": "spectrum:moonstone_semi_permeable_glass"
+  },
+  "tier": "complex",
+  "time": 80
+}

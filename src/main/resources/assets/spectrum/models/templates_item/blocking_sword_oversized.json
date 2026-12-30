@@ -1,6 +1,6 @@
 {
 	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
+
 	"parent": "spectrum:templates_item/handheld_oversized",
 	"display": {
 		"thirdperson_righthand": {

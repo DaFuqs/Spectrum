@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "has_collect_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_frostbite_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_pyrite": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_pyrite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_pure_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_pure_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_milestones_unlock_ink_use": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_ink_use"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_hidden_collect_pyrite"
+    ],
+    [
+      "has_collect_quitoxic_reeds"
+    ],
+    [
+      "has_hidden_collect_frostbite_resource"
+    ],
+    [
+      "has_lategame_collect_pure_resource"
+    ],
+    [
+      "has_milestones_unlock_ink_use"
+    ]
+  ]
+}

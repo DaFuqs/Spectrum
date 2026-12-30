@@ -1,6 +1,6 @@
 {
-	"credit": "~ XOXO Azzyypaaras ~",
-	"textures": {
+	"render_type": "minecraft:cutout",
+		"textures": {
 		"0": "spectrum:block/preservation_controller_frame",
 		"1": "spectrum:block/preservation_controller_inner",
 		"3": "spectrum:block/preservation_controller_glow",

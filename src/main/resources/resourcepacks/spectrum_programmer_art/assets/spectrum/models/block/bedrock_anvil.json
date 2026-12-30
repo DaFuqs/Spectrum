@@ -1,6 +1,6 @@
 {
   "parent": "block/block",
-  "credit": "Made with Blockbench",
+
   "textures": {
     "particle": "spectrum:block/bedrock_anvil",
     "body": "spectrum:block/bedrock_anvil",

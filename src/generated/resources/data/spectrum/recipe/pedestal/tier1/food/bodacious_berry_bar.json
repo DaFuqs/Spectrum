@@ -1,0 +1,44 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "minecraft:sweet_berries"
+    },
+    "C": {
+      "item": "spectrum:fresh_chocolate"
+    },
+    "H": {
+      "tag": "c:drinks/honey"
+    },
+    "L": {
+      "item": "spectrum:infused_beverage",
+      "predicates": {
+        "spectrum:infused_beverage": {
+          "variant": "berry_liquor"
+        }
+      },
+      "preview_components": {
+        "spectrum:infused_beverage": {
+          "color": 16729462,
+          "variant": "berry_liquor"
+        }
+      }
+    },
+    "M": {
+      "item": "spectrum:clotted_cream"
+    }
+  },
+  "pattern": [
+    "CHC",
+    "BLB",
+    "CMC"
+  ],
+  "required_advancement": "spectrum:unlocks/food/bodacious_berry_bar",
+  "result": {
+    "count": 4,
+    "id": "spectrum:bodacious_berry_bar"
+  },
+  "time": 300
+}

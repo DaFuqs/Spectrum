@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2
+  },
+  "experience": 1.0,
+  "group": "pylons",
+  "key": {
+    "S": {
+      "item": "spectrum:onyx_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SSS",
+    "XYX"
+  ],
+  "required_advancement": "spectrum:unlocks/pylons/onyx_pylon",
+  "result": {
+    "count": 1,
+    "id": "spectrum:onyx_pylon"
+  },
+  "tier": "advanced",
+  "time": 40
+}

@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:midgame/break_decayed_bedrock",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "wears_complete_set_of_bedrock_armor": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "chest": {
+                  "items": "spectrum:bedrock_chestplate"
+                },
+                "feet": {
+                  "items": "spectrum:bedrock_boots"
+                },
+                "head": {
+                  "items": "spectrum:bedrock_helmet"
+                },
+                "legs": {
+                  "items": "spectrum:bedrock_leggings"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.wear_complete_set_of_bedrock_armor.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bedrock_chestplate"
+    },
+    "title": {
+      "translate": "advancements.spectrum.wear_complete_set_of_bedrock_armor.title"
+    }
+  },
+  "requirements": [
+    [
+      "wears_complete_set_of_bedrock_armor"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

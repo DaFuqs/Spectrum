@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spectrum:integration_pack_active",
+      "integration_pack": "aeronautics"
+    }
+  ],
+  "type": "spectrum:drop_self",
+  "block": {
+    "blocks": "aeronautics:levitite"
+  }
+}

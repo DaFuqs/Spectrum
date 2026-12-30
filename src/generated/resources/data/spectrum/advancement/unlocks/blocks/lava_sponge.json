@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "collected_blaze_rod": {
+      "conditions": {
+        "advancement_identifier": "minecraft:nether/obtain_blaze_rod"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_citrine_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/citrine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_topaz_shard": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_shards/topaz"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "collected_topaz_shard"
+    ],
+    [
+      "collected_citrine_shard"
+    ],
+    [
+      "collected_blaze_rod"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "spectrum:midnight_solution"
+  },
+  "ingredients": [
+    {
+      "count": 8,
+      "tag": "c:foods/raw_fish"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:prickly_bayleaf"
+    },
+    {
+      "item": "spectrum:midnight_chip"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "required_advancement": "spectrum:hidden/collect_cookbooks/melochites_cookbook_vol_1",
+  "result": {
+    "count": 4,
+    "id": "spectrum:surstromming"
+  }
+}

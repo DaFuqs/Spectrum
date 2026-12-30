@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "spectrum:block/white_chiseled_preservation_stone",
+      "y": -90
+    },
+    "facing=north": {
+      "model": "spectrum:block/white_chiseled_preservation_stone",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "spectrum:block/white_chiseled_preservation_stone"
+    },
+    "facing=west": {
+      "model": "spectrum:block/white_chiseled_preservation_stone",
+      "y": 90
+    }
+  }
+}

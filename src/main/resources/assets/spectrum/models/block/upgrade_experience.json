@@ -1,6 +1,5 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "block/block",
+    "parent": "block/block",
   "textures": {
     "inner": "spectrum:block/upgrade_experience_inner",
     "outer": "spectrum:block/upgrade_speed_outer",

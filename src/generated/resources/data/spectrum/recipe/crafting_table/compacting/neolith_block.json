@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "A": {
+      "item": "spectrum:neolith"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:midgame/collect_neolith",
+  "result": {
+    "count": 1,
+    "id": "spectrum:neolith_block"
+  }
+}

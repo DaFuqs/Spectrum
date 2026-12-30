@@ -1,0 +1,8 @@
+{
+  "parent": "spectrum:templates/moonstone_engraved_item",
+  "textures": {
+    "base": "spectrum:block/polished_calcite",
+    "overlay": "spectrum:block/moonstone_engraved_overlay",
+    "side": "spectrum:block/calcite_cap"
+  }
+}

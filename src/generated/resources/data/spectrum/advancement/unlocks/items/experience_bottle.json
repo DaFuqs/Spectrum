@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_unlocks_items_knowledge_gem": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/items/knowledge_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_items_knowledge_gem"
+    ]
+  ]
+}

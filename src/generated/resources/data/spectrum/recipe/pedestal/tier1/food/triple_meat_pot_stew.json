@@ -1,0 +1,39 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "experience": 4.0,
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "C": {
+      "item": "spectrum:clotted_cream"
+    },
+    "F": {
+      "tag": "spectrum:water_meats"
+    },
+    "L": {
+      "tag": "spectrum:lean_meats"
+    },
+    "M": {
+      "tag": "spectrum:common_meats"
+    },
+    "P": {
+      "item": "spectrum:prickly_bayleaf"
+    },
+    "W": {
+      "tag": "spectrum:drinkable_spirits"
+    }
+  },
+  "pattern": [
+    "PWP",
+    "MFL",
+    "CBC"
+  ],
+  "required_advancement": "spectrum:unlocks/food/triple_meat_pot_stew",
+  "result": {
+    "count": 1,
+    "id": "spectrum:triple_meat_pot_stew"
+  },
+  "time": 120
+}

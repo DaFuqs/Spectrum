@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 9128969,
+  "ingredient1": {
+    "tag": "c:drinks/milk"
+  },
+  "ingredient2": {
+    "item": "spectrum:fresh_chocolate"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:hot_chocolate"
+  }
+}

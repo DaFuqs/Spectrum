@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 2
+  },
+  "experience": 1.0,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "D": {
+      "item": "minecraft:dragon_breath"
+    },
+    "E": {
+      "tag": "c:eggs"
+    },
+    "J": {
+      "item": "spectrum:jaramel"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    }
+  },
+  "pattern": [
+    "JDJ",
+    "EME",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/tarts",
+  "result": {
+    "count": 1,
+    "id": "spectrum:puff_tart"
+  },
+  "time": 160
+}

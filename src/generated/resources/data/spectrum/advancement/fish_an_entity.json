@@ -1,0 +1,44 @@
+{
+  "parent": "spectrum:collect_mermaids_gem",
+  "criteria": {
+    "fished_an_entity": {
+      "conditions": {
+        "fished_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {}
+          }
+        ]
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_mermaids_gem"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fish_an_entity.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:lagoon_rod"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fish_an_entity.title"
+    }
+  },
+  "requirements": [
+    [
+      "fished_an_entity"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

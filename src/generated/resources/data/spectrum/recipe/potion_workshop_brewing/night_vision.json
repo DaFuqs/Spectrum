@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 3600,
+  "effect": "minecraft:night_vision",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:golden_carrot"
+  },
+  "ink_color": "spectrum:yellow",
+  "ink_cost": 4,
+  "potency_modifier": 0.0
+}

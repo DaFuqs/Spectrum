@@ -1,0 +1,6 @@
+{
+  "gui_texture": "spectrum:generic_rune_0",
+  "particle_type": "spectrum:runes",
+  "supports_coloring": true,
+  "unlock_identifier": "spectrum:midgame/get_azure_dike_charge"
+}

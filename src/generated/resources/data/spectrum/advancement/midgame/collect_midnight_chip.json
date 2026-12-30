@@ -1,0 +1,41 @@
+{
+  "parent": "spectrum:midgame/create_midnight_aberration",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/create_midnight_aberration"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_midnight_chip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:midnight_chip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_midnight_chip.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:midnight_chip"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_midnight_chip.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_midnight_chip"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

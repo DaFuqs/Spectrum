@@ -44,7 +44,7 @@ public class TrophyHunterLootModifier extends LootModifier {
 	
 	protected List<TrophyHunterLootModifier.Entry> entries;
 	
-	protected TrophyHunterLootModifier(LootItemCondition[] conditionsIn, List<TrophyHunterLootModifier.Entry> entries) {
+	public TrophyHunterLootModifier(LootItemCondition[] conditionsIn, List<TrophyHunterLootModifier.Entry> entries) {
 		super(conditionsIn);
 		this.entries = entries;
 	}

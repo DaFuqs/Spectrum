@@ -1,0 +1,46 @@
+{
+  "parent": "spectrum:midgame/build_advanced_pedestal_structure",
+  "criteria": {
+    "collected_stratine": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spectrum:stratine_ore",
+              "spectrum:stratine_fragments",
+              "spectrum:stratine_gem",
+              "spectrum:blackslag_malachite_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_advanced_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_stratine.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:stratine_fragments"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_stratine.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_stratine"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

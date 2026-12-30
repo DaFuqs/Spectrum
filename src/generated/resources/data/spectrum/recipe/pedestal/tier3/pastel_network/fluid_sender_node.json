@@ -1,0 +1,37 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "group": "pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "S": {
+      "tag": "c:gems/citrine"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " M ",
+    "ASA",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/fluid",
+  "result": {
+    "count": 1,
+    "id": "spectrum:fluid_sender_node"
+  },
+  "tier": "advanced",
+  "time": 80
+}

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "colorfulazaleas"
+    }
+  ],
+  "type": "spectrum:ink_converting",
+  "amount": 25,
+  "group": "colorful_azaleas_ink",
+  "ingredient": {
+    "item": "colorfulazaleas:yellow_blooming_azalea_leaves"
+  },
+  "ink_color": "spectrum:yellow",
+  "required_advancement": "spectrum:midgame/spectrum_midgame"
+}

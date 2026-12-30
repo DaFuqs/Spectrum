@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "group": "resplendent_decorations",
+  "key": {
+    "B": {
+      "item": "spectrum:resplendent_block"
+    }
+  },
+  "pattern": [
+    "BB"
+  ],
+  "required_advancement": "spectrum:pluck_resplendent_feather",
+  "result": {
+    "count": 4,
+    "id": "spectrum:resplendent_carpet"
+  },
+  "time": 40
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.6,
+  "ingredient": {
+    "item": "minecraft:clay_ball"
+  },
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:brick"
+    }
+  ],
+  "time": 100
+}

@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.6,
+  "experience": 0.4,
+  "group": "gemstone_crushing",
+  "ingredient": {
+    "item": "spectrum:medium_moonstone_bud"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:lategame/collect_moonstone",
+  "result": {
+    "count": 6,
+    "id": "spectrum:moonstone_powder"
+  },
+  "soundEventIdentifier": "spectrum:block.medium_moonstone_bud.break"
+}

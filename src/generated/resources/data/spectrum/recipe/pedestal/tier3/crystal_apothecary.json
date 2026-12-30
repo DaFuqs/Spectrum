@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 8
+  },
+  "experience": 4.0,
+  "key": {
+    "B": {
+      "item": "spectrum:polished_basalt"
+    },
+    "C": {
+      "item": "spectrum:polished_calcite"
+    },
+    "L": {
+      "item": "spectrum:storm_stone"
+    }
+  },
+  "pattern": [
+    " L ",
+    "LBL",
+    "BCB"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/crystal_apothecary",
+  "result": {
+    "count": 1,
+    "id": "spectrum:crystal_apothecary"
+  },
+  "tier": "advanced",
+  "time": 800
+}

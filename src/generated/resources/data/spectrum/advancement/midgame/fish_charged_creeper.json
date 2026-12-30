@@ -1,0 +1,47 @@
+{
+  "parent": "spectrum:midgame/fish_in_many_liquids",
+  "criteria": {
+    "fished_charged_creeper": {
+      "conditions": {
+        "fished_entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:creeper",
+              "nbt": "{powered:1b}"
+            }
+          }
+        ]
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fish_charged_creeper.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bedrock_fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fish_charged_creeper.title"
+    }
+  },
+  "requirements": [
+    [
+      "fished_charged_creeper"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

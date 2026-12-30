@@ -1,0 +1,21 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "spectrum:big_catch",
+  "levels": [
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 2
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:light_blue_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/big_catch"
+}

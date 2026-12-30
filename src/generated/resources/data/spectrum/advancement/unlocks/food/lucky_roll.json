@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "has_collect_amaranth_bushel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_amaranth_bushel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_collect_four_leaf_clover": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_four_leaf_clover"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_collect_amaranth_bushel"
+    ],
+    [
+      "has_collect_four_leaf_clover"
+    ]
+  ]
+}

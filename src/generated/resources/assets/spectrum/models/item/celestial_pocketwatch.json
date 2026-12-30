@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "spectrum:item/celestial_pocketwatch_active",
+      "predicate": {
+        "minecraft:active": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "spectrum:item/celestial_pocketwatch"
+  }
+}

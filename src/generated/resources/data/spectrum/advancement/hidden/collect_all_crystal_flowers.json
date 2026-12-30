@@ -1,0 +1,54 @@
+{
+  "criteria": {
+    "found_crystal_gardens": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/visit_dd_biomes/crystal_gardens"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_apricotti": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:apricotti"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_humming_bell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:humming_bell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sweet_pea": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:sweet_pea"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "found_crystal_gardens"
+    ],
+    [
+      "has_apricotti"
+    ],
+    [
+      "has_sweet_pea"
+    ],
+    [
+      "has_humming_bell"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "collected_ash_flakes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:ash_flakes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "collected_ash_flakes"
+    ]
+  ]
+}

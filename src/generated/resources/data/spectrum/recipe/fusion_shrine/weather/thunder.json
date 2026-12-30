@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "description": {
+    "translate": "spectrum.recipe.fusion_shrine.explanation.weather_thunder"
+  },
+  "effects": {
+    "during": [
+      "spectrum:lightning_on_shrine",
+      "spectrum:lightning_around_shrine"
+    ],
+    "finish": "spectrum:weather_thunder",
+    "start": "spectrum:single_visual_explosion_on_shrine"
+  },
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:storm_stone"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/weather/thunder",
+  "time": 160,
+  "world_conditions": [
+    {
+      "weather": "not_thunder"
+    }
+  ]
+}

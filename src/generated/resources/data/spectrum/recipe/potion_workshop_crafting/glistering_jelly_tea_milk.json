@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:potion_workshop_crafting",
+  "base_ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "color": 13803816,
+  "group": "glistering_jelly_tea",
+  "ingredient1": {
+    "item": "spectrum:jade_jelly"
+  },
+  "ingredient2": {
+    "item": "minecraft:glistering_melon_slice"
+  },
+  "ingredient3": {
+    "tag": "c:drinks/milk"
+  },
+  "required_advancement": "spectrum:unlocks/food/glistering_jelly_tea",
+  "result": {
+    "components": {
+      "spectrum:with_milk": {}
+    },
+    "count": 1,
+    "id": "spectrum:glistering_jelly_tea"
+  },
+  "reveal_secret_advancement": "spectrum:midgame/drink_tea_with_milk"
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "spectrum:lategame/collect_noxwood",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_myceylon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:myceylon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_myceylon.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:myceylon"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_myceylon.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_myceylon"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

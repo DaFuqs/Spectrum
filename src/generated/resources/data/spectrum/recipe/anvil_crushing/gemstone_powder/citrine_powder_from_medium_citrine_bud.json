@@ -1,0 +1,16 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 0.6,
+  "experience": 0.4,
+  "group": "gemstone_crushing",
+  "ingredient": {
+    "item": "spectrum:medium_citrine_bud"
+  },
+  "particleEffectIdentifier": "minecraft:explosion",
+  "required_advancement": "spectrum:hidden/collect_shards/citrine",
+  "result": {
+    "count": 6,
+    "id": "spectrum:citrine_powder"
+  },
+  "soundEventIdentifier": "spectrum:block.medium_citrine_bud.break"
+}

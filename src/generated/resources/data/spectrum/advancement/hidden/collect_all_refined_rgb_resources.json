@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "has_pure_azurite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pure_azurite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pure_bloodstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pure_bloodstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pure_malachite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:pure_malachite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_pure_malachite"
+    ],
+    [
+      "has_pure_azurite"
+    ],
+    [
+      "has_pure_bloodstone"
+    ]
+  ]
+}

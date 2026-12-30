@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 4.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_bismuth_ring"
+    },
+    {
+      "count": 8,
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    {
+      "count": 8,
+      "item": "spectrum:paltaeria_fragments"
+    },
+    {
+      "item": "spectrum:paltaeria_gem"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/ring_of_aerial_grace",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ring_of_aerial_grace"
+  },
+  "time": 1200
+}

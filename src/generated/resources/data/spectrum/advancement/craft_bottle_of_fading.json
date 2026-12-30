@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:collect_shimmerstone",
+  "criteria": {
+    "craft": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:bottle_of_fading"
+        }
+      },
+      "trigger": "spectrum:crafted_with_pedestal"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_shimmerstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.craft_bottle_of_fading.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bottle_of_fading"
+    },
+    "title": {
+      "translate": "advancements.spectrum.craft_bottle_of_fading.title"
+    }
+  },
+  "requirements": [
+    [
+      "craft"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

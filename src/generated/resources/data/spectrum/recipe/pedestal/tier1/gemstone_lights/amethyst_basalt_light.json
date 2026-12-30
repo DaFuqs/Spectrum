@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 4
+  },
+  "experience": 0.3,
+  "group": "amethyst_lights",
+  "key": {
+    "B": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_block"
+    },
+    "T": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BSB",
+    "TTT"
+  ],
+  "required_advancement": "spectrum:unlocks/gemstone_lights/amethyst",
+  "result": {
+    "count": 4,
+    "id": "spectrum:amethyst_basalt_light"
+  },
+  "time": 40
+}

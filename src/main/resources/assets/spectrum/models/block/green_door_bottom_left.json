@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/door_bottom_left",
-  "textures": {
-    "bottom": "spectrum:block/green_door_bottom",
-    "top": "spectrum:block/green_door_top"
-  }
-}

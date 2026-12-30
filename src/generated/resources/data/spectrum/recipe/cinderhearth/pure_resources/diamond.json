@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.5,
+  "ingredient": {
+    "item": "spectrum:pure_diamond"
+  },
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:diamond"
+    }
+  ],
+  "time": 200
+}

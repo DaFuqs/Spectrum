@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "build_spectrum_complex": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_basal_marble": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_basal_marble"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "collected_beezmuths": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_bismuth_crystal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "entered_trial_chamber": {
+      "conditions": {
+        "advancement_identifier": "minecraft:adventure/minecraft_trials_edition"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "build_spectrum_complex"
+    ],
+    [
+      "entered_trial_chamber"
+    ],
+    [
+      "collected_beezmuths"
+    ],
+    [
+      "collected_basal_marble"
+    ]
+  ]
+}

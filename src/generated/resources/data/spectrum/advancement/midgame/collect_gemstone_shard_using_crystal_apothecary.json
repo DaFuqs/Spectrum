@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/collect_storm_stone",
+  "criteria": {
+    "collected_using_crystal_apothecary": {
+      "conditions": {
+        "item": {
+          "items": "#spectrum:gemstone_shards"
+        }
+      },
+      "trigger": "spectrum:collect_using_crystal_apothecary"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_storm_stone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_gemstone_shard_using_crystal_apothecary.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:crystal_apothecary"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_gemstone_shard_using_crystal_apothecary.title"
+    }
+  },
+  "requirements": [
+    [
+      "collected_using_crystal_apothecary"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

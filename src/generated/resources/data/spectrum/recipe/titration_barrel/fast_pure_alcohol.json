@@ -1,0 +1,25 @@
+{
+  "type": "spectrum:titration_barrel",
+  "fluid": {
+    "fluid": "minecraft:water"
+  },
+  "group": "infused_beverages",
+  "ingredients": [
+    {
+      "tag": "spectrum:drinkable_spirits"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "spectrum:incandescent_amalgam"
+    }
+  ],
+  "min_fermentation_time_hours": 48,
+  "required_advancement": "spectrum:unlocks/items/incandescent_amalgam",
+  "result": {
+    "count": 1,
+    "id": "spectrum:pure_alcohol"
+  }
+}

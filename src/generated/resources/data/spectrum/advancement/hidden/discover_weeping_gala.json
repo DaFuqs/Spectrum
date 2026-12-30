@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "found_howling_spires": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/visit_dd_biomes/howling_spires"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "found_weeping_gala": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_weeping_gala"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "found_weeping_gala"
+    ],
+    [
+      "found_howling_spires"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

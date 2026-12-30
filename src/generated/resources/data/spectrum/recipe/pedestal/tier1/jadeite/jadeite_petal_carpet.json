@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {},
+  "group": "jadeite_decorations",
+  "key": {
+    "X": {
+      "item": "spectrum:jadeite_petal_block"
+    }
+  },
+  "pattern": [
+    "XX"
+  ],
+  "required_advancement": "spectrum:hidden/collect_jadeite",
+  "result": {
+    "count": 3,
+    "id": "spectrum:jadeite_petal_carpet"
+  },
+  "time": 40
+}

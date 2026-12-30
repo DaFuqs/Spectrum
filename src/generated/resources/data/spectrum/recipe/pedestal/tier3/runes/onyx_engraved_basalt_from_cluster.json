@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 4
+  },
+  "experience": 1.0,
+  "group": "onyx_engraved_blocks",
+  "key": {
+    "C": {
+      "item": "spectrum:onyx_cluster"
+    },
+    "W": {
+      "item": "spectrum:polished_basalt"
+    },
+    "X": {
+      "item": "spectrum:onyx_block"
+    }
+  },
+  "pattern": [
+    "WXW",
+    "XCX",
+    "WXW"
+  ],
+  "required_advancement": "spectrum:midgame/build_advanced_pedestal_structure",
+  "result": {
+    "count": 8,
+    "id": "spectrum:onyx_engraved_basalt"
+  },
+  "tier": "advanced",
+  "time": 160
+}

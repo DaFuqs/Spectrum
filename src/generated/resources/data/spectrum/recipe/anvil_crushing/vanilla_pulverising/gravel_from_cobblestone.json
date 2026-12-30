@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:anvil_crushing",
+  "crushedItemsPerPointOfDamage": 2.0,
+  "experience": 0.05,
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "particleEffectIdentifier": "minecraft:cloud",
+  "result": {
+    "count": 1,
+    "id": "minecraft:gravel"
+  },
+  "soundEventIdentifier": "minecraft:block.stone.break"
+}

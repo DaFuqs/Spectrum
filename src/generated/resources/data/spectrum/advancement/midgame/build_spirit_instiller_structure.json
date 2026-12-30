@@ -1,0 +1,40 @@
+{
+  "parent": "spectrum:midgame/collect_azurite",
+  "criteria": {
+    "built_structure": {
+      "conditions": {
+        "multiblock_identifier": "spectrum:spirit_instiller"
+      },
+      "trigger": "spectrum:completed_multiblock"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_azurite"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.build_spirit_instiller_structure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:spirit_instiller"
+    },
+    "title": {
+      "translate": "advancements.spectrum.build_spirit_instiller_structure.title"
+    }
+  },
+  "requirements": [
+    [
+      "built_structure"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

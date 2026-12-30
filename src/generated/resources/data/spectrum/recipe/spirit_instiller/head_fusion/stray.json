@@ -1,0 +1,22 @@
+{
+  "type": "spectrum:spirit_instiller",
+  "center_ingredient": {
+    "count": 4,
+    "item": "spectrum:vegetal"
+  },
+  "experience": 4.0,
+  "group": "head_fusion",
+  "ingredient1": {
+    "item": "minecraft:skeleton_skull"
+  },
+  "ingredient2": {
+    "count": 4,
+    "item": "spectrum:frostbite_essence"
+  },
+  "required_advancement": "spectrum:unlocks/head_fusion/frostbite_recipes",
+  "result": {
+    "count": 1,
+    "id": "spectrum:stray_head"
+  },
+  "time": 800
+}

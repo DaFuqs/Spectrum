@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_minecraft_chain": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chain"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spectrum_stripped_chestnut_noxcap_stem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:stripped_chestnut_noxcap_stem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spectrum:crafting_table/noxwood/chestnut_hanging_sign"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spectrum_stripped_chestnut_noxcap_stem",
+      "has_minecraft_chain"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spectrum:crafting_table/noxwood/chestnut_hanging_sign"
+    ]
+  }
+}

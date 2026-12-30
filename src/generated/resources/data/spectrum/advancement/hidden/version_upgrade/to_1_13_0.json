@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "updated_from_unknown_to_1_13_0": {
+      "conditions": {
+        "current_version": 2,
+        "previous_version": 1
+      },
+      "trigger": "spectrum:mod_updated"
+    }
+  },
+  "requirements": [
+    [
+      "updated_from_unknown_to_1_13_0"
+    ]
+  ]
+}

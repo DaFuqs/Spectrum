@@ -1,0 +1,34 @@
+{
+  "parent": "spectrum:midgame/collect_blood_orchid_petal",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_blood_orchid_petal"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "plucked_blood_orchid": {
+      "trigger": "spectrum:blood_orchid_plucking"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.pluck_blood_orchid_petal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:blood_orchid"
+    },
+    "title": {
+      "translate": "advancements.spectrum.pluck_blood_orchid_petal.title"
+    }
+  },
+  "requirements": [
+    [
+      "plucked_blood_orchid"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 200,
+  "effect": "minecraft:levitation",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:paltaeria_fragments"
+  },
+  "ink_color": "spectrum:brown",
+  "ink_cost": 8,
+  "required_advancement": "spectrum:lategame/collect_paltaeria"
+}

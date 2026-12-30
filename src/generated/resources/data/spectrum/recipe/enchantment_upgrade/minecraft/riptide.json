@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:enchantment_upgrade",
+  "enchantment": "minecraft:riptide",
+  "group": "vanilla_enchantment_upgrades",
+  "levels": [
+    {
+      "experience": 400,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 4
+    },
+    {
+      "experience": 800,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 8
+    },
+    {
+      "experience": 1600,
+      "ingredient": {
+        "item": "spectrum:brown_pigment"
+      },
+      "ingredient_count_per_bowl": 16
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/enchantments/vanilla_trident"
+}

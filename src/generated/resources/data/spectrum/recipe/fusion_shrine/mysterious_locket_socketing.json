@@ -1,0 +1,28 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 16.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:mysterious_locket"
+    },
+    {
+      "item": "spectrum:moonstone_core"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:white_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/mysterious_locket_socketing",
+  "result": {
+    "components": {
+      "spectrum:socketed": {}
+    },
+    "count": 1,
+    "id": "spectrum:mysterious_locket"
+  },
+  "time": 1200
+}

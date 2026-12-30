@@ -1,0 +1,39 @@
+{
+  "type": "spectrum:enchanter",
+  "ingredients": [
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "spectrum:shimmerstone_block"
+    },
+    {
+      "item": "spectrum:shimmerstone_block"
+    },
+    {
+      "item": "spectrum:pure_gold_block"
+    },
+    {
+      "item": "spectrum:pure_gold_block"
+    },
+    {
+      "item": "spectrum:shimmerstone_block"
+    },
+    {
+      "item": "spectrum:shimmerstone_block"
+    },
+    {
+      "item": "spectrum:pure_gold_block"
+    },
+    {
+      "item": "spectrum:pure_gold_block"
+    }
+  ],
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "required_experience": 100,
+  "result": {
+    "count": 1,
+    "id": "minecraft:enchanted_golden_apple"
+  },
+  "time": 600
+}

@@ -1,0 +1,39 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "M": {
+      "item": "spectrum:mermaids_gem"
+    },
+    "P": {
+      "item": "spectrum:pink_pigment"
+    },
+    "S": {
+      "item": "spectrum:shimmerstone_gem"
+    },
+    "Y": {
+      "item": "spectrum:yellow_pigment"
+    }
+  },
+  "pattern": [
+    "PMP",
+    "SBS",
+    "YMY"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/liquid_crystal",
+  "result": {
+    "count": 1,
+    "id": "spectrum:liquid_crystal_bucket"
+  },
+  "tier": "advanced",
+  "time": 240
+}

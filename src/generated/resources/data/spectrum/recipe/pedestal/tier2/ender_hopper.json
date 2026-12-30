@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4,
+    "spectrum:magenta": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "P": {
+      "item": "spectrum:blue_pigment"
+    },
+    "S": {
+      "item": "spectrum:radiating_ender"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "BSB",
+    " B "
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/ender_blocks",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ender_hopper"
+  },
+  "tier": "simple",
+  "time": 1200
+}

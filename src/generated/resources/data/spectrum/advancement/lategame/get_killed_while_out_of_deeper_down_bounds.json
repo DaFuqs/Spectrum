@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:lategame/spectrum_lategame",
+  "criteria": {
+    "get_rekt": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/spectrum_lategame"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.get_killed_while_out_of_deeper_down_bounds.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bedrock"
+    },
+    "title": {
+      "translate": "advancements.spectrum.get_killed_while_out_of_deeper_down_bounds.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_rekt"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "gui_texture": "minecraft:spark_2",
+  "particle_type": "minecraft:firework",
+  "supports_coloring": true
+}

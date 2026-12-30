@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 4
+  },
+  "experience": 1.0,
+  "group": "gemstone_glass",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "tag": "c:gems/topaz"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PGP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:hidden/collect_shards/topaz",
+  "result": {
+    "count": 8,
+    "id": "spectrum:chiseled_topaz_glass"
+  },
+  "time": 20
+}

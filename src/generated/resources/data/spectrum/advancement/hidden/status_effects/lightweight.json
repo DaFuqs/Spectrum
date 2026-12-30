@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "lightweight": {
+      "conditions": {
+        "effects": {
+          "spectrum:lightweight": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "lightweight"
+    ]
+  ]
+}

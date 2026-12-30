@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.25,
+  "ingredient": {
+    "tag": "spectrum:amethyst_ores"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:amethyst_shard"
+  }
+}

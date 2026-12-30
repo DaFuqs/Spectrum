@@ -1,0 +1,20 @@
+{
+  "type": "spectrum:cinderhearth",
+  "experience": 0.5,
+  "ingredient": {
+    "item": "spectrum:pure_echo"
+  },
+  "required_advancement": "spectrum:lategame/collect_pure_resource",
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:echo_shard"
+    },
+    {
+      "chance": 0.25,
+      "count": 1,
+      "id": "minecraft:echo_shard"
+    }
+  ],
+  "time": 200
+}

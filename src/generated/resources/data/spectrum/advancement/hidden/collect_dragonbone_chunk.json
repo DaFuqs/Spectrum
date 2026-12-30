@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "has_dragonbone_chunk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:dragonbone_chunk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_dragonbone_chunk"
+    ]
+  ]
+}

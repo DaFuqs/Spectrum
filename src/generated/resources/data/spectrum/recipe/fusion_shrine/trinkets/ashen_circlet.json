@@ -1,0 +1,29 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_circlet"
+    },
+    {
+      "item": "spectrum:stratine_gem"
+    },
+    {
+      "count": 4,
+      "item": "spectrum:neolith"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:orange_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/ashen_circlet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:ashen_circlet"
+  },
+  "time": 600
+}

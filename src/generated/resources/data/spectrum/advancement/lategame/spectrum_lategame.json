@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "finished_midgame": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/enter_dimension"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "background": "spectrum:textures/gui/advancement_background_lategame.png",
+    "description": {
+      "translate": "advancements.spectrum.spectrum_lategame.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:pedestal_moonstone"
+    },
+    "title": {
+      "translate": "advancements.spectrum.spectrum_lategame.title"
+    }
+  },
+  "requirements": [
+    [
+      "finished_midgame"
+    ]
+  ]
+}

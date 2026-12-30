@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/spore_blossom",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "flower": "spectrum:block/lime_spore_blossom",
+    "particle": "spectrum:block/lime_spore_blossom"
+  }
+}

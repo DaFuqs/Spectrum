@@ -1,0 +1,42 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 4,
+    "spectrum:yellow": 2
+  },
+  "experience": 4.0,
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "C": {
+      "item": "spectrum:citrine_block"
+    },
+    "P": {
+      "item": "spectrum:magenta_pigment"
+    },
+    "T": {
+      "item": "spectrum:topaz_block"
+    },
+    "X": {
+      "item": "spectrum:polished_calcite"
+    },
+    "Y": {
+      "item": "spectrum:polished_basalt"
+    }
+  },
+  "pattern": [
+    "PAP",
+    "XTX",
+    "YCY"
+  ],
+  "required_advancement": "spectrum:unlocks/upgrades/upgrade_speed",
+  "result": {
+    "count": 1,
+    "id": "spectrum:upgrade_speed"
+  },
+  "tier": "advanced",
+  "time": 1200
+}

@@ -1,0 +1,36 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1,
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 2.0,
+  "key": {
+    "B": {
+      "item": "minecraft:experience_bottle"
+    },
+    "F": {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    "P": {
+      "item": "spectrum:frostbite_essence"
+    },
+    "S": {
+      "item": "spectrum:ash_flakes"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "PBP",
+    "FSF"
+  ],
+  "required_advancement": "spectrum:unlocks/items/bottle_of_failing_essence",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bottle_of_failing"
+  },
+  "tier": "advanced",
+  "time": 800
+}

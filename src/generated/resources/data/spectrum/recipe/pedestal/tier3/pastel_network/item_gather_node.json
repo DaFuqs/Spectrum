@@ -1,0 +1,34 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 1
+  },
+  "experience": 1.0,
+  "group": "pastel_network",
+  "key": {
+    "A": {
+      "item": "spectrum:raw_azurite"
+    },
+    "S": {
+      "item": "spectrum:onyx_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ASA",
+    "YXY"
+  ],
+  "required_advancement": "spectrum:unlocks/pastel_network/item",
+  "result": {
+    "count": 1,
+    "id": "spectrum:gather_node"
+  },
+  "tier": "advanced",
+  "time": 80
+}

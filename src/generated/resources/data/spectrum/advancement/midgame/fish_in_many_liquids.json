@@ -1,0 +1,73 @@
+{
+  "parent": "spectrum:midgame/break_decayed_bedrock",
+  "criteria": {
+    "fished_in_lava": {
+      "conditions": {
+        "fluid": {
+          "fluids": "#minecraft:lava"
+        }
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "fished_in_liquid_crystal": {
+      "conditions": {
+        "fluid": {
+          "fluids": "#spectrum:liquid_crystal"
+        }
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "fished_in_midnight_solution": {
+      "conditions": {
+        "fluid": {
+          "fluids": "#spectrum:midnight_solution"
+        }
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "fished_in_water": {
+      "conditions": {
+        "fluid": {
+          "fluids": "#minecraft:water"
+        }
+      },
+      "trigger": "spectrum:fishing_rod_hooked"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/break_decayed_bedrock"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.fish_in_many_liquids.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "spectrum:bedrock_fishing_rod"
+    },
+    "title": {
+      "translate": "advancements.spectrum.fish_in_many_liquids.title"
+    }
+  },
+  "requirements": [
+    [
+      "fished_in_water"
+    ],
+    [
+      "fished_in_lava"
+    ],
+    [
+      "fished_in_liquid_crystal"
+    ],
+    [
+      "fished_in_midnight_solution"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

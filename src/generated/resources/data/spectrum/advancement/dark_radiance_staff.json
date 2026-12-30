@@ -1,0 +1,60 @@
+{
+  "parent": "spectrum:build_basic_pedestal_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:build_basic_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "toggled_light": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:all_of",
+            "terms": [
+              {
+                "condition": "minecraft:location_check",
+                "predicate": {
+                  "block": {
+                    "blocks": "spectrum:persistent_light",
+                    "state": {
+                      "level": "1"
+                    }
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "spectrum:radiance_staff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:item_used_on_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.dark_radiance_staff.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "spectrum:radiance_staff"
+    },
+    "title": {
+      "translate": "advancements.spectrum.dark_radiance_staff.title"
+    }
+  },
+  "requirements": [
+    [
+      "toggled_light"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

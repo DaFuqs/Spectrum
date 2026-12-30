@@ -1,0 +1,48 @@
+{
+  "parent": "spectrum:midgame/collect_stratine",
+  "criteria": {
+    "drank_tea_with_milk": {
+      "conditions": {
+        "item": {
+          "components": {
+            "spectrum:with_milk": {}
+          },
+          "items": [
+            "spectrum:restoration_tea",
+            "spectrum:glistering_jelly_tea",
+            "spectrum:demon_tea",
+            "spectrum:golden_bristle_tea"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.drink_tea_with_milk.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:restoration_tea"
+    },
+    "title": {
+      "translate": "advancements.spectrum.drink_tea_with_milk.title"
+    }
+  },
+  "requirements": [
+    [
+      "drank_tea_with_milk"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

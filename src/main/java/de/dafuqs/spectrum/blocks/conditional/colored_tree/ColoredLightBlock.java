@@ -21,18 +21,12 @@ public class ColoredLightBlock extends RedstoneLampBlock {
 		this.color = color;
 		LIGHTS.put(color, this);
 	}
-
-//	@Override
-//	public MapCodec<? extends ColoredLightBlock> getCodec() {
-//		//TODO: Make the codec
-//		return null;
-//	}
 	
 	public InkColor getColor() {
 		return this.color;
 	}
 
-	public static @Nullable ColoredLightBlock byColor(InkColor color) {
+	public static ColoredLightBlock byColor(InkColor color) {
 		return LIGHTS.get(color);
 	}
 	

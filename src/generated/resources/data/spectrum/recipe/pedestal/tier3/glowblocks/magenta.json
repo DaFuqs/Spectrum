@@ -1,0 +1,27 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:magenta": 6
+  },
+  "experience": 1.0,
+  "group": "glowblocks",
+  "key": {
+    "P": {
+      "item": "spectrum:magenta_pigment"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    }
+  },
+  "pattern": [
+    "PQP",
+    "QPQ",
+    "PQP"
+  ],
+  "required_advancement": "spectrum:unlocks/glowblocks/magenta_glowblock",
+  "result": {
+    "count": 4,
+    "id": "spectrum:magenta_glowblock"
+  },
+  "tier": "advanced"
+}

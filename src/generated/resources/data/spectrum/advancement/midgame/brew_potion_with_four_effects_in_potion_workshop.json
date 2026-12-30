@@ -1,0 +1,58 @@
+{
+  "parent": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent",
+  "criteria": {
+    "brewed_potion_with_four_effects_in_potion_workshop": {
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        },
+        "reagent": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:splash_potion",
+            "minecraft:lingering_potion"
+          ]
+        },
+        "unique_effect_count": {
+          "min": 4
+        }
+      },
+      "trigger": "spectrum:potion_workshop_brewing"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/brew_potion_in_potion_workshop_using_complex_reagent"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.brew_potion_with_four_effects_in_potion_workshop.description"
+    },
+    "icon": {
+      "components": {
+        "minecraft:potion_contents": {
+          "custom_color": 16711935
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "translate": "advancements.spectrum.brew_potion_with_four_effects_in_potion_workshop.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_potion_with_four_effects_in_potion_workshop"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

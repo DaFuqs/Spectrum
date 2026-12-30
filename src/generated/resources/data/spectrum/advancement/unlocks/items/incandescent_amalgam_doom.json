@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "has_collect_quitoxic_reeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:collect_quitoxic_reeds"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_hidden_collect_incandescent_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_incandescent_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_doombloom_seed": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_doombloom_seed"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_midnight_solution": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/midnight_solution"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_unlocks_blocks_titration_barrel": {
+      "conditions": {
+        "advancement_identifier": "spectrum:unlocks/blocks/titration_barrel"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_unlocks_blocks_titration_barrel"
+    ],
+    [
+      "has_collect_quitoxic_reeds"
+    ],
+    [
+      "has_hidden_collect_incandescent_resource"
+    ],
+    [
+      "has_unlocks_blocks_midnight_solution"
+    ],
+    [
+      "has_lategame_collect_doombloom_seed"
+    ]
+  ]
+}

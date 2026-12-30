@@ -1,7 +1,7 @@
 {
+	"render_type": "minecraft:cutout",
 	"format_version": "26.3",
-	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/block",
+		"parent": "minecraft:block/block",
 	"textures": {
 		"0": "spectrum:block/primordial_brazier_lit",
 		"2": "spectrum:block/primordial_brazier_flame",

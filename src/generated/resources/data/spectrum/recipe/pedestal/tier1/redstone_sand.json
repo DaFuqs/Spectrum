@@ -1,0 +1,26 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 1
+  },
+  "experience": 0.05,
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    }
+  },
+  "pattern": [
+    " R ",
+    "RSR",
+    " R "
+  ],
+  "required_advancement": "spectrum:unlocks/redstone/redstone_sand",
+  "result": {
+    "count": 1,
+    "id": "spectrum:redstone_sand"
+  },
+  "time": 20
+}

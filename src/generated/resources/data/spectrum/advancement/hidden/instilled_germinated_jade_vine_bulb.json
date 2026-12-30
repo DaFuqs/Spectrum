@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "collected_seeds": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_hibernating_jade_vine_bulb"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_spirit_instiller_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "instilled_germinated_jade_vine_bulb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:germinated_jade_vine_bulb"
+          }
+        ]
+      },
+      "trigger": "spectrum:crafted_with_spirit_instiller"
+    }
+  },
+  "requirements": [
+    [
+      "instilled_germinated_jade_vine_bulb"
+    ],
+    [
+      "gotten_previous"
+    ],
+    [
+      "collected_seeds"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:yellow": 2
+  },
+  "experience": 0.5,
+  "key": {
+    "A": {
+      "item": "spectrum:amaranth_grains"
+    },
+    "C": {
+      "item": "spectrum:four_leaf_clover"
+    },
+    "M": {
+      "tag": "c:drinks/milk"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "AMA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:unlocks/food/lucky_roll",
+  "result": {
+    "count": 2,
+    "id": "spectrum:lucky_roll"
+  }
+}

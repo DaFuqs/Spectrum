@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.*;
 import de.dafuqs.spectrum.api.interaction.*;
 import de.dafuqs.spectrum.api.predicate.block.*;
 import net.minecraft.core.registries.*;
+import net.minecraft.resources.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.block.*;
@@ -17,6 +18,29 @@ import org.jspecify.annotations.*;
 import java.util.*;
 
 public class ModifyDropsResonanceProcessor extends ResonanceProcessor {
+
+	public record ResourceIdInput(ResourceLocation item) {
+		public static final Codec<ResourceIdInput> CODEC = RecordCodecBuilder.create(i -> i.group(
+				ResourceLocation.CODEC.fieldOf("item").forGetter(ResourceIdInput::item)
+		).apply(i, ResourceIdInput::new));
+	}
+
+	public record ResourceIdReplacement(ResourceIdInput input, ResourceLocation output) {
+		public static final Codec<ResourceIdReplacement> CODEC = RecordCodecBuilder.create(i -> i.group(
+				ResourceIdInput.CODEC.fieldOf("input").forGetter(ResourceIdReplacement::input),
+				ResourceLocation.CODEC.fieldOf("output").forGetter(ResourceIdReplacement::output)
+		).apply(i, ResourceIdReplacement::new));
+	}
+
+	public record ResourceIdDefinition(ResourceLocation type, BrokenBlockPredicate block, List<ResourceIdReplacement> modifyDrops) {
+		public static final Codec<ResourceIdDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
+				ResourceLocation.CODEC.fieldOf("type").forGetter(ResourceIdDefinition::type),
+				BrokenBlockPredicate.CODEC.fieldOf("block")
+						.validate(block -> block.test(Blocks.AIR.defaultBlockState()) ? DataResult.error(() -> "Registering a Resonance Drop that matches on everything!") : DataResult.success(block))
+						.forGetter(ResourceIdDefinition::block),
+				ResourceIdReplacement.CODEC.listOf().fieldOf("modify_drops").forGetter(ResourceIdDefinition::modifyDrops)
+		).apply(i, ResourceIdDefinition::new));
+	}
 	
 	public static final MapCodec<ModifyDropsResonanceProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			BrokenBlockPredicate.CODEC.fieldOf("block")

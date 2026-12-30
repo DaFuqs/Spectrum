@@ -1,0 +1,15 @@
+{
+  "remove": [
+    {
+      "id": "twilightforest:glass_sword",
+      "required": false
+    },
+    {
+      "id": "witchery:death_protection_poppet",
+      "required": false
+    }
+  ],
+  "values": [
+    "#minecraft:enchantable/durability"
+  ]
+}

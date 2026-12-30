@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "has_hidden_collect_raw_bloodstone": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_raw_bloodstone"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_build_complex_pedestal_structure": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_collect_paltaeria": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/collect_paltaeria"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_lategame_strike_up_hummingstone_hymn": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/strike_up_hummingstone_hymn"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_lategame_build_complex_pedestal_structure"
+    ],
+    [
+      "has_hidden_collect_raw_bloodstone"
+    ],
+    [
+      "has_lategame_collect_paltaeria"
+    ],
+    [
+      "has_lategame_strike_up_hummingstone_hymn"
+    ]
+  ]
+}

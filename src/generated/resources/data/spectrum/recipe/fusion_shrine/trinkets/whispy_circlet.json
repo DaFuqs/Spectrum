@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:fusion_shrine",
+  "experience": 2.0,
+  "fluid": {
+    "fluid": "spectrum:liquid_crystal"
+  },
+  "ingredients": [
+    {
+      "item": "spectrum:fanciful_circlet"
+    },
+    {
+      "count": 2,
+      "item": "spectrum:nightdew_sprout"
+    },
+    {
+      "count": 4,
+      "item": "minecraft:phantom_membrane"
+    },
+    {
+      "count": 16,
+      "item": "spectrum:brown_pigment"
+    }
+  ],
+  "required_advancement": "spectrum:unlocks/trinkets/whispy_circlet",
+  "result": {
+    "count": 1,
+    "id": "spectrum:whispy_circlet"
+  },
+  "time": 600
+}

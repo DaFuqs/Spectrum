@@ -1,0 +1,35 @@
+{
+  "parent": "spectrum:midgame/collect_stratine",
+  "criteria": {
+    "confirmed": {
+      "trigger": "minecraft:impossible"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/collect_stratine"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.become_enlightened.description"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:cat_head"
+    },
+    "title": {
+      "translate": "advancements.spectrum.become_enlightened.title"
+    }
+  },
+  "requirements": [
+    [
+      "confirmed"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

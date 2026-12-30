@@ -1,0 +1,43 @@
+{
+  "parent": "spectrum:lategame/build_complex_pedestal_structure",
+  "criteria": {
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:lategame/build_complex_pedestal_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "has_aether_vestiges": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spectrum:aether_vestiges"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.collect_aether_vestiges.description"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "spectrum:aether_vestiges"
+    },
+    "title": {
+      "translate": "advancements.spectrum.collect_aether_vestiges.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_aether_vestiges"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

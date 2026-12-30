@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "minecraft:calcite"
+  },
+  "result": {
+    "count": 1,
+    "id": "spectrum:polished_calcite"
+  }
+}

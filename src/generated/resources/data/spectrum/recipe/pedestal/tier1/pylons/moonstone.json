@@ -1,0 +1,31 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:white": 2
+  },
+  "experience": 1.0,
+  "group": "pylons",
+  "key": {
+    "S": {
+      "item": "spectrum:moonstone_shard"
+    },
+    "X": {
+      "item": "spectrum:polished_basalt"
+    },
+    "Y": {
+      "item": "spectrum:polished_calcite"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SSS",
+    "XYX"
+  ],
+  "required_advancement": "spectrum:unlocks/pylons/moonstone_pylon",
+  "result": {
+    "count": 1,
+    "id": "spectrum:moonstone_pylon"
+  },
+  "tier": "complex",
+  "time": 40
+}

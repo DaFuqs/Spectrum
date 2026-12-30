@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "has_hidden_interact_with_doombloom": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/interact_with_doombloom"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "has_hidden_interact_with_doombloom"
+    ]
+  ]
+}

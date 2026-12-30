@@ -1,0 +1,19 @@
+{
+  "type": "spectrum:gated_crafting_shaped",
+  "group": "compacting",
+  "key": {
+    "A": {
+      "item": "spectrum:raw_bloodstone"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "required_advancement": "spectrum:grow_bloodstone_in_crystallarieum",
+  "result": {
+    "count": 1,
+    "id": "spectrum:raw_bloodstone_block"
+  }
+}

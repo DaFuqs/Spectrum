@@ -1,0 +1,17 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 300,
+  "effect": "spectrum:life_drain",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "spectrum:downstone_fragments"
+  },
+  "ingredient3": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "ink_color": "spectrum:gray",
+  "ink_cost": 16,
+  "required_advancement": "spectrum:lategame/collect_downstone_fragments"
+}

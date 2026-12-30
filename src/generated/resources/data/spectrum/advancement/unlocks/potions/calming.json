@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "collected_frostbite_resource": {
+      "conditions": {
+        "advancement_identifier": "spectrum:hidden/collect_frostbite_resource"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "eat_sprout": {
+      "conditions": {
+        "item": {
+          "items": "spectrum:nightdew_sprout"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "harvested_moonstruck_nectar": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/harvest_moonstruck_nectar"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    },
+    "unlocked_complex_reagents": {
+      "conditions": {
+        "advancement_identifier": "spectrum:milestones/unlock_complex_reagents"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_complex_reagents"
+    ],
+    [
+      "harvested_moonstruck_nectar"
+    ],
+    [
+      "collected_frostbite_resource"
+    ],
+    [
+      "eat_sprout"
+    ]
+  ]
+}

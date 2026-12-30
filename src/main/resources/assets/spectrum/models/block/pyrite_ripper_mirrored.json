@@ -1,7 +1,7 @@
 {
+  "render_type": "minecraft:cutout_mipped",
   "parent": "minecraft:block/block",
-  "credit": "Made with Blockbench",
-  "texture_size": [
+    "texture_size": [
     32,
     32
   ],

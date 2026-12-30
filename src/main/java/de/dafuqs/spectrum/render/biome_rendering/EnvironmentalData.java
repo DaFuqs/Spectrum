@@ -11,7 +11,7 @@ public record EnvironmentalData(boolean ultradark, float environmentalLightingMu
 	
 	public static final Codec<EnvironmentalData> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.BOOL.fieldOf("ultradark").forGetter(EnvironmentalData::ultradark),
-			Codec.FLOAT.fieldOf("environmental_lighting_multiplier").forGetter(EnvironmentalData::environmentalLightingMultiplier),
+			Codec.FLOAT.fieldOf("environmental_lighting_multiplier").forGetter(EnvironmentalData::baseEnvironmentalLightingMultiplier),
 			ExtraCodecs.POSITIVE_FLOAT.fieldOf("fog_brightness_multiplier").forGetter(EnvironmentalData::fogBrightnessMultiplier),
 			Codec.FLOAT.fieldOf("fog_near_multiplier").forGetter(EnvironmentalData::nearFogDistanceMultiplier),
 			Codec.FLOAT.fieldOf("fog_far_multiplier").forGetter(EnvironmentalData::farFogDistanceMultiplier)
@@ -27,6 +27,10 @@ public record EnvironmentalData(boolean ultradark, float environmentalLightingMu
 	
 	public float environmentalLightingMultiplier() {
 		 return (float) Mth.lerp(SpectrumConfig.CONFIG.DimensionBrightnessMod.get(), this.environmentalLightingMultiplier, 1.0);
+	}
+
+	private float baseEnvironmentalLightingMultiplier() {
+		return this.environmentalLightingMultiplier;
 	}
 	
 }

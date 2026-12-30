@@ -1,0 +1,33 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:black": 2,
+    "spectrum:cyan": 2,
+    "spectrum:magenta": 2,
+    "spectrum:yellow": 2
+  },
+  "experience": 2.0,
+  "key": {
+    "E": {
+      "item": "spectrum:radiating_ender"
+    },
+    "M": {
+      "item": "spectrum:midnight_chip"
+    },
+    "P": {
+      "item": "spectrum:black_pigment"
+    }
+  },
+  "pattern": [
+    "PMP",
+    "MEM",
+    "PMP"
+  ],
+  "required_advancement": "spectrum:unlocks/blocks/universe_spyhole",
+  "result": {
+    "count": 4,
+    "id": "spectrum:universe_spyhole"
+  },
+  "tier": "advanced",
+  "time": 600
+}

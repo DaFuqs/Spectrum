@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 1,
+    "spectrum:magenta": 1,
+    "spectrum:yellow": 1
+  },
+  "experience": 1.0,
+  "group": "semi_permeable_glass",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "spectrum:purple_pigment"
+    }
+  },
+  "pattern": [
+    "GPG",
+    "PGP",
+    "GPG"
+  ],
+  "required_advancement": "spectrum:midgame/build_advanced_pedestal_structure",
+  "result": {
+    "count": 6,
+    "id": "spectrum:semi_permeable_glass"
+  },
+  "tier": "advanced",
+  "time": 80
+}

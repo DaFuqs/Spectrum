@@ -1,0 +1,15 @@
+{
+  "type": "spectrum:potion_workshop_brewing",
+  "base_duration_ticks": 3600,
+  "effect": "minecraft:fire_resistance",
+  "group": "vanilla_potions",
+  "ingredient1": {
+    "item": "minecraft:nether_wart"
+  },
+  "ingredient2": {
+    "item": "minecraft:magma_cream"
+  },
+  "ink_color": "spectrum:orange",
+  "ink_cost": 4,
+  "potency_modifier": 0.0
+}

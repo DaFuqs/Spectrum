@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "ascension": {
+      "conditions": {
+        "effects": {
+          "spectrum:ascension": {}
+        }
+      },
+      "trigger": "minecraft:effects_changed"
+    }
+  },
+  "requirements": [
+    [
+      "ascension"
+    ]
+  ]
+}

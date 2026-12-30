@@ -1,0 +1,39 @@
+{
+  "parent": "spectrum:midgame/build_enchanting_structure",
+  "criteria": {
+    "enchanted_book": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:enchanted_book"
+        }
+      },
+      "trigger": "spectrum:enchanter_enchanting"
+    },
+    "gotten_previous": {
+      "conditions": {
+        "advancement_identifier": "spectrum:midgame/build_enchanting_structure"
+      },
+      "trigger": "revelationary:advancement_gotten"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.spectrum.enchant_book.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancements.spectrum.enchant_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "enchanted_book"
+    ],
+    [
+      "gotten_previous"
+    ]
+  ]
+}

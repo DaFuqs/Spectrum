@@ -1,0 +1,30 @@
+{
+  "type": "spectrum:pedestal",
+  "colors": {
+    "spectrum:cyan": 8
+  },
+  "experience": 2.0,
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "Q": {
+      "item": "spectrum:quitoxic_powder"
+    },
+    "R": {
+      "item": "minecraft:rabbit_hide"
+    }
+  },
+  "pattern": [
+    "Q Q",
+    "LQL",
+    "RLR"
+  ],
+  "required_advancement": "spectrum:unlocks/items/bottomless_bundle",
+  "result": {
+    "count": 1,
+    "id": "spectrum:bottomless_bundle"
+  },
+  "tier": "simple",
+  "time": 240
+}
